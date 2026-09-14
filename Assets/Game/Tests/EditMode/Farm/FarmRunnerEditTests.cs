@@ -1,0 +1,317 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
+using NUnit.Framework;
+
+namespace Game.Farm.Tests
+{
+    public sealed class FarmRunnerEditTests
+    {
+        [TestCase(FarmMethod.ReportStatus)]
+        [TestCase(FarmMethod.MoveTo)]
+        [TestCase(FarmMethod.Harvest)]
+        [TestCase(FarmMethod.Plant)]
+        [TestCase(FarmMethod.Water)]
+        public void EachMethod_ValidatesRequiredParametersAndExecutesSameData(FarmMethod method)
+        {
+            var f = new FarmTestWorld(method == FarmMethod.Plant ? FarmPlotPhase.Empty : FarmPlotPhase.Ready);
+            bool target = method != FarmMethod.ReportStatus;
+            bool crop = method == FarmMethod.Plant || method == FarmMethod.Harvest;
+            FarmInstruction instruction = f.Instruction(method, target ? f.PlotA : default, crop ? f.CropA : default);
+            var executor = new FarmInstructionExecutor(f.World);
+            Assert.That(executor.Validate(instruction, f.Receivers).Succeeded);
+            var formatter = new FarmInstructionFormatter(f.World);
+            Assert.That(formatter.TryFormat(instruction, f.Receivers, out string text).Succeeded);
+            Assert.That(text, Does.Contain("drones[0]." + method + "("));
+            if (target) Assert.That(text, Does.Contain("\"" + f.PlotA + "\""));
+            if (crop) { Assert.That(text, Does.Contain("\"" + f.CropA + "\"")); Assert.That(text, Does.Contain("测试甲")); }
+            FarmOperationResult result = executor.Execute(instruction, f.Receivers);
+            Assert.That(result.Code, Is.EqualTo(method == FarmMethod.MoveTo ? FarmResultCode.AlreadyThere : FarmResultCode.Success));
+            Assert.That(result.ReceiverId, Is.EqualTo(f.Drone));
+            if (target) Assert.That(result.TargetId, Is.EqualTo(instruction.TargetId));
+        }
+
+        [TestCase(FarmMethod.MoveTo)]
+        [TestCase(FarmMethod.Harvest)]
+        [TestCase(FarmMethod.Plant)]
+        [TestCase(FarmMethod.Water)]
+        public void TargetMethods_RejectMissingTarget(FarmMethod method)
+        {
+            var f = new FarmTestWorld();
+            var executor = new FarmInstructionExecutor(f.World);
+            FarmInstruction instruction = f.Instruction(method);
+            f.RejectUnchanged(() => executor.Execute(instruction, f.Receivers), FarmResultCode.InvalidInstruction);
+        }
+
+        [TestCase(FarmMethod.Harvest)]
+        [TestCase(FarmMethod.Plant)]
+        public void CropMethods_RejectMissingCrop(FarmMethod method)
+        {
+            var f = new FarmTestWorld();
+            var executor = new FarmInstructionExecutor(f.World);
+            f.RejectUnchanged(() => executor.Execute(f.Instruction(method, f.PlotA), f.Receivers),
+                FarmResultCode.InvalidInstruction);
+        }
+
+        [Test]
+        public void UnexpectedArgumentsUnknownMethodPhaseOrderAndSlots_RejectUnchanged()
+        {
+            var f = new FarmTestWorld();
+            var executor = new FarmInstructionExecutor(f.World);
+            var invalid = new[]
+            {
+                f.Instruction(FarmMethod.ReportStatus, f.PlotA),
+                f.Instruction(FarmMethod.Water, f.PlotA, f.CropA),
+                f.Instruction((FarmMethod)999),
+                f.Instruction(FarmMethod.ReportStatus, phase: (FarmLifecyclePhase)999),
+                f.Instruction(FarmMethod.ReportStatus, order: -1),
+                null,
+            };
+            foreach (var instruction in invalid)
+                f.RejectUnchanged(() => executor.Execute(instruction, f.Receivers), FarmResultCode.InvalidInstruction);
+            foreach (int slot in new[] { -1, 1, int.MaxValue })
+                f.RejectUnchanged(() => executor.Execute(f.Instruction(FarmMethod.ReportStatus, slot: slot), f.Receivers),
+                    FarmResultCode.InvalidReceiverSlot);
+            f.RejectUnchanged(() => executor.Execute(f.Instruction(FarmMethod.ReportStatus), new[] { default(FarmId) }),
+                FarmResultCode.ReceiverMissing);
+        }
+
+        [Test]
+        public void InvalidFormat_ReturnsFailureAndNoText()
+        {
+            var f = new FarmTestWorld();
+            var formatter = new FarmInstructionFormatter(f.World);
+            Assert.That(formatter.TryFormat(f.Instruction(FarmMethod.Harvest), f.Receivers, out var text).Succeeded, Is.False);
+            Assert.That(text, Is.Null);
+        }
+
+        [Test]
+        public void StartRunsExactlyOncePerRun_UpdateRunsWholeOrderedList()
+        {
+            var f = new FarmTestWorld();
+            var runner = new FarmLifecycleRunner(f.World);
+            var program = f.Cycle();
+            program.Reverse();
+            program.Add(f.Instruction(FarmMethod.ReportStatus, phase: FarmLifecyclePhase.Start));
+            Assert.That(runner.Run(f.Receivers, program).Succeeded);
+            Assert.That(runner.StartCount, Is.EqualTo(1)); Assert.That(runner.UpdateCount, Is.Zero);
+            Assert.That(runner.LastOutcomes.Count, Is.EqualTo(1));
+            Assert.That(runner.ExecuteUpdate().Succeeded);
+            Assert.That(runner.UpdateCount, Is.EqualTo(1));
+            Assert.That(runner.LastOutcomes.Select(x => x.Instruction.Order), Is.EqualTo(new[] { 0, 1, 2, 3, 4, 5 }));
+            Assert.That(f.World.Progress.Coins, Is.EqualTo(26));
+            Assert.That(runner.StartCount, Is.EqualTo(1));
+            Assert.That(runner.ExecuteUpdate().Succeeded);
+            Assert.That(runner.LastOutcomes.Count, Is.EqualTo(6));
+            Assert.That(runner.UpdateCount, Is.EqualTo(2));
+        }
+
+        [Test]
+        public void InvalidProgramTail_DoesNotExecuteValidPrefixOrChangeRunner()
+        {
+            var f = new FarmTestWorld();
+            var runner = new FarmLifecycleRunner(f.World);
+            var instructions = new[]
+            {
+                f.Instruction(FarmMethod.Harvest, f.PlotA, f.CropA, phase: FarmLifecyclePhase.Start),
+                f.Instruction((FarmMethod)999, order: 1),
+            };
+            f.RejectUnchanged(() => runner.Run(f.Receivers, instructions), FarmResultCode.InvalidInstruction);
+            Assert.That(runner.Program, Is.Null); Assert.That(runner.StartCount, Is.Zero);
+            Assert.That(runner.IsRunning, Is.False); Assert.That(runner.LastOutcomes, Is.Empty);
+        }
+
+        [Test]
+        public void DuplicateOrderOrDuplicateReceiver_RejectsBeforeRun()
+        {
+            var f = new FarmTestWorld();
+            var runner = new FarmLifecycleRunner(f.World);
+            f.RejectUnchanged(() => runner.Run(f.Receivers, new[]
+            { f.Instruction(FarmMethod.ReportStatus), f.Instruction(FarmMethod.Water, f.PlotA) }), FarmResultCode.InvalidInstruction);
+            f.RejectUnchanged(() => runner.Run(new[] { f.Drone, f.Drone }, Array.Empty<FarmInstruction>()),
+                FarmResultCode.DuplicateId);
+        }
+
+        [Test]
+        public void SameOrderAcrossDistinctLifecycles_IsValid()
+        {
+            var f = new FarmTestWorld();
+            var runner = new FarmLifecycleRunner(f.World);
+            Assert.That(runner.Run(f.Receivers, new[]
+            {
+                f.Instruction(FarmMethod.ReportStatus, phase: FarmLifecyclePhase.Start),
+                f.Instruction(FarmMethod.ReportStatus),
+            }).Succeeded);
+        }
+
+        [Test]
+        public void ProgramSnapshot_CopiesInstructionObjectsReceiverArrayAndLists()
+        {
+            var f = new FarmTestWorld();
+            var runner = new FarmLifecycleRunner(f.World);
+            var instructions = f.Cycle();
+            FarmInstruction original = instructions[0];
+            Assert.That(runner.Run(f.Receivers, instructions).Succeeded);
+            Assert.That(runner.Program.Update[0], Is.Not.SameAs(original));
+            f.Receivers[0] = new FarmId("edited"); instructions.Clear();
+            Assert.That(runner.ExecuteUpdate().Succeeded);
+            Assert.That(f.World.Progress.Coins, Is.EqualTo(26));
+            Assert.That(runner.Program.Receivers[0], Is.EqualTo(f.Drone));
+            Assert.Throws<NotSupportedException>(() => ((IList<FarmInstruction>)runner.Program.Update).Clear());
+        }
+
+        [Test]
+        public void RejectedRunWhileRunning_PreservesProgramWorldAndCounters()
+        {
+            var f = new FarmTestWorld();
+            var runner = new FarmLifecycleRunner(f.World);
+            runner.Run(f.Receivers, f.Cycle());
+            var program = runner.Program; var outcomes = runner.LastOutcomes;
+            f.RejectUnchanged(() => runner.Run(f.Receivers, f.Cycle()), FarmResultCode.AlreadyRunning);
+            Assert.That(runner.Program, Is.SameAs(program));
+            Assert.That(runner.LastOutcomes, Is.SameAs(outcomes));
+            Assert.That(runner.StartCount, Is.EqualTo(1)); Assert.That(runner.UpdateCount, Is.Zero);
+        }
+
+        [Test]
+        public void ExpectedBusinessFailure_DoesNotStopLaterInstructionsOrSettleItsRewards()
+        {
+            var f = new FarmTestWorld();
+            var runner = new FarmLifecycleRunner(f.World);
+            Assert.That(runner.Run(f.Receivers, new[]
+            {
+                f.Instruction(FarmMethod.Harvest, f.PlotB, f.CropB, 0),
+                f.Instruction(FarmMethod.Harvest, f.PlotA, f.CropA, 1),
+                f.Instruction(FarmMethod.Plant, f.PlotA, f.CropA, 2),
+            }).Succeeded);
+            Assert.That(runner.ExecuteUpdate().Succeeded);
+            Assert.That(runner.LastOutcomes[0].Result.Code, Is.EqualTo(FarmResultCode.DroneNotInPosition));
+            Assert.That(runner.LastOutcomes[0].Result.Coins, Is.Zero);
+            Assert.That(runner.LastOutcomes[1].Result.Succeeded);
+            Assert.That(runner.LastOutcomes[2].Result.Succeeded);
+            Assert.That(f.World.Progress.Coins, Is.EqualTo(14));
+            Assert.That(f.World.Progress.GetYield(f.CropB), Is.Zero);
+        }
+
+        [Test]
+        public void ReceiverRemovedAfterRun_ReturnsFailuresWithoutWorldMutation()
+        {
+            var f = new FarmTestWorld();
+            var runner = new FarmLifecycleRunner(f.World);
+            runner.Run(f.Receivers, f.Cycle()); f.World.Unregister(f.Drone);
+            string before = f.Fingerprint();
+            Assert.That(runner.ExecuteUpdate().Succeeded);
+            Assert.That(runner.LastOutcomes.All(x => x.Result.Code == FarmResultCode.ReceiverMissing));
+            Assert.That(f.Fingerprint(), Is.EqualTo(before));
+        }
+
+        [Test]
+        public void StopPreservesStateAndCannotAdvanceStoppedRunner()
+        {
+            var f = new FarmTestWorld();
+            var runner = new FarmLifecycleRunner(f.World);
+            runner.Run(f.Receivers, f.Cycle()); runner.ExecuteUpdate();
+            string state = f.Fingerprint();
+            var program = runner.Program;
+            Assert.That(runner.Stop().Succeeded);
+            Assert.That(f.Fingerprint(), Is.EqualTo(state));
+            Assert.That(runner.Program, Is.SameAs(program));
+            Assert.That(runner.UpdateCount, Is.EqualTo(1));
+            f.RejectUnchanged(() => runner.Advance(5m), FarmResultCode.NotRunning);
+            f.RejectUnchanged(() => runner.ExecuteUpdate(), FarmResultCode.NotRunning);
+            Assert.That(runner.UpdateCount, Is.EqualTo(1));
+            Assert.That(runner.Run(f.Receivers, f.Cycle()).Succeeded);
+            Assert.That(runner.StartCount, Is.EqualTo(1));
+        }
+
+        [Test]
+        public void ResetRestoresCheckpointRollsBackRewardsAndRetainsExternalEditedProgram()
+        {
+            var f = new FarmTestWorld();
+            var runner = new FarmLifecycleRunner(f.World);
+            var instructions = f.Cycle();
+            string checkpoint = f.Fingerprint();
+            for (int i = 0; i < 3; i++)
+            {
+                runner.Run(f.Receivers, instructions);
+                runner.ExecuteUpdate(); runner.Advance(10m);
+                Assert.That(f.World.Progress.Coins, Is.GreaterThan(0));
+                Assert.That(runner.Reset().Succeeded);
+                Assert.That(f.Fingerprint(), Is.EqualTo(checkpoint));
+                Assert.That(runner.StartCount, Is.Zero); Assert.That(runner.UpdateCount, Is.Zero);
+                Assert.That(runner.IsRunning, Is.False);
+                Assert.That(instructions.Count, Is.EqualTo(6));
+            }
+        }
+
+        [Test]
+        public void LaterCheckpointRetainsEarlierRewards()
+        {
+            var f = new FarmTestWorld();
+            var runner = new FarmLifecycleRunner(f.World);
+            f.World.Harvest(f.Drone, f.PlotA, f.CropA);
+            Assert.That(runner.CaptureCheckpoint().Succeeded);
+            string checkpoint = f.Fingerprint();
+            runner.Run(f.Receivers, f.Cycle()); runner.ExecuteUpdate();
+            Assert.That(runner.CaptureCheckpoint().Code, Is.EqualTo(FarmResultCode.Busy));
+            runner.Reset();
+            Assert.That(f.Fingerprint(), Is.EqualTo(checkpoint));
+            Assert.That(f.World.Progress.Coins, Is.EqualTo(14));
+        }
+
+        [Test]
+        public void RunnerTime_UsesConfiguredIntervalAndDoesNotCatchUpLongFrames()
+        {
+            var f = new FarmTestWorld(FarmPlotPhase.Growing);
+            var runner = new FarmLifecycleRunner(f.World);
+            runner.Run(f.Receivers, new[] { f.Instruction(FarmMethod.ReportStatus) });
+            runner.Advance(0.4m); Assert.That(runner.UpdateCount, Is.Zero);
+            runner.Advance(0.6m); Assert.That(runner.UpdateCount, Is.EqualTo(1));
+            Assert.That(f.Plot(f.PlotA).GrowthRemaining, Is.EqualTo(9m));
+            runner.Advance(20m); Assert.That(runner.UpdateCount, Is.EqualTo(2));
+            runner.Advance(0m); Assert.That(runner.UpdateCount, Is.EqualTo(2));
+            var outcomes = runner.LastOutcomes;
+            f.RejectUnchanged(() => runner.Advance(-1m), FarmResultCode.InvalidArgument);
+            Assert.That(runner.LastOutcomes, Is.SameAs(outcomes));
+        }
+
+        [Test]
+        public void RepeatedRuns_AreDeterministicAcrossCultureAndRegistrationOrder()
+        {
+            string expected = null;
+            CultureInfo previous = CultureInfo.CurrentCulture;
+            try
+            {
+                foreach (string culture in new[] { "en-US", "tr-TR", "fr-FR" })
+                {
+                    CultureInfo.CurrentCulture = new CultureInfo(culture);
+                    var f = new FarmTestWorld();
+                    if (culture == "fr-FR")
+                    {
+                        f.World.Unregister(f.Drone); f.World.Unregister(f.PlotA); f.World.Unregister(f.PlotB);
+                        f.World.RegisterPlot(f.PlotB, FarmPlotPhase.Ready, f.CropB);
+                        f.World.RegisterPlot(f.PlotA, FarmPlotPhase.Ready, f.CropA);
+                        f.World.RegisterDrone(f.Drone, f.PlotA);
+                    }
+                    var runner = new FarmLifecycleRunner(f.World);
+                    runner.Run(f.Receivers, f.Cycle());
+                    for (int i = 0; i < 3; i++) { runner.ExecuteUpdate(); f.World.Advance(10m); }
+                    if (expected == null) expected = f.Fingerprint();
+                    Assert.That(f.Fingerprint(), Is.EqualTo(expected));
+                }
+            }
+            finally { CultureInfo.CurrentCulture = previous; }
+        }
+
+        [Test]
+        public void EmptyProgram_IsValidAndCountsLifecyclePasses()
+        {
+            var f = new FarmTestWorld(); var runner = new FarmLifecycleRunner(f.World);
+            Assert.That(runner.Run(Array.Empty<FarmId>(), Array.Empty<FarmInstruction>()).Succeeded);
+            Assert.That(runner.StartCount, Is.EqualTo(1));
+            Assert.That(runner.ExecuteUpdate().Succeeded);
+            Assert.That(runner.UpdateCount, Is.EqualTo(1)); Assert.That(runner.LastOutcomes, Is.Empty);
+        }
+    }
+}
