@@ -22,7 +22,7 @@
       "hash": "470c394c8ad61e71ec95bf6e34d2e0dcf1a7e7e9"
     },
     "com.ember": {
-      "version": "https://github.com/wsydet/ember-unity-framework.git?path=/Packages/com.ember#v0.12.10",
+      "version": "https://github.com/wsydet/ember-unity-framework.git?path=/Packages/com.ember#v0.13.1",
       "depth": 0,
       "source": "git",
       "dependencies": {
@@ -31,7 +31,7 @@
         "com.unity.inputsystem": "1.19.0",
         "com.unity.ugui": "2.5.0"
       },
-      "hash": "f7b515d3475f323f070553bf13b06db435a2865a"
+      "hash": "ddd8053f8aa6f5dd9786d8d1209e1cee1fc5b1e7"
     },
     "com.flyingworm.consolepro": {
       "version": "https://github.com/wsydet/ember-thirdparty-upm.git?path=/com.flyingworm.consolepro#consolepro-v3.9.81",
