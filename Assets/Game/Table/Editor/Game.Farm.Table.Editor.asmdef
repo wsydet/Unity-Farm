@@ -1,0 +1,15 @@
+{
+  "name": "Game.Farm.Table.Editor",
+  "rootNamespace": "Game.Farm.Table.Editor",
+  "references": [
+    "Game.Farm.Runtime",
+    "Game.Farm.Table.Runtime",
+    "Ember.Table.Runtime",
+    "Ember.Table.Editor",
+    "Ember.Core.Editor"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "autoReferenced": true
+}

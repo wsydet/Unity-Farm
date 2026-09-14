@@ -1,0 +1,11 @@
+{
+    "generator": "Ember.Table.Editor",
+    "formatVersion": 1,
+    "paths": [
+        "Assets/Game/Table/Generated/GameTables.Catalog.g.cs",
+        "Assets/Game/Table/Generated/Game_Farm_Table_CropRowTableBinding.TableBinding.g.cs",
+        "Assets/Game/Table/Generated/Game_Farm_Table_FarmRulesRowTableBinding.TableBinding.g.cs",
+        "Assets/GameResource/Resources/Config/Tables/farm_crops.bytes",
+        "Assets/GameResource/Resources/Config/Tables/farm_rules.bytes"
+    ]
+}

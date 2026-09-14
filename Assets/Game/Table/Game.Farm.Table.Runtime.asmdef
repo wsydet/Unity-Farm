@@ -1,0 +1,11 @@
+{
+  "name": "Game.Farm.Table.Runtime",
+  "rootNamespace": "Game.Farm.Table",
+  "references": [
+    "Game.Farm.Runtime",
+    "Ember.Table.Runtime",
+    "Ember.Basic.Runtime"
+  ],
+  "autoReferenced": true,
+  "noEngineReferences": true
+}

@@ -1,0 +1,3 @@
+id,display_name,growth_seconds,yield_amount,unit_price,unlocked
+wheat,小麦,30,3,2,true
+carrot,胡萝卜,20,2,3,true

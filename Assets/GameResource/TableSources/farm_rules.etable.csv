@@ -1,0 +1,2 @@
+id,wet_growth_multiplier,wet_duration_seconds,update_interval_seconds
+default,1.1,10,1
