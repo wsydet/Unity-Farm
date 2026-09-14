@@ -1,0 +1,45 @@
+{
+  "testsExecuted": false,
+  "status": "source-fix-installed-pending-unity-validation",
+  "gateP7Passed": false,
+  "backup": "docs/backups/P7/drag-layout-fix-20260914-171839-340",
+  "files": [
+    {
+      "path": "Assets/Game/Tests/PlayMode/FarmM1/FarmM1PlayModeTests.cs",
+      "after": "EDBA7E693993815BC80017746BCA576739D0EB839B10C39819A296F19064E0B5",
+      "before": "FFE498E7A6793CD9FA7E55E1CA34CC3EBA1E9F89EB58EB0BA8C4F648E410BA8B"
+    },
+    {
+      "path": "docs/MVP1-执行方案.md",
+      "after": "C9802A6A9F9F0EED8DF67D42DEE581FA52A0099C7874801C58559467BB37BECD",
+      "before": "75648CB1CD21BAF7A72CB1652FF6BA7341410EB273FBB7A0FA0507D04AD9C3D4"
+    },
+    {
+      "path": "docs/MVP1-P7-测试学习验证与文档同步报告.md",
+      "after": "E245C6EE7AA7D2346738C5550DA56949B2F4D96802F91A4D0D74C11DFB7500A8",
+      "before": "4B9A38514E495585855CF7456DFB6D0B9A554E563FE75AA22821A0B41DC9855E"
+    },
+    {
+      "path": "docs/validation/P7/defects.md",
+      "after": "0AB158613BA1FD841C72E5CCD81C5BEE956EDDE46A69638D745EB773C70F945F",
+      "before": "9B0D7DEAADF2988D0FB41FF888FA6C0621D4C4B9EACA074949047F50F65E3856"
+    },
+    {
+      "path": "docs/validation/P7/playmode-rerun-20260914-171258.md",
+      "after": "0F873142D8D77BD0012897CEAB0DE121E3E19875D2EECF2C3AFD4BC954A9298D",
+      "before": null
+    },
+    {
+      "path": "docs/validation/P7/README.md",
+      "after": "AA1655113D8B29C5BB19BBB82D422ACECFFE0235E119362140CC96938A416AC3",
+      "before": "78D614C3D1132ADEB52248D7C233186FD946A6B17E88C5E7FAA8BF93A268FF59"
+    },
+    {
+      "path": "docs/validation/P7/results/TestResults_20260914_171258.xml",
+      "after": "105ED13DF2796F6A3BDD259A74C335C91D61A9FA192B88CA119A89843B8F4F2E",
+      "before": null
+    }
+  ],
+  "unityCompilationVerified": false,
+  "installedAt": "2026-09-14T17:18:39.4698264+08:00"
+}

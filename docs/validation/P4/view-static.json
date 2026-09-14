@@ -1,0 +1,142 @@
+{
+  "status": "static-checks-passed",
+  "date": "2026-09-11",
+  "scope": "UnityFarm only; source and file checks, not Unity compilation or executed tests",
+  "csharpFiles": [
+    "Assets/Game/UI/Runtime/Module/FarmM1/FarmM1ViewItems.cs",
+    "Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmReferenceItem.cs",
+    "Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmMethodItem.cs",
+    "Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmInstructionItem.cs",
+    "Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmDragGhostItem.cs",
+    "Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmLogItem.cs",
+    "Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmParameterItem.cs",
+    "Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmWorkspaceItem.cs",
+    "Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmWorkspaceItem.Status.cs",
+    "Assets/Game/UI/Runtime/GamePlayScene/EUIGamePlayPage.FarmM1.View.cs",
+    "Assets/Game/Module/FarmM1/Runtime/FarmM1Module.Workspace.cs"
+  ],
+  "actualBindingTypes": {
+    "EUIFarmReferenceItem": {
+      "DropTarget": "Game.FarmM1.FarmM1DropTarget",
+      "Txt_Slot": "TMP_Text",
+      "Txt_Value": "TMP_Text",
+      "Btn_Inspect": "Button",
+      "Btn_Clear": "Button",
+      "Cg_Accept": "CanvasGroup",
+      "Cg_Reject": "CanvasGroup"
+    },
+    "EUIFarmMethodItem": {
+      "DragSource": "Game.FarmM1.FarmM1MethodDragSource",
+      "Txt_Name": "TMP_Text",
+      "Txt_Signature": "TMP_Text",
+      "Txt_Hint": "TMP_Text",
+      "Cg_Locked": "CanvasGroup"
+    },
+    "EUIFarmInstructionItem": {
+      "DragSource": "Game.FarmM1.FarmM1MethodDragSource",
+      "Txt_Order": "TMP_Text",
+      "Txt_Code": "TMP_Text",
+      "Btn_EditParameters": "Button",
+      "Btn_Up": "Button",
+      "Btn_Down": "Button",
+      "Btn_MovePhase": "Button",
+      "Btn_Delete": "Button",
+      "Cg_Locked": "CanvasGroup"
+    },
+    "EUIFarmParameterItem": {
+      "Txt_Title": "TMP_Text",
+      "Dropdown_Receiver": "TMPro.TMP_Dropdown",
+      "Cg_Target": "CanvasGroup",
+      "Dropdown_Target": "TMPro.TMP_Dropdown",
+      "Cg_Crop": "CanvasGroup",
+      "Dropdown_Crop": "TMPro.TMP_Dropdown",
+      "Txt_Error": "TMP_Text",
+      "Btn_Cancel": "Button",
+      "Btn_Confirm": "Button"
+    },
+    "EUIFarmDragGhostItem": {
+      "Cg_Ghost": "CanvasGroup",
+      "Txt_Label": "TMP_Text"
+    },
+    "EUIFarmLogItem": {
+      "Txt_Entry": "TMP_Text"
+    },
+    "EUIFarmWorkspaceItem": {
+      "Txt_Coins": "TMP_Text",
+      "Txt_WheatTotal": "TMP_Text",
+      "Txt_CarrotTotal": "TMP_Text",
+      "Txt_RunState": "TMP_Text",
+      "Btn_Run": "Button",
+      "Btn_Stop": "Button",
+      "Btn_Reset": "Button",
+      "Btn_SpeedHalf": "Button",
+      "Btn_SpeedNormal": "Button",
+      "Btn_SpeedDouble": "Button",
+      "ReferenceContent": "UnityEngine.RectTransform",
+      "Btn_ClearStart": "Button",
+      "StartDrop": "Game.FarmM1.FarmM1DropTarget",
+      "StartContent": "UnityEngine.RectTransform",
+      "Scroll_Start": "ScrollRect",
+      "Cg_StartAccept": "CanvasGroup",
+      "Cg_StartReject": "CanvasGroup",
+      "Btn_ClearUpdate": "Button",
+      "UpdateDrop": "Game.FarmM1.FarmM1DropTarget",
+      "UpdateContent": "UnityEngine.RectTransform",
+      "Scroll_Update": "ScrollRect",
+      "Cg_UpdateAccept": "CanvasGroup",
+      "Cg_UpdateReject": "CanvasGroup",
+      "Btn_CloseContext": "Button",
+      "Cg_Drone": "CanvasGroup",
+      "Txt_DroneName": "TMP_Text",
+      "Txt_DroneState": "TMP_Text",
+      "Txt_DronePosition": "TMP_Text",
+      "MethodContent": "UnityEngine.RectTransform",
+      "Cg_Plot": "CanvasGroup",
+      "Txt_PlotName": "TMP_Text",
+      "Txt_PlotState": "TMP_Text",
+      "Txt_PlotCrop": "TMP_Text",
+      "Txt_PlotGrowth": "TMP_Text",
+      "Txt_PlotYield": "TMP_Text",
+      "Txt_PlotPrice": "TMP_Text",
+      "Cg_Well": "CanvasGroup",
+      "Txt_WellInfo": "TMP_Text",
+      "Cg_LockedPlot": "CanvasGroup",
+      "Txt_LockedPlotInfo": "TMP_Text",
+      "Txt_EditHint": "TMP_Text",
+      "Btn_ToggleLog": "Button",
+      "Txt_LogSummary": "TMP_Text",
+      "LogContent": "UnityEngine.RectTransform",
+      "Scroll_Log": "ScrollRect",
+      "ReferenceTemplate": "UnityEngine.RectTransform",
+      "MethodTemplate": "UnityEngine.RectTransform",
+      "InstructionTemplate": "UnityEngine.RectTransform",
+      "LogTemplate": "UnityEngine.RectTransform",
+      "ParameterRoot": "UnityEngine.RectTransform",
+      "GhostRoot": "UnityEngine.RectTransform"
+    }
+  },
+  "bindingCount": 84,
+  "protectedFilesChecked": 890,
+  "runtimeApiFilesCompared": [
+    "UI/Runtime/EUIItem.cs",
+    "UI/Runtime/EUILogic.cs",
+    "UIExtension/Runtime/EUIItemFactory.cs"
+  ],
+  "unityCompilationVerified": false,
+  "runtimeVerified": false,
+  "testExecutionCount": null,
+  "checks": [
+    "real generated fields and types",
+    "balanced code delimiters/regions",
+    "protected input hashes",
+    "metadata pairing and new GUID uniqueness",
+    "no generated or managed edits",
+    "no P5 execution calls",
+    "actual consuming package lifecycle signatures"
+  ],
+  "limitations": [
+    "No Unity MCP is available",
+    "No compiler, EditMode/PlayMode, screenshots or runtime raycasts executed",
+    "Manual compile and P4 acceptance checklist remain required"
+  ]
+}

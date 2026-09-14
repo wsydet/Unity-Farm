@@ -1,0 +1,513 @@
+{
+    "task": "UnityFarm-P4-UI-20260911-v1",
+    "startedAt": "2026-09-11T20:17:20.8808114+08:00",
+    "finishedAt": "2026-09-11T20:17:23.6424563+08:00",
+    "operation": "create",
+    "status": "assets-and-bindings-generated",
+    "error": "",
+    "backup": "C:\\Users\\wuyu\\My\\Unity Farm\\docs/backups/P4/ui-20260911-201720-922",
+    "unityCompilationVerified": false,
+    "runtimeVerified": false,
+    "bindings": [
+        {
+            "prefab": "Assets/GameResource/Resources/UI/Module/FarmM1/Prefabs/EUIFarmReferenceItem.prefab",
+            "className": "EUIFarmReferenceItem",
+            "fields": [
+                {
+                    "name": "DropTarget",
+                    "path": "",
+                    "type": "Game.FarmM1.FarmM1DropTarget"
+                },
+                {
+                    "name": "Txt_Slot",
+                    "path": "m_Txt_Slot",
+                    "type": "Text"
+                },
+                {
+                    "name": "Txt_Value",
+                    "path": "m_Txt_Value",
+                    "type": "Text"
+                },
+                {
+                    "name": "Btn_Inspect",
+                    "path": "m_Btn_Inspect",
+                    "type": "Button"
+                },
+                {
+                    "name": "Btn_Clear",
+                    "path": "m_Btn_Clear",
+                    "type": "Button"
+                },
+                {
+                    "name": "Cg_Accept",
+                    "path": "m_Cg_Accept",
+                    "type": "CanvasGroup"
+                },
+                {
+                    "name": "Cg_Reject",
+                    "path": "m_Cg_Reject",
+                    "type": "CanvasGroup"
+                }
+            ]
+        },
+        {
+            "prefab": "Assets/GameResource/Resources/UI/Module/FarmM1/Prefabs/EUIFarmMethodItem.prefab",
+            "className": "EUIFarmMethodItem",
+            "fields": [
+                {
+                    "name": "DragSource",
+                    "path": "",
+                    "type": "Game.FarmM1.FarmM1MethodDragSource"
+                },
+                {
+                    "name": "Txt_Name",
+                    "path": "m_Txt_Name",
+                    "type": "Text"
+                },
+                {
+                    "name": "Txt_Signature",
+                    "path": "m_Txt_Signature",
+                    "type": "Text"
+                },
+                {
+                    "name": "Txt_Hint",
+                    "path": "m_Txt_Hint",
+                    "type": "Text"
+                },
+                {
+                    "name": "Cg_Locked",
+                    "path": "m_Cg_Locked",
+                    "type": "CanvasGroup"
+                }
+            ]
+        },
+        {
+            "prefab": "Assets/GameResource/Resources/UI/Module/FarmM1/Prefabs/EUIFarmInstructionItem.prefab",
+            "className": "EUIFarmInstructionItem",
+            "fields": [
+                {
+                    "name": "DragSource",
+                    "path": "Handle",
+                    "type": "Game.FarmM1.FarmM1MethodDragSource"
+                },
+                {
+                    "name": "Txt_Order",
+                    "path": "m_Txt_Order",
+                    "type": "Text"
+                },
+                {
+                    "name": "Txt_Code",
+                    "path": "m_Txt_Code",
+                    "type": "Text"
+                },
+                {
+                    "name": "Btn_EditParameters",
+                    "path": "m_Btn_EditParameters",
+                    "type": "Button"
+                },
+                {
+                    "name": "Btn_Up",
+                    "path": "m_Btn_Up",
+                    "type": "Button"
+                },
+                {
+                    "name": "Btn_Down",
+                    "path": "m_Btn_Down",
+                    "type": "Button"
+                },
+                {
+                    "name": "Btn_MovePhase",
+                    "path": "m_Btn_MovePhase",
+                    "type": "Button"
+                },
+                {
+                    "name": "Btn_Delete",
+                    "path": "m_Btn_Delete",
+                    "type": "Button"
+                },
+                {
+                    "name": "Cg_Locked",
+                    "path": "m_Cg_Locked",
+                    "type": "CanvasGroup"
+                }
+            ]
+        },
+        {
+            "prefab": "Assets/GameResource/Resources/UI/Module/FarmM1/Prefabs/EUIFarmParameterItem.prefab",
+            "className": "EUIFarmParameterItem",
+            "fields": [
+                {
+                    "name": "Txt_Title",
+                    "path": "Window/m_Txt_Title",
+                    "type": "Text"
+                },
+                {
+                    "name": "Dropdown_Receiver",
+                    "path": "Window/m_Dropdown_Receiver",
+                    "type": "TMPro.TMP_Dropdown"
+                },
+                {
+                    "name": "Cg_Target",
+                    "path": "Window/m_Cg_Target",
+                    "type": "CanvasGroup"
+                },
+                {
+                    "name": "Dropdown_Target",
+                    "path": "Window/m_Cg_Target/m_Dropdown_Target",
+                    "type": "TMPro.TMP_Dropdown"
+                },
+                {
+                    "name": "Cg_Crop",
+                    "path": "Window/m_Cg_Crop",
+                    "type": "CanvasGroup"
+                },
+                {
+                    "name": "Dropdown_Crop",
+                    "path": "Window/m_Cg_Crop/m_Dropdown_Crop",
+                    "type": "TMPro.TMP_Dropdown"
+                },
+                {
+                    "name": "Txt_Error",
+                    "path": "Window/m_Txt_Error",
+                    "type": "Text"
+                },
+                {
+                    "name": "Btn_Cancel",
+                    "path": "Window/m_Btn_Cancel",
+                    "type": "Button"
+                },
+                {
+                    "name": "Btn_Confirm",
+                    "path": "Window/m_Btn_Confirm",
+                    "type": "Button"
+                }
+            ]
+        },
+        {
+            "prefab": "Assets/GameResource/Resources/UI/Module/FarmM1/Prefabs/EUIFarmDragGhostItem.prefab",
+            "className": "EUIFarmDragGhostItem",
+            "fields": [
+                {
+                    "name": "Cg_Ghost",
+                    "path": "",
+                    "type": "CanvasGroup"
+                },
+                {
+                    "name": "Txt_Label",
+                    "path": "m_Txt_Label",
+                    "type": "Text"
+                }
+            ]
+        },
+        {
+            "prefab": "Assets/GameResource/Resources/UI/Module/FarmM1/Prefabs/EUIFarmLogItem.prefab",
+            "className": "EUIFarmLogItem",
+            "fields": [
+                {
+                    "name": "Txt_Entry",
+                    "path": "m_Txt_Entry",
+                    "type": "Text"
+                }
+            ]
+        },
+        {
+            "prefab": "Assets/GameResource/Resources/UI/Module/FarmM1/Prefabs/EUIFarmWorkspaceItem.prefab",
+            "className": "EUIFarmWorkspaceItem",
+            "fields": [
+                {
+                    "name": "Txt_Coins",
+                    "path": "HUD/m_Txt_Coins",
+                    "type": "Text"
+                },
+                {
+                    "name": "Txt_WheatTotal",
+                    "path": "HUD/m_Txt_WheatTotal",
+                    "type": "Text"
+                },
+                {
+                    "name": "Txt_CarrotTotal",
+                    "path": "HUD/m_Txt_CarrotTotal",
+                    "type": "Text"
+                },
+                {
+                    "name": "Txt_RunState",
+                    "path": "HUD/m_Txt_RunState",
+                    "type": "Text"
+                },
+                {
+                    "name": "Btn_Run",
+                    "path": "HUD/m_Btn_Run",
+                    "type": "Button"
+                },
+                {
+                    "name": "Btn_Stop",
+                    "path": "HUD/m_Btn_Stop",
+                    "type": "Button"
+                },
+                {
+                    "name": "Btn_Reset",
+                    "path": "HUD/m_Btn_Reset",
+                    "type": "Button"
+                },
+                {
+                    "name": "Btn_SpeedHalf",
+                    "path": "HUD/m_Btn_SpeedHalf",
+                    "type": "Button"
+                },
+                {
+                    "name": "Btn_SpeedNormal",
+                    "path": "HUD/m_Btn_SpeedNormal",
+                    "type": "Button"
+                },
+                {
+                    "name": "Btn_SpeedDouble",
+                    "path": "HUD/m_Btn_SpeedDouble",
+                    "type": "Button"
+                },
+                {
+                    "name": "ReferenceContent",
+                    "path": "Workbench/m_ReferenceContent",
+                    "type": "UnityEngine.RectTransform"
+                },
+                {
+                    "name": "Btn_ClearStart",
+                    "path": "Workbench/StartSection/m_Btn_ClearStart",
+                    "type": "Button"
+                },
+                {
+                    "name": "StartDrop",
+                    "path": "Workbench/StartSection/m_StartDrop",
+                    "type": "Game.FarmM1.FarmM1DropTarget"
+                },
+                {
+                    "name": "StartContent",
+                    "path": "Workbench/StartSection/m_StartDrop/m_Scroll_Start/Viewport/m_StartContent",
+                    "type": "UnityEngine.RectTransform"
+                },
+                {
+                    "name": "Scroll_Start",
+                    "path": "Workbench/StartSection/m_StartDrop/m_Scroll_Start",
+                    "type": "ScrollRect"
+                },
+                {
+                    "name": "Cg_StartAccept",
+                    "path": "Workbench/StartSection/m_StartDrop/m_Cg_StartAccept",
+                    "type": "CanvasGroup"
+                },
+                {
+                    "name": "Cg_StartReject",
+                    "path": "Workbench/StartSection/m_StartDrop/m_Cg_StartReject",
+                    "type": "CanvasGroup"
+                },
+                {
+                    "name": "Btn_ClearUpdate",
+                    "path": "Workbench/UpdateSection/m_Btn_ClearUpdate",
+                    "type": "Button"
+                },
+                {
+                    "name": "UpdateDrop",
+                    "path": "Workbench/UpdateSection/m_UpdateDrop",
+                    "type": "Game.FarmM1.FarmM1DropTarget"
+                },
+                {
+                    "name": "UpdateContent",
+                    "path": "Workbench/UpdateSection/m_UpdateDrop/m_Scroll_Update/Viewport/m_UpdateContent",
+                    "type": "UnityEngine.RectTransform"
+                },
+                {
+                    "name": "Scroll_Update",
+                    "path": "Workbench/UpdateSection/m_UpdateDrop/m_Scroll_Update",
+                    "type": "ScrollRect"
+                },
+                {
+                    "name": "Cg_UpdateAccept",
+                    "path": "Workbench/UpdateSection/m_UpdateDrop/m_Cg_UpdateAccept",
+                    "type": "CanvasGroup"
+                },
+                {
+                    "name": "Cg_UpdateReject",
+                    "path": "Workbench/UpdateSection/m_UpdateDrop/m_Cg_UpdateReject",
+                    "type": "CanvasGroup"
+                },
+                {
+                    "name": "Btn_CloseContext",
+                    "path": "Workbench/m_Btn_CloseContext",
+                    "type": "Button"
+                },
+                {
+                    "name": "Cg_Drone",
+                    "path": "Workbench/m_Cg_Drone",
+                    "type": "CanvasGroup"
+                },
+                {
+                    "name": "Txt_DroneName",
+                    "path": "Workbench/m_Cg_Drone/m_Txt_DroneName",
+                    "type": "Text"
+                },
+                {
+                    "name": "Txt_DroneState",
+                    "path": "Workbench/m_Cg_Drone/m_Txt_DroneState",
+                    "type": "Text"
+                },
+                {
+                    "name": "Txt_DronePosition",
+                    "path": "Workbench/m_Cg_Drone/m_Txt_DronePosition",
+                    "type": "Text"
+                },
+                {
+                    "name": "MethodContent",
+                    "path": "Workbench/m_Cg_Drone/m_MethodContent",
+                    "type": "UnityEngine.RectTransform"
+                },
+                {
+                    "name": "Cg_Plot",
+                    "path": "Workbench/m_Cg_Plot",
+                    "type": "CanvasGroup"
+                },
+                {
+                    "name": "Txt_PlotName",
+                    "path": "Workbench/m_Cg_Plot/m_Txt_PlotName",
+                    "type": "Text"
+                },
+                {
+                    "name": "Txt_PlotState",
+                    "path": "Workbench/m_Cg_Plot/m_Txt_PlotState",
+                    "type": "Text"
+                },
+                {
+                    "name": "Txt_PlotCrop",
+                    "path": "Workbench/m_Cg_Plot/m_Txt_PlotCrop",
+                    "type": "Text"
+                },
+                {
+                    "name": "Txt_PlotGrowth",
+                    "path": "Workbench/m_Cg_Plot/m_Txt_PlotGrowth",
+                    "type": "Text"
+                },
+                {
+                    "name": "Txt_PlotYield",
+                    "path": "Workbench/m_Cg_Plot/m_Txt_PlotYield",
+                    "type": "Text"
+                },
+                {
+                    "name": "Txt_PlotPrice",
+                    "path": "Workbench/m_Cg_Plot/m_Txt_PlotPrice",
+                    "type": "Text"
+                },
+                {
+                    "name": "Cg_Well",
+                    "path": "Workbench/m_Cg_Well",
+                    "type": "CanvasGroup"
+                },
+                {
+                    "name": "Txt_WellInfo",
+                    "path": "Workbench/m_Cg_Well/m_Txt_WellInfo",
+                    "type": "Text"
+                },
+                {
+                    "name": "Cg_LockedPlot",
+                    "path": "Workbench/m_Cg_LockedPlot",
+                    "type": "CanvasGroup"
+                },
+                {
+                    "name": "Txt_LockedPlotInfo",
+                    "path": "Workbench/m_Cg_LockedPlot/m_Txt_LockedPlotInfo",
+                    "type": "Text"
+                },
+                {
+                    "name": "Txt_EditHint",
+                    "path": "Workbench/m_Txt_EditHint",
+                    "type": "Text"
+                },
+                {
+                    "name": "Btn_ToggleLog",
+                    "path": "LogPanel/m_Btn_ToggleLog",
+                    "type": "Button"
+                },
+                {
+                    "name": "Txt_LogSummary",
+                    "path": "LogPanel/m_Txt_LogSummary",
+                    "type": "Text"
+                },
+                {
+                    "name": "LogContent",
+                    "path": "LogPanel/m_Scroll_Log/Viewport/m_LogContent",
+                    "type": "UnityEngine.RectTransform"
+                },
+                {
+                    "name": "Scroll_Log",
+                    "path": "LogPanel/m_Scroll_Log",
+                    "type": "ScrollRect"
+                },
+                {
+                    "name": "ReferenceTemplate",
+                    "path": "Templates/ReferenceTemplate",
+                    "type": "UnityEngine.RectTransform"
+                },
+                {
+                    "name": "MethodTemplate",
+                    "path": "Templates/MethodTemplate",
+                    "type": "UnityEngine.RectTransform"
+                },
+                {
+                    "name": "InstructionTemplate",
+                    "path": "Templates/InstructionTemplate",
+                    "type": "UnityEngine.RectTransform"
+                },
+                {
+                    "name": "LogTemplate",
+                    "path": "Templates/LogTemplate",
+                    "type": "UnityEngine.RectTransform"
+                },
+                {
+                    "name": "ParameterRoot",
+                    "path": "ParameterRoot",
+                    "type": "UnityEngine.RectTransform"
+                },
+                {
+                    "name": "GhostRoot",
+                    "path": "GhostRoot",
+                    "type": "UnityEngine.RectTransform"
+                }
+            ]
+        },
+        {
+            "prefab": "Assets/GameResource/Resources/UI/Common/Prefabs/EUIGamePlayPanel.prefab",
+            "className": "EUIGamePlayPage",
+            "fields": [
+                {
+                    "name": "Btn_Back",
+                    "path": "Animator/EUISafeArea/TopLeft/m_Btn_Back",
+                    "type": "Button"
+                },
+                {
+                    "name": "Btn_Settings",
+                    "path": "Animator/EUISafeArea/TopLeft/m_Btn_Settings",
+                    "type": "Button"
+                },
+                {
+                    "name": "FarmWorkspaceRoot",
+                    "path": "Animator/EUISafeArea/Center/FarmWorkspace",
+                    "type": "UnityEngine.RectTransform"
+                }
+            ]
+        }
+    ],
+    "generatedFiles": [
+        "Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmReferenceItem.cs",
+        "Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmReferenceItem.Binding.cs",
+        "Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmMethodItem.cs",
+        "Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmMethodItem.Binding.cs",
+        "Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmInstructionItem.cs",
+        "Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmInstructionItem.Binding.cs",
+        "Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmParameterItem.cs",
+        "Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmParameterItem.Binding.cs",
+        "Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmDragGhostItem.cs",
+        "Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmDragGhostItem.Binding.cs",
+        "Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmLogItem.cs",
+        "Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmLogItem.Binding.cs",
+        "Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmWorkspaceItem.cs",
+        "Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmWorkspaceItem.Binding.cs"
+    ],
+    "hostBinding": "FarmWorkspaceRoot : UnityEngine.RectTransform (real ControlMap entry; existing template Binding preserved)"
+}

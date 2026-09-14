@@ -1,0 +1,29 @@
+[
+  {
+    "field": "Txt_Name",
+    "fontSize": 23.0,
+    "originalHeight": 25.0,
+    "faceHeight": 27.6,
+    "originalFits": false,
+    "newHeight": 29,
+    "newTop": 0
+  },
+  {
+    "field": "Txt_Signature",
+    "fontSize": 17.0,
+    "originalHeight": 20.0,
+    "faceHeight": 20.4,
+    "originalFits": false,
+    "newHeight": 22,
+    "newTop": 29
+  },
+  {
+    "field": "Txt_Hint",
+    "fontSize": 16.0,
+    "originalHeight": 20.0,
+    "faceHeight": 19.2,
+    "originalFits": true,
+    "newHeight": 21,
+    "newTop": 51
+  }
+]

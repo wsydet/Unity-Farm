@@ -1,0 +1,25 @@
+{
+  "createdAt": "2026-09-12T19:10:19.0770658+08:00",
+  "kind": "static-file-audit-only",
+  "project": "C:\\Users\\wuyu\\My\\Unity Farm",
+  "unityVersionFromDisk": "6000.5.4f1",
+  "emberBaseline": "0.12.5",
+  "routing": "UnityFarm-only",
+  "baselineFileCount": 659,
+  "candidateFileCount": 36,
+  "newTestAssemblyNames": [
+    "Game.FarmM1.Assets.Tests.EditMode",
+    "Game.FarmM1.Tests.PlayMode"
+  ],
+  "frozenPlanSection5Unchanged": true,
+  "newMetadataGuidCollisions": 0,
+  "newP7MarkdownBrokenLinks": 0,
+  "unrelatedBaselineChangesPreserved": [],
+  "unityCompilationVerified": false,
+  "editModeExecuted": false,
+  "playModeExecuted": false,
+  "manualRuntimeVerified": false,
+  "humanParticipantsCompleted": 0,
+  "gateP7Passed": false,
+  "note": "File hashes, JSON parsing, GUIDs and link checks only; no C# compiler, Unity Test Runner, runtime measurement or human learning result."
+}

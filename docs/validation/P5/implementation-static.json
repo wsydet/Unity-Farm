@@ -1,0 +1,201 @@
+{
+  "kind": "static-source-and-file-review",
+  "unityCompilationVerified": false,
+  "editModeTestsExecuted": false,
+  "playModeVerified": false,
+  "gateP5Passed": false,
+  "changes": [
+    {
+      "path": "docs/MVP1-P5-执行动作与反馈报告.md",
+      "status": "new",
+      "sha256": "953c0ab725bee9f0b6be15ed7c2396245cf038f5b04c83809bc1cb61e7b46daa"
+    },
+    {
+      "path": "docs/MVP1-执行方案.md",
+      "status": "modified",
+      "sha256": "e8ecb8ba3c927b636327c4b03a8a37ddf99181ae7e953889d17b4de67a71eae1"
+    },
+    {
+      "path": "Assets/Game/Module/Farm/Runtime/FarmInstruction.cs",
+      "status": "modified",
+      "sha256": "2fd3f47b99e97c844b3a814a0d5949f89354d1fc89d6edc8a2d3ca09f9295f90"
+    },
+    {
+      "path": "Assets/Game/Module/Farm/Runtime/FarmLifecycleRunner.Actions.cs",
+      "status": "new",
+      "sha256": "d49a0b7dd472f71028450060d9564f8efa7928c6efd080a72e9ecc93b6097b7e"
+    },
+    {
+      "path": "Assets/Game/Module/Farm/Runtime/FarmLifecycleRunner.Actions.cs.meta",
+      "status": "new",
+      "sha256": "e561d40f7281eeecbb51553c34c97c76af45bda65b9ce20e2cd236b5cfa19291"
+    },
+    {
+      "path": "Assets/Game/Module/Farm/Runtime/FarmLifecycleRunner.cs",
+      "status": "modified",
+      "sha256": "40c07d125105015809f9b504bb39505745e488ab39f6291092ca202fd32b8c73"
+    },
+    {
+      "path": "Assets/Game/Module/Farm/Runtime/FarmSessionState.cs",
+      "status": "modified",
+      "sha256": "398c8cc8e25162b9cb2bc1baea713aa233c27e6853f3ef4954ad377d7f77bb2e"
+    },
+    {
+      "path": "Assets/Game/Module/FarmM1/Authoring/FarmM1Execution.cs",
+      "status": "new",
+      "sha256": "3b4eeced97c65ac75fc3030b1bda564be46ae8558916d2f3fa4e6add6c01ac64"
+    },
+    {
+      "path": "Assets/Game/Module/FarmM1/Authoring/FarmM1Execution.cs.meta",
+      "status": "new",
+      "sha256": "eebcfc30dcff8e47e158f01b57484bc6ed2dce0abd2ae2eeabe0e634d4dcdcf4"
+    },
+    {
+      "path": "Assets/Game/Module/FarmM1/Authoring/FarmM1Workspace.cs",
+      "status": "modified",
+      "sha256": "cbf33b2a160398179a1cd513c4a91c7d005dacc6ae2add35fc8e98d6d1bcef6b"
+    },
+    {
+      "path": "Assets/Game/Module/FarmM1/Authoring/FarmM1Workspace.Execution.cs",
+      "status": "new",
+      "sha256": "dd7b77b45233ae868809ee42ca7d8f495c5f93d54f1be60e05039d68081d2c63"
+    },
+    {
+      "path": "Assets/Game/Module/FarmM1/Authoring/FarmM1Workspace.Execution.cs.meta",
+      "status": "new",
+      "sha256": "2b351b3f4f754225d747a8f7a6fd3820e3c23866df4d014dcfa877dfa312ac32"
+    },
+    {
+      "path": "Assets/Game/Module/FarmM1/Authoring/FarmM1WorkspaceContracts.cs",
+      "status": "modified",
+      "sha256": "3a5dffa1424ece3467959f47a9cb7a28869f0a8c516d967959f3b8b32343b5fa"
+    },
+    {
+      "path": "Assets/Game/Module/FarmM1/Editor/FarmP5RuntimeRecording.cs",
+      "status": "new",
+      "sha256": "0c466f1abf1b1bf6b404af750444cb0947825c01ee545f9d6130863695c7dc44"
+    },
+    {
+      "path": "Assets/Game/Module/FarmM1/Editor/FarmP5RuntimeRecording.cs.meta",
+      "status": "new",
+      "sha256": "0cf695a436a504bfcbb86ec5eb6325c09fa3d5a7a42004f22d160e48ffba182d"
+    },
+    {
+      "path": "Assets/Game/Module/FarmM1/Runtime/FarmM1Module.cs",
+      "status": "modified",
+      "sha256": "3ecc20d386804de9e70b3e11b3362d1efed1a0d8739949dc84a98435d174e04b"
+    },
+    {
+      "path": "Assets/Game/Module/FarmM1/Runtime/FarmM1Module.Execution.cs",
+      "status": "new",
+      "sha256": "078ccf93b608f8fc332c673997cdba90ccfc9d33ae6699cdeb0c8017beb48a4b"
+    },
+    {
+      "path": "Assets/Game/Module/FarmM1/Runtime/FarmM1Module.Execution.cs.meta",
+      "status": "new",
+      "sha256": "896da827ccea08f7cec3be7f843f48ec6ddaa9b9a906a8aacc42f6698ff115df"
+    },
+    {
+      "path": "Assets/Game/Module/FarmM1/Runtime/FarmM1Module.Workspace.cs",
+      "status": "modified",
+      "sha256": "11442777ae85b786ba9451d7d5b8d1c8e368409c9917996441fe226cdd9f0c61"
+    },
+    {
+      "path": "Assets/Game/Module/FarmM1/Scene/FarmInteractable.cs",
+      "status": "modified",
+      "sha256": "ca20a7075ca31dfa09c626fd8126e0478a52525f10bfe3bd424ee7ff9869f22d"
+    },
+    {
+      "path": "Assets/Game/Module/FarmM1/Scene/FarmInteractable.Presentation.cs",
+      "status": "new",
+      "sha256": "d380679d41fdeadd1c29c3c6147919bcbf54094b05e81f1e708651c68faf737b"
+    },
+    {
+      "path": "Assets/Game/Module/FarmM1/Scene/FarmInteractable.Presentation.cs.meta",
+      "status": "new",
+      "sha256": "fc5af5403958605141a38334313a8aa93935be50712112ebcd943feabc8ec969"
+    },
+    {
+      "path": "Assets/Game/Module/FarmM1/Scene/FarmM1SceneActions.cs",
+      "status": "new",
+      "sha256": "cbbb9dc78990b6cca91afd4c095a8e5a0f46361f92cf021aceae48492cc9e04a"
+    },
+    {
+      "path": "Assets/Game/Module/FarmM1/Scene/FarmM1SceneActions.cs.meta",
+      "status": "new",
+      "sha256": "0c1202f74b293d287cb5523eeb03496e3918936b3277e0f810e286f2694fddd6"
+    },
+    {
+      "path": "Assets/Game/Module/FarmM1/Scene/FarmM1SceneBinding.cs",
+      "status": "modified",
+      "sha256": "b076da44a54d1d12ca586052be9ead8f3583f72bbce57943351a37e1d05a15e6"
+    },
+    {
+      "path": "Assets/Game/Tests/EditMode/Farm/FarmActionRunnerEditTests.cs",
+      "status": "new",
+      "sha256": "e6f929f12e5bdc02cb3ee283eea435dad4541894ef16870953ac52d848706f36"
+    },
+    {
+      "path": "Assets/Game/Tests/EditMode/Farm/FarmActionRunnerEditTests.cs.meta",
+      "status": "new",
+      "sha256": "5dd6e273229e23f459a54f0478de66ee77a094047f252039c6f07cca57cec3f5"
+    },
+    {
+      "path": "Assets/Game/Tests/EditMode/FarmM1Authoring/FarmM1ExecutionEditTests.cs",
+      "status": "new",
+      "sha256": "81a3f67426247ec9747ad201f7cb05a4d9508abde02befb581b1fddf0dddd83d"
+    },
+    {
+      "path": "Assets/Game/Tests/EditMode/FarmM1Authoring/FarmM1ExecutionEditTests.cs.meta",
+      "status": "new",
+      "sha256": "032263049c97c1741f843debc24e060617a5ef02aaf0939fd27b497d9ad144c7"
+    },
+    {
+      "path": "Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmInstructionItem.cs",
+      "status": "modified",
+      "sha256": "d8ed01e496a8fb9742f3c8f5873cee3237f2f92b114b41624310102c20439b0d"
+    },
+    {
+      "path": "Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmLogItem.cs",
+      "status": "modified",
+      "sha256": "12aae5022c94a02febfbda978a63b7baf6f6b1c66134d0413c68cbb044b10249"
+    },
+    {
+      "path": "Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmWorkspaceItem.cs",
+      "status": "modified",
+      "sha256": "e99dec6368a583bea60bf87e86f6a95c4c9a6a3b25522abad655f588c07a09bc"
+    },
+    {
+      "path": "Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmWorkspaceItem.Execution.cs",
+      "status": "new",
+      "sha256": "6a83a74df6ff4657a76a15085b99f16de8b6c8328f0f6023a8902f478d53a2e9"
+    },
+    {
+      "path": "Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmWorkspaceItem.Execution.cs.meta",
+      "status": "new",
+      "sha256": "d4f109904372f4fd7954844e9872ea199a3499f07bfa99ede5d7c66f4a157807"
+    },
+    {
+      "path": "Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmWorkspaceItem.Status.cs",
+      "status": "modified",
+      "sha256": "3b56f380cb0ef4c9549935166578e44317229a61e9678162854510ac9725dc8f"
+    },
+    {
+      "path": "docs/validation/P5/manual-checklist.md",
+      "status": "new",
+      "sha256": "f87a8eda6498620c25b2e057898610dacdfee9a620a7edfcd4b6c69347b80bbd"
+    }
+  ],
+  "checks": [
+    "C# lexical delimiters and regions",
+    "BCL-only assembly boundaries",
+    "existing UI field names",
+    "no generated/scene/prefab/assembly artifact changes",
+    "new C# meta pairing"
+  ],
+  "limitations": [
+    "Not a C# compiler or Unity validation",
+    "Tests are source only; no XML or runtime result"
+  ],
+  "errors": []
+}

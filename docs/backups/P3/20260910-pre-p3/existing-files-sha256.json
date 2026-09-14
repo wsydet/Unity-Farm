@@ -1,0 +1,3302 @@
+[
+  {
+    "Path": "Assets\\Editor.meta",
+    "Hash": "133862362B545BE1269066EFC39B5537F08E75E04FDC8F93E3150F25347583C1"
+  },
+  {
+    "Path": "Assets\\Ember.meta",
+    "Hash": "623F0B6212507DF9ACD40489328644519B308BE48262105196EEE68632E82165"
+  },
+  {
+    "Path": "Assets\\Game.meta",
+    "Hash": "EAE5B14F498ABE25042616E7EF6A18F94095E87CB87872624497CDDDF88F9BFC"
+  },
+  {
+    "Path": "Assets\\GameResource.meta",
+    "Hash": "187C32DDA2923A57319661B0560349F157E1DDBFE8FF8BA9A71E966D22D95FCB"
+  },
+  {
+    "Path": "Assets\\InputSystem_Actions.inputactions",
+    "Hash": "1C6CBB519D65ECFE19A29231735B7F54741A20AC1A8AD4F46A18E1BFB28A3C39"
+  },
+  {
+    "Path": "Assets\\InputSystem_Actions.inputactions.meta",
+    "Hash": "3B4E424A80F5B4FA76B6ABD774884A24285EAA61F22FF9BB20E5AD505FD8B569"
+  },
+  {
+    "Path": "Assets\\Packages.meta",
+    "Hash": "AC900BB8F12EC70DC0DFAD89312B80B09F5204D4F3318E444E52A3F7128C061B"
+  },
+  {
+    "Path": "Assets\\Plugins.meta",
+    "Hash": "AB4619F6D0B7E1F4AB0F09D2B6276C7D713CA7A45875EC66B105C467F8198867"
+  },
+  {
+    "Path": "Assets\\RainbowFoldersRuleset.asset",
+    "Hash": "A4094D27A4000A74027A018211593BF949447E3B226B80AE9CDDDAB2C970F4AF"
+  },
+  {
+    "Path": "Assets\\RainbowFoldersRuleset.asset.meta",
+    "Hash": "506D6CEE06CE4C5533007C0B242568BFC4C1D24F482EC4A93E16AC13E0C9A0AF"
+  },
+  {
+    "Path": "Assets\\Readme.asset",
+    "Hash": "6D098604E909B6A0E64FE5910C2719704864D49678BCF5413BD47B67E5490107"
+  },
+  {
+    "Path": "Assets\\Readme.asset.meta",
+    "Hash": "46C6B89AC1D47BD0C0D1A8B141AE3E32CD95D3E74C49381F0D9F942488C254CE"
+  },
+  {
+    "Path": "Assets\\Resources.meta",
+    "Hash": "CC972E1F23BB9A836ECD895858E903CAF7966146D68C729BD2DA4F6E2738E789"
+  },
+  {
+    "Path": "Assets\\Scenes.meta",
+    "Hash": "66076CB9EAFD19119D8CAAFBBFEB3FE4758194A41888084C0933F5E9572E1706"
+  },
+  {
+    "Path": "Assets\\Settings.meta",
+    "Hash": "73C8E19843240273FACB0AF6BDBF430D719E397ADED705629594060CE25CE7AD"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro.meta",
+    "Hash": "8529D84D190A68AEB1A16E0A90308081BD30A738DBCC63C63B2A93C53B9A11B3"
+  },
+  {
+    "Path": "Assets\\TutorialInfo.meta",
+    "Hash": "07F022E5932C833D026E020B27D73452EBD781993B616D76003494AF1E140946"
+  },
+  {
+    "Path": "Assets\\Editor\\EmberDeployedTemplates.json",
+    "Hash": "72CD408B227540156A7EF0102480F50A499DFAA55A690B1CE52716AE9C9AEF09"
+  },
+  {
+    "Path": "Assets\\Editor\\EmberDeployedTemplates.json.meta",
+    "Hash": "78AD893A1650D8942CDCD8620E50295784BAC0D5EDEA4E9AEB8490061F425461"
+  },
+  {
+    "Path": "Assets\\Ember\\Editor.meta",
+    "Hash": "8C64AC0D9BEA3B2C49181F245F90870002C85B8178A5E3949E3E0C61E489C0EB"
+  },
+  {
+    "Path": "Assets\\Ember\\Editor\\SOs.meta",
+    "Hash": "D6B221E88FF5CA726E005D47A21477E9B9DCA6558CF12463A5DBBCBBA97AC1AB"
+  },
+  {
+    "Path": "Assets\\Ember\\Editor\\SOs\\EmberCSharpImplementation.asset",
+    "Hash": "F81D3F1240C35C4365892D3BD44317CE5C0E6AA2AABA9AFF817296BC673107E0"
+  },
+  {
+    "Path": "Assets\\Ember\\Editor\\SOs\\EmberCSharpImplementation.asset.meta",
+    "Hash": "EC8028E9532AB57EB7668FBC5ECA868D99698D1B374BCC31111861217EC1E16A"
+  },
+  {
+    "Path": "Assets\\Ember\\Editor\\SOs\\EmberImageBatchSettings.asset",
+    "Hash": "A1A8E32E9D83E568A3D84E00DEA04236AF1ACCFFB1ED5212E723B182F4DD5231"
+  },
+  {
+    "Path": "Assets\\Ember\\Editor\\SOs\\EmberImageBatchSettings.asset.meta",
+    "Hash": "3E63145E29B34F700C07655DBFF8E2BC59E0E3C00A11EFF4D9ADAC5280D581DF"
+  },
+  {
+    "Path": "Assets\\Ember\\Editor\\SOs\\EmberSceneMapping.asset",
+    "Hash": "0013692FBDA2BDEE50BA8EFC718D51433417AEDDDD4E4335A2FE256321844286"
+  },
+  {
+    "Path": "Assets\\Ember\\Editor\\SOs\\EmberSceneMapping.asset.meta",
+    "Hash": "04E4D9DCBD1603F7C5D138EA10BCD33B1FC6F83B51EF090E2F4A4CC4D2618288"
+  },
+  {
+    "Path": "Assets\\Ember\\Editor\\SOs\\EUIBindingSettings.asset",
+    "Hash": "ECC4C109CA5612A844AE6368B0BB2682A7548B5FAF49A35F6EE6EDC86580FAF9"
+  },
+  {
+    "Path": "Assets\\Ember\\Editor\\SOs\\EUIBindingSettings.asset.meta",
+    "Hash": "799A28EF6B7EC4009E966D87CC55BCE6367A62897F99B5E94FD1619AC2672C43"
+  },
+  {
+    "Path": "Assets\\Game\\InputSystem_Actions.inputactions",
+    "Hash": "71DA4BC757CE4CD98565F4B98F370861F71333AAB6FA865158070937F47B55BF"
+  },
+  {
+    "Path": "Assets\\Game\\InputSystem_Actions.inputactions.meta",
+    "Hash": "D28142C818C779E28D43468B016237B82DF1627CEEA3F698D65A10CF6472FC7E"
+  },
+  {
+    "Path": "Assets\\Game\\Module.meta",
+    "Hash": "2F820423CCA55D1E958834FC0AC1953A13CA4B46E59D745B44784295B3D9E737"
+  },
+  {
+    "Path": "Assets\\Game\\Scenes.meta",
+    "Hash": "504A6FCB9F17906DA8D693C864305B069488AA35806104AAFD6496BBE7390618"
+  },
+  {
+    "Path": "Assets\\Game\\State.meta",
+    "Hash": "B7A0785B6EA28B26F9E2168ED5E5A29AF1E896468AB19DA3BE427F1E8AD4FE7D"
+  },
+  {
+    "Path": "Assets\\Game\\Table.meta",
+    "Hash": "73525FE3F5E058E5B0847279F9D83E782FB5A3C9C389812E047BA455460BAEC2"
+  },
+  {
+    "Path": "Assets\\Game\\Tests.meta",
+    "Hash": "9EF7A135F1CEA5E90200F47020A9613077B3099F295D5EBB2A8D675C6EBA6366"
+  },
+  {
+    "Path": "Assets\\Game\\UI.meta",
+    "Hash": "AB3D0E50B3EF70138E8AA5C40D22458622324552B1432AA0E0BB70ACE0F65C59"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\DragInputSpike.meta",
+    "Hash": "13BE5B17600885AB632C76D4B497F7A784E2D84B3BE11834015663ACD71FE0F8"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Editor.meta",
+    "Hash": "4A58C8B49D813A0E47B1AD651912F0F851C4BF389CCCC9A739E4FB9DE7E3065C"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Farm.meta",
+    "Hash": "372E39482D9A20E0CF35C02F3FB0F6DE601CB818AD3D0CBF344A3EE486C54580"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\GlobalLight.meta",
+    "Hash": "4A9175B4F6298A9E2D39CC0D2F5D4F76FDBABCE88A8E730F16561718BF162DD3"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Guide.meta",
+    "Hash": "D38E8F57DFA96365C6EBC1AA2E4B90EADC0C1464C27946593BCD79CF296ECE7F"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\PlayerControl.meta",
+    "Hash": "987D44B0308D13FF5C0D37BDA08CBF89636335205B5D99DD51E0D26070B29CF8"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\PlayerData.meta",
+    "Hash": "7061EFFCCE7B0D2DC2BFE32B52E5826F183E905748E7D8ECC39860B0585A8008"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\PlayerPrefs.meta",
+    "Hash": "6881E88BE447CC9D4FB3B6D75E62C43949CCEBCB89B2BA62E24B3ED3B0D4A7B5"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\RedDot.meta",
+    "Hash": "E6E6F45D0135AC09CC3BD079D4C4DE06348F17628A85AFA906EF093E755ED085"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\SceneUI.meta",
+    "Hash": "82C9791D4AD8871426D2C2DBE2A5FBA0A364DCCFECB325F3745CF1715327A73B"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Streaming.meta",
+    "Hash": "2815945783E1225D331DF4EB193325BD86FEBF79F870B73528B59AE3B55DEDBA"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Table.meta",
+    "Hash": "77AEDCC5917AAA3E8B8F51024859687C4FFD90897C0D869985805AF8AFD0EF8E"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\DragInputSpike\\DragInputSpikeModule.cs",
+    "Hash": "8FBDB526B7A81FFFAF26640B169BA7C3C04499E6520D8274B21597FB5D703465"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\DragInputSpike\\DragInputSpikeModule.cs.meta",
+    "Hash": "5910A6DF6F011BC90EEB22936524670412DA88A85403E2450530BFB9AF65392F"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\DragInputSpike\\DragInputSpikeSceneBinding.cs",
+    "Hash": "576EB9E3336F376992BBC70987FAA2B0B146C56F0D10170492B29A98F0677BD5"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\DragInputSpike\\DragInputSpikeSceneBinding.cs.meta",
+    "Hash": "06217B0824CA1FD09E0252A15557D0517077D06D2F0B561D7596BEE2103E7F1A"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\DragInputSpike\\DragInputTypes.cs",
+    "Hash": "B0FEDADD0C7EE82F129A49B79C7EABDCB9272961B583C6FEB42EF87F69F090C3"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\DragInputSpike\\DragInputTypes.cs.meta",
+    "Hash": "FD25CB8F7FEB49F0761E7D6F87841BC5AC278BA18223CE45D93F74A5378FF92B"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\DragInputSpike\\DragSource.cs",
+    "Hash": "41B346213D0807B5A094949138DDDFFEA02D830A239847ADFF2631AA22421153"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\DragInputSpike\\DragSource.cs.meta",
+    "Hash": "724D7AC15944DF3F248317F0E66D0CFDB81E792D68037818A0F5257C8F898ED4"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\DragInputSpike\\DropTarget.cs",
+    "Hash": "3A41D66428FDC830EF73E09F3A14F7FAE3D7C676971A58BEE8C7D7B1A1AE87E4"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\DragInputSpike\\DropTarget.cs.meta",
+    "Hash": "7D6A882C198B06C4530094D03553A767B3099637067CCABCE0614E0712060F33"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\DragInputSpike\\Editor.meta",
+    "Hash": "4116389593491777DBB7A2858B1D19C0BFE492D10353B13DA41C178FBF6205B6"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\DragInputSpike\\README.md",
+    "Hash": "629693851584100129D59B45846EC1B7F16E0C8E12CFB1539B9EEFAA0E1DB331"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\DragInputSpike\\README.md.meta",
+    "Hash": "6A7BF38B62799840B5371BB6FD090B94F0482AAF25DCE17D5775848E49481DDC"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\DragInputSpike\\SceneInputProbe.cs",
+    "Hash": "E350DD7AB1F9286FB2A4CA978E16ECAC760BF7B48428E123E18A2A1FA54B1780"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\DragInputSpike\\SceneInputProbe.cs.meta",
+    "Hash": "96B75CEF09FAE5FB076F6C10E7DBB6659B75DE2FB6E472077A644D0C371B8681"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\DragInputSpike\\Editor\\DragInputSpikeSceneBuilder.cs",
+    "Hash": "9D2A85458FB8E6DF9080FF576E6015DCD826C1243E937D2C77E6CF639751A607"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\DragInputSpike\\Editor\\DragInputSpikeSceneBuilder.cs.meta",
+    "Hash": "635CD4DBBAD2E301BB50D4581E061D17A5D303D5D39E894EAE28E7C9EEC3C2EC"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Editor\\Game.Module.Editor.asmdef",
+    "Hash": "140139C8C55EFE14F0ED4EE8BF871816E3AED492F725D12D3D3516313E0FAE38"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Editor\\Game.Module.Editor.asmdef.meta",
+    "Hash": "39D9023639FDCD8EFB7B8E06507583012DE69F918D2468C7683E09633C792F36"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Editor\\PlayerDataSaveTools.cs",
+    "Hash": "79F76451CD4E7EA2DB1D744D9EE1A34FAF0B141302676E882CABA0F28126A91C"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Editor\\PlayerDataSaveTools.cs.meta",
+    "Hash": "957A91427064920B76218CFBB45FFF6B544F6345F1C97D2F7CF30AF206159933"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Farm\\Runtime.meta",
+    "Hash": "01947F3DB9891F499F31FCA674E232111A52F4AF0C0100A81A7CAB804533EA02"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Farm\\Runtime\\FarmConfiguration.cs",
+    "Hash": "2FA8C9B36CE41AFA86594ADF9F910914604F05618DEEFD4F16AC45F0CA8AFECD"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Farm\\Runtime\\FarmConfiguration.cs.meta",
+    "Hash": "31DAC137BB15C17CEA99777382AD95C68CE3410B071CC93E2022163EE1B8811C"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Farm\\Runtime\\FarmId.cs",
+    "Hash": "16816BDB438F90FA5BADE7E50DC31B522B273845664AA7D282B6D908C5D5BAB3"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Farm\\Runtime\\FarmId.cs.meta",
+    "Hash": "F60AD3B151EA451556AFF3A878397F0640278C832E761E42193B77333931602D"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Farm\\Runtime\\FarmInstruction.cs",
+    "Hash": "98D0AE27CDCE3DFB740BA93FF62C540BE4AD3AC61DC25F3726628C0E12A13C05"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Farm\\Runtime\\FarmInstruction.cs.meta",
+    "Hash": "0D0770BC8515FBEDBFF448F086D98EC8CC8243E995B4CCC969EF48AF428A3A0F"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Farm\\Runtime\\FarmInstructionFormatter.cs",
+    "Hash": "7EC7CDBC4F527A9FEB46FDD286ACDAAF425F59B4C5015EFA8330EA27A7A89ED6"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Farm\\Runtime\\FarmInstructionFormatter.cs.meta",
+    "Hash": "A2DD14F47098C190FB1A88F974A42842312695004EB7ACB30B531AC4C148FFF1"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Farm\\Runtime\\FarmLifecycleRunner.cs",
+    "Hash": "B8A8170CFA0437C19862B9E9D79258773326883A062D2DB6EB671C3A42942743"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Farm\\Runtime\\FarmLifecycleRunner.cs.meta",
+    "Hash": "BFA49B97E60EF60D3187F4792D8D1255FCD77E362A1584D57D6A2E777D20F3BA"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Farm\\Runtime\\FarmObjectRegistry.cs",
+    "Hash": "0DF312335B895FADDAA4B9D5CDFC3C1C51C1B00A2CBFE686FB1EEA58F2FD383B"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Farm\\Runtime\\FarmObjectRegistry.cs.meta",
+    "Hash": "3A7908F8AC53C6FC6437E047C458030859B5F617F6D462AB70EA430BB1A5FB16"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Farm\\Runtime\\FarmOperationResult.cs",
+    "Hash": "1D9216A48A1C61A109D380A56E5C124D0E2A6DD4E8032709968FF7F94CF9263A"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Farm\\Runtime\\FarmOperationResult.cs.meta",
+    "Hash": "4824CAAFECE09BFFA5A4CF31F3224695B6C25FF0892E60F5A78AA9CBD12AF743"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Farm\\Runtime\\FarmSessionState.cs",
+    "Hash": "569BB1A52D9E8F6B74F29C07565E58E876CD8B9AC091626C59650D6274D09FCB"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Farm\\Runtime\\FarmSessionState.cs.meta",
+    "Hash": "8E4D067FC1A15C028390CD101FA8228923311C3DF783D1B68773C903F495B822"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Farm\\Runtime\\FarmState.cs",
+    "Hash": "DC2E5D23D6810B1560B8D7C26931B49705A6E7AFCA064DB5C121A7B5B8CD9746"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Farm\\Runtime\\FarmState.cs.meta",
+    "Hash": "8F3E7A79A6C92FF9268667510AFBC13ADC1535A00E95F74D5BD7FD14DA1EBA04"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Farm\\Runtime\\Game.Farm.Runtime.asmdef",
+    "Hash": "8389E0900B135E8C26D21B4D57648FA2CB878CA5E4058561B60EC9DE2777F239"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Farm\\Runtime\\Game.Farm.Runtime.asmdef.meta",
+    "Hash": "9777FF276F7F759AE19C21EF97E68EB1EE6BDA5F4E9763BA2AA003502AA39A76"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Farm\\Runtime\\README.md",
+    "Hash": "415A5A079BBE2876668FAC756CD6882FAC7EEE4FB2A9795CB7B9B555D77DF116"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Farm\\Runtime\\README.md.meta",
+    "Hash": "13C6AB5CC9EBC5E165FEFD943D38FAD17C4CACA2BA59E073C613B80B2F12EBE9"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\GlobalLight\\GlobalLightConfig.cs",
+    "Hash": "8AF3E4A723B281770B5736737958AFA0E7CE5FC5BF6CDB996EAEEC0FDA367D3D"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\GlobalLight\\GlobalLightConfig.cs.meta",
+    "Hash": "0CC76A885C3E703DB25C9353625ED64FCA313982366BA1C44FCB525D315B7A76"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\GlobalLight\\GlobalLightModule.cs",
+    "Hash": "2986FD96C860D298D4B53EB13B5D8926DFA2A902ECD85A75BDACECC565F10D0F"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\GlobalLight\\GlobalLightModule.cs.meta",
+    "Hash": "416DE836BBB5FCC7B49B4AEB7653257BCB7C3A74671B53AE9C8B94DA109DFBC0"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Guide\\Editor.meta",
+    "Hash": "B0988CAF31C7A591D54A5C297454B691CB66BF0F8D7311A77C3E81EAE102518D"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Guide\\GuideCondition.cs",
+    "Hash": "6A03029856B3B5BF20009E71E2BB5D233FF9F1F7625FA999F22A0460CE1CFAE4"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Guide\\GuideCondition.cs.meta",
+    "Hash": "0B0F2E2E1C0C1A108955026A1B86107DDCC36C827F91BD87705F6A736DC22896"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Guide\\GuideConfig.cs",
+    "Hash": "83F389022256D6C96C0312A1FFE6F123959EFDE7569B262950937B823318B8E6"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Guide\\GuideConfig.cs.meta",
+    "Hash": "31EEA17F62ADFAD383505179319707DB0C6EA62A14F013763300490BDB7B23D5"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Guide\\GuideDefine.cs",
+    "Hash": "81E309C1FD2E5E82B95572D1846B3C2C261533012671374E5A265B07EA1F64F5"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Guide\\GuideDefine.cs.meta",
+    "Hash": "C4BADC72CB6682AA7795E3F7050CDB836D3784AF8E015CD19B786811994401C9"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Guide\\GuideEventHandle.cs",
+    "Hash": "50FBE842AE41FA7A870646187F13A8E8D1799EDEA1F0B080BB333FE1CE29056D"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Guide\\GuideEventHandle.cs.meta",
+    "Hash": "06AF422F9B649FB9E1B550C277E7E8D568FFBBDE2D8B8306697BDD46ACD81DF8"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Guide\\GuideEvents.cs",
+    "Hash": "7E59078C73937899B4F1F9E2D22A9EE699090A27285F921EDBD25E8719F94ABE"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Guide\\GuideEvents.cs.meta",
+    "Hash": "8C6D41C919E5F2A208F641CB88847B99EF207EA6BAEE5A1A00B1C761CC0973BC"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Guide\\GuideExecutor.cs",
+    "Hash": "6551CED01D36DF2ED1D28C67DFC59E06F500D4F83A7E54E108C0E47CD1959217"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Guide\\GuideExecutor.cs.meta",
+    "Hash": "C87B6ABA9D764303088788658F3CFC1AA8181B79E4C4E9FDD560AAF59CCC80FB"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Guide\\GuideExecutorExtension.cs",
+    "Hash": "E7B11C253911AAF8705BE43B572F3A177A24686EAEFC67007A89F0E149AAC54A"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Guide\\GuideExecutorExtension.cs.meta",
+    "Hash": "18E96CBDD6A1F53C1EB22812BC542EAE4C9F26088F2A15243827BEDFD8393B52"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Guide\\GuideGroup.cs",
+    "Hash": "201352DB94A79989E96C4C7E52742560F95FCA5F551286B9E3CE3023032AC07A"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Guide\\GuideGroup.cs.meta",
+    "Hash": "728AC99DF8C0D1142591E7EA35DFD34121B210CB02AAFDA50CDB707AE92313C2"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Guide\\GuideModule.cs",
+    "Hash": "8EBDD2E7F521D817C0CEF2776062F1C17D50513E664600A83B00204C0805EABE"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Guide\\GuideModule.cs.meta",
+    "Hash": "C614A1D2219B37D077B8D84016AD9E09F29AE6293F55F5CA940ED11D475DDD2A"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Guide\\GuideOverlay.cs",
+    "Hash": "7C9478F19F7D23AEC55EA3F3B70B36D4F9B7E0FDEA239AE8FB6973E4DF272EFB"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Guide\\GuideOverlay.cs.meta",
+    "Hash": "04E8B969ABA87FB46C13A0426908C1A0508C08BAF6BBCB9B000289130FC9CE83"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Guide\\GuideProgress.cs",
+    "Hash": "269C571982F93A6BE06620948482307B23E2E96DBEDF0F296EDCB2A79704F2E7"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Guide\\GuideProgress.cs.meta",
+    "Hash": "C0B7A3FDBE4C3FFD32B3307264135F428E549F8AD196990C4FD133ACC71E74D0"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Guide\\GuideStepDefine.cs",
+    "Hash": "5B7A4E387931368B6DEDA8512C4F22126DDE66B3D51922F4BB2B4333CC1D18BC"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Guide\\GuideStepDefine.cs.meta",
+    "Hash": "267E1058A29988F19F86EA9D126AAB753F5F6E8BB3B41FB907C8687A30CD94A3"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Guide\\GuideUtils.cs",
+    "Hash": "1AC6DF2AF263051C61E5E1F3D453EB2A673977D3A063661C58C73956F1DAD8E8"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Guide\\GuideUtils.cs.meta",
+    "Hash": "05CCA9E1D4E33675BCA6AD289E1D6BE4C4336755B7D339DF3C5AA47D3C9005B5"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Guide\\Editor\\GuideDefineEditor.cs",
+    "Hash": "F3018C01D18B2BF20223DFB06CA59196FC4855302585141AF9D955592F973B0E"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Guide\\Editor\\GuideDefineEditor.cs.meta",
+    "Hash": "44044ED0AA34392C6ACE4C69301E4D6B8CBDB0320A8391E7D35193478B680FEF"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\PlayerControl\\PlayerControlBounds.cs",
+    "Hash": "C557A45F3855A875CC6EAFBEB9CDDE723ECE8FC0C0BCD2863235D43850929D3C"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\PlayerControl\\PlayerControlBounds.cs.meta",
+    "Hash": "0719BB3C982A2610AAC9893AC4302F5C96CBAD015F849460B44F4866908F0366"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\PlayerControl\\PlayerControlModule.cs",
+    "Hash": "54C0B1F6F97DAF0B663AB6B74FD884EFC86583EE6B781D2F9D15FB48049228F0"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\PlayerControl\\PlayerControlModule.cs.meta",
+    "Hash": "5A47B003639815F61591457CB87AF5946F9E70853F2C0B5E490A44595113E822"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\PlayerControl\\PlayerControlSceneBinding.cs",
+    "Hash": "C28074AEAB9BAC5D16526909423852567A365EF457994DBF593A20C39943D868"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\PlayerControl\\PlayerControlSceneBinding.cs.meta",
+    "Hash": "927B63E82452B304BF915086A25617F464E74BC92F8DA9A131D62D44DE64F504"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\PlayerControl\\PlayerControlSettings.cs",
+    "Hash": "46875EED53230F5292C161483488351FA66AB4B8FFF87B05866A7073285BDF47"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\PlayerControl\\PlayerControlSettings.cs.meta",
+    "Hash": "7B5AD4E2655960C38ADCAA8D63E647B0F60F9D3F244B3AC17CCB3B8F94779E75"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\PlayerData\\PlayerData.cs",
+    "Hash": "21D332379AB394B75683EB760C888D583534E7B71AC34EB00CB66CDDF8DEB9DD"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\PlayerData\\PlayerData.cs.meta",
+    "Hash": "A8C0F2832582DEFEFE4646CA67DF88607D947501A7E81483A28BB58D42D2CCE4"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\PlayerData\\PlayerDataConfig.cs",
+    "Hash": "7726A9A3F198B5825B639E799C68FF5CFD14B41B2041735E9C0DC5E0630F1148"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\PlayerData\\PlayerDataConfig.cs.meta",
+    "Hash": "5BB06406B37303DCF8123D073632F368776DD2FAC6C08611A35788A205B3AAB1"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\PlayerData\\PlayerDataModule.cs",
+    "Hash": "EBD8E3FB354A72DDD27DF4AE42D44731E8DDBAAC9E8CAAF5D93123E89AA72537"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\PlayerData\\PlayerDataModule.cs.meta",
+    "Hash": "FB27265056FA2C748998E857991E0833A9A9CBA802CA8D708095C7700E910B33"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\PlayerPrefs\\PlayerPrefsModule.cs",
+    "Hash": "CA2DC0E680643B0838F8D02AB349FBB1B21A8D5E8DFB3C865458EF87F9B5A026"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\PlayerPrefs\\PlayerPrefsModule.cs.meta",
+    "Hash": "D9755E2AD6EE72A9A22533652AA0C9A95B4B3FAFEBAC799ABA6A37DBB9C2A23F"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\RedDot\\RedDotConfig.cs",
+    "Hash": "5CD4F7F143558351202BC1159E9AAAAF0331CFEFF9E2E0CC8F32CB0802EA4428"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\RedDot\\RedDotConfig.cs.meta",
+    "Hash": "ED97EFADEF6A53532C35AD19B1A18FED139DA2C495181B871A5A7435FFF9EEAC"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\RedDot\\RedDotDefine.cs",
+    "Hash": "B7458DAEFD1C6EF5CBC503487A4916D7AFA41F1DAC18C31D21A40ABCCF7A6E3D"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\RedDot\\RedDotDefine.cs.meta",
+    "Hash": "0C401924A96074E4634582B5E8CE310DF34B38B9FD61A31F6A84FF0BF11BC04E"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\RedDot\\RedDotModule.cs",
+    "Hash": "B4EFFF0698202544ECA74EE85D089479AC0B33F801306B4F612CAD8A63900422"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\RedDot\\RedDotModule.cs.meta",
+    "Hash": "D916982040E14098A3E7408E42A8FA22CE97D523B13EC7F9F68E0AFBF3C52F9E"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\RedDot\\RedDotNode.cs",
+    "Hash": "3C41E444E7ABC501DE5FA14AA77212110DF0B2FCCC3F36192D4E3254A617E708"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\RedDot\\RedDotNode.cs.meta",
+    "Hash": "67C7857A3C62809C1ACF692DB70D074A0744FC5F116784FC1ACA355C21C40437"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\SceneUI\\README.md",
+    "Hash": "709C308412288B23EAA127088D1074615726E2D31265AD8934F6BEF38E2D3061"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\SceneUI\\README.md.meta",
+    "Hash": "939C542F25CD7A938B25034E56449BB3DAAB643F20ED9BCD5670AF6DDCBA9A6C"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\SceneUI\\SceneUIAutoMover.cs",
+    "Hash": "7B77F25B2CC117C48D4D4B5D8196337DFC38358F4716C2391A2409ED0A59BD03"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\SceneUI\\SceneUIAutoMover.cs.meta",
+    "Hash": "BCB32458247C1A9521FDD4A6870BF45CEEF4B2365F290458E9673A191C022C30"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\SceneUI\\SceneUIModule.cs",
+    "Hash": "140C3DFB2FEFA420B5C7CD4C047BBEBA5F2E35BEC920580C8C5D5A16F4B8D3BE"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\SceneUI\\SceneUIModule.cs.meta",
+    "Hash": "BEA7E9B8FA8CFE55944AAFA541063CDAFDA4F9F301DBDC8BA6B1E8843861EC42"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\SceneUI\\SceneUIObject.cs",
+    "Hash": "F6DDB3428DCFEDAAFBF3C9B61ED4AF4317363AB01F3C1973C089091F3BA5AA88"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\SceneUI\\SceneUIObject.cs.meta",
+    "Hash": "27769E6B44D8A530BCCFBEEDC2078B7C14EDAB08BF84C377B40EE31373B6E0F3"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Streaming\\Direction8.cs",
+    "Hash": "3E295DBAE7988FED99448BA49A234C60E10CC2439B0B1EF460EAD6D5B92ADA8C"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Streaming\\Direction8.cs.meta",
+    "Hash": "A980652014D63723C30985F96C0CBD1D9097A5DB3F6629394592ACDA15F434A2"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Streaming\\PriorityQueue.cs",
+    "Hash": "E3EE40D06AFCA9436380CC922C69DF62E7991D8BAC8A2B8E99090EE89E021310"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Streaming\\PriorityQueue.cs.meta",
+    "Hash": "F6E621717D152948ED015BD12EBF7BBC8D2E4302FA79B0369DA8EC6B2946A365"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Streaming\\SceneEdge.cs",
+    "Hash": "5EDE59906678882DE98DF52B7E349ED65E186A4BDFADF69025CB5BF1123CB6EB"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Streaming\\SceneEdge.cs.meta",
+    "Hash": "A372AE7BA9D8FD5020103EE35D86D076499477A3CC1E13E59828089DB3035F24"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Streaming\\SceneNode.cs",
+    "Hash": "01B61BBB482A0B795F74D174DCE99B764A317064516D81B4F6527192AF380D49"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Streaming\\SceneNode.cs.meta",
+    "Hash": "955A49C363EF78A44BD9024BD6CA653A02F6618ED1FCC0205318BF5226811232"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Streaming\\SceneTopology.cs",
+    "Hash": "D009E7B4A0224DF4668C31F1693DB2A81F7EC918A466005560E164BBD0427E43"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Streaming\\SceneTopology.cs.meta",
+    "Hash": "475C2DA90BF8E3E8D2D2360C8D6361BCDA9EF7F38104867949BF39EE2DF3EB64"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Streaming\\SceneTopologyAsset.cs",
+    "Hash": "C13090618FDD5F498864A5EFFC3B01080987D646B6B0C19BE113400ADFEFCD67"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Streaming\\SceneTopologyAsset.cs.meta",
+    "Hash": "AA0ACAE086709744645C2197226CBCB02E1AB46535F177D2D7C4E35BA95BFED4"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Streaming\\StreamingCenterTrigger.cs",
+    "Hash": "776FAA88682C5CAFBA09688FE814B520E1B55FA0419598514C5AE096DFEF74BD"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Streaming\\StreamingCenterTrigger.cs.meta",
+    "Hash": "55EB0811362B19166A7C22A609F6C7E9677166F7858855D853F81D2DA64CC6E4"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Streaming\\StreamingModule.cs",
+    "Hash": "B172E16CA61779901C50D20ABC36AB1D336D727EA98CF065EFF720E6E73E26FA"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Streaming\\StreamingModule.cs.meta",
+    "Hash": "B59C74C14ED4B5D08E441EEEF46B0E52952E47B0BD68D75869A5FECC077719D4"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Streaming\\StreamingPreloadTrigger.cs",
+    "Hash": "AEA10BF1605EFDF49740B4ACCF8EAED25380B771A4135D9EACE403F1244582E4"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Streaming\\StreamingPreloadTrigger.cs.meta",
+    "Hash": "F5652926E3A42C23FC0ED3170D4F8543B8C7A0054262B0DC7F43CACE0EAE72A1"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Streaming\\StreamingStartTrigger.cs",
+    "Hash": "66D2FB20EE3E2A0506C9C44EA691FDDA8ED83709FEE7704C2F1724C2C3AB0976"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Streaming\\StreamingStartTrigger.cs.meta",
+    "Hash": "94DE5E0D299E5B75EEEE01701A2196491487D5DD5109655C150AF784AA96B5AF"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Table\\GameTableModule.cs",
+    "Hash": "BE51D4FEF1E5CE8D3776B62DA146E98E5DB45B6813392581F89EB363F1F89A56"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Table\\GameTableModule.cs.meta",
+    "Hash": "CD144C88FED5748CA4FBB530EDDBF3172FE234C2EF60FEA05A8388CA7974DB85"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Table\\GameTableModule.User.cs",
+    "Hash": "25DCB9940B6B5E83D93B8A24AD8BA3CBA14F62B124D0035A8DD9E21944EDF2E9"
+  },
+  {
+    "Path": "Assets\\Game\\Module\\Table\\GameTableModule.User.cs.meta",
+    "Hash": "D56C7FC4883572F63A8D55825A83FB528EE6D9867A821C83BF4B522CFA02F782"
+  },
+  {
+    "Path": "Assets\\Game\\Scenes\\FrameworkScene.unity",
+    "Hash": "96C03E5CA02CD92E6EE41F89955D8CA489B0D7BB544B23BC23D9C6A94B3402C3"
+  },
+  {
+    "Path": "Assets\\Game\\Scenes\\FrameworkScene.unity.meta",
+    "Hash": "47BCF5AE8272E96D8A9E562EE3FB1F2D7F53A62036D6FB5B05EB6E59C9095DA1"
+  },
+  {
+    "Path": "Assets\\Game\\Scenes\\GameplayScene.unity",
+    "Hash": "CB1F4A730E74CEAE72EE49C0E13B7259CC255674C07534FF533B4EDF7C314266"
+  },
+  {
+    "Path": "Assets\\Game\\Scenes\\GameplayScene.unity.meta",
+    "Hash": "9871AEFA2A33475BE0EE4F1158084CB501C907C5E66EA38E3779565B0A59D06A"
+  },
+  {
+    "Path": "Assets\\Game\\Scenes\\MainScene.unity",
+    "Hash": "3C12262E96676D13EAB3AFD1910522A785D13D6D755D8503D3895D4F6ECBA661"
+  },
+  {
+    "Path": "Assets\\Game\\Scenes\\MainScene.unity.meta",
+    "Hash": "02389FEA4E3E5CA88224DE5B6A5447568A05C5BC6C05BEADF48DBC139F140740"
+  },
+  {
+    "Path": "Assets\\Game\\Scenes\\SettingsScene.unity",
+    "Hash": "98DC60B1997D3152AD3FD711A5E149399F999D0257D03F488FE137C0A781E763"
+  },
+  {
+    "Path": "Assets\\Game\\Scenes\\SettingsScene.unity.meta",
+    "Hash": "BC365827BA49D9555D85A41B5A4A03DE12389B89F9CFC1D8791CD77B40FE8450"
+  },
+  {
+    "Path": "Assets\\Game\\State\\GameGameplayState.cs",
+    "Hash": "DCD631AA03AF5FD88B1F287E3F0F9CEACA29EDF5854C44D721D140E426D134BB"
+  },
+  {
+    "Path": "Assets\\Game\\State\\GameGameplayState.cs.meta",
+    "Hash": "304079CD05E6E345FD121BDA5F8E381D305AAE7F4E0D1678E4CBC1E428ED6BAA"
+  },
+  {
+    "Path": "Assets\\Game\\State\\GameInitState.cs",
+    "Hash": "DA423A1EDEAD835D1079332DB7B8546CEB0DB45AE838710045B22D518AE7FF67"
+  },
+  {
+    "Path": "Assets\\Game\\State\\GameInitState.cs.meta",
+    "Hash": "9E020846820814E8550F3EFD6F0ED88FC068F5DE3ABA4448DC17BC8EF0A920EB"
+  },
+  {
+    "Path": "Assets\\Game\\State\\GameMainState.cs",
+    "Hash": "1BAA2A3C6DE2F0CD022E8E6E2B997094BE91314508876D387EB9DEAC8DFA08D3"
+  },
+  {
+    "Path": "Assets\\Game\\State\\GameMainState.cs.meta",
+    "Hash": "638709719B2663C59509BAAC3CD10764FC5C03B548A7E538EE065CF2114F7352"
+  },
+  {
+    "Path": "Assets\\Game\\State\\GameSettingsState.cs",
+    "Hash": "C3B26D714D77CFC0D3DD2CAE2A534AB8B536CE2126A90EBA38D52C4CB3786406"
+  },
+  {
+    "Path": "Assets\\Game\\State\\GameSettingsState.cs.meta",
+    "Hash": "AA8BC0936205787CD56836F0A01A8B13F1A2979F8DF8EF2D1FFD8E712C53A289"
+  },
+  {
+    "Path": "Assets\\Game\\Table\\Adapters.meta",
+    "Hash": "DF4B0A8484E228D2BBA272F756416F9DAFA65AF0625B0D0E6FB3BECC50B359E7"
+  },
+  {
+    "Path": "Assets\\Game\\Table\\Definitions.meta",
+    "Hash": "0448B9C1348115AEB773151C5BF92105F0FE2DC56CC8A9E0DAC8A989AF0E3B04"
+  },
+  {
+    "Path": "Assets\\Game\\Table\\Editor.meta",
+    "Hash": "2B28725DFA4EAEB609B5ECDA351954DBA9EE22F0FDDD0F5713AB5FFE1A04B813"
+  },
+  {
+    "Path": "Assets\\Game\\Table\\Game.Farm.Table.Runtime.asmdef",
+    "Hash": "4FE20012F254CF21D7B021155EB989AED1DB20077434F139B72360DDB08477C2"
+  },
+  {
+    "Path": "Assets\\Game\\Table\\Game.Farm.Table.Runtime.asmdef.meta",
+    "Hash": "1472E54D1DE10A19ABA96E061C9AFF9EC2DDB7FF6FD617C31CDCBF7DD5FA07DF"
+  },
+  {
+    "Path": "Assets\\Game\\Table\\Generated.meta",
+    "Hash": "9D7530D8A44545E69391B7F72CB74B852018AA58F0DB3F2BF1F99B68439E2D10"
+  },
+  {
+    "Path": "Assets\\Game\\Table\\README.md",
+    "Hash": "BF33C24115394A3ACE68ADCDF01DDDD0B4A90D6A736C47999FC718025C1ACCE6"
+  },
+  {
+    "Path": "Assets\\Game\\Table\\README.md.meta",
+    "Hash": "54500975D9F55BFEE1B55E19099DDF2105956DA67347387B2A7A1EA041FC1E09"
+  },
+  {
+    "Path": "Assets\\Game\\Table\\Rows.meta",
+    "Hash": "BE86BF5A3C683565BFB68C8A57B2E480350E29ABE9443617990A8D81F6D56053"
+  },
+  {
+    "Path": "Assets\\Game\\Table\\Adapters\\FarmTableAdapter.cs",
+    "Hash": "460FED775EAED916E9915F94C8D853BC5C4A4D00E926A00E27A32D6143502B40"
+  },
+  {
+    "Path": "Assets\\Game\\Table\\Adapters\\FarmTableAdapter.cs.meta",
+    "Hash": "57406390D3E7BFB9A269FC1D3B6F7E436F53AFA23685769543DF70EB4953FE47"
+  },
+  {
+    "Path": "Assets\\Game\\Table\\Definitions\\FarmCrops.asset",
+    "Hash": "0334D2DF282EDBAE85D103D2705CD69D12265BB9B28C18244D674E72F14DD5F0"
+  },
+  {
+    "Path": "Assets\\Game\\Table\\Definitions\\FarmCrops.asset.meta",
+    "Hash": "B51F5E33606B8850F298B94C9CBF1B4EF38C86F2C3A78722C393986BDF9BBD65"
+  },
+  {
+    "Path": "Assets\\Game\\Table\\Definitions\\FarmRules.asset",
+    "Hash": "21FE888B54040239AB43827712765E793DB62BCEAB3A11C9389FF2E1D497C999"
+  },
+  {
+    "Path": "Assets\\Game\\Table\\Definitions\\FarmRules.asset.meta",
+    "Hash": "E76B9745078B5CEA12714F8F7B71E20B2517620974996621D8F2A6FAEA759376"
+  },
+  {
+    "Path": "Assets\\Game\\Table\\Definitions\\README.md",
+    "Hash": "39E48F1C629CFF627BBD169BA65692AD9E5313CE28A95C98E9E035BF522BF425"
+  },
+  {
+    "Path": "Assets\\Game\\Table\\Definitions\\README.md.meta",
+    "Hash": "1552C4A6C4CE91D83CAD9C71794406E8EFEB41557330380E503DA6B4160E0CEB"
+  },
+  {
+    "Path": "Assets\\Game\\Table\\Editor\\FarmTableValidation.cs",
+    "Hash": "A5277FE508E653FA02CEBB8E329764514AA9F680099E8894EFF6A61C4E3A9951"
+  },
+  {
+    "Path": "Assets\\Game\\Table\\Editor\\FarmTableValidation.cs.meta",
+    "Hash": "FBF6D5834F5DD9CE766FAB3595928872D074208292D05200786388B9D18F2DB0"
+  },
+  {
+    "Path": "Assets\\Game\\Table\\Editor\\Game.Farm.Table.Editor.asmdef",
+    "Hash": "C5A94F533D374DB2EA7ADBD0FB137BC3425436010CC583D018CAE4C95ABB9024"
+  },
+  {
+    "Path": "Assets\\Game\\Table\\Editor\\Game.Farm.Table.Editor.asmdef.meta",
+    "Hash": "A2597DFFC993E287CB0AAB68793FF240807DFDB600A71A59A578DB70009C0CFF"
+  },
+  {
+    "Path": "Assets\\Game\\Table\\Generated\\EmberTableArtifacts.manifest.json",
+    "Hash": "93D75D80732EEB98986B323A33A178629899A7A364DC284166347BC20DE04621"
+  },
+  {
+    "Path": "Assets\\Game\\Table\\Generated\\EmberTableArtifacts.manifest.json.meta",
+    "Hash": "728A6D7CE2FD48469A841CBCC6C51A717175630C08E8600DA62A5E04B484E1D4"
+  },
+  {
+    "Path": "Assets\\Game\\Table\\Generated\\Game_Farm_Table_CropRowTableBinding.TableBinding.g.cs",
+    "Hash": "9BED3FCBBC1AE2C2195971CED634D38EAB43EFF39C580051C0EE1C81E82620B1"
+  },
+  {
+    "Path": "Assets\\Game\\Table\\Generated\\Game_Farm_Table_CropRowTableBinding.TableBinding.g.cs.meta",
+    "Hash": "C122A975CEFCB03B405BFB02CBE853957CB74512D27D9D2C2599387D3E37AE5C"
+  },
+  {
+    "Path": "Assets\\Game\\Table\\Generated\\Game_Farm_Table_FarmRulesRowTableBinding.TableBinding.g.cs",
+    "Hash": "DA6308FBAE4FBAAA65B3E5C75C97CD90948E040AAAE7BB159D1945DBC498A779"
+  },
+  {
+    "Path": "Assets\\Game\\Table\\Generated\\Game_Farm_Table_FarmRulesRowTableBinding.TableBinding.g.cs.meta",
+    "Hash": "18B6F757963B8B884CCEB62FFE7FBC40390EC096729F85BFC5A3F86BE69ED825"
+  },
+  {
+    "Path": "Assets\\Game\\Table\\Generated\\GameTables.Catalog.g.cs",
+    "Hash": "9F7F19877E13EB01BBC60078EC368AAEB01375B33FF6CAFFE2C88FECB42CACEC"
+  },
+  {
+    "Path": "Assets\\Game\\Table\\Generated\\GameTables.Catalog.g.cs.meta",
+    "Hash": "6CFF92938C6A56D6CBEF8C8F045D342F726DE2F6B53B873D3C218D8A63848411"
+  },
+  {
+    "Path": "Assets\\Game\\Table\\Rows\\CropRow.cs",
+    "Hash": "43CEBA6CB372376B1863F26EEC87CDF86DA7888F6C5FE56F5070BD6FA0384C57"
+  },
+  {
+    "Path": "Assets\\Game\\Table\\Rows\\CropRow.cs.meta",
+    "Hash": "3C88EE78315773BE3F780845E38670E91F5EBE220B8CE7EEF4C00FDDDC337F57"
+  },
+  {
+    "Path": "Assets\\Game\\Table\\Rows\\FarmRulesRow.cs",
+    "Hash": "7744B0B32B1E449EBAF76CB1451A0A0D2763E9CB7E72467FC7663D118C3D9C07"
+  },
+  {
+    "Path": "Assets\\Game\\Table\\Rows\\FarmRulesRow.cs.meta",
+    "Hash": "F08BCC2B77B220D472BCFC87F148E58554E1E615CAB8C86EE421A49E3F5C1C5D"
+  },
+  {
+    "Path": "Assets\\Game\\Table\\Rows\\README.md",
+    "Hash": "39D577A63DCA207E1C1C3B9966834F21AB3B42958219BBE353319AAF56AA1274"
+  },
+  {
+    "Path": "Assets\\Game\\Table\\Rows\\README.md.meta",
+    "Hash": "2A72649132CD7742265E3B11738700525E6736B79BB6B407568CDEE220776BA9"
+  },
+  {
+    "Path": "Assets\\Game\\Tests\\EditMode.meta",
+    "Hash": "6C95EF66B9AB4E64A1683A1273D71C21FF1A01A212AEF061069FAF5721216A9E"
+  },
+  {
+    "Path": "Assets\\Game\\Tests\\EditMode\\Farm.meta",
+    "Hash": "6F46A47131F55C39DCA065F64E27096EF23E1B3A4592D9C3398E0EF9C91867B3"
+  },
+  {
+    "Path": "Assets\\Game\\Tests\\EditMode\\FarmTable.meta",
+    "Hash": "38D41A8E45DD9A17F4F4918A3C0B05D58D495BC42CEEFF78FD7204CDE877C986"
+  },
+  {
+    "Path": "Assets\\Game\\Tests\\EditMode\\Farm\\FarmRunnerEditTests.cs",
+    "Hash": "355088320DDCDF5D44A0E09A29F4E5CDA58C10058D1DD1AAC932F12E7CCD23E8"
+  },
+  {
+    "Path": "Assets\\Game\\Tests\\EditMode\\Farm\\FarmRunnerEditTests.cs.meta",
+    "Hash": "AC621B1B692E684DDB67D45EDFD59FF3079D5153D514FCD056B7A016B4CC3C1C"
+  },
+  {
+    "Path": "Assets\\Game\\Tests\\EditMode\\Farm\\FarmStateEditTests.cs",
+    "Hash": "24FC08DC07A283CFE0007B8D5A2D2684F36895C3460F2D0F45B066430A0BD46F"
+  },
+  {
+    "Path": "Assets\\Game\\Tests\\EditMode\\Farm\\FarmStateEditTests.cs.meta",
+    "Hash": "A2C8E0FA7E565DE5FBFD244AAB9DF83F7963AEF1A0C2FB2BB8A70100492C4CE4"
+  },
+  {
+    "Path": "Assets\\Game\\Tests\\EditMode\\Farm\\FarmTestWorld.cs",
+    "Hash": "23BCF4FD1AE5802113579C5520F1EE5D0F78E6A887B0DFFDFAE9CA4C9C4B2DC0"
+  },
+  {
+    "Path": "Assets\\Game\\Tests\\EditMode\\Farm\\FarmTestWorld.cs.meta",
+    "Hash": "5C5DBB635ABC0E0AE0AD0BCB0BAA9D14AD20549790C7414B26443FD7CA5068E7"
+  },
+  {
+    "Path": "Assets\\Game\\Tests\\EditMode\\Farm\\Game.Farm.Tests.EditMode.asmdef",
+    "Hash": "4097D0D5C777139A962B101B593DA61755F1FAA4DFAA7EBC41A7F6051729D6AB"
+  },
+  {
+    "Path": "Assets\\Game\\Tests\\EditMode\\Farm\\Game.Farm.Tests.EditMode.asmdef.meta",
+    "Hash": "1BB95D50E90750068A39359653ECDBAECDE309DD1BDDB6E53FC05D76FABA3C24"
+  },
+  {
+    "Path": "Assets\\Game\\Tests\\EditMode\\FarmTable\\FarmTableEditTests.cs",
+    "Hash": "990B5C6362959D3ED890C9B6F5C6151189DC13E03A03782BB82A9B8302E49FF9"
+  },
+  {
+    "Path": "Assets\\Game\\Tests\\EditMode\\FarmTable\\FarmTableEditTests.cs.meta",
+    "Hash": "D58AB72C497FABC7902A848B37528BA3A1602705775CC6B30234B87FB956B4BE"
+  },
+  {
+    "Path": "Assets\\Game\\Tests\\EditMode\\FarmTable\\Fixtures.meta",
+    "Hash": "F1E28658AC95560441A8E38FD2DD77C3F6E634523EB0377706143D6CB5BC1D73"
+  },
+  {
+    "Path": "Assets\\Game\\Tests\\EditMode\\FarmTable\\Game.Farm.Table.Tests.EditMode.asmdef",
+    "Hash": "BBDADEF72398090D149ADC29A9264FACEAF45EB0A2DFEA305CC8632849C28ED7"
+  },
+  {
+    "Path": "Assets\\Game\\Tests\\EditMode\\FarmTable\\Game.Farm.Table.Tests.EditMode.asmdef.meta",
+    "Hash": "A7941BD2CECECAFE878AA94B3CE3EC2CDD2207E6857455BC08E64096A60499A0"
+  },
+  {
+    "Path": "Assets\\Game\\Tests\\EditMode\\FarmTable\\Fixtures\\duplicate-id.etable.csv",
+    "Hash": "D46013A6822A43234B6C8F102AC43A019B3974097D388FCB12481E94C044E7C5"
+  },
+  {
+    "Path": "Assets\\Game\\Tests\\EditMode\\FarmTable\\Fixtures\\duplicate-id.etable.csv.meta",
+    "Hash": "37A7A594187EADD098C85468B801290859975E3C8C7904E1518491E7518AFDA3"
+  },
+  {
+    "Path": "Assets\\Game\\Tests\\EditMode\\FarmTable\\Fixtures\\invalid-number.etable.csv",
+    "Hash": "4BFFC16AD489BFEDE15DAD0995E1D407A1721041C97DE120F17D83A7FE3DD970"
+  },
+  {
+    "Path": "Assets\\Game\\Tests\\EditMode\\FarmTable\\Fixtures\\invalid-number.etable.csv.meta",
+    "Hash": "9A12D3B0F3B3B66AE1871685D51148431D170AC39D890B75ED2FB0B6FF4B6390"
+  },
+  {
+    "Path": "Assets\\Game\\Tests\\EditMode\\FarmTable\\Fixtures\\invalid-range.etable.csv",
+    "Hash": "BA9009644D4AE2C4057F2535810CCF51D69C6BE66B94F37B0A0C7304AD1742AE"
+  },
+  {
+    "Path": "Assets\\Game\\Tests\\EditMode\\FarmTable\\Fixtures\\invalid-range.etable.csv.meta",
+    "Hash": "75D79B23EBD086FAB1D9D2F630C3B098E35F08FAEF24012CE93FC249C73724CF"
+  },
+  {
+    "Path": "Assets\\Game\\Tests\\EditMode\\FarmTable\\Fixtures\\missing-column.etable.csv",
+    "Hash": "375CAA24851D6AC5AB4744655502BF352422A5E49BC05A80A5115F1568652D60"
+  },
+  {
+    "Path": "Assets\\Game\\Tests\\EditMode\\FarmTable\\Fixtures\\missing-column.etable.csv.meta",
+    "Hash": "FBB0EF496144AD15E1C70D0CAF31296B1B4425A8219BF52A867518D3E3C19ADE"
+  },
+  {
+    "Path": "Assets\\Game\\UI\\CustomBootSplash.cs",
+    "Hash": "08CCECD97A24075E88AA3F0B2678036E0AC82E04AA39A18FC057C2DFEAAB5244"
+  },
+  {
+    "Path": "Assets\\Game\\UI\\CustomBootSplash.cs.meta",
+    "Hash": "0A4A98DE4AE2CF482E912B9D46342D504B18880F91E57613CC04B2FB4AAB17E7"
+  },
+  {
+    "Path": "Assets\\Game\\UI\\Editor.meta",
+    "Hash": "C3B0F969482ACC0987E556B240F11C94552BC5D156226B49F3436E09F9E137B6"
+  },
+  {
+    "Path": "Assets\\Game\\UI\\EUIBootSplash.cs",
+    "Hash": "9DF790240E7D48482451EBBBAC23220672D1BAFEA95566D575E841F8E7D139D8"
+  },
+  {
+    "Path": "Assets\\Game\\UI\\EUIBootSplash.cs.meta",
+    "Hash": "1542A0A19CAFF6D3FE2AFCD907F1A28389F7F42F5A419C4F87CA47C88894D1C9"
+  },
+  {
+    "Path": "Assets\\Game\\UI\\EUIDefaultMainAnimation.cs",
+    "Hash": "5B89832BF89EB3B8DC2C4D8B615B3C59804D833CA4270442E7414D33F9167396"
+  },
+  {
+    "Path": "Assets\\Game\\UI\\EUIDefaultMainAnimation.cs.meta",
+    "Hash": "76864EC63DF2A85D2F2495C326597552FB741CF452B614D428A9A72CD8170ADD"
+  },
+  {
+    "Path": "Assets\\Game\\UI\\EUIMainAnimationStarter.cs",
+    "Hash": "A72489B4210BBC6FADAC99CF145AF832CD0D74D3500D26FA23A15909380BA200"
+  },
+  {
+    "Path": "Assets\\Game\\UI\\EUIMainAnimationStarter.cs.meta",
+    "Hash": "476699CB090E3FF7BA15CD17120203C2E543FADA01AC9316A936B0FD9D7C529A"
+  },
+  {
+    "Path": "Assets\\Game\\UI\\GamePages.cs",
+    "Hash": "00429E6C7BEB5067D6C6F56869BE96DA41ADCFD33FC653B0B3B9AE71085C331C"
+  },
+  {
+    "Path": "Assets\\Game\\UI\\GamePages.cs.bak",
+    "Hash": "086107F97E885E07145E11EF95A5FD93C649528C056F8695FCD77D6A6D911FF4"
+  },
+  {
+    "Path": "Assets\\Game\\UI\\GamePages.cs.bak.meta",
+    "Hash": "F8D6F1968F0D125D7D59BCD739FB4366571A519EA28A49B2F2FAC03D1CA566FD"
+  },
+  {
+    "Path": "Assets\\Game\\UI\\GamePages.cs.meta",
+    "Hash": "D4977BF99C0E2FBFBEF2DBFB02689203816EF7265F9BE36B9575721387EA1697"
+  },
+  {
+    "Path": "Assets\\Game\\UI\\GamePages.User.cs",
+    "Hash": "B46AE9802361103E3EBCE956767C3EDDFEA1AD0ECC6B044F79D2EC5C68C67801"
+  },
+  {
+    "Path": "Assets\\Game\\UI\\GamePages.User.cs.meta",
+    "Hash": "9F362EB81A8978703E434C5A8229670C7AC63BF772FADDDAEC59610034DF4B17"
+  },
+  {
+    "Path": "Assets\\Game\\UI\\Prefabs.meta",
+    "Hash": "75CF33E22F68463A047A59E92DC9C2C79E175D95D7324F11A036F0C39A873386"
+  },
+  {
+    "Path": "Assets\\Game\\UI\\Runtime.meta",
+    "Hash": "5F905AD391AB0476C7A95F22E9D2E37678A6AED3F21AABC00C7EF5F93EED5701"
+  },
+  {
+    "Path": "Assets\\Game\\UI\\Editor\\EditorUIResourceProvider.cs",
+    "Hash": "D2F88417EE7DD88E3DCB09946ECA069A200853E1E305387EFABBC6658B757821"
+  },
+  {
+    "Path": "Assets\\Game\\UI\\Editor\\EditorUIResourceProvider.cs.meta",
+    "Hash": "E3E83BC16DB5143E5D3AB4D5B9D93A97B3596F03218AE01D2DB48A21779ACB0C"
+  },
+  {
+    "Path": "Assets\\Game\\UI\\Editor\\Game.UI.Editor.asmdef",
+    "Hash": "ED1763B0FF4B1B04EDD4509CCFBEC936270CD91AE950CB031103F5EA9981DD9A"
+  },
+  {
+    "Path": "Assets\\Game\\UI\\Editor\\Game.UI.Editor.asmdef.meta",
+    "Hash": "C3C3F57BAB7B6D029AE5EC53343B5AC6F98BB562C09642EB56DB56640AB1A36B"
+  },
+  {
+    "Path": "Assets\\Game\\UI\\Runtime\\DevCenterSmoke.meta",
+    "Hash": "A20EB56E98CEBC1B17F2DE18EDB7F82C8F264AC729E507B4A5600ACE75777ECF"
+  },
+  {
+    "Path": "Assets\\Game\\UI\\Runtime\\Framework.meta",
+    "Hash": "6193FB45DD3F852919DCFDEDCDFDDE6C686570131EFB3A6DD72BFFAD0373D353"
+  },
+  {
+    "Path": "Assets\\Game\\UI\\Runtime\\GamePlayScene.meta",
+    "Hash": "B4D27997BDEAB47E7691C07C28A2F9BE758973281B78EBE90646BB26F9703850"
+  },
+  {
+    "Path": "Assets\\Game\\UI\\Runtime\\MainScene.meta",
+    "Hash": "5A1FEFC50A9640B3E70C9424E7171F5CB7AF5DBDC30412A76E80B28D42491569"
+  },
+  {
+    "Path": "Assets\\Game\\UI\\Runtime\\Module.meta",
+    "Hash": "EEBE2BE2FA4CF872F5E04FD791D8ED33F927F519BF877A707E79A250EAEBAD45"
+  },
+  {
+    "Path": "Assets\\Game\\UI\\Runtime\\Prefabs.meta",
+    "Hash": "4E53EEC3CC70D4F2D539B0E2F2C80879677579944FE9FDA71EA427788948655B"
+  },
+  {
+    "Path": "Assets\\Game\\UI\\Runtime\\SettingScene.meta",
+    "Hash": "7071BF6E11F79C586FA276DECB20100F632A8FA54CF9909E057B5EE6EFF1F3CB"
+  },
+  {
+    "Path": "Assets\\Game\\UI\\Runtime\\DevCenterSmoke\\Page.meta",
+    "Hash": "4A8BF6D23278756D87B616DDB37D5D10D9B960E184B08B87D6351A210B9DC143"
+  },
+  {
+    "Path": "Assets\\Game\\UI\\Runtime\\Framework\\EUIBackgroundPage.Binding.cs",
+    "Hash": "2576C0B76632303339948882D5D79A24146DEB500EA777478FF42564B44381E4"
+  },
+  {
+    "Path": "Assets\\Game\\UI\\Runtime\\Framework\\EUIBackgroundPage.Binding.cs.meta",
+    "Hash": "C7DDA96BEDE3F6916BF66D92864BC6E8594832F08D723CAA1916DCE124BCD241"
+  },
+  {
+    "Path": "Assets\\Game\\UI\\Runtime\\Framework\\EUIBackgroundPage.cs",
+    "Hash": "E7D399F8B3CBDC4B8A719FC941D21BD5A8452AB6CFA86B6E16F691F2A894A4B1"
+  },
+  {
+    "Path": "Assets\\Game\\UI\\Runtime\\Framework\\EUIBackgroundPage.cs.meta",
+    "Hash": "3584A2B326A7F5632173B1B5BFC176344C372313356FA4D5E1B9EB11AA7C0C1D"
+  },
+  {
+    "Path": "Assets\\Game\\UI\\Runtime\\Framework\\EUILoadingPage.Binding.cs",
+    "Hash": "0F8A5353988F4F4DC1FDA3111DC3AFB768EB95205CF07F32236A223F6F7348B3"
+  },
+  {
+    "Path": "Assets\\Game\\UI\\Runtime\\Framework\\EUILoadingPage.Binding.cs.meta",
+    "Hash": "6609436510D76B40A4E0200019381B30B14E267E507BDE38AA8890D1F81A340E"
+  },
+  {
+    "Path": "Assets\\Game\\UI\\Runtime\\Framework\\EUILoadingPage.cs",
+    "Hash": "61BE12ECF75DD09EAA0A1AB90D4786337CEA815F14EA1258EC16197155964EB7"
+  },
+  {
+    "Path": "Assets\\Game\\UI\\Runtime\\Framework\\EUILoadingPage.cs.meta",
+    "Hash": "6B36F15C9A86A9CD367E45167EAE7D80ECD05A28F50E20708876B19984498B83"
+  },
+  {
+    "Path": "Assets\\Game\\UI\\Runtime\\Framework\\EUILoadingPageSettings.cs",
+    "Hash": "E02B79C79046CE023969A6C057747E13A31C4D8F7845B88D787DABE330D7CA5B"
+  },
+  {
+    "Path": "Assets\\Game\\UI\\Runtime\\Framework\\EUILoadingPageSettings.cs.meta",
+    "Hash": "80678ADF7E7C27CC583801B87ABBD00593AA46BDA730B390ECD20C33A8578A1A"
+  },
+  {
+    "Path": "Assets\\Game\\UI\\Runtime\\Framework\\EUISceneUIPage.Binding.cs",
+    "Hash": "98E02723EC0EFC8F3FFF438031C83EF7954FEDFF7DD7ABF89A7F99B7BB1151EC"
+  },
+  {
+    "Path": "Assets\\Game\\UI\\Runtime\\Framework\\EUISceneUIPage.Binding.cs.meta",
+    "Hash": "DB2EB77B33C8CAD67AFCAE8EE9729BA502E11518644B63064EDC1E98F60E5E06"
+  },
+  {
+    "Path": "Assets\\Game\\UI\\Runtime\\Framework\\EUISceneUIPage.cs",
+    "Hash": "44686C08D0408EAC40816F2F5D48B539D8C06FD04ACBCEC8DBA6714E004D0EE5"
+  },
+  {
+    "Path": "Assets\\Game\\UI\\Runtime\\Framework\\EUISceneUIPage.cs.meta",
+    "Hash": "F139390A1F65CB9A0511083165FD420721A3A74334EAD0DF6C681B78D9365F85"
+  },
+  {
+    "Path": "Assets\\Game\\UI\\Runtime\\Framework\\GMPage.Binding.cs",
+    "Hash": "A5545804DBE9E8BC374ED9A209D53C78D77B8FADCEBA8F36392312D70AD50A24"
+  },
+  {
+    "Path": "Assets\\Game\\UI\\Runtime\\Framework\\GMPage.Binding.cs.meta",
+    "Hash": "2D32687C519A1D69E4495312D31327B8429D4146FD2B69803229EF4F5181135F"
+  },
+  {
+    "Path": "Assets\\Game\\UI\\Runtime\\Framework\\GMPage.cs",
+    "Hash": "844EBCC579FB5009889A341B9DEC49EBF0FE1570F10D3D057BEDD097B3213038"
+  },
+  {
+    "Path": "Assets\\Game\\UI\\Runtime\\Framework\\GMPage.cs.meta",
+    "Hash": "EB713ACD1B931F45D54C9219B25FB322E5863F3046FDFB9FBDDE5198C7B2A8C0"
+  },
+  {
+    "Path": "Assets\\Game\\UI\\Runtime\\GamePlayScene\\EUIGamePlayPage.Binding.cs",
+    "Hash": "078A020CDD179A432014D8EEBC20015DD9F45CD9C0071920FD4F29844491E37B"
+  },
+  {
+    "Path": "Assets\\Game\\UI\\Runtime\\GamePlayScene\\EUIGamePlayPage.Binding.cs.meta",
+    "Hash": "FB99505EE18DD5FFC4CBAD377DEE64145F01DA72D8F1C8A332FCA79164319881"
+  },
+  {
+    "Path": "Assets\\Game\\UI\\Runtime\\GamePlayScene\\EUIGamePlayPage.cs",
+    "Hash": "90A9BF1528FF9CB069B815128D79E4FC7B06D43A3A9EB3569DDE73A058F1B2FF"
+  },
+  {
+    "Path": "Assets\\Game\\UI\\Runtime\\GamePlayScene\\EUIGamePlayPage.cs.meta",
+    "Hash": "6B02AEEED2E9A2CBFFD5B1D69CABD15F0D52ECEE411370E903E7F2AA418F425E"
+  },
+  {
+    "Path": "Assets\\Game\\UI\\Runtime\\MainScene\\EUIMainPage.Binding.cs",
+    "Hash": "DC7FD58897BA244A2BEE573E5B71DBBDF75A11F3073904616855D782BF201501"
+  },
+  {
+    "Path": "Assets\\Game\\UI\\Runtime\\MainScene\\EUIMainPage.Binding.cs.meta",
+    "Hash": "0FB45223F28C3B2D4D6F4A2A5B62EEBBF2A29F24C7325872252CE214F341167A"
+  },
+  {
+    "Path": "Assets\\Game\\UI\\Runtime\\MainScene\\EUIMainPage.cs",
+    "Hash": "DD706296D02E136B001938F6B2F32441C1C9490B8D22F21A9BF166D6C8F750D3"
+  },
+  {
+    "Path": "Assets\\Game\\UI\\Runtime\\MainScene\\EUIMainPage.cs.meta",
+    "Hash": "E8B1495399815BCD71C9D2D05BD272A72276B800B5A093E25720447C93EC6CCB"
+  },
+  {
+    "Path": "Assets\\Game\\UI\\Runtime\\Module\\SceneUI.meta",
+    "Hash": "1A4920E95D74E00E6D5DB911CF4BB2F00323DD6A8C0C96343749C4DAB96EC177"
+  },
+  {
+    "Path": "Assets\\Game\\UI\\Runtime\\Module\\SceneUI\\EUIBaseBubbleItem.Binding.cs",
+    "Hash": "D344AB36EEA14D17C7B95293B632E4F2DB40785CD0AE9B939FD5716036DF1A4A"
+  },
+  {
+    "Path": "Assets\\Game\\UI\\Runtime\\Module\\SceneUI\\EUIBaseBubbleItem.Binding.cs.meta",
+    "Hash": "8584C71674083AFB64493CF1FBB3209B3A4AE995FA91D7685D02F667CF33110B"
+  },
+  {
+    "Path": "Assets\\Game\\UI\\Runtime\\Module\\SceneUI\\EUIBaseBubbleItem.cs",
+    "Hash": "05A84AE9BAEF70086A3994BF81D35FA2A09E36FC843FD2899574DAE85747A687"
+  },
+  {
+    "Path": "Assets\\Game\\UI\\Runtime\\Module\\SceneUI\\EUIBaseBubbleItem.cs.meta",
+    "Hash": "4AC47036A9B2AD9B80E1D1FA79B8C3E6FB9FEDA93BD6B4037B44DD88D5EE97BA"
+  },
+  {
+    "Path": "Assets\\Game\\UI\\Runtime\\SettingScene\\EUISettingPage.Binding.cs",
+    "Hash": "318A0A944DAEE0721D81AA90066D224E4EF8F1FE799CE8F2BAB7F455538632B5"
+  },
+  {
+    "Path": "Assets\\Game\\UI\\Runtime\\SettingScene\\EUISettingPage.Binding.cs.meta",
+    "Hash": "A418D1C5E1B03DCA0BEE95878945EA9C266440343C8AB47F1318D233EBA14A5D"
+  },
+  {
+    "Path": "Assets\\Game\\UI\\Runtime\\SettingScene\\EUISettingPage.cs",
+    "Hash": "8582309435194BE8A80D25C933EF667B48C325667C268BD63E445DCD3C122F7E"
+  },
+  {
+    "Path": "Assets\\Game\\UI\\Runtime\\SettingScene\\EUISettingPage.cs.meta",
+    "Hash": "817A02697BE2F9AB326E93DD1ACB03FE4B0D05525F1979DB3A8F8D3269FE8E81"
+  },
+  {
+    "Path": "Assets\\GameResource\\Resources.meta",
+    "Hash": "D51DD4514E2EE6F5859D9B212E0847C702F4AFC330A600F74A10647ABD2A2D85"
+  },
+  {
+    "Path": "Assets\\GameResource\\TableSources.meta",
+    "Hash": "052628AD2A6FE2709716D8EAEF87F118ACF8D34B8CCA042C46428A1F419EEE15"
+  },
+  {
+    "Path": "Assets\\GameResource\\Resources\\Config.meta",
+    "Hash": "683A6B7CEF531102338A22266800FB6C129EB300C87D48A8F900CC30790F7244"
+  },
+  {
+    "Path": "Assets\\GameResource\\Resources\\Scenes.meta",
+    "Hash": "A9B04FEEBAF43BFD2FA22959DC235415CECAD72FBF317E83110695F28A145303"
+  },
+  {
+    "Path": "Assets\\GameResource\\Resources\\UI.meta",
+    "Hash": "C94514F0DEB43172CCE8772FDA63C669F05070E5B0122FA63B35F9A4C13B45C6"
+  },
+  {
+    "Path": "Assets\\GameResource\\Resources\\Config\\Tables.meta",
+    "Hash": "962818145EBC5879F75BB433929E38FF6014354A77F33A9EE1051C77F419EBA3"
+  },
+  {
+    "Path": "Assets\\GameResource\\Resources\\Config\\Tables\\farm_crops.bytes",
+    "Hash": "40CFBCA4EE2ACF89717FE15FBA429D37E2E01271F020D0974815D3A963E042F9"
+  },
+  {
+    "Path": "Assets\\GameResource\\Resources\\Config\\Tables\\farm_crops.bytes.meta",
+    "Hash": "0DAF9CC6BED5875006E5A89587D4EB84FA87CBFAA8C83D19BC3031C8E5B12E5A"
+  },
+  {
+    "Path": "Assets\\GameResource\\Resources\\Config\\Tables\\farm_rules.bytes",
+    "Hash": "775D35ADDBA3914FBD68DA66FE30FC4140CEDDF206C913E41B72C519C5A69729"
+  },
+  {
+    "Path": "Assets\\GameResource\\Resources\\Config\\Tables\\farm_rules.bytes.meta",
+    "Hash": "0CB0DA647A5C46F2E523FA0698EA60B0352F7A99FCFCE907F8AFA2D4589F27B9"
+  },
+  {
+    "Path": "Assets\\GameResource\\Resources\\Config\\Tables\\README.md",
+    "Hash": "763460E8FE31898C6D016CABC4148AE8DD23230D21729945A6C78E3ACED6C0D4"
+  },
+  {
+    "Path": "Assets\\GameResource\\Resources\\Config\\Tables\\README.md.meta",
+    "Hash": "B6B8859381E1D782B517FBFEACA518B866A8934A94B5F86625A438C6F6D82C54"
+  },
+  {
+    "Path": "Assets\\GameResource\\Resources\\Scenes\\GamePlay.meta",
+    "Hash": "22F9F1816EC57607FD617160082883A5569445344CF71E4C5AC82C8B67AFA68B"
+  },
+  {
+    "Path": "Assets\\GameResource\\Resources\\Scenes\\GamePlay\\Material.meta",
+    "Hash": "5C5A832EE602C964AB20968AC854D63F1A05E2B753107EE36C0E2385E7FE409A"
+  },
+  {
+    "Path": "Assets\\GameResource\\Resources\\Scenes\\GamePlay\\PlayerControlSettings.asset",
+    "Hash": "77E7E22E043F74C46206B0A22E5E4254C2481DB14DAEEA7F190A40F5DC2DBA0C"
+  },
+  {
+    "Path": "Assets\\GameResource\\Resources\\Scenes\\GamePlay\\PlayerControlSettings.asset.meta",
+    "Hash": "F36CFEAA78F33A2C5586187AECC9316523D95A846D40AD479AC74422262EB9CC"
+  },
+  {
+    "Path": "Assets\\GameResource\\Resources\\Scenes\\GamePlay\\Material\\Cube.mat",
+    "Hash": "0060564B269548C292C6701B2B38FB24AD98B21D11E3862CF13219011F6BCD9F"
+  },
+  {
+    "Path": "Assets\\GameResource\\Resources\\Scenes\\GamePlay\\Material\\Cube.mat.meta",
+    "Hash": "2B97303B14BAF879415881F9A5F41680500D509D2AAE267E7BA7AFCEF0F7B223"
+  },
+  {
+    "Path": "Assets\\GameResource\\Resources\\Scenes\\GamePlay\\Material\\Ground.mat",
+    "Hash": "8AA9413BA59B012401EB8D3143B89CD35278DFEDA116A25B39BA03AC99C127A4"
+  },
+  {
+    "Path": "Assets\\GameResource\\Resources\\Scenes\\GamePlay\\Material\\Ground.mat.meta",
+    "Hash": "C8E2ADE203CDFC890DE35E98C6603B1562A055A9558B5D57353DC12E2869AC99"
+  },
+  {
+    "Path": "Assets\\GameResource\\Resources\\UI\\Common.meta",
+    "Hash": "E53BF49F4469F4427B0CE0D03D639582A0C219E0370CE422F4E1E807DA67CEE7"
+  },
+  {
+    "Path": "Assets\\GameResource\\Resources\\UI\\Module.meta",
+    "Hash": "20D78DC409BCE414E38DF63FE95F86202257D3749DD841237BAD8FC53906C7A6"
+  },
+  {
+    "Path": "Assets\\GameResource\\Resources\\UI\\Common\\Animator.meta",
+    "Hash": "369E6F9518542EE7C1F72FC11D8E8DD738EC9A7C4A57640E77D9F94CF9D771CE"
+  },
+  {
+    "Path": "Assets\\GameResource\\Resources\\UI\\Common\\Atlas.meta",
+    "Hash": "00FCA0B7D790E3C9D63D54DD1616B77986E12EA2877DE7440B9BD1567EE6229A"
+  },
+  {
+    "Path": "Assets\\GameResource\\Resources\\UI\\Common\\Prefabs.meta",
+    "Hash": "8080730E8712E3A2F9AAB4CFD4DBA15C41CB67FC7CA5C8367DAAB0278FF142F8"
+  },
+  {
+    "Path": "Assets\\GameResource\\Resources\\UI\\Common\\Animator\\EUICommon_Ani.controller",
+    "Hash": "DC6D51E8CC9218E29C7957D55A3B51FE070ACA1CC61455DEAFAE57E69FEEFBD0"
+  },
+  {
+    "Path": "Assets\\GameResource\\Resources\\UI\\Common\\Animator\\EUICommon_Ani.controller.meta",
+    "Hash": "45D10BFA2CDE59E8B49C619EA67A0ECC96F4BE3F457836D0C7390474060689AC"
+  },
+  {
+    "Path": "Assets\\GameResource\\Resources\\UI\\Common\\Animator\\EUICommon_Enter.anim",
+    "Hash": "915D28D671AC26C1CB0166B5868C9D7EAB5764B3952F9A1185693BF3D41C9D75"
+  },
+  {
+    "Path": "Assets\\GameResource\\Resources\\UI\\Common\\Animator\\EUICommon_Enter.anim.meta",
+    "Hash": "4AA36B7245CE5B8771853A4C8A610D54E08CB951F398FB1AC828184B68445D71"
+  },
+  {
+    "Path": "Assets\\GameResource\\Resources\\UI\\Common\\Animator\\EUICommon_Exit.anim",
+    "Hash": "0B68BF2B09737FEC29800B98A9D6121B43EECB0BD697C0353BB953B8157B8D60"
+  },
+  {
+    "Path": "Assets\\GameResource\\Resources\\UI\\Common\\Animator\\EUICommon_Exit.anim.meta",
+    "Hash": "A69506C0CA4D83BEB862B1057C0D6A9F45FF4EF2F77BF8A40DD774929A163E06"
+  },
+  {
+    "Path": "Assets\\GameResource\\Resources\\UI\\Common\\Atlas\\OverlayGradient.png",
+    "Hash": "C52C8471B5A4CEEC98BA3590F655ABFEA22FA73F05CED9E6D927364A7BBE1486"
+  },
+  {
+    "Path": "Assets\\GameResource\\Resources\\UI\\Common\\Atlas\\OverlayGradient.png.meta",
+    "Hash": "B1B26F261D144CD8A7233341CD30CA9A5D411B6760047F33F45FCEF699448736"
+  },
+  {
+    "Path": "Assets\\GameResource\\Resources\\UI\\Common\\Prefabs\\EUIBackgroundPanel.prefab",
+    "Hash": "BB23A07B3803074B0348B2B677FEE39FE4A40740D6C053799FFCBDF7970D7F1C"
+  },
+  {
+    "Path": "Assets\\GameResource\\Resources\\UI\\Common\\Prefabs\\EUIBackgroundPanel.prefab.meta",
+    "Hash": "BD832EF2EEF6DFF24A423D1A78A6F38F6C3923A04939EF6F7AF3CDD5FEB8EF8D"
+  },
+  {
+    "Path": "Assets\\GameResource\\Resources\\UI\\Common\\Prefabs\\EUIGamePlayPanel.prefab",
+    "Hash": "2ADDB05010A018383D6C244178F30D6C4D05D7728017F799999E3C95728A3F01"
+  },
+  {
+    "Path": "Assets\\GameResource\\Resources\\UI\\Common\\Prefabs\\EUIGamePlayPanel.prefab.meta",
+    "Hash": "E7C49FC04893C3FAC985603866D22F25D918E1CA9DAB186D9C0589FC76F2960F"
+  },
+  {
+    "Path": "Assets\\GameResource\\Resources\\UI\\Common\\Prefabs\\EUILoadingPanel.prefab",
+    "Hash": "EEE4A55A2752523B7B981439F1455E89EA278071C34FA1E35934CBFF6CED827B"
+  },
+  {
+    "Path": "Assets\\GameResource\\Resources\\UI\\Common\\Prefabs\\EUILoadingPanel.prefab.meta",
+    "Hash": "C9D903C2D0500CEF216B75641C1C2CFEECACC6A88281B588B80A15A20C7C1D1C"
+  },
+  {
+    "Path": "Assets\\GameResource\\Resources\\UI\\Common\\Prefabs\\EUIMainPanel.prefab",
+    "Hash": "A486D45D8E26584B13BD82ED3138C81F14E3C84B25AD8AECAD8D06832996FC50"
+  },
+  {
+    "Path": "Assets\\GameResource\\Resources\\UI\\Common\\Prefabs\\EUIMainPanel.prefab.meta",
+    "Hash": "A4D7DC194F80387AFF0FA9ACB8ADA5D21CA63CEFEF2F6B7BF4B8F668C79B622B"
+  },
+  {
+    "Path": "Assets\\GameResource\\Resources\\UI\\Common\\Prefabs\\EUISafeArea.prefab",
+    "Hash": "A2C33A8E5FA62961A9A21A648CD34A14E280BDC058364AE1DB976DFF8848240F"
+  },
+  {
+    "Path": "Assets\\GameResource\\Resources\\UI\\Common\\Prefabs\\EUISafeArea.prefab.meta",
+    "Hash": "34FE627C402B7A7A4D88EC88FF3B59CEC4035BF6732C11AC8B17B33B59AA52A5"
+  },
+  {
+    "Path": "Assets\\GameResource\\Resources\\UI\\Common\\Prefabs\\EUISceneUIPanel.prefab",
+    "Hash": "C0DF9D19A3B4CD3E065670F8BDAE53F0A16497022813E3F4A80AB7C98869F8FD"
+  },
+  {
+    "Path": "Assets\\GameResource\\Resources\\UI\\Common\\Prefabs\\EUISceneUIPanel.prefab.meta",
+    "Hash": "F5085F75475ACC15FAE45A38C0B7B0773AC5CFFE96ACBEA48D0FD273450BE4FA"
+  },
+  {
+    "Path": "Assets\\GameResource\\Resources\\UI\\Common\\Prefabs\\EUISettingPanel.prefab",
+    "Hash": "656A6FAF0339F1E24DF92C34EED5E4AE36461FD7D814235D4474F2BE9176838F"
+  },
+  {
+    "Path": "Assets\\GameResource\\Resources\\UI\\Common\\Prefabs\\EUISettingPanel.prefab.meta",
+    "Hash": "4E142BD3C1BCC90AC4B1047D875FBA53B5AF82BE276CA71DBE65EBDEEB0751C8"
+  },
+  {
+    "Path": "Assets\\GameResource\\Resources\\UI\\Common\\Prefabs\\GMPanel.prefab",
+    "Hash": "D5243CCBDC322D461D5CE2774BE427041C291F426AE73AA2B657A3668016A9A9"
+  },
+  {
+    "Path": "Assets\\GameResource\\Resources\\UI\\Common\\Prefabs\\GMPanel.prefab.meta",
+    "Hash": "40AD63ABD82C425CEB0B596B26BC59D87E1D1C49E3BCBF332D7E787E5114C94B"
+  },
+  {
+    "Path": "Assets\\GameResource\\Resources\\UI\\Module\\模板.meta",
+    "Hash": "D26E449BC16121BA809EE88044E73EAA75227411159C539D15863EB60BDDF921"
+  },
+  {
+    "Path": "Assets\\GameResource\\Resources\\UI\\Module\\SceneUI.meta",
+    "Hash": "3DC5A1D8089172D0FC38A7D27E2219EFF0B9A6F393C6613A3B1E53954BA66967"
+  },
+  {
+    "Path": "Assets\\GameResource\\Resources\\UI\\Module\\SceneUI\\Animator.meta",
+    "Hash": "AF19D1B4D219ED25E6E58A3DE25797C25397E7F2847082860E570ABBE77647B4"
+  },
+  {
+    "Path": "Assets\\GameResource\\Resources\\UI\\Module\\SceneUI\\Atlas.meta",
+    "Hash": "75C3625798F0E92B5F42FAD2CD9C6CDBB3FB5BB0A3C4A89AAE1C506A7080865B"
+  },
+  {
+    "Path": "Assets\\GameResource\\Resources\\UI\\Module\\SceneUI\\Material.meta",
+    "Hash": "56E3BAADA03A220D112D15CF8E131CEAC648BBC0C16682B1CFE1EFE277A5EEB7"
+  },
+  {
+    "Path": "Assets\\GameResource\\Resources\\UI\\Module\\SceneUI\\Prefabs.meta",
+    "Hash": "C6411A87952D380438C915C53A880F4E638A36DEF0D5E0908EA0F704C7BFC241"
+  },
+  {
+    "Path": "Assets\\GameResource\\Resources\\UI\\Module\\SceneUI\\SceneUIViewCatalog.asset",
+    "Hash": "C94D188EA47716ED92B7539A18A8C512E6135A222B9FAE5020779E4BAB241BC6"
+  },
+  {
+    "Path": "Assets\\GameResource\\Resources\\UI\\Module\\SceneUI\\SceneUIViewCatalog.asset.meta",
+    "Hash": "444E4F711CC12989B2EAF14FB8D4DEC48E8A9197B0D54E0BB44CD8FD8722D3B3"
+  },
+  {
+    "Path": "Assets\\GameResource\\Resources\\UI\\Module\\SceneUI\\Shader.meta",
+    "Hash": "7709A569A27CCE47543FE715B4F9D9EB73285284A6BCCB6E3C3349A52A831745"
+  },
+  {
+    "Path": "Assets\\GameResource\\Resources\\UI\\Module\\SceneUI\\Animator\\UICommonBubbleItem_Ani.controller",
+    "Hash": "253AD5BEB56886F51422C8257F9DB9FB2879F92278080B0B3E161FE1203BD577"
+  },
+  {
+    "Path": "Assets\\GameResource\\Resources\\UI\\Module\\SceneUI\\Animator\\UICommonBubbleItem_Ani.controller.meta",
+    "Hash": "0D7B022A59A52BA33C04696B386EB6E5BBFE4FC2209B353128774AF4C0E2F604"
+  },
+  {
+    "Path": "Assets\\GameResource\\Resources\\UI\\Module\\SceneUI\\Animator\\UICommonBubbleItem_Idle.anim",
+    "Hash": "588EBF962B9C31126FEDA4E0CC10C5A4867F464B4647138E6D6AB9F2BFBADC6F"
+  },
+  {
+    "Path": "Assets\\GameResource\\Resources\\UI\\Module\\SceneUI\\Animator\\UICommonBubbleItem_Idle.anim.meta",
+    "Hash": "A48467656B3A87AA86A15C0D4381EB89A64A6B338137B8338A247F041EB85DC2"
+  },
+  {
+    "Path": "Assets\\GameResource\\Resources\\UI\\Module\\SceneUI\\Atlas\\UI_Main_Event_Build_Bubble.png",
+    "Hash": "E4F6897D6CD50CC236414A1D9A5FC4DAE6DBBA5E852CDED73E996FC5E30D31F4"
+  },
+  {
+    "Path": "Assets\\GameResource\\Resources\\UI\\Module\\SceneUI\\Atlas\\UI_Main_Event_Build_Bubble.png.meta",
+    "Hash": "561975CE5FAB563C4621690DE5294631D47CB9D25B1AAC59DACE06C8B54385A9"
+  },
+  {
+    "Path": "Assets\\GameResource\\Resources\\UI\\Module\\SceneUI\\Atlas\\UI_Main_EventBubble_Finish_Light.png",
+    "Hash": "8167195CD304A748B59813B6685F40C604FE28970B2033A6A4F7438C12A1EF15"
+  },
+  {
+    "Path": "Assets\\GameResource\\Resources\\UI\\Module\\SceneUI\\Atlas\\UI_Main_EventBubble_Finish_Light.png.meta",
+    "Hash": "13078580D8A87D1C409A3AAFA73618C41B23C554EB451705ECD9A34DB824DDF8"
+  },
+  {
+    "Path": "Assets\\GameResource\\Resources\\UI\\Module\\SceneUI\\Prefabs\\EUIBaseBubbleItem.prefab",
+    "Hash": "92BD8CA167E4965BF3E71B8D29992844175309D43168E89BB79433748233D925"
+  },
+  {
+    "Path": "Assets\\GameResource\\Resources\\UI\\Module\\SceneUI\\Prefabs\\EUIBaseBubbleItem.prefab.meta",
+    "Hash": "A5782A6C393B2DB3CD5B2C84A2CBAF23869F9703AFB3011C1B40268D68F5899F"
+  },
+  {
+    "Path": "Assets\\GameResource\\Resources\\UI\\Module\\模板\\Animator.meta",
+    "Hash": "D211A17E5865397A1C3FD95A0030248AC53C58905DA08A4B5BEE41A32C023017"
+  },
+  {
+    "Path": "Assets\\GameResource\\Resources\\UI\\Module\\模板\\Atlas.meta",
+    "Hash": "D33FBE86DE6AB90E15A127CAE2321EE077A4D29319C8BE1FD5EA6AF19F78EDF7"
+  },
+  {
+    "Path": "Assets\\GameResource\\Resources\\UI\\Module\\模板\\Material.meta",
+    "Hash": "5C3F4B5B155DA78A3B6CC4381EDE0CB5DF262EE655E85A7FA25E3AA13E7A13A9"
+  },
+  {
+    "Path": "Assets\\GameResource\\Resources\\UI\\Module\\模板\\Prefabs.meta",
+    "Hash": "F5EEF34C11D055F0FC5A4B715D36DF65D9760E97BEB84017CF45107A47D230D3"
+  },
+  {
+    "Path": "Assets\\GameResource\\Resources\\UI\\Module\\模板\\Shader.meta",
+    "Hash": "0FE1C9A6F4951AC01B93D358CAFA23C50EC4EA08B0C7D8D096DCC8ECBEA6180F"
+  },
+  {
+    "Path": "Assets\\GameResource\\TableSources\\farm_crops.etable.csv",
+    "Hash": "08B11DC5D3435C5325A231801D6C34476968943FA765CDEF4EB8AD8E209F2A83"
+  },
+  {
+    "Path": "Assets\\GameResource\\TableSources\\farm_crops.etable.csv.meta",
+    "Hash": "5FA21F6CC56EF83CB3045ECBF29A85081A1660A7B6DA0C139B405C4487CFF6A2"
+  },
+  {
+    "Path": "Assets\\GameResource\\TableSources\\farm_rules.etable.csv",
+    "Hash": "A8008D5B0BA46B1C533F975D246B59BD1878C99D6EC519059A6FAFBFCA8876B1"
+  },
+  {
+    "Path": "Assets\\GameResource\\TableSources\\farm_rules.etable.csv.meta",
+    "Hash": "4A24A9B332B6C7D711F2EAEDACD3A0B60C8CE88E6604A44DB6AE10387FD25DEC"
+  },
+  {
+    "Path": "Assets\\GameResource\\TableSources\\README.md",
+    "Hash": "97D417F7888E0AD9432B17383EE74E21684504F864ECE14ACF58CDE65FF076A3"
+  },
+  {
+    "Path": "Assets\\GameResource\\TableSources\\README.md.meta",
+    "Hash": "7D17603422FC40EB6ED936CF0AD1F051B1EE94151423A02EBA4A89868A8F70BF"
+  },
+  {
+    "Path": "Assets\\Packages\\com.sirenix.odin-inspector.meta",
+    "Hash": "592AEDDA9D59EAF0C007B3E515D1E55F055C120F94D30197B2EA484533D561FE"
+  },
+  {
+    "Path": "Assets\\Packages\\com.sirenix.odin-inspector\\Odin Inspector.meta",
+    "Hash": "761D1B5049BD41BC4307696D2B195FD9FFF96F09089BF4C3D704ED04B2A40A8D"
+  },
+  {
+    "Path": "Assets\\Packages\\com.sirenix.odin-inspector\\Odin Inspector\\Config.meta",
+    "Hash": "5D0B818600BE64A46873D2465A578A19B1481686F27CAC4FFF660BD1E02FD2C4"
+  },
+  {
+    "Path": "Assets\\Packages\\com.sirenix.odin-inspector\\Odin Inspector\\Config\\Editor.meta",
+    "Hash": "C24E161967DEA1276ABEFA664875A53FE125CDFB05E9255E94AD9D177AA1BCDD"
+  },
+  {
+    "Path": "Assets\\Packages\\com.sirenix.odin-inspector\\Odin Inspector\\Config\\Editor\\InspectorConfig.asset",
+    "Hash": "0CF0B229B47DEBA57E91350FDABE632EB35B23AA2DF07F95EB54F6AA9108D930"
+  },
+  {
+    "Path": "Assets\\Packages\\com.sirenix.odin-inspector\\Odin Inspector\\Config\\Editor\\InspectorConfig.asset.meta",
+    "Hash": "D6B307251A9357BC99397786F5EED5AC6D713C1ABB048D42F19A45D0FF17373A"
+  },
+  {
+    "Path": "Assets\\Packages\\com.sirenix.odin-inspector\\Odin Inspector\\Config\\Editor\\OdinVisualDesignerConfig.asset",
+    "Hash": "B2271D88BE8D36E41AE90AA3280AEB08BD28A568ECBC743793821B5F48F826B1"
+  },
+  {
+    "Path": "Assets\\Packages\\com.sirenix.odin-inspector\\Odin Inspector\\Config\\Editor\\OdinVisualDesignerConfig.asset.meta",
+    "Hash": "12EB8698853ECC59EC54F92B5B08FCC796D04A55F2E2A72567317D702883096D"
+  },
+  {
+    "Path": "Assets\\Plugins\\Sirenix.meta",
+    "Hash": "3E7016A4F48A18C5371BA22DC6F5D5972D40626C85C6F61D5288C7FCDAAE1EB2"
+  },
+  {
+    "Path": "Assets\\Plugins\\Sirenix\\Odin Inspector.meta",
+    "Hash": "0ED85A00B4CB8575AB48235433E6833D7C21469FE26227FE2E2135F880D610C7"
+  },
+  {
+    "Path": "Assets\\Plugins\\Sirenix\\Odin Inspector\\Visual Designer.meta",
+    "Hash": "3CFF6AED50608500888586BB3080DAAFDF3BF783E5E6AA4682B1D5A775851683"
+  },
+  {
+    "Path": "Assets\\Plugins\\Sirenix\\Odin Inspector\\Visual Designer\\Saved.meta",
+    "Hash": "F97AE259D8032CB78B595666499817975B6BC4874EDD80E086A3BFDC2A025F6D"
+  },
+  {
+    "Path": "Assets\\Resources\\EmberDebugConfig.asset",
+    "Hash": "45976493A3D46E60E885C0F91AB897C0BF31358A7D5566C733F248EAEE61519B"
+  },
+  {
+    "Path": "Assets\\Resources\\EmberDebugConfig.asset.meta",
+    "Hash": "F6DED1BA8B1CD241084ED24F782E8ECF94EF3891F91EB96C410586988B87B8F2"
+  },
+  {
+    "Path": "Assets\\Resources\\EmberPerformanceConfig.asset",
+    "Hash": "2638C577CE42DE2E40AB332EF6438B09DF9B74ECC5728AB5C5957295D86A4AD1"
+  },
+  {
+    "Path": "Assets\\Resources\\EmberPerformanceConfig.asset.meta",
+    "Hash": "657CB03C9C503A4A2DECE4986C03CF46FC923A055AD1DAA2D4ABC5BCD2ED3A71"
+  },
+  {
+    "Path": "Assets\\Scenes\\SampleScene.unity",
+    "Hash": "07FCE8B04804DDCCB3026DB5B43D8DC41BA138E49D50D36A5C24877081EACDCA"
+  },
+  {
+    "Path": "Assets\\Scenes\\SampleScene.unity.meta",
+    "Hash": "B5815A6B12AFAF810577BC89041C4CE46516C7CD6609693F8DB616F8E5584D80"
+  },
+  {
+    "Path": "Assets\\Settings\\DefaultVolumeProfile.asset",
+    "Hash": "3A6F825E8D07FE8B9F3B52E7D4E2DFA0E22C555B22335ADB19F0ECC66DFA38DD"
+  },
+  {
+    "Path": "Assets\\Settings\\DefaultVolumeProfile.asset.meta",
+    "Hash": "EFBCB026CEE6B8E32FDF27018C06B0515296A6CCBB43969E792FEA270310700A"
+  },
+  {
+    "Path": "Assets\\Settings\\Mobile_Renderer.asset",
+    "Hash": "AA93274C9521FA941170BECEC9E87C5FA36B8587EEFD5EEB5C0EED0D1D4B1DBE"
+  },
+  {
+    "Path": "Assets\\Settings\\Mobile_Renderer.asset.meta",
+    "Hash": "A148EE2B4987B05B8FF7AE5F9BF84916184F77AEFDDC821DCEB551F5A69F8179"
+  },
+  {
+    "Path": "Assets\\Settings\\Mobile_RPAsset.asset",
+    "Hash": "BA642B95FE751D42A081A346B4DEE94CED67B3E7C8ED8C4F2929F6EB51D55B18"
+  },
+  {
+    "Path": "Assets\\Settings\\Mobile_RPAsset.asset.meta",
+    "Hash": "53EA46647712C615FD1A3F2E0DDDFA8559EEEDC649E9A1DBF93FF913DE28544C"
+  },
+  {
+    "Path": "Assets\\Settings\\PC_Renderer.asset",
+    "Hash": "3D0B01D8DED3327263B6690BE128A3DE58D17C514943AE42FE743A3E084A9C79"
+  },
+  {
+    "Path": "Assets\\Settings\\PC_Renderer.asset.meta",
+    "Hash": "B5DF8DDB2708C6ED4C133A5FF9EE95A75CC20E4EE3ED6181366A61AEDBAF31EC"
+  },
+  {
+    "Path": "Assets\\Settings\\PC_RPAsset.asset",
+    "Hash": "7CFA894E760F2AA087D24B2FA260E2EFA497B58B89D52E4C2B28371CF6336AAF"
+  },
+  {
+    "Path": "Assets\\Settings\\PC_RPAsset.asset.meta",
+    "Hash": "BB469B9B6F318E9E9BED29C3B2E73E79371C04743C6F95DD6603941F1CD3E53E"
+  },
+  {
+    "Path": "Assets\\Settings\\SampleSceneProfile.asset",
+    "Hash": "A8677D4BAC051D24CAA11CD622E39F968155EE277BFCE132274F1DE225692FE9"
+  },
+  {
+    "Path": "Assets\\Settings\\SampleSceneProfile.asset.meta",
+    "Hash": "2E23ABC214069F0ADBF2B2207F1DB54BE7876629EC2A3681D0F4AA5B61622EF0"
+  },
+  {
+    "Path": "Assets\\Settings\\UniversalRenderPipelineGlobalSettings.asset",
+    "Hash": "028014DBB417B5A089107449FAFA2E3DD10F1A95571D5A6B88A55F98C0A05132"
+  },
+  {
+    "Path": "Assets\\Settings\\UniversalRenderPipelineGlobalSettings.asset.meta",
+    "Hash": "F61661D8BC8DBE531DAF09F6211EF978C7BA145C9207C8E76524396AE0722D7C"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras.meta",
+    "Hash": "B660B2E4DA9688BFE55C6455D3EBDFAE911A3E52EDCF5306071A7A9CB06AA3C8"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Fonts.meta",
+    "Hash": "11E80153FA39B86EFADB8917ECDE12A0402FE0729F2C88F6F8D1999F3FB04748"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Resources.meta",
+    "Hash": "167448559DB07C9857B206A0F5A0AEDCD6A6DAD900D618B35B0702D636573805"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Shaders.meta",
+    "Hash": "C109EB7E331AFFEDB377F7051DF3D4881F8529B65F9593234585713E6E94ED30"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Fonts.meta",
+    "Hash": "7465B3C8148C6DA331F7B809B8A451B4E393490C711F9562159B324253ED3780"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Materials.meta",
+    "Hash": "06C890ADF936365D71FD0B415D0ECDB421D0B86F1050F9E5EC46E167550EB988"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Prefabs.meta",
+    "Hash": "71F2D1CAA7A15F48F2667BCF7247F80D9B8B77E268D73194F531BDFC142D6946"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Resources.meta",
+    "Hash": "216E16DBDA0F1C52B4F570B9A3B7662B3AF643F4896C9CF79B8BA2F685149928"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scenes.meta",
+    "Hash": "0D31F4602648FFE7AEABE7388235FD0F1AD01F30DAE35D8421929D02235B7587"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scripts.meta",
+    "Hash": "8F5E4474EA44651852C1D63BA0D678D8E86CCDFAFB99045B63D6469850BE4505"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Sprites.meta",
+    "Hash": "12DAC607AC5B4D150DBD7054B5C584FE76C256E9BD6B8B20DD1A9259118E3F9C"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Textures.meta",
+    "Hash": "BFF86B21B02132E38E58F03E107F74095216D9BC5FBB4A05C25C5B87165C477C"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Fonts\\Anton OFL.txt",
+    "Hash": "C74C9EC4AFA0128EED49616DA63C36AC45BB97E17B9D0B363C226CF4AEBFDC8E"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Fonts\\Anton OFL.txt.meta",
+    "Hash": "B5A10DBED0D0EEB3A7656C173D866EA1F2B234653DC11A48FBC925598087FCD1"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Fonts\\Anton.ttf",
+    "Hash": "D86F6A6F364AB85B0AB275F770355D9847BBE5FEFF040B55BB392E825C50B4BC"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Fonts\\Anton.ttf.meta",
+    "Hash": "B532D182A0EDA3A999AB33E5F40DFB4832F4755D275CBC1161742DC21CBE70DA"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Fonts\\Bangers - OFL.txt",
+    "Hash": "D5B6E9E1EE44DD04FF03C9AC8BFA940744A50D268F8240E05B9DCED9CC51D2C3"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Fonts\\Bangers - OFL.txt.meta",
+    "Hash": "4574163241B04E6A94A13C92CB786E9B2FF9177E9DEA64A3E99C95161FE528EF"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Fonts\\Bangers.ttf",
+    "Hash": "321FFD247939D12810B05472FB87E2BDAC3FB8FCB430D1817B934B3AD55CAF40"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Fonts\\Bangers.ttf.meta",
+    "Hash": "2C63489845BEB43BFB1C242D3A311AC0A9A0C16D1C1E71741B77940F099DB5FE"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Fonts\\Electronic Highway Sign.TTF",
+    "Hash": "09C9C0E13ED67BF202A61057AFB0B6E4FEB4241E74561624A2ED6CF03307EC3C"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Fonts\\Electronic Highway Sign.TTF.meta",
+    "Hash": "8935522851857FC12B1F49925B475AADCF72E5A16AFBADC85372A28008E5DDDF"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Fonts\\Oswald-Bold - OFL.txt",
+    "Hash": "D2EBF6D5FADA406BC5884BAADE82D498526FF4597D9350926BB540BE9CFDB1EF"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Fonts\\Oswald-Bold - OFL.txt.meta",
+    "Hash": "D139BD7E51E1A565BC36D5DB833768DCEB69CD3F44E5CDE6F51ADC280E55FFC0"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Fonts\\Oswald-Bold.ttf",
+    "Hash": "FDDD19F5A6D8E9F5CCF42FA3CB4542DB815B05BA14C0B1CD00F484E6C1C431A1"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Fonts\\Oswald-Bold.ttf.meta",
+    "Hash": "3B178C056217261CEA5757DCFC6DC538ECF4C6CCB67E48A4AA5F9D85A091476E"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Fonts\\Roboto-Bold - AFL.txt",
+    "Hash": "58D1E17FFE5109A7AE296CAAFCADFDBE6A7D176F0BC4AB01E12A689B0499D8BD"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Fonts\\Roboto-Bold - AFL.txt.meta",
+    "Hash": "369F1DDC6C505117D084A2BD5678218A42A921AE8F1416F8342A207E99A093EC"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Fonts\\Roboto-Bold - License.txt",
+    "Hash": "6E87A552F5023123D86DC44110E3C389576A5DAE7A7864DF41D1242EB3DADBAD"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Fonts\\Roboto-Bold - License.txt.meta",
+    "Hash": "353CD6E1DFECEB7F8F530B986E10E1A08CB87A7D9786993717B2E6D08F2CEAA4"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Fonts\\Roboto-Bold.ttf",
+    "Hash": "7D0B991EE3E0BE7AF01AD7EA8CD2BEEA6C00A25E679A0226B6737F079AAFFF86"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Fonts\\Roboto-Bold.ttf.meta",
+    "Hash": "38AEEACAE30A7631034B81001BB7298A3265F8EDCE94DD4F9CB58AFE50354FED"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Fonts\\Unity - OFL.txt",
+    "Hash": "9B51BB33AA695067B0779FA0AB1603234378B7CBB1AFAB2A548ACCD307116C2F"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Fonts\\Unity - OFL.txt.meta",
+    "Hash": "07FAF4338C4DB6FF57043865C7997670AFF3EAFF40CF7F40245C0157A9BF7FE4"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Fonts\\Unity.ttf",
+    "Hash": "CE3DE0BBC029E078B12675C8C4DE0D0104763EE68D3695BAEE9D82FEF8B1ADDE"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Fonts\\Unity.ttf.meta",
+    "Hash": "7A21481BFE8DF32E57FFEE9215A79C7A78DE57310BEED3C2797D64FE955B79AE"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Materials\\Crate - Surface Shader Scene.mat",
+    "Hash": "EBC8C340585CA7A518AFF843B5C5C74D95FA846291DE8DCE2E8FB556F0983859"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Materials\\Crate - Surface Shader Scene.mat.meta",
+    "Hash": "2041D1EE1609048C3638F1D611D351E06148CAA0686E3697A9DE883AF2188F7B"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Materials\\Crate - URP.mat",
+    "Hash": "34F5529396FC37D5AF9674999AD097EE54A41F9B8AD8359D3DE76C02C91DDC27"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Materials\\Crate - URP.mat.meta",
+    "Hash": "3FC43DE8D2159FB6B7F06BFDD34E7B70CA7B39606EA135DBCB090629CA91EC84"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Materials\\Ground - Logo Scene.mat",
+    "Hash": "FDA6BAE82624F138C076725F1CCE343558E910F5FD4FB8472791292239C6E3EA"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Materials\\Ground - Logo Scene.mat.meta",
+    "Hash": "C1390805B079C9E7F500A9D1E934A5578D51A1B34288058A4DD3E225FFD90E21"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Materials\\Ground - Surface Shader Scene.mat",
+    "Hash": "5A08582AF650EEDE69109141D56131179DC3246DAB20EA9CDB475DF208333B10"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Materials\\Ground - Surface Shader Scene.mat.meta",
+    "Hash": "2FD4DF8D8D8BCC4C20AE6F02FC1028A3FE5E5C6277DE856E60FA1D45219EE923"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Materials\\Ground - URP.mat",
+    "Hash": "078E38C5DAE7A99339D12FC186F9173DCC66927B5197F8BE777C116552CA64B3"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Materials\\Ground - URP.mat.meta",
+    "Hash": "C7CC288E73EAFDC2460285AD345FE31BFA70FD284ED9106D0C5D68B1DEE92AD9"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Materials\\Small Crate_diffuse.mat",
+    "Hash": "512D7928B723D288F69E4CBECFCC5BDBC29503F711536C7772525356FCB1188F"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Materials\\Small Crate_diffuse.mat.meta",
+    "Hash": "433F9DB6A13FC0347E57574805F53625E7FE627C064DDFECBFB11964D7D264C4"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Prefabs\\Text Popup.prefab",
+    "Hash": "8E49A094DD05DF0060B49A714668957D3E26867498791EDD836475B0B1C36D00"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Prefabs\\Text Popup.prefab.meta",
+    "Hash": "36D62361B7D236711E555A65C5D79787E9EE181EC832688EB710DBEBA2EDCBD5"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Prefabs\\TextMeshPro - Prefab 1.prefab",
+    "Hash": "3396857B80EE1A4AC5C55E9EF022B65BE8EF737699DF19892EBC2D00212799F3"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Prefabs\\TextMeshPro - Prefab 1.prefab.meta",
+    "Hash": "AB7B74E875D61B2F13CD8E1801FC1FE758FDF66BFF8BEC77082E869F2031C677"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Prefabs\\TextMeshPro - Prefab 2.prefab",
+    "Hash": "46DA6CE5F47A4A5EC4F37E27E509179F41D07D484309E4970C82F4191135DEAA"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Prefabs\\TextMeshPro - Prefab 2.prefab.meta",
+    "Hash": "252A47FF1F2FA60C6D2BFEE4A4DBA6DF2A1CDDB99D48B58028533617F04CAA47"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Resources\\Color Gradient Presets.meta",
+    "Hash": "9CE552EA61975670CE37AF068E256D726AE5BCC94A65ECA60DD461F08C9C4B04"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Resources\\Fonts & Materials.meta",
+    "Hash": "DCD0B25055CC640C716DB88753FD315DEA594E6D92A98CD6D99867EF21D7472D"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Resources\\Sprite Assets.meta",
+    "Hash": "095BC38B6FC21D8DD07BB48A3D56003FB4A15DB29700FAAF1FE43CB318719429"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Resources\\Color Gradient Presets\\Blue to Purple - Vertical.asset",
+    "Hash": "364E5CC1A41094E73DE2861FFECCBD4521FEF8EEE2D9DBE775BE1034221074B6"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Resources\\Color Gradient Presets\\Blue to Purple - Vertical.asset.meta",
+    "Hash": "9B6E648D9AA42F50CFBD91E58B2DE9BCF18E40C990A64444E9A948F73E3E0495"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Resources\\Color Gradient Presets\\Dark to Light Green - Vertical.asset",
+    "Hash": "2847D59896844029BA9868E3CCEB3CBE965DE6810FFDCFF22807CA34657DC9C0"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Resources\\Color Gradient Presets\\Dark to Light Green - Vertical.asset.meta",
+    "Hash": "B95947283933041FE7D501DB70375348419BA6EE62B0E87DFD11ABEF3BD503B0"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Resources\\Color Gradient Presets\\Light to Dark Green - Vertical.asset",
+    "Hash": "CD36765D6C276A209A823CD3F3FB599E93E1B9736CCD7D7028291383AB569B29"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Resources\\Color Gradient Presets\\Light to Dark Green - Vertical.asset.meta",
+    "Hash": "6866AE9D579E30BBDC647555DC5C801C6CF44261CED2CA1B1AFE6F5B664E7E14"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Resources\\Color Gradient Presets\\Yellow to Orange - Vertical.asset",
+    "Hash": "F7153F57EEE3CFAAE12DB51576C348577E29B06583D63C922DFF1B27BD155929"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Resources\\Color Gradient Presets\\Yellow to Orange - Vertical.asset.meta",
+    "Hash": "1E5388612701E1CA072D19053B1C1CA37EAF9C4C0C75893133B3C650EF24D15E"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Resources\\Fonts & Materials\\Anton SDF - Drop Shadow.mat",
+    "Hash": "E6BECCA5841F5F4351D14C00AF76E26EAA324D7FFF79950117563BF8D5555819"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Resources\\Fonts & Materials\\Anton SDF - Drop Shadow.mat.meta",
+    "Hash": "B3460C01082846061280C21C58A0ABA4B160E1FC65B74D063F3A010993C9AED0"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Resources\\Fonts & Materials\\Anton SDF - Outline.mat",
+    "Hash": "ACA1F8D8A23AC43AA0094E8F73EBC64A0DB82EC32CF2C86D1988163F40D1C426"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Resources\\Fonts & Materials\\Anton SDF - Outline.mat.meta",
+    "Hash": "748C8FD66E3BDF5F1B743EFDB232A73335F7DD148B77C10EED36D2DB008E0661"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Resources\\Fonts & Materials\\Anton SDF - Sunny Days.mat",
+    "Hash": "26E757964C9390A78510BBD64739BB25AB1CB03911CAD2C454424E22D4787FD6"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Resources\\Fonts & Materials\\Anton SDF - Sunny Days.mat.meta",
+    "Hash": "7A59E3C0F595D129E49AF3E8C9864A3CF848B25BC0B5E724E9BA5616D3EDF763"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Resources\\Fonts & Materials\\Anton SDF.asset",
+    "Hash": "228BED0D045CABC53ECDB8935B220FECE0B236287AC6C95306B25FBCB31E1E3B"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Resources\\Fonts & Materials\\Anton SDF.asset.meta",
+    "Hash": "221F85B87F5DB42C5F2CA78E04F4924B855E4EA6818D8C988817604BEDC84849"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Resources\\Fonts & Materials\\Bangers SDF - Drop Shadow - 2 Pass.mat",
+    "Hash": "230BD3AA780DEA9092F65127B3DF8E4FC1E190964D2B4F83C36BD71D3A72E8AB"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Resources\\Fonts & Materials\\Bangers SDF - Drop Shadow - 2 Pass.mat.meta",
+    "Hash": "6CE5589434BC21F64AEB254C558679BF240607EE2587F5BD4627D4C2C4022F84"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Resources\\Fonts & Materials\\Bangers SDF - Drop Shadow.mat",
+    "Hash": "B506B76550FA402DEEF1F5D09EF7A70AE811E103797C884A2304AAE26546326F"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Resources\\Fonts & Materials\\Bangers SDF - Drop Shadow.mat.meta",
+    "Hash": "2F863D1056E6985D2AC4127C251CC6B6F929E0689D61C7883C61E2C11CA54619"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Resources\\Fonts & Materials\\Bangers SDF - Outline.mat",
+    "Hash": "B0D5971EAFEF1FDF53246FCD6CBF767493D0D251F495CE5FE4DCB83D34774EA1"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Resources\\Fonts & Materials\\Bangers SDF - Outline.mat.meta",
+    "Hash": "F6359A71400C7F496BD0A40B71D6C2576AE429DA72AC6D3FA90E7C0D527667C3"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Resources\\Fonts & Materials\\Bangers SDF Glow.mat",
+    "Hash": "E75316746E0A0946A4B4DB839C05BB25DFD130D31B955D7613116E1831B163F5"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Resources\\Fonts & Materials\\Bangers SDF Glow.mat.meta",
+    "Hash": "DBC98E8A91931E45FC228486E81731E8B2C5659C7B17E079C35B194070D6C955"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Resources\\Fonts & Materials\\Bangers SDF Logo - URP.mat",
+    "Hash": "479E6A86951404363D48CA50EB1E3F2270605CCB8536CF4BF23280CC82BB994F"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Resources\\Fonts & Materials\\Bangers SDF Logo - URP.mat.meta",
+    "Hash": "20B25BA8DEF038363799D668EE6B2DF39DE8D45A0DB1CB75CF09A9698B9E80D5"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Resources\\Fonts & Materials\\Bangers SDF Logo.mat",
+    "Hash": "2AD848E2B2B4EB4E6590CDCD5551A10DF04A78451C9F3E587F66D58DC7DEAC01"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Resources\\Fonts & Materials\\Bangers SDF Logo.mat.meta",
+    "Hash": "BEDF7E755EAF9CD4940BF3A5F07FD6415416A27103F39BBB46080A31767FD03E"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Resources\\Fonts & Materials\\Bangers SDF.asset",
+    "Hash": "BD316D2C795F6493C7C0E0FC5C7A5E409E1E41CA2ED4F88FA9FD637765651E66"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Resources\\Fonts & Materials\\Bangers SDF.asset.meta",
+    "Hash": "BD8964E831BBFFB4D4EB30EF635B48E97D0857CACC13CE4BE5256E4946062E0F"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Resources\\Fonts & Materials\\Electronic Highway Sign SDF.asset",
+    "Hash": "F9582B5AE6B28ED36DCCC9824FCC9F8BCC63BCE57958B9BCC3F6201F32195432"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Resources\\Fonts & Materials\\Electronic Highway Sign SDF.asset.meta",
+    "Hash": "E6001E47CE8D65F8B6A5ACAC9820E14CFBA25F13BC8975AFCB8CC236BA8C1B3D"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Resources\\Fonts & Materials\\LiberationSans SDF - Metalic Green.mat",
+    "Hash": "B12D06BB62031709F4BA3CF125875AB5F580FF17099E505B355762EFFBEBAAF4"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Resources\\Fonts & Materials\\LiberationSans SDF - Metalic Green.mat.meta",
+    "Hash": "1E318205E72D49DB86ABD04F19C6E073CA7253FA985C171AA28A47D085045EC7"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Resources\\Fonts & Materials\\LiberationSans SDF - Overlay.mat",
+    "Hash": "9BF0EF632FA609A465899A85D6791AE7A6E882F4330043A3F424BDA15DFF4225"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Resources\\Fonts & Materials\\LiberationSans SDF - Overlay.mat.meta",
+    "Hash": "435CE4D8555D61C966222CF068580605D1815E2E4712D98BF3D9BC065BBE4D99"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Resources\\Fonts & Materials\\LiberationSans SDF - Soft Mask.mat",
+    "Hash": "A25EB8647B1ADF129A7A2B534BC0EA3D9136E8B4FA39DA91591CCE9E4F35B12F"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Resources\\Fonts & Materials\\LiberationSans SDF - Soft Mask.mat.meta",
+    "Hash": "7BB03CBEE9569994620A771BEFBAA3C9E2F653E38FB7EB75ACE36FDD8258FDD6"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Resources\\Fonts & Materials\\Oswald Bold SDF.asset",
+    "Hash": "33BBC43D20ADD08E6D7675053D59B9809A7B670D071AEB6C7B8D77B8663B3F05"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Resources\\Fonts & Materials\\Oswald Bold SDF.asset.meta",
+    "Hash": "8AB3BC38FABA5853ADE337C3E98D4D26DEE8381F8917DBEAF0B21DF03F7F25F4"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Resources\\Fonts & Materials\\Roboto-Bold SDF - Drop Shadow.mat",
+    "Hash": "1028421FDD364FBEFEDA8E39B1484EBF3EDDF83F09ACA6CF3C6BACA88C54E26A"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Resources\\Fonts & Materials\\Roboto-Bold SDF - Drop Shadow.mat.meta",
+    "Hash": "09899EA2D7C4EE0E8F474E370AC31A23B58865A4B4A33A3A9367D54225212A00"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Resources\\Fonts & Materials\\Roboto-Bold SDF - HDRP Unlit.mat",
+    "Hash": "E804D896CC129F93C61F44E47059CEA8683D8B926BCBDD21A4A7BA281779585D"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Resources\\Fonts & Materials\\Roboto-Bold SDF - HDRP Unlit.mat.meta",
+    "Hash": "A7965F3A1DFD55A90F08B104E4CC770FA400E3600A8C78C37C59D31B524146CB"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Resources\\Fonts & Materials\\Roboto-Bold SDF - Surface.mat",
+    "Hash": "1DDB959948C15E062FA161014EF050AC85AE7881C9B30093D753D5E4F5687AE3"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Resources\\Fonts & Materials\\Roboto-Bold SDF - Surface.mat.meta",
+    "Hash": "8591CCD16D4712346DA600A43B0706D25C1BA0A0E907D272CD099B11A6407639"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Resources\\Fonts & Materials\\Roboto-Bold SDF - URP.mat",
+    "Hash": "17737BA2D84B83F2E66AA609FD2A0ABC120BAEC66529ABE23ADAD8BC54288D93"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Resources\\Fonts & Materials\\Roboto-Bold SDF - URP.mat.meta",
+    "Hash": "8476938A684793DD5ECAD97E660A2EC2475879A2D5C231F0B4F35F518EC349F7"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Resources\\Fonts & Materials\\Roboto-Bold SDF.asset",
+    "Hash": "05482923F877D35D41CA99EDFD07BBFF32CBD9CB8DFF31C684BF42DE9CA3587F"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Resources\\Fonts & Materials\\Roboto-Bold SDF.asset.meta",
+    "Hash": "F065DD4978F91DAC25867C3D42FDFB037A1F77159872FB86EDC148859FD09C58"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Resources\\Fonts & Materials\\Unity SDF - HDRP LIT - Bloom.mat",
+    "Hash": "75DA2AB5DCEB87C13752E2E78574272DF208CF8111F15B12B9E613D28C3E1952"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Resources\\Fonts & Materials\\Unity SDF - HDRP LIT - Bloom.mat.meta",
+    "Hash": "084186A206560FD9273E33DCB6885BBD2046CB683093816714A3937F57728344"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Resources\\Fonts & Materials\\Unity SDF - HDRP LIT - Outline.mat",
+    "Hash": "28F41F27E9B3DD99FA998C0B3FE0254B2FB647DC434432E4328271C48D361343"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Resources\\Fonts & Materials\\Unity SDF - HDRP LIT - Outline.mat.meta",
+    "Hash": "33F44D1C574F6182C34E235915ECA2519D8ED59CE65D5F4081834072271D7A3E"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Resources\\Fonts & Materials\\Unity SDF.asset",
+    "Hash": "BD8DC506B04814FFF01E0FA2FB159907655D17C5DF5A2114DECCF87F381ADA4B"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Resources\\Fonts & Materials\\Unity SDF.asset.meta",
+    "Hash": "2B377BC6268D402BFEE34524A6F30DAE7A63F5EEA0B6343CA7045FD7B9F98075"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Resources\\Sprite Assets\\Default Sprite Asset.asset",
+    "Hash": "BEBE187D44D93CD9E164ECC01B89DD34ECC8F0591E2C5640C18ABC0BE7A87DC8"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Resources\\Sprite Assets\\Default Sprite Asset.asset.meta",
+    "Hash": "0861757BCEC3B9780088789C7E1575C19A4A47CFF36778B729DCE5A1B613828D"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Resources\\Sprite Assets\\DropCap Numbers.asset",
+    "Hash": "A328BB918959DEEF7877A91E1F7C5FC7418665BDE6DA3BBAC86167408C9EB276"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Resources\\Sprite Assets\\DropCap Numbers.asset.meta",
+    "Hash": "A828A1894C10BEE3CBC339108D3A3F36479097DD70B1F902DD7730F39FA09EEA"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scenes\\01-  Single Line TextMesh Pro.unity",
+    "Hash": "CDB80B42A580232C8D60F04E3C6D2CAFBD2D99B57322A8A8B11008A1828D905E"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scenes\\01-  Single Line TextMesh Pro.unity.meta",
+    "Hash": "C5D3D384D38FDE30C5B9985F08EC65C87113656E148E03C51083F3D52C4E9B41"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scenes\\02 - Multi-line TextMesh Pro.unity",
+    "Hash": "317EC754C02A4EB508DAF5C4A7F2329E18534AD4B9FD71CC8D6A33F468502685"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scenes\\02 - Multi-line TextMesh Pro.unity.meta",
+    "Hash": "DB92C746C08F62686E70F44B85C34EA755969070498A7392F190F5352AB65529"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scenes\\03 - Line Justification.unity",
+    "Hash": "BD892FFA1A656548B15E5EDDE17C64C298988DAC71336C17C32294554AFF9A55"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scenes\\03 - Line Justification.unity.meta",
+    "Hash": "9D450BC8BFDA37A28730417514414A8E744FAEC1BA6803DC90256E4DFC6EEFE7"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scenes\\04 - Word Wrapping.unity",
+    "Hash": "0A01FB45FE50894C66C63C169B92AAE766C4472F64CDAE6B3EB986A00E7E25F9"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scenes\\04 - Word Wrapping.unity.meta",
+    "Hash": "40518181CFB876CD4C681CB030DE7D7119CE3856E7902F51D300EE5649F8F851"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scenes\\05 - Style Tags.unity",
+    "Hash": "83DA37C6865A7FA31A32C67D73616406768AFC72D9AEE23B6B2FC6168DBD3887"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scenes\\05 - Style Tags.unity.meta",
+    "Hash": "8D72EB635358975EBBA1CF0820A1E5F1A75C0F40182803F56410A028D5BCFB5C"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scenes\\06 - Extra Rich Text Examples.unity",
+    "Hash": "737BFC9DF61A0A0B57EDCC55AAE53778085E99D534886800F5498096C9F88F2A"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scenes\\06 - Extra Rich Text Examples.unity.meta",
+    "Hash": "0954B7A59B9677C05AA7137F992E90581D76CCEA3677F1F22F4447443E98845B"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scenes\\07 - Superscript & Subscript Example.unity",
+    "Hash": "E4AE928851C690246CE2FDD39464869889F6C4228603A68DB2AF20F21DBD91B5"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scenes\\07 - Superscript & Subscript Example.unity.meta",
+    "Hash": "34AF12F0787C85A2DEB836E104E25219B247873ED1DF010DAC828E06FA58EC43"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scenes\\08 - Improved Text Alignment.unity",
+    "Hash": "05C6A6B85B52972B39CBB2EEB7AAEE4B51793EEB1E627BDAEB5A21E7CA4802D4"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scenes\\08 - Improved Text Alignment.unity.meta",
+    "Hash": "5D5C6E67288CF86894444F2877EB42C7DB891E29DDCB6430AD825513908A8607"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scenes\\09 - Margin Tag Example.unity",
+    "Hash": "EC6AB2D9E38290113E795C1B86735B64FE6D775200A3EF9092E9A745AD6B3BF0"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scenes\\09 - Margin Tag Example.unity.meta",
+    "Hash": "97C701985AA7430BD7A2A6DF48C5A3CE9AC82D63679CF2C262158D255C5A4CB6"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scenes\\10 - Bullets & Numbered List Example.unity",
+    "Hash": "D468902D557D03AE822E0B7FF2539B44C1A276C48D487A98163ABCF4C5CA88CE"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scenes\\10 - Bullets & Numbered List Example.unity.meta",
+    "Hash": "54DC9FB39DCE9272F37C0D1ED4C7381402D5B0148A44B3FD78B7A056353DC0CF"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scenes\\11 - The Style Tag.unity",
+    "Hash": "80010DDBDA5E6B95F784ABF21A58A5E90DFE41B5E525E2AE02C7C9C98CB7F9BE"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scenes\\11 - The Style Tag.unity.meta",
+    "Hash": "14728A276F6D23177630DBF7F6DFF6C93E2B8E0A81A2261A5C12CD72BB5CBDBB"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scenes\\12 - Link Example.unity",
+    "Hash": "BB48A2600E7DFCAF5AD49D79B7FB83ADB42451CE4B9F10FA00549B56EEB69231"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scenes\\12 - Link Example.unity.meta",
+    "Hash": "3629AA85C40D8F714EE124296D7030FE0FB48FF5590972C27CDDC7CCA23F63AA"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scenes\\12a - Text Interactions.unity",
+    "Hash": "0FE20354A634FFB2F6CB41CA92CCA582EE42079AEBF340ADB56C15372841A994"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scenes\\12a - Text Interactions.unity.meta",
+    "Hash": "3946C8C5631FF10BF8C8E888B12F785F5AD614B3D39C6BA62E0811CA56E88A55"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scenes\\13 - Soft Hyphenation.unity",
+    "Hash": "BE93CE1673DF9882B08C46468079BCF5B1B2701C0F30CEE8769117A177F2C4CD"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scenes\\13 - Soft Hyphenation.unity.meta",
+    "Hash": "2C3C2268402CD021ABA01AE4D0646B327BF2E5D0A6E227DBEEC874F13099D1E7"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scenes\\14 - Multi Font & Sprites.unity",
+    "Hash": "8893D1091228960C45ECC650A6F1A75A3E691319B3F9052B54126AAF77CD01BC"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scenes\\14 - Multi Font & Sprites.unity.meta",
+    "Hash": "AF7BA34ACFBE9BF30ADF42156B0EA6C237284EBB016088C49CAFE32EBBDEBFD8"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scenes\\15 - Inline Graphics & Sprites.unity",
+    "Hash": "530947500E5BA5C6D173EE7EFCF5C0854D7FA1DDA030F7BF21A85B43C182364A"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scenes\\15 - Inline Graphics & Sprites.unity.meta",
+    "Hash": "370DB9213928264929B4555A0850DE1A4A62639BF9B1EDA3B74F74CC3881B462"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scenes\\16 - Linked text overflow mode example.unity",
+    "Hash": "4246DD769FE6C6FBC5BEF742E8E57E0CC906539867CDFA9AE61706CC65486B31"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scenes\\16 - Linked text overflow mode example.unity.meta",
+    "Hash": "D375B55BAA669ECC6796BFB9802E588CAE2DAF2135A3AC6CC090D90013F21ABC"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scenes\\17 - Old Computer Terminal.unity",
+    "Hash": "CA97DDBAAE007AED4A31083590F6A2C4BB758BBC608F0D84409A9149301B7612"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scenes\\17 - Old Computer Terminal.unity.meta",
+    "Hash": "EA65E53CB4E8F997CD2879759BB8A2A350085C088306CDD430F5EB29F92AB4B4"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scenes\\18 - ScrollRect & Masking & Layout.unity",
+    "Hash": "8AA2E52132A0D83BD1FB2A58604334B75700BF51A47B31136212C607CECAF515"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scenes\\18 - ScrollRect & Masking & Layout.unity.meta",
+    "Hash": "88A010E5BFE7FC234BBA388C2AEA8A625F878696499FE01D4A09580C1608D296"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scenes\\19 - Masking Texture & Soft Mask.unity",
+    "Hash": "349C3C87B99D67C912DAAB798392404603970EACB87DEE2F3CEA712CBD7A21B8"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scenes\\19 - Masking Texture & Soft Mask.unity.meta",
+    "Hash": "CB2B204BB732892865DAD17182BC04FDA73E852E87048B93260B756B180ECD3C"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scenes\\20 - Input Field with Scrollbar.unity",
+    "Hash": "97A7BFB9EC437C5931E288BA8A635F6838AD12B51CA04447FE8C40481FC7C6A2"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scenes\\20 - Input Field with Scrollbar.unity.meta",
+    "Hash": "7F9EB969414A9226429679F1F4B4C2E41C56B2BDF51CBC3211F01E63A42C132B"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scenes\\21 - Script Example.unity",
+    "Hash": "237C42E7460F753DAD428FC6A52A175C48E85A462ACF7EEC70E654840C57A46F"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scenes\\21 - Script Example.unity.meta",
+    "Hash": "6EC97CDB774A36D3663EBA9FD8306887C71942E97B6951E0028EA186C74DDFC2"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scenes\\22 - Basic Scripting Example.unity",
+    "Hash": "7A79A85BC46A80489A62838E70A80F7BF90086836F2A5C828B0B7EC47530693A"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scenes\\22 - Basic Scripting Example.unity.meta",
+    "Hash": "B2C49ACCF2716DBA928EF8062A3F0FD66F2434729E9AEB0DF9EE002453A6E5DD"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scenes\\23 - Animating Vertex Attributes.unity",
+    "Hash": "82254EBD51A288A14AF09D5B15CDBF7150CDABC1938DAEAD04A1CD4419BD0808"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scenes\\23 - Animating Vertex Attributes.unity.meta",
+    "Hash": "F66BDCA94B213DC1EF51E8E4230911D174806FF0F799F7B6907D4EB497B92925"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scenes\\24 - Surface Shader Example URP.unity",
+    "Hash": "B8D7E0F4C3E326D70CCACD8439804047961D5E5F31F0D6843691A3DDF86175C3"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scenes\\24 - Surface Shader Example URP.unity.meta",
+    "Hash": "41B78107D77A36BB39AD8590F98F0F914507A3A26EBFB6DE38AA9C5093EC635A"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scenes\\24 - Surface Shader Example.unity",
+    "Hash": "AB9A5656B3914249C0E806B2CA7F8349F38EB2B51E5910B182148E0EFFC4376D"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scenes\\24 - Surface Shader Example.unity.meta",
+    "Hash": "E0F69EE2625921B175262A754D22DED5AFB9F1F384CE433AE2E8764CCD8BA26E"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scenes\\25 - Sunny Days Example.unity",
+    "Hash": "2D79DE75B0F4FFE3E0475337D140C52C24451BA2D7D23B2142DAFF275E781F4E"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scenes\\25 - Sunny Days Example.unity.meta",
+    "Hash": "B43956CC3B250D41D077275485117D0C42826FB68CD0DB873713BB94B3556D1A"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scenes\\26 - Dropdown Placeholder Example.unity",
+    "Hash": "EE4AE9ADAD47B9F739E13E939FEBDB9F7E43B558C2D7227CB17375E410A314E2"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scenes\\26 - Dropdown Placeholder Example.unity.meta",
+    "Hash": "BBC0EC4C691D6A2EF417C3600D6F760CCDF1496FC660E0C8A05AFD686970DB83"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scenes\\27 - Double Pass Shader Example.unity",
+    "Hash": "101246BB9C509C6A08F4228E4E9BA07496089762FBC3AD0AF67A293F84E0A1EB"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scenes\\27 - Double Pass Shader Example.unity.meta",
+    "Hash": "AD9682988B6E3C0D7A1E5F96247B657E1E97C047AF430AC6B1EC9C86416EB375"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scenes\\28 - HDRP Shader Example.meta",
+    "Hash": "4D57E01E00AAF4814D3060DDDC1C050F0FEB22C17E4377AC822B413B3968C700"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scenes\\28 - HDRP Shader Example.unity",
+    "Hash": "FA4AA2C8B01D52D0FCBE52A6877397782444EFDCF682404C835645E7B6322674"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scenes\\28 - HDRP Shader Example.unity.meta",
+    "Hash": "BF1C53BFE54AE32F103AD35682DFC62BEF1741EE7923389A288761DED508D1CD"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scenes\\Benchmark (Floating Text).unity",
+    "Hash": "FCB878E08CCD7DF8361B9CB1A0C86FCF9D72547C3904B1D9247BD6BC9D5243D1"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scenes\\Benchmark (Floating Text).unity.meta",
+    "Hash": "BE1DA996238CF37F42E1F453E4391BF6690FE87B1D98217BA67DA5E363A92A65"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scenes\\28 - HDRP Shader Example\\Sky and Fog Volume Profile.asset",
+    "Hash": "C0D29BE6C47019AD7FA082E4A441BBBF9727048CEAE3648F5BDB48D7BB26F197"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scenes\\28 - HDRP Shader Example\\Sky and Fog Volume Profile.asset.meta",
+    "Hash": "284302BEFA0B613474B03B25CB2B42711E83D994A0FBC69D98323F937806D47B"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scripts\\Benchmark01_UGUI.cs",
+    "Hash": "86BDF2A84617A4B5508A5EEDEDDA784423780BA613DFE5B52130E432B000F8FF"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scripts\\Benchmark01_UGUI.cs.meta",
+    "Hash": "606008CEE33B68171E2C51B240A2C7D181860D2D59A931E96D2E14F7287E2DE2"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scripts\\Benchmark01.cs",
+    "Hash": "DC660028C06DA3CD277758CAA71E618D9AD0C088696799CD4A80A7425E1848AE"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scripts\\Benchmark01.cs.meta",
+    "Hash": "4BBF1250E079A2D6DEBF0E0500D1D405A98B1AE16F8F427913E0C7D8CAC17D6E"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scripts\\Benchmark02.cs",
+    "Hash": "8A255AF6D2D53CA7BFC468F37E438100BD20CF95B2991F9F06B3E22690437464"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scripts\\Benchmark02.cs.meta",
+    "Hash": "2D82ACD844E4FFAB19C49E87ABF777D424ADC91A360C3C5023B204FCC13A105B"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scripts\\Benchmark03.cs",
+    "Hash": "31AC73AC6A23A98C7E8EA480AA09C5ABDB8AC8598A3DE68B6933DF7EA16C3D66"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scripts\\Benchmark03.cs.meta",
+    "Hash": "D4D9C6E26626CCB8C351C5E88A587EDC2D9A283EF79CB6DB7CE1FAD3C9413296"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scripts\\Benchmark04.cs",
+    "Hash": "45F19EA48A1F3127E92BC02C87938B4617A57A1642900553EF84E7D2B4234D6A"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scripts\\Benchmark04.cs.meta",
+    "Hash": "BDD72314DA401C0C71D8D604BC211F08671BAA1A44B698714CCFBF423866C328"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scripts\\CameraController.cs",
+    "Hash": "6E39E29A3AC0B05AED5AC4B601EBD7654A45ED4736485DF26BEB323F258FBD61"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scripts\\CameraController.cs.meta",
+    "Hash": "E528828D96BD45A20345EB32EF518209CDBACE4254CF167C6112CA80AEF5D1A5"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scripts\\ChatController.cs",
+    "Hash": "14479EE971D6B8ECEAE82E9EB9C03389DF611A825051DF6E2B10E53A60AE1C9F"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scripts\\ChatController.cs.meta",
+    "Hash": "887534736FCF5FC4B985C58F566DE299A3418794364807723E69343D7040F99F"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scripts\\DropdownSample.cs",
+    "Hash": "E163035BC080B98E90EF130ABC969E8CEFA32A630783650E68E724316B359332"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scripts\\DropdownSample.cs.meta",
+    "Hash": "711D845331B6174EE6E65F377EBAFBEF78B909B92C91996092B9B2CDD4FEA3F7"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scripts\\EnvMapAnimator.cs",
+    "Hash": "6D5B1670E18606F4B4026828EA61470638CD9BF0A12891A90B55C046549F7444"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scripts\\EnvMapAnimator.cs.meta",
+    "Hash": "C1C631E87B7681D2B7A3D3F6BC1436BEB1C87D6833EE591014629AFABB613DF9"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scripts\\ObjectSpin.cs",
+    "Hash": "78226BF906FCCCAC438E4CD9FBC757722D05C3AAA6EB43862B2702F699A61682"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scripts\\ObjectSpin.cs.meta",
+    "Hash": "8B0AF4B06FD87AEBFAE368D0D0AC83548B608061F0B7DD54B295E8815236634F"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scripts\\ShaderPropAnimator.cs",
+    "Hash": "EDE5388968001B879ABE9BFEAC8D87ED0905E301A4A789A301726257685513A3"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scripts\\ShaderPropAnimator.cs.meta",
+    "Hash": "312F06F737AE9B769C49E396F09208E5BB86ABE76BFAAC57B4B00E1992526FD8"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scripts\\SimpleScript.cs",
+    "Hash": "9C7204ADFBC08BECB75A66F2E328F2BC4A393AF90B269571EB2C0E83A7B94B0A"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scripts\\SimpleScript.cs.meta",
+    "Hash": "E668710DB8277599B55E81D89FF6E0CB89DF28AD5EDDF964433616C697D2B639"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scripts\\SkewTextExample.cs",
+    "Hash": "C9E6D50712B15ECE9A7874026C2085B26C90F52D85DE10202E8B36E3FEA4F7E9"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scripts\\SkewTextExample.cs.meta",
+    "Hash": "0D8881CDFFE930F83812CC151A7B697AF2179601437D383BA18B1B589059F81A"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scripts\\TeleType.cs",
+    "Hash": "685CE76D6616D0B9338AF8956B494B63ECA1D91586789A3CFB4E154B78E2323E"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scripts\\TeleType.cs.meta",
+    "Hash": "D280DAF4594AC90C2BAABF55C160AFCD2368E710D95672300CDF8EB310B38897"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scripts\\TextConsoleSimulator.cs",
+    "Hash": "EB6C2EBCD0C3FB4D3945D8C647365D76EAB96B06F448A83C74412DF02A1B70A5"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scripts\\TextConsoleSimulator.cs.meta",
+    "Hash": "4C73EBBC4FC69615EEAF18F4F8C6A50C867E5F9066ACEC3D18F5D98AB1642D8D"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scripts\\TextMeshProFloatingText.cs",
+    "Hash": "7BD4F33D987ED2FBE61393FCB18984D29508A00FA77C7EA10F4024CA34BFE09D"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scripts\\TextMeshProFloatingText.cs.meta",
+    "Hash": "2C6B4BD0CA3E9A029E349DA4446D3B2569A085F540446577310F8BCEEE26FBB3"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scripts\\TextMeshSpawner.cs",
+    "Hash": "E3757D36CC74FEB78D65A410CF44F6006AE139118A7FCFFC99F01B7D1A028415"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scripts\\TextMeshSpawner.cs.meta",
+    "Hash": "171E9687C4C1B16141A84617096706927BCD34AFD43D82CF7E920DF2112B417E"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scripts\\TMP_DigitValidator.cs",
+    "Hash": "F6C9A606954BEEBC086B45D6997F89DE40A29FCC35584FBBD2818D4A7A7E3C67"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scripts\\TMP_DigitValidator.cs.meta",
+    "Hash": "1AA61975478366B8BAD6F15E6BE1397DE331D9CE73C46B9C92F1DF8E8E8B2BEA"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scripts\\TMP_ExampleScript_01.cs",
+    "Hash": "3A61C0F7256D8FBEB739F25E5C1627DCF6B6517158EEF38C5FA450C688201FFA"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scripts\\TMP_ExampleScript_01.cs.meta",
+    "Hash": "FF5AB2AECC8A43AC24394F2896A0A7CC4BC941F08DB598854390C8336F68C168"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scripts\\TMP_FrameRateCounter.cs",
+    "Hash": "C44ED4746ADDDAC59FAE9A4F45DF9D1F97BFA24A99267A855AE5310B1E98DA2B"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scripts\\TMP_FrameRateCounter.cs.meta",
+    "Hash": "437A6E5F2EC3123F9EF49B833249073C5F70C815C776C19F09CABBB5342927A6"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scripts\\TMP_PhoneNumberValidator.cs",
+    "Hash": "DB98AEF0EF8C1AD063AEE3FD316C6D7137A783371003C0339BA9FFEC25157A17"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scripts\\TMP_PhoneNumberValidator.cs.meta",
+    "Hash": "4D1C09234431DC78C787AEF9AF51EAE9DE5F96134E6E644E415127781DF38CD2"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scripts\\TMP_TextEventCheck.cs",
+    "Hash": "B59F9D1C7FDDFFAEEC2B2523C338CC32D4C40C18FA8DD7F540B6E3B22A3F36E5"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scripts\\TMP_TextEventCheck.cs.meta",
+    "Hash": "2D1D12E5B8072CFFDD92FD947DDA5CB231E30B4760C532718859CC9677A3E41D"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scripts\\TMP_TextEventHandler.cs",
+    "Hash": "B7A2A56EDF40F6033B242C0971858607353EACD5323C74C2B5E496BE0A838942"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scripts\\TMP_TextEventHandler.cs.meta",
+    "Hash": "AA8B937E39741ACD2244A98C30814A26D242064C982B2F33F3178EA16ABBC62B"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scripts\\TMP_TextInfoDebugTool.cs",
+    "Hash": "CD8F39066CF3C6835E1B61503B06EF7A3FD409437BAA2E5569EC27A02EA408C4"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scripts\\TMP_TextInfoDebugTool.cs.meta",
+    "Hash": "55562ED20412699C10B1B1B38B63029F2BC155BEC4C00D959F376EDF6090A347"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scripts\\TMP_TextSelector_A.cs",
+    "Hash": "E9C85049E2DB34237663DF431AF7685B6C527554AADAE03D01E5B999702A7948"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scripts\\TMP_TextSelector_A.cs.meta",
+    "Hash": "35772983E31F857570A4E6C7F2924DF75C4D0DB6A27CA01FF216467E9B1DB9D9"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scripts\\TMP_TextSelector_B.cs",
+    "Hash": "ABF848317FE552B5A3FEAE76851E0D41145AA0CAEDD984799512E940277DAE4A"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scripts\\TMP_TextSelector_B.cs.meta",
+    "Hash": "23CB3B2B5C3BDC479E9C9F1BEE5989CE7CAB6852CC954C6BCE2972FDA74FB601"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scripts\\TMP_UiFrameRateCounter.cs",
+    "Hash": "D5029CA1FEDF88455E622E0C7F48147F4B7C736BE3B78BE65DBEA67E83606DF2"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scripts\\TMP_UiFrameRateCounter.cs.meta",
+    "Hash": "F856CA9C55317F4A730BB9B55EE5ABC6B94E92A090B64E96AF4E253356BA497B"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scripts\\TMPro_InstructionOverlay.cs",
+    "Hash": "03933725D53AA925C5F55F7C831A88CEB28B78BC38AFF5736BC06E2716E6D7CA"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scripts\\TMPro_InstructionOverlay.cs.meta",
+    "Hash": "EE275331813E05B969701BCEA6C903913D41EEFEBF14CF927E65C8AB84888722"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scripts\\VertexColorCycler.cs",
+    "Hash": "B7AB939290ED6E64EF779D91925FA44EDEA787A5FD73BFD784466F22F53CEB6C"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scripts\\VertexColorCycler.cs.meta",
+    "Hash": "07AFCEC3CF8AAC169B7D9547B88545216556E981E705FE53E5E5F6E2C950835D"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scripts\\VertexJitter.cs",
+    "Hash": "4E934DEF3BEE0A2806572824CB7007EFCB05F9B1082A24400E35D4DE209D8506"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scripts\\VertexJitter.cs.meta",
+    "Hash": "A0DE5A2634598A37509B0C75500807440FD3DBE6DD2FBB28D2654EC50324DB66"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scripts\\VertexShakeA.cs",
+    "Hash": "3E9B5D4C3CCAA63663098964A33BD3640E4E67E61E4DDA00DC90DC047D67F339"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scripts\\VertexShakeA.cs.meta",
+    "Hash": "C0BAC9FC94B5B3ACD3369B7E866F3E60DD8B8025FD47B8DB79DF62E05BE3525F"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scripts\\VertexShakeB.cs",
+    "Hash": "6162673ABF5DE78D60B478DC1572B92B6108162390F4B37886AFA52F66A7A613"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scripts\\VertexShakeB.cs.meta",
+    "Hash": "A9951FA0F99BE560A68A5BFE6F512D164D7D423F292C2ADE28DC3AA2F7F04D65"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scripts\\VertexZoom.cs",
+    "Hash": "06B01D3C103CF9190B2B7AB561194F8AF09B9359398EC1336D7E6D210C1769EB"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scripts\\VertexZoom.cs.meta",
+    "Hash": "9A710DDB5F3A80B7C6252376BA1D387F2EC74AFCF9EF04FC3F75B678584F6544"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scripts\\WarpTextExample.cs",
+    "Hash": "71B9808ACA4E1C6BA124152A48C4EEA1E10FC0FF7A66DE5EF2AB26561123CBFE"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Scripts\\WarpTextExample.cs.meta",
+    "Hash": "9311E7B22A36417D3CF38AB5F55D0E12FD8241016A5C39F04BF39F0350DF0553"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Sprites\\Default Sprites.png",
+    "Hash": "F0ED23200980B5DFC4115A3EA99D26706D06A00F4946E4CCC01B83950456201B"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Sprites\\Default Sprites.png.meta",
+    "Hash": "65C002B99D50CE15E91707E99991C794ED3C15CB95387646DE7ECE7F0DF305F9"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Sprites\\DropCap Numbers.psd",
+    "Hash": "A8DA6E26A9DD8789A9D55D80636E4955DDD2C8CE5388CB0344EEF52029ECA106"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Sprites\\DropCap Numbers.psd.meta",
+    "Hash": "E440592FB43D3A59FA232BC51160EA52E6DF1AA2783C175C7423EE3C33792BCB"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Textures\\Brushed Metal 3.jpg",
+    "Hash": "7D21ED4AEAED1DB486303ADB34F3687F2EC9BDAC1167CBB1D4CB9BC0974CFDB8"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Textures\\Brushed Metal 3.jpg.meta",
+    "Hash": "4EBD4856B876F11C04EA0B5B6D5E81F6BFD76CB19BD68F5509F582551E89FBA5"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Textures\\Floor Cement.jpg",
+    "Hash": "D9C5332CBDAEACAE60A48E31EBDD565CB93545605193BA7D5AA4E2F5AC92D6D5"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Textures\\Floor Cement.jpg.meta",
+    "Hash": "974258C4E79B6E687DC66590ACDB5652F0A1B9B92D1F08C4B80EF738A1584E8A"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Textures\\Floor Tiles 1 - diffuse.jpg",
+    "Hash": "17CAC82BA5118E5F057461EB8F5C85126C57A7186A41F62C95CCA6203FF4D245"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Textures\\Floor Tiles 1 - diffuse.jpg.meta",
+    "Hash": "279150A2BABFCDDFFB3C556CFABBAB618562E3D8A4ECD59DBEADBA09A4455755"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Textures\\Fruit Jelly (B&W).jpg",
+    "Hash": "DCDB715F73DDA61219860185ECCC1A6BD81FBEACC171D7BF2A5F766F8EEA8E0C"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Textures\\Fruit Jelly (B&W).jpg.meta",
+    "Hash": "7748D768CCAD1F22073EDB454BA433027B89938E2073D4F165B3E3D5FCD69295"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Textures\\Gradient Diagonal (Color).jpg",
+    "Hash": "51735B2A99F9D6BAAE14B01CF2E01FA1AEEF69C9A95553B73BDEA5A8957A19A7"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Textures\\Gradient Diagonal (Color).jpg.meta",
+    "Hash": "BCF5C8CE570D1978154396557A1769D41877876624F81117C510DE129BFA42AE"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Textures\\Gradient Horizontal (Color).jpg",
+    "Hash": "B2099F0FD08520B82FEFB8E4E37DFDAEFD283CF4AEDB074D11DCFDD9841F24F1"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Textures\\Gradient Horizontal (Color).jpg.meta",
+    "Hash": "8DCACDD853BCD5CDEBE1DC91793A35F6F690F670BA4CD026819E9946AABE44F6"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Textures\\Gradient Vertical (Color).jpg",
+    "Hash": "D9D7AB2C8D016B29574B13607E0579983D13B3377A6A3A330B945C5F07ADC059"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Textures\\Gradient Vertical (Color).jpg.meta",
+    "Hash": "4748489313248AD50705F19ED24705F025B6710E41ED7E73865E878BE01A27F3"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Textures\\Mask Zig-n-Zag.psd",
+    "Hash": "62C198307C982DF2E7FECC53CFB5D932FFAD8F1056F046448619C6F314DAC249"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Textures\\Mask Zig-n-Zag.psd.meta",
+    "Hash": "A7C638C42960B504201DC4DB0D71B204B425A63D20B6AE22D941EAAB796DE07E"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Textures\\Small Crate_diffuse.jpg",
+    "Hash": "79D17105E2A4BA39880B0092D6792D985C380789047FD0459E1AF099CCF8521D"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Textures\\Small Crate_diffuse.jpg.meta",
+    "Hash": "F85C2C8DD12FFD36FC13AFEDC4DE7C1673BD0FC1A8245D3977439A4268D7F6CC"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Textures\\Small Crate_normal.jpg",
+    "Hash": "432295D5FEF530C8927B80CFB1B33EE58D1B6060237DF82A0CC460E784074460"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Textures\\Small Crate_normal.jpg.meta",
+    "Hash": "66F5DD9834AC51C3D48078F9D81EFAC7003913955EF2FE7EB85DDAD448F77007"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Textures\\Sunny Days - Seamless.jpg",
+    "Hash": "AB6536DAF74188DFC075D65F5D85ACA9EFEAEAD7F03B905514E53076D854F365"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Textures\\Sunny Days - Seamless.jpg.meta",
+    "Hash": "596E19B10E94D98699CCF3F49FD1EFA8A36DBAA87E94D5DCE20F73579E046DDE"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Textures\\Text Overflow - Linked Text Image 1.png",
+    "Hash": "A1CEE03C0AD0D42B302819E32C87651C946583A1F9C755B421A6A438F593BB67"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Textures\\Text Overflow - Linked Text Image 1.png.meta",
+    "Hash": "FD52DC7264A3F97437B771338A376BB1D5FD6F545EC670EADC3FFB54BB12629B"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Textures\\Text Overflow - Linked Text UI Screenshot.png",
+    "Hash": "6085A191A9981DF78A26F7218BC051FD113430674B545F0889DD757E87DF0941"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Textures\\Text Overflow - Linked Text UI Screenshot.png.meta",
+    "Hash": "25EC536FF14A39D265E6CE047E25ACB1D89C8D57DDF037F7966B748EBD020B17"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Textures\\Wipe Pattern - Circle.psd",
+    "Hash": "9146C89277CDA5A0A4C5B00E7C9FF089B3486AF113C09A5A3BFAEFD103ED7E01"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Textures\\Wipe Pattern - Circle.psd.meta",
+    "Hash": "975746B6C0CB2150CBB7EC6A28E119B4EFDB5977773C02D316310C149A74DC71"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Textures\\Wipe Pattern - Diagonal.psd",
+    "Hash": "9DD31B2053CE4F178D014A87E70AD1D829229AAF486AA9607C7BA8370B1F631E"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Textures\\Wipe Pattern - Diagonal.psd.meta",
+    "Hash": "B7F3D0734FDDE1454999AF1B43DAE45C5F8F0550D1CD144B41EAFE1BD299C888"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Textures\\Wipe Pattern - Radial Double.psd",
+    "Hash": "6CDBCE6A3732CE075694A0B18630847B9DF8C96CE73CBBBE7154A5DFB2660F23"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Textures\\Wipe Pattern - Radial Double.psd.meta",
+    "Hash": "44CCD8F153D82ED5600FF784AB3B5DBE795C2F0541ED86DF9BC635E33DAC3787"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Textures\\Wipe Pattern - Radial Quad.psd",
+    "Hash": "E014157602C4E690F54C01F221B15D2C428F8131DCE86CE0FC21BA5C6AD9495D"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Examples & Extras\\Textures\\Wipe Pattern - Radial Quad.psd.meta",
+    "Hash": "95530E983AAE4CA42D6FE3A82053B8DB3A10FD9B7F8AB672BD43AAA7FFE4C6DA"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Fonts\\LiberationSans - OFL.txt",
+    "Hash": "37F8552E9A874EC10710DC0EDE6A9ADF168E6609FBD02A507F35629373B85A48"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Fonts\\LiberationSans - OFL.txt.meta",
+    "Hash": "5DBEC32C014C17D94674AF5F1494D49B42BA00EDD50397F895F088C868CCBF86"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Fonts\\LiberationSans.ttf",
+    "Hash": "E5B0AF421EA2BFBC1AC8D251D647268087AE82786234C57F757D1F0B90FA8B49"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Fonts\\LiberationSans.ttf.meta",
+    "Hash": "E2E35A015703584FB119355FA02631764D111C3E112D32519801D46BD697B596"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Resources\\Fonts & Materials.meta",
+    "Hash": "8917470A9265BEB1EF55A28C6A3718EB12EC8004554499998CC345056247995F"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Resources\\LineBreaking Following Characters.txt",
+    "Hash": "3A73E5FFE2510756DD3C2E982FDC1218B4BE82C6E21ABDE88070D6860E1BC8E6"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Resources\\LineBreaking Following Characters.txt.meta",
+    "Hash": "D5A86D8B7DB6AA3CA6F4A63750EB94E0C42A64909B47D8C6C6F2565845534490"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Resources\\LineBreaking Leading Characters.txt",
+    "Hash": "62D3F4D5F64AAF885692D2D13A8313F6918E6E4C5AEB3990A43F614652BFD89C"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Resources\\LineBreaking Leading Characters.txt.meta",
+    "Hash": "6A925814D5E251A0CED6DE210DB2BACF2DE29B4F0DC2991E85C908632E9565E4"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Resources\\Style Sheets.meta",
+    "Hash": "1FDF0423552F46284FB97894F36ADCD34D32E595AAF5C7CF1CE38A2349FAAF89"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Resources\\TMP Settings.asset",
+    "Hash": "7BE438062CDC296835A1258B68BCBEB8E9FDC4B01EA27C05A24A1074260F7424"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Resources\\TMP Settings.asset.meta",
+    "Hash": "A65193B095EC3606789A3191751A837704CF52D4F461993AE7903024C6D43F45"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Resources\\Fonts & Materials\\LiberationSans SDF - Drop Shadow.mat",
+    "Hash": "B6B65C34E4907DD3006C2217FC8A4CEF81B6DA24DF0A3DE8E2288199EB6C5A9D"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Resources\\Fonts & Materials\\LiberationSans SDF - Drop Shadow.mat.meta",
+    "Hash": "EF2EEE63B288D47823DA38109E3E8C879F4717A82DC662AC2D5E2460DACDE698"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Resources\\Fonts & Materials\\LiberationSans SDF - Fallback.asset",
+    "Hash": "E2D77876F2B90D98BA2424F6FC32B1403EA701DE8FD24A8FE8E571ECC3CDC10A"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Resources\\Fonts & Materials\\LiberationSans SDF - Fallback.asset.meta",
+    "Hash": "D6D86504040CF6E736767FDA9BDEF494AFB06D5304384243E2DD703EBA3A4A3D"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Resources\\Fonts & Materials\\LiberationSans SDF - Outline.mat",
+    "Hash": "25874340976D40E9F9E8ABF731B7F32E5A478541DEAD9288140BD60C7A3287D9"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Resources\\Fonts & Materials\\LiberationSans SDF - Outline.mat.meta",
+    "Hash": "A8CF0EE9888A163E892368B4660B9C62A7375E7F8AFDB8EE02E5C91CA1CDB355"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Resources\\Fonts & Materials\\LiberationSans SDF.asset",
+    "Hash": "C3FF50E3133D989180B187748FFC67903F1FEDE099A5B85B4FCBD8CB6E8BE958"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Resources\\Fonts & Materials\\LiberationSans SDF.asset.meta",
+    "Hash": "37233890984555987CB585551BC885069F2849A9B0D1C2191AF073B9376AA10F"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Resources\\Style Sheets\\Default Style Sheet.asset",
+    "Hash": "93E073CDB91B7E3D2FA31E2DD13626D7B9D2F327904BA8C3C2B97A3EECFBABAC"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Resources\\Style Sheets\\Default Style Sheet.asset.meta",
+    "Hash": "B832663CA09EC7AF8C8E816FD91A718B2AF6C21AB4F126FA818871AD53BCE763"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Shaders\\SDFFunctions.hlsl",
+    "Hash": "88CF0F62E4000B71750C059D0886B19504CD1CF10F39BB61DDC11B77A882D417"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Shaders\\SDFFunctions.hlsl.meta",
+    "Hash": "E1D0C5347B3C55930759F5BC0985E11611A4B2FF22EEF24523EB108687BD1642"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Shaders\\TMP_Bitmap-Custom-Atlas.shader",
+    "Hash": "42892A52F22BDDE6D482CF2DA5F35E4B813063FC6FE42189EEE5562080079494"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Shaders\\TMP_Bitmap-Custom-Atlas.shader.meta",
+    "Hash": "91BE1D5618A7DA33C878E20CF2BE3E13B897D4976C70BDE0CDA7A67DBD502CD2"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Shaders\\TMP_Bitmap-Mobile.shader",
+    "Hash": "B50AFC7EDC8A710F8B4159149B2391E7238B5E4076CC0EA2119090ED29E13B4A"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Shaders\\TMP_Bitmap-Mobile.shader.meta",
+    "Hash": "7430F3E97AE1B46F34E1CA75508705BB7B944307C41DC568EA728011F327086D"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Shaders\\TMP_Bitmap.shader",
+    "Hash": "1D32F34C71276C1321AA0540A2410E15808743A38B2026923045A4DEC4A79B58"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Shaders\\TMP_Bitmap.shader.meta",
+    "Hash": "3D462E6F8BA57F45DC5E6000020DB066C36ED5A1A24F74F749727812373C2325"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Shaders\\TMP_SDF Overlay.shader",
+    "Hash": "A0D318756CBA0F95A7052C387E629D0ADD3E9A4125C8333F1D1ED591AF5F17CB"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Shaders\\TMP_SDF Overlay.shader.meta",
+    "Hash": "FB8FC84B612E19C169CDF3596195B416E68D227A8987A0EAA90D8C137FB69797"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Shaders\\TMP_SDF SSD.shader",
+    "Hash": "2A991951B00B0C052363A1025F655450054325437B3D13C2623A987C8EC77C30"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Shaders\\TMP_SDF SSD.shader.meta",
+    "Hash": "BEA74D576F181A8BB04B8CF02EEDD0136540325ECB2824928A3AA52C75ADCB13"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Shaders\\TMP_SDF-HDRP LIT.shadergraph",
+    "Hash": "BF68062F68B38B588ABD1C354F64E905F824D9A2C47F92EBDD70A32989EB2097"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Shaders\\TMP_SDF-HDRP LIT.shadergraph.meta",
+    "Hash": "D1B70558E8B974D918E13C010DB6D375FEF815BA530BC2421AB031AA3A784EE8"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Shaders\\TMP_SDF-HDRP UNLIT.shadergraph",
+    "Hash": "8A969C2D775079CCE4E1C45D5EB6D3964B27D44DC884178363050C74FD5E9742"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Shaders\\TMP_SDF-HDRP UNLIT.shadergraph.meta",
+    "Hash": "8CD498CE8F6ED2E7C0560D605EB912455CD6FDAF09A4D545D9743F63B3426BD0"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Shaders\\TMP_SDF-Mobile Masking.shader",
+    "Hash": "41CFF58473557BF760D03513A8C098F43A24E4EEB4C8CCD7D828C045A338A9ED"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Shaders\\TMP_SDF-Mobile Masking.shader.meta",
+    "Hash": "3744D078F9A8B6D3C5D9BCA51E43F9223544FCAFAF9396E121F49EA84A0609D3"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Shaders\\TMP_SDF-Mobile Overlay.shader",
+    "Hash": "FB286386D0592CE6D63EB736F180B4B0F638EC538B0855AA54767A438EBD1173"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Shaders\\TMP_SDF-Mobile Overlay.shader.meta",
+    "Hash": "1EECA1536C7506F79D4D877B866A5FB88DB8F402634E091B6D78AA9D21C9D18B"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Shaders\\TMP_SDF-Mobile SSD.shader",
+    "Hash": "8B30C140F6AF9134392FE6ECF4C0676DB73F873489AC52ADFB47BBD288CB51B8"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Shaders\\TMP_SDF-Mobile SSD.shader.meta",
+    "Hash": "E3412891B9306B017E60CBA4AE4F6D258EE8B161D986DCDE9CEFB3D60345514D"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Shaders\\TMP_SDF-Mobile-2-Pass.shader",
+    "Hash": "4BC2DB64BEFBD0E37E23539F21096AD2FCD9D61B36D2174D208A7D831A0883F7"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Shaders\\TMP_SDF-Mobile-2-Pass.shader.meta",
+    "Hash": "65ECBCE6F1621F2D7DDC5E6004DDA5E55E1F58EC6E01178F3691E1E81E01DE55"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Shaders\\TMP_SDF-Mobile.shader",
+    "Hash": "44C39AABC7E88E7E1FEFFC1880DF754F4ADF86B62E9512AA89E9D2D65171AFF4"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Shaders\\TMP_SDF-Mobile.shader.meta",
+    "Hash": "F2112F50C72762D4E6731391495EA11F76975D677B698E9BCFDD38275EA18F9D"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Shaders\\TMP_SDF-Surface-Mobile.shader",
+    "Hash": "F9FAE5906DD37D89298338953294459975DE58A5421E68DD9E82A79794B95509"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Shaders\\TMP_SDF-Surface-Mobile.shader.meta",
+    "Hash": "95AA060F371EE503A22C0A0B018E029C0328BD82B9317FEAA784432B0A787343"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Shaders\\TMP_SDF-Surface.shader",
+    "Hash": "5DADB68B56429547918B392626E9AF8FD5173936D20BB43CFCA58DFA00947257"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Shaders\\TMP_SDF-Surface.shader.meta",
+    "Hash": "42439F5AC7491998F562E8EDE73D64C3512953EB99FB1B49E833F5D9999A7660"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Shaders\\TMP_SDF-URP Lit.shadergraph",
+    "Hash": "E0148CE8E5904232A4E711376A45B7AF2A007FB9690C5A69C1CB4952A696CDBF"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Shaders\\TMP_SDF-URP Lit.shadergraph.meta",
+    "Hash": "4C36ABF5F2611C9D2CB04E7DA8C30E42077503A17CB218020E171B6D3FF664F7"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Shaders\\TMP_SDF-URP Unlit.shadergraph",
+    "Hash": "DC15B6819AD87A4B34ED888AE2C274624EFC0ADA902D1A9E7752D87922414DCC"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Shaders\\TMP_SDF-URP Unlit.shadergraph.meta",
+    "Hash": "F1EF815E2672FD770F47EE424C64F7ECDBDC642B7475828C29DB032586AA10B6"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Shaders\\TMP_SDF.shader",
+    "Hash": "10EFE6D4728474A09970B857FAF37913793E168DC13DBD4D7316B54B37615D97"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Shaders\\TMP_SDF.shader.meta",
+    "Hash": "0897FB06D170043FFFA2D28783B347BBAEE87A3F09F08374CA44B2C3848697D6"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Shaders\\TMP_Sprite.shader",
+    "Hash": "AF669BB9AE136C8099F8E0A94A6933FD2F1E1FB0A6842129939A319FAB4B8DBB"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Shaders\\TMP_Sprite.shader.meta",
+    "Hash": "9609584C5249687F3765F0018A93DFD6445C7E35D5AEE4E87556F111C8852819"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Shaders\\TMPro_Mobile.cginc",
+    "Hash": "D9D43DDD9810476162F21B42477D9CE2CDC4E6CC7571D354C3253AAFC6673EAD"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Shaders\\TMPro_Mobile.cginc.meta",
+    "Hash": "2E16FA15EF884A60A402D8B696F8B09E5315CBB468BA223D256030C7FE2B0667"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Shaders\\TMPro_Properties.cginc",
+    "Hash": "66DB1F03E8D7A413EBA79BCB6602FDB2DE710B586F34A6F2584ED6F68F028E90"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Shaders\\TMPro_Properties.cginc.meta",
+    "Hash": "EDACE33591894D86D9A4144466FB3606E538D3341030FE22F908551755120EA5"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Shaders\\TMPro_Surface.cginc",
+    "Hash": "244B442520282A66363D121C8D2AEEB30BB1E72CBBADBF41CE68D9100322ADE5"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Shaders\\TMPro_Surface.cginc.meta",
+    "Hash": "247746F3A4E39DD24D1AD99E4FAE03AE8976586307948B2846529A876DCB0A63"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Shaders\\TMPro.cginc",
+    "Hash": "14EDB7D7B88CAF2B82CAE68200ABE895E5B5B3474C3FFFBF0E9B4B09A4E2467E"
+  },
+  {
+    "Path": "Assets\\TextMesh Pro\\Shaders\\TMPro.cginc.meta",
+    "Hash": "A9CF9D5431B809E36B8FFFF4377B5EBDA7D386A36D48838CD134BC09F3CAEC6C"
+  },
+  {
+    "Path": "Assets\\TutorialInfo\\Icons.meta",
+    "Hash": "546E7D7AF6B4D5E17D284C8F1188D05472E681911B8359905EE9B9E20769A106"
+  },
+  {
+    "Path": "Assets\\TutorialInfo\\Layout.wlt",
+    "Hash": "30D232879CA5C0C7377F245C9601FEAF77053E5D70C222419EF25782E3272D2C"
+  },
+  {
+    "Path": "Assets\\TutorialInfo\\Layout.wlt.meta",
+    "Hash": "B8745A251DF078FFA75DBAAC0C4C6DEBECB61AB306B5B119A490CE6C635A11D8"
+  },
+  {
+    "Path": "Assets\\TutorialInfo\\Scripts.meta",
+    "Hash": "930D0C8276CEA1559A3E315F8500EA6CA8B58D980EEE3B44AAA1D461742C47E0"
+  },
+  {
+    "Path": "Assets\\TutorialInfo\\Icons\\URP.png",
+    "Hash": "1D17A9FF3537859ABE2C008603D29D90CF43191AE77AA386167CC65E53BA03D9"
+  },
+  {
+    "Path": "Assets\\TutorialInfo\\Icons\\URP.png.meta",
+    "Hash": "B330F1FCFC4E6CECCC95FC34A38434141603469B135633E1C4E8A03C19F9FDBC"
+  },
+  {
+    "Path": "Assets\\TutorialInfo\\Scripts\\Editor.meta",
+    "Hash": "7036BDBC8AF05799B5FD508484343B35C28A68B390198DA4673D34357D7D667F"
+  },
+  {
+    "Path": "Assets\\TutorialInfo\\Scripts\\Readme.cs",
+    "Hash": "BAA133F5BAAE44C1217E10C64061F8FB7D56878477339D746470502165D35019"
+  },
+  {
+    "Path": "Assets\\TutorialInfo\\Scripts\\Readme.cs.meta",
+    "Hash": "80A3DF9969FAB6E656583EE9BBCA884D0507E2B7DE3417F6EA3118FBA901CD60"
+  },
+  {
+    "Path": "Assets\\TutorialInfo\\Scripts\\Editor\\ReadmeEditor.cs",
+    "Hash": "B1B509BE41113E31B8EE3C30CA0A00AAF006FDCAE69AAC749899EED2C4CC4A7D"
+  },
+  {
+    "Path": "Assets\\TutorialInfo\\Scripts\\Editor\\ReadmeEditor.cs.meta",
+    "Hash": "F59080B424C16FA13EDD105BF006FDBAD98C11FCE0C921043E63C8877F144CD9"
+  },
+  {
+    "Path": "docs\\技术评估-维度选择与MVP难度.md",
+    "Hash": "248FF858B73793174A06D5C3A6B16C7F3CF6DDC94BF1F171E84754E4DF22B6AA"
+  },
+  {
+    "Path": "docs\\设计-外驱与自驱-MonoBehaviour教学路线.md",
+    "Hash": "50DAD0F3AE5C1EF60DE8AB3912E1ACC4B3C29ECC980CFFF0D2EDB3A6E7CADB0C"
+  },
+  {
+    "Path": "docs\\玩家学习路线图-技术清单.md",
+    "Hash": "016584E5C414E48D48A96F9CCD981534E8E0C9A09DEECF7D3CE51319AB8B9A31"
+  },
+  {
+    "Path": "docs\\游戏策划文档-GDD.md",
+    "Hash": "2728A4C3A9A95BA274A59694528C9CEFC0C427F8F58A0F214E5EFD52DCAD5896"
+  },
+  {
+    "Path": "docs\\游戏内容设计-资源与成长体系.md",
+    "Hash": "ADD472B1AE4B72C666BA050DC2DAE2D2B0619B2EECF6AF7C5A694D9248560547"
+  },
+  {
+    "Path": "docs\\M2-Backlog.md",
+    "Hash": "C6E3676A5FDC845A58CF17A5E8DACA6FD90749195D87735611A243875D931417"
+  },
+  {
+    "Path": "docs\\MVP1-执行方案.md",
+    "Hash": "1394A9197C38CF977DDA9D968B84BFB18212373887F31ECBB22A137F51BE22B3"
+  },
+  {
+    "Path": "docs\\MVP1-P1-拖拽技术刺探报告.md",
+    "Hash": "7A834A8BE2AA43B9EB0E7CF1437F6C4E78812A9DDBD49D34C1EAA66A004D4136"
+  },
+  {
+    "Path": "docs\\MVP1-P1-拖拽技术刺探报告.md.meta",
+    "Hash": "CAD51AD9B94F65FCC1D78625AD71BEA6F51F72A8BADDBCD17EE403B1E720FD1B"
+  },
+  {
+    "Path": "docs\\MVP1-P2-纯数据核心报告.md",
+    "Hash": "8A47B720A65545BC1A75E1799077F585B1DD572947CBFCA96E46515720CA9077"
+  },
+  {
+    "Path": "docs\\MVP里程碑-Milestone-1.md",
+    "Hash": "187E470ED9ACB073C3C89BAF4D94913DB46C559782EEF5CF6AD0A29EF6199AE2"
+  },
+  {
+    "Path": "docs\\EditorImplementation\\AutoCompleteEngine.cs",
+    "Hash": "8E3F6785698DB50C6F707EF96119F9D485DDD39676A8FF0882B5BA085865A05A"
+  },
+  {
+    "Path": "docs\\EditorImplementation\\CodeExecutionBridge.cs",
+    "Hash": "594CBDB1E69DEBB92D000446C5E5700802F726356BD822F83EC2706FBF80BBCB"
+  },
+  {
+    "Path": "docs\\EditorImplementation\\EditorCore.cs",
+    "Hash": "1829DFC33F825336468B11D056CA03B4A61908FE6BEA577882EF70DD5041B43F"
+  },
+  {
+    "Path": "docs\\EditorImplementation\\EditorManager.cs",
+    "Hash": "F8557F45FA8F1711C725C9FCB85C5931C2A8DC88AD5A22557CC5152159FC2D4B"
+  },
+  {
+    "Path": "docs\\EditorImplementation\\ErrorDiagnostics.cs",
+    "Hash": "2109D58B7B47D99B5D2B9633A4170A429D979FFFC0C31CBAC20F4B7B1EC7C6D8"
+  },
+  {
+    "Path": "docs\\EditorImplementation\\README.md",
+    "Hash": "3AA997B65F96F10A4F5BC77503277FF17BE477A099366030FBC46D3388D5E051"
+  },
+  {
+    "Path": "docs\\EditorImplementation\\SyntaxHighlighter.cs",
+    "Hash": "D080578EDC4A39EE8F0102DBA98CCEB843A22984FC71440103F83B2FD690C9BC"
+  },
+  {
+    "Path": "docs\\UIPrefabManager\\README.md",
+    "Hash": "5D064F6024AA5DA7A3A901245BCECA7A1B2AD8AB211616B7E5DE507DAF04056C"
+  },
+  {
+    "Path": "docs\\UIPrefabManager\\Editor\\UIPrefabActions.cs",
+    "Hash": "6C98C268A8FBFFC0903754EB21352EAEA2BAB43A33F62021BA258ADCDE2CD3F9"
+  },
+  {
+    "Path": "docs\\UIPrefabManager\\Editor\\UIPrefabInfo.cs",
+    "Hash": "1B727D004F62143D13B3676C12D481E255CE138F57EDF003BCB5CF5C4022F8CC"
+  },
+  {
+    "Path": "docs\\UIPrefabManager\\Editor\\UIPrefabManagerWindow.cs",
+    "Hash": "C05FF27BC8CCE02E21BC4F508DE7F8B0ED5486BC2B7F1B93BE75662A55E174F3"
+  },
+  {
+    "Path": "docs\\UIPrefabManager\\Editor\\UIPrefabScanner.cs",
+    "Hash": "E95128AFDED7B07FFC6EA78E72C27A9ADA8A9A7F3230B4306E1D6F25CEB748AC"
+  },
+  {
+    "Path": "Packages\\manifest.json",
+    "Hash": "56BB4860D3DF4982A40EA170880D858FB47E846FCC8A20460439FDCA5ADD37B5"
+  },
+  {
+    "Path": "Packages\\packages-lock.json",
+    "Hash": "EF50FFEE85BC0C66451074C810767519F51CCA01C9378C0135D5517558C4BAAB"
+  },
+  {
+    "Path": "ProjectSettings\\EditorBuildSettings.asset",
+    "Hash": "632CCA0AA05AE2E8D7EF8133DC772316908D2611303FF03F560B2555E1708EB0"
+  }
+]

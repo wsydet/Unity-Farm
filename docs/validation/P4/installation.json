@@ -1,0 +1,170 @@
+{
+  "RecordedAt": "2026-09-11T18:41:41.3165637+08:00",
+  "Source": "Codex filesystem installation and SHA256 checks; not Unity MCP",
+  "BackupDirectory": "docs/backups/P4/authoring-20260911-184140-606",
+  "FilesWritten": 31,
+  "ExistingFilesModified": 4,
+  "ProtectedBaselineFilesChecked": 930,
+  "ProtectedChanges": [],
+  "UnityCompilationPerformed": false,
+  "UnityTestsPerformed": false,
+  "NewTestCasesDeclared": 22,
+  "GateP4": "Not passed; EUI resources, generated bindings and Unity verification pending",
+  "Files": [
+    {
+      "Path": "Assets/Game/Module/FarmM1/Authoring.meta",
+      "Before": null,
+      "After": "4BEBDBD3CEB319DA4D62750E76C613FBDA60C64D6FA01DBEB2CF6AF43A502AF4"
+    },
+    {
+      "Path": "Assets/Game/Module/FarmM1/Authoring/FarmM1DragSession.cs",
+      "Before": null,
+      "After": "6F367AEBBD6640CF27C73267885B886D85F02709D4D68878EDAD8DD997347695"
+    },
+    {
+      "Path": "Assets/Game/Module/FarmM1/Authoring/FarmM1DragSession.cs.meta",
+      "Before": null,
+      "After": "448306EAC55DC9D9EC16F9E38DB2ECDE2D4FB3FF2B8E55937B805467BA1DE98D"
+    },
+    {
+      "Path": "Assets/Game/Module/FarmM1/Authoring/FarmM1Workspace.cs",
+      "Before": null,
+      "After": "BF906E11AD55C8C9E951F9F47589FDA29A8204D8FC737928BF47DF167B2725E9"
+    },
+    {
+      "Path": "Assets/Game/Module/FarmM1/Authoring/FarmM1Workspace.cs.meta",
+      "Before": null,
+      "After": "C175DC50C4B4674A43C20DBDCF24A6D427B668667795D3316D413545ACFEAC06"
+    },
+    {
+      "Path": "Assets/Game/Module/FarmM1/Authoring/FarmM1WorkspaceContracts.cs",
+      "Before": null,
+      "After": "AF4C68D371F8F474866388B14EBFEDD52D5300384AB388530F1BEFF429143D7E"
+    },
+    {
+      "Path": "Assets/Game/Module/FarmM1/Authoring/FarmM1WorkspaceContracts.cs.meta",
+      "Before": null,
+      "After": "D4A4C72E4BA0B11875F221F5A4079C020EDDA6103C20791075AFDE70485DFD1A"
+    },
+    {
+      "Path": "Assets/Game/Module/FarmM1/Authoring/Game.FarmM1.Authoring.asmdef",
+      "Before": null,
+      "After": "0AE313BA34464A727B5221B780602DCFE7BB3A1617651B77C0C6538220F25E8A"
+    },
+    {
+      "Path": "Assets/Game/Module/FarmM1/Authoring/Game.FarmM1.Authoring.asmdef.meta",
+      "Before": null,
+      "After": "8334795D80E7F316709478E3BF0EEA72A5F92B5865EBE1F1DBF132788A2E356B"
+    },
+    {
+      "Path": "Assets/Game/Module/FarmM1/Runtime/FarmM1DragController.cs",
+      "Before": null,
+      "After": "246631E015464AB051A28E67C06E384EFBB9D8FA6EC8F5943BFA39DF0F1E208E"
+    },
+    {
+      "Path": "Assets/Game/Module/FarmM1/Runtime/FarmM1DragController.cs.meta",
+      "Before": null,
+      "After": "9FAF9A1EB1561EBCE4F24A5C4CDC9741806F9D17A70E30AEA893E87682CADDFB"
+    },
+    {
+      "Path": "Assets/Game/Module/FarmM1/Runtime/FarmM1DropTarget.cs",
+      "Before": null,
+      "After": "F9C0637EC61494F432C6BBBC5539B36BD9CC48E8B64D1A9290DD9026B57BE4AF"
+    },
+    {
+      "Path": "Assets/Game/Module/FarmM1/Runtime/FarmM1DropTarget.cs.meta",
+      "Before": null,
+      "After": "9C03C8D9786E3286130B68E1B13E33B56266327DAA656C300B22A9B35E2C4960"
+    },
+    {
+      "Path": "Assets/Game/Module/FarmM1/Runtime/FarmM1MethodDragSource.cs",
+      "Before": null,
+      "After": "A914E5ED06D3FEDD5074D108CF781DE2C88BA4308A499FB51D092CF5DECEBF8F"
+    },
+    {
+      "Path": "Assets/Game/Module/FarmM1/Runtime/FarmM1MethodDragSource.cs.meta",
+      "Before": null,
+      "After": "3A2ADE5429AD767BB0495E4235E9E262135D3385AC29064F2C92F3795B7C233E"
+    },
+    {
+      "Path": "Assets/Game/Module/FarmM1/Runtime/FarmM1Module.cs",
+      "Before": "E1DD16D2F93BF112A09EB4E44D931DAA126B74EA823FCE92322403F5FA43CF49",
+      "After": "5808A892C0024F82D772471CCE5DBCE31FF73E67F6653344AF28E33BE764150E"
+    },
+    {
+      "Path": "Assets/Game/Module/FarmM1/Runtime/FarmM1Module.Workspace.cs",
+      "Before": null,
+      "After": "F30B59E48CEB701F14A2F85CC0F1A4C1FEF4E6BBB4F4E49C3A2D2AEF69C8D022"
+    },
+    {
+      "Path": "Assets/Game/Module/FarmM1/Runtime/FarmM1Module.Workspace.cs.meta",
+      "Before": null,
+      "After": "46A189C7B0F43202EA67D487A74C6C68387FBE5088A92D27D00268E5B90FCB8A"
+    },
+    {
+      "Path": "Assets/Game/Module/FarmM1/Scene/FarmInteractable.cs",
+      "Before": "E568FDD927C0EB94571861F3648A18EBE9DEE2BDF7F50E90CF2902309129BA3C",
+      "After": "E5A1368B3968CD837D2E9E2E8FA0D18398D2DC3C3AF1197A0FB4D24B5DF9C3FB"
+    },
+    {
+      "Path": "Assets/Game/Tests/EditMode/FarmM1Authoring.meta",
+      "Before": null,
+      "After": "CD0B95D6D8CE0A1A41498C494012C08B23DE0F48A50218671B6D8E3276C78780"
+    },
+    {
+      "Path": "Assets/Game/Tests/EditMode/FarmM1Authoring/FarmM1AuthoringTests.cs",
+      "Before": null,
+      "After": "DBD517233EB95B97608676D2946EF1E21FB6C29E48BDD71FE8AA89858F867F42"
+    },
+    {
+      "Path": "Assets/Game/Tests/EditMode/FarmM1Authoring/FarmM1AuthoringTests.cs.meta",
+      "Before": null,
+      "After": "D07A7D14C1771C600E5B10BC06384AE158E427E7F3D30707C46202F0CD700624"
+    },
+    {
+      "Path": "Assets/Game/Tests/EditMode/FarmM1Authoring/Game.FarmM1.Authoring.Tests.EditMode.asmdef",
+      "Before": null,
+      "After": "840503739961C4E3646BC9396AA93C7D6A4AA31E995BE69E9308C3BA41A0FF5C"
+    },
+    {
+      "Path": "Assets/Game/Tests/EditMode/FarmM1Authoring/Game.FarmM1.Authoring.Tests.EditMode.asmdef.meta",
+      "Before": null,
+      "After": "62E15CD169F52E6A0F193C55E9DF2E6575F88D3883FB52BC8F3190624AF194FD"
+    },
+    {
+      "Path": "Assets/Game/UI/Runtime/GamePlayScene/EUIGamePlayPage.cs",
+      "Before": "90A9BF1528FF9CB069B815128D79E4FC7B06D43A3A9EB3569DDE73A058F1B2FF",
+      "After": "AABC849E98113D7657BCCC127C3D1204F3DF3D221A51A89D16B572FE4692B32C"
+    },
+    {
+      "Path": "Assets/Game/UI/Runtime/GamePlayScene/EUIGamePlayPage.FarmM1.cs",
+      "Before": null,
+      "After": "3B5602F1A2253E868D79CA299B96E99AE730EB6D16FD25DC7B56B72035949814"
+    },
+    {
+      "Path": "Assets/Game/UI/Runtime/GamePlayScene/EUIGamePlayPage.FarmM1.cs.meta",
+      "Before": null,
+      "After": "9D1B5E4138985E26A0D5CB1545AB6CC4CC5786A0ACFF8373BD4949499E86A0AC"
+    },
+    {
+      "Path": "docs/MVP1-执行方案.md",
+      "Before": "01385285634873CC82E9EA0D3F5555C4A8536DA1FA34C4E5B1DDACB0751DF25C",
+      "After": "70D73FAB0A1CA8F0FF2FFF8D8967C2183069CEB731C3534AB00F39997A91AFB5"
+    },
+    {
+      "Path": "docs/MVP1-P4-玩法工作台与拖拽报告.md",
+      "Before": null,
+      "After": "37F1AA167E945842E4A4859AB89FD2A40677D4DDEDB013277864EC4D52ABBEA6"
+    },
+    {
+      "Path": "docs/MVP1-P4-EUI制作清单.md",
+      "Before": null,
+      "After": "080460A5F0F9C704B0192AE079C214487564125512C954D052D16469D1761E96"
+    },
+    {
+      "Path": "docs/validation/P4/static-audit.md",
+      "Before": null,
+      "After": "6BD7892169E68329570FB738E1C64B05C38D077AF1B238EA484E9CC70801C397"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+    "task": "UnityFarm-P4-MethodText-20260911-v1",
+    "status": "prefab-repaired",
+    "time": "2026-09-11T21:17:43.3708586+08:00",
+    "error": "",
+    "backup": "C:\\Users\\wuyu\\My\\Unity Farm\\docs/backups/P4/method-text-20260911-211743-431",
+    "oldHeights": [
+        25.0,
+        20.0,
+        20.0
+    ],
+    "newHeights": [
+        29.0,
+        22.0,
+        21.0
+    ],
+    "bindingUnchanged": true,
+    "unityCompilationVerified": false,
+    "runtimeVerified": false
+}

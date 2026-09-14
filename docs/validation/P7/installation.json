@@ -1,0 +1,203 @@
+{
+  "installedAt": "2026-09-14T10:13:15.5279635+08:00",
+  "status": "files-installed-hashes-verified",
+  "routing": "UnityFarm-only",
+  "backup": "docs/backups/P7/install-20260914-101314-127",
+  "fileCount": 37,
+  "files": [
+    {
+      "path": "Assets/Game/Module/FarmM1/Editor/FarmP5RuntimeRecording.cs",
+      "before": "0C466F1ABF1B1BF6B404AF750444CB0947825C01EE545F9D6130863695C7DC44",
+      "after": "ADB2F44BCE22AEDECB49C7D531BFF8D9038B1E546004F4214B8EB4A225973988"
+    },
+    {
+      "path": "Assets/Game/Module/FarmM1/Editor/FarmP7SaveRecovery.cs",
+      "before": null,
+      "after": "DD56263877C58B2706ACCCE1272DA39000EDCBCBF45D7BFF807EDD36B90F3DB4"
+    },
+    {
+      "path": "Assets/Game/Module/FarmM1/Editor/FarmP7SaveRecovery.cs.meta",
+      "before": null,
+      "after": "860FFC2F0D5F14172D0E8A1C89E3776A13E36DC4E8CE629594F5D8932D4E7962"
+    },
+    {
+      "path": "Assets/Game/Tests/PlayMode.meta",
+      "before": null,
+      "after": "8E5E3CB398C1A7BBF1C45332B80B6FDF8BF397C16AAA7C5F9EBC09374CA27E66"
+    },
+    {
+      "path": "Assets/Game/Tests/EditMode/FarmM1Assets.meta",
+      "before": null,
+      "after": "5C87FE1AB1F0278CDE260BC80BC96F75B57EA60DB20FE00D83E7288AFC6764FB"
+    },
+    {
+      "path": "Assets/Game/Tests/EditMode/FarmM1Assets/FarmM1AssetEditTests.cs",
+      "before": null,
+      "after": "19C1AF1F137419AB0A3E4D7D31E9A2E2D6AF070CD2B7BEAD6C8D998D3B730AD8"
+    },
+    {
+      "path": "Assets/Game/Tests/EditMode/FarmM1Assets/FarmM1AssetEditTests.cs.meta",
+      "before": null,
+      "after": "D89AB79925C427C1B2FA18BB0D83F02052113E120A43D710A7F40674F8694D05"
+    },
+    {
+      "path": "Assets/Game/Tests/EditMode/FarmM1Assets/Game.FarmM1.Assets.Tests.EditMode.asmdef",
+      "before": null,
+      "after": "9435084764FB16C9C156FD25442258DA077D777030ECF22D3E1EA76BC677673E"
+    },
+    {
+      "path": "Assets/Game/Tests/EditMode/FarmM1Assets/Game.FarmM1.Assets.Tests.EditMode.asmdef.meta",
+      "before": null,
+      "after": "357970807C895AF7A60B07A655BAF9C63C768B5B700436FA8F57299524F1BDA4"
+    },
+    {
+      "path": "Assets/Game/Tests/EditMode/FarmM1Authoring/FarmM1P7EditTests.cs",
+      "before": null,
+      "after": "FE6A564F6C4D4EABD2EA4F336728B05C3FDD50E16C7F22C6FABF08076819B9BB"
+    },
+    {
+      "path": "Assets/Game/Tests/EditMode/FarmM1Authoring/FarmM1P7EditTests.cs.meta",
+      "before": null,
+      "after": "861A75D9956F3979F876536E4CC6F727FD8AF7D5C490C183113C06F589F10999"
+    },
+    {
+      "path": "Assets/Game/Tests/PlayMode/FarmM1.meta",
+      "before": null,
+      "after": "DC37932EBB53D090A625DED694430E2ED224F7C529215C3E195EC2AFBCB22E96"
+    },
+    {
+      "path": "Assets/Game/Tests/PlayMode/FarmM1/FarmM1PlayModeFixture.cs",
+      "before": null,
+      "after": "A4151657E89EACD92283ABFC78CFEC0F3EB5D6DCE571EE1E3CAD756282678701"
+    },
+    {
+      "path": "Assets/Game/Tests/PlayMode/FarmM1/FarmM1PlayModeFixture.cs.meta",
+      "before": null,
+      "after": "B4517489F5DFAC19A7B583883EC990229F773D6F4629B03D647FCDE0C7DC4D73"
+    },
+    {
+      "path": "Assets/Game/Tests/PlayMode/FarmM1/FarmM1PlayModeTests.cs",
+      "before": null,
+      "after": "4941A979633962BDD5CEB6EAD9D7BC909E8320AE2A387912355DCD21E9D20C16"
+    },
+    {
+      "path": "Assets/Game/Tests/PlayMode/FarmM1/FarmM1PlayModeTests.cs.meta",
+      "before": null,
+      "after": "6056E0CB29B794C1150331EEC3E2B7E83280B726D4E1A9E6B3E7DB1927DE628A"
+    },
+    {
+      "path": "Assets/Game/Tests/PlayMode/FarmM1/Game.FarmM1.Tests.PlayMode.asmdef",
+      "before": null,
+      "after": "82EFD087A570E03E32DC6226A20C6BB848B26F87097518B420A3CCFDE86ABD16"
+    },
+    {
+      "path": "Assets/Game/Tests/PlayMode/FarmM1/Game.FarmM1.Tests.PlayMode.asmdef.meta",
+      "before": null,
+      "after": "FA4FA438456102407855328B4C1B196D632DE89E128EF5302D949DABCCF98494"
+    },
+    {
+      "path": "docs/技术评估-维度选择与MVP难度.md",
+      "before": "248FF858B73793174A06D5C3A6B16C7F3CF6DDC94BF1F171E84754E4DF22B6AA",
+      "after": "D589B2731DE47EB1EE5A8962B7E6C3D0639A2F32F78DA3BF99D43EC3C6509330"
+    },
+    {
+      "path": "docs/设计-外驱与自驱-MonoBehaviour教学路线.md",
+      "before": "50DAD0F3AE5C1EF60DE8AB3912E1ACC4B3C29ECC980CFFF0D2EDB3A6E7CADB0C",
+      "after": "A86ABC79F97EA57F218E40FF59B848E3FF14F84756127A411A4434E4729B63BD"
+    },
+    {
+      "path": "docs/玩家学习路线图-技术清单.md",
+      "before": "016584E5C414E48D48A96F9CCD981534E8E0C9A09DEECF7D3CE51319AB8B9A31",
+      "after": "6ACAE78B20EEC1857013887DB063B916A56E1478AFFF2668174810CBE0ACC539"
+    },
+    {
+      "path": "docs/游戏策划文档-GDD.md",
+      "before": "2728A4C3A9A95BA274A59694528C9CEFC0C427F8F58A0F214E5EFD52DCAD5896",
+      "after": "4A85B1C9501FDB8B7E68ED6616A689126E8C8975685C967E01C2E152D5914FBA"
+    },
+    {
+      "path": "docs/游戏内容设计-资源与成长体系.md",
+      "before": "ADD472B1AE4B72C666BA050DC2DAE2D2B0619B2EECF6AF7C5A694D9248560547",
+      "after": "829DC8A126CFD459DC6B757D88B8B7F95A699D53EA650ED77D89C4F693EA1C97"
+    },
+    {
+      "path": "docs/M2-Backlog.md",
+      "before": "C6E3676A5FDC845A58CF17A5E8DACA6FD90749195D87735611A243875D931417",
+      "after": "6CE1FD6DCFADDBF56AAD99C35D195C7679DA3E1DA9F434C22D53B11F2D8D75EF"
+    },
+    {
+      "path": "docs/MVP1-执行方案.md",
+      "before": "8CA12089AB583E04FB2111564D18896B502F2DC91B86BD81330E44C360D4E7DD",
+      "after": "132D69517EB0007F009E34AB242ED0FCD71C4950305CEC6BB863A264F58F2DD3"
+    },
+    {
+      "path": "docs/MVP1-P7-测试学习验证与文档同步报告.md",
+      "before": null,
+      "after": "FFB2332D223FFC67780001797553A727B15079B1627120BC6BA7AC8743CC6939"
+    },
+    {
+      "path": "docs/MVP里程碑-Milestone-1.md",
+      "before": "187E470ED9ACB073C3C89BAF4D94913DB46C559782EEF5CF6AD0A29EF6199AE2",
+      "after": "F724D194261EB7B7BF820237ABB35D9FAA5745491245F03F2023DACCB97099C5"
+    },
+    {
+      "path": "docs/validation/P7/coverage-matrix.md",
+      "before": null,
+      "after": "76A3E70EC8204D9A6BE685842C979258D353873991DB98C65798C7FF9FD70E36"
+    },
+    {
+      "path": "docs/validation/P7/defects.md",
+      "before": null,
+      "after": "A40B7D1AD521EBE2555F2C2B4430F7AA5B30212DBAA94D6D91CAF267C438FE0E"
+    },
+    {
+      "path": "docs/validation/P7/facilitator-only.md",
+      "before": null,
+      "after": "65191238AB220308FAE9059B97315F3426DDB3CB33C6AF60CFAC7464C33AE119"
+    },
+    {
+      "path": "docs/validation/P7/learning-recruitment.md",
+      "before": null,
+      "after": "34D6C434C1FCA2DE802CE20ED051B3E09E6B02C22EE416929A0055819BBD37A6"
+    },
+    {
+      "path": "docs/validation/P7/learning-results.md",
+      "before": null,
+      "after": "5916802E30F5AB7D33DBB3209AC00E767B572F76BBCB6400BFF1DF4F86004B38"
+    },
+    {
+      "path": "docs/validation/P7/participant-result-template.md",
+      "before": null,
+      "after": "7E5FB088A3E8AB312D331FE2508766366D6BF0568438912520760048DC63AE00"
+    },
+    {
+      "path": "docs/validation/P7/participant-task.md",
+      "before": null,
+      "after": "7A619BAB0E23785F2BE5BDE3E0137FB851A9328D534ACA08A5D3D6E7851A7EA2"
+    },
+    {
+      "path": "docs/validation/P7/README.md",
+      "before": null,
+      "after": "48F5A163D7140729F4DBA2562B051A6CD0E687242931AA502C3019024D099341"
+    },
+    {
+      "path": "docs/validation/P7/technical-checklist.md",
+      "before": null,
+      "after": "ABA3A33879CEF386555B91AE07607094F24CC5479218B543F209ADE6EC04D7F2"
+    },
+    {
+      "path": "docs/validation/P7/static-audit.json",
+      "before": null,
+      "after": "A5FBC1863179D719FDE3A600DDC5A2D8648543D9563042D34AF9FD3315B0CF9F"
+    }
+  ],
+  "baselineFileCount": 659,
+  "unrelatedBaselineChangesPreserved": [],
+  "unityCompilationVerified": false,
+  "editModeExecuted": false,
+  "playModeExecuted": false,
+  "manualRuntimeVerified": false,
+  "humanParticipantsCompleted": 0,
+  "gateP7Passed": false,
+  "note": "Only installation/hash evidence; no Unity compilation, test execution, visual measurement or human outcome."
+}

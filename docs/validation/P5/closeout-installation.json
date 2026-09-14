@@ -1,0 +1,34 @@
+{
+  "source": "document-only closeout installation; acceptance recorded separately as user manual confirmation",
+  "timestamp": "2026-09-12T12:21:40.198473",
+  "backup": "docs/backups/P5/closeout-20260912-122140-125595",
+  "files": [
+    {
+      "path": "docs/MVP1-执行方案.md",
+      "before": "a51d013b898d57e627606699d0aa5c51d025153224da44daf315b4f20b49ba58",
+      "after": "da40c451a4ca29a9f6a7e216e65f5e55bb1bf9b0c494f896c3ee12932164872e"
+    },
+    {
+      "path": "docs/MVP1-P5-执行动作与反馈报告.md",
+      "before": "3f7a4df2fc59b3eadc8bf58219306fe1ca1e90b8919abae03d24a0feb21a0fa7",
+      "after": "e7d5a8e809475f8565b74bda51bfe98db1ce9b41a6bcc1d1f400dde474af5d67"
+    },
+    {
+      "path": "docs/validation/P5/manual-checklist.md",
+      "before": "999051679691ab86512bca7f5697ac96f2c81e75d06cfd49c878181c55138570",
+      "after": "2c3a783ec7dddb04518f6b660ae1feb49ec93520e80a0e52d360df584c7ff703"
+    },
+    {
+      "path": "docs/validation/P5/manual-compilation-20260912.md",
+      "before": "11fea9fb007e9d6ef25c243650cee3aaca69cc696d00663b8feff3c0872e09b7",
+      "after": "ebd96389c07e4b563ae701cc57307ab15e4e62ef7a9fe932d10c99305cd55dcf"
+    },
+    {
+      "path": "docs/validation/P5/manual-gate-20260912.md",
+      "before": null,
+      "after": "7db0ca5e4a32bcbdc965647c7a8f0bcc27a12dfa67d5dbef4f01faeea14056a2"
+    }
+  ],
+  "protectedFilesUnchanged": 431,
+  "agentExecutedUnityValidation": false
+}

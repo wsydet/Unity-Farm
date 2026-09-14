@@ -1,0 +1,39 @@
+{
+  "timestamp": "2026-09-12T18:24:12.6415102+08:00",
+  "scope": "UnityFarm documentation only",
+  "backup": "C:\\Users\\wuyu\\My\\Unity Farm\\docs\\backups\\P6\\manual-close-20260912-182412-558",
+  "files": [
+    {
+      "path": "docs/validation/P6/manual-gate-20260912.md",
+      "before": null,
+      "after": "012FD4FFF737678E84D392D7471D82FDC0EF81545AFA761AF08D5384BF36D016"
+    },
+    {
+      "path": "docs/MVP1-执行方案.md",
+      "before": "EF18A7696EE84870AD5248034A125EE8FB6CDCDE890FE2D3F2B766BCD8FA61CC",
+      "after": "8CA12089AB583E04FB2111564D18896B502F2DC91B86BD81330E44C360D4E7DD"
+    },
+    {
+      "path": "docs/MVP1-P6-引导保存与产品化收口报告.md",
+      "before": "7217739868F671088CFA2F654DFBE7097DA3B13F70419EF9FBC5E86022ECA100",
+      "after": "CFF41B0C6BDB76E9642A8349609DB6F050E7F0A10E4B009C233EB9A9A564E719"
+    },
+    {
+      "path": "docs/validation/P6/evidence-status.md",
+      "before": "443D2DB39B89A9F0373233311F44D65AA47DFF9E8C7FFD92F1A460DC98F31959",
+      "after": "075B66B6A8AC6C17D12453BB3233306327028138D263585EE39999D24CBA60C2"
+    },
+    {
+      "path": "docs/validation/P6/manual-checklist.md",
+      "before": "F1B012BAA259C45FD9F7FF5FAE83CD4B023FA8085980B4E618A26873F244E860",
+      "after": "CFF52A1BF0C99A63F86721BAB79CA2254C181259041F3647B7CF1E26B089BD6F"
+    },
+    {
+      "path": "docs/validation/P6/manual-runtime-20260912.md",
+      "before": "49F6934A257AC5BDF7668096A0A2DF0C90C26CBF0B1F106F0E8BEBCD8360644B",
+      "after": "9C891899614C7A757D193A60486F53B9904D4393C1DF9AB2DD2B6A9090374D41"
+    }
+  ],
+  "gateSource": "User manual confirmation",
+  "unityVerificationPerformed": false
+}

@@ -1,0 +1,40 @@
+{
+  "status": "source-fix-installed-pending-unity-validation",
+  "installedAt": "2026-09-14T15:47:37.4591126+08:00",
+  "testsExecuted": false,
+  "backup": "docs/backups/P7/compilation-fix-20260914-154737-349",
+  "unityCompilationVerified": false,
+  "gateP7Passed": false,
+  "files": [
+    {
+      "before": "8B85F88D98AD5E6264D7847494B2A6B9CE144B66DD0C479FAD5AD879F557426B",
+      "path": "Assets/Game/Tests/PlayMode/FarmM1/FarmM1PlayModeTests.cs",
+      "after": "22F18A6F46CE1CC6349C011EC5181AE582B9A7D8C5C38AC577FDD1F3B9C8E5BA"
+    },
+    {
+      "before": "045678C02075C3C387484C6C0A5BBDE6ACBD66CB2A446B6880968D2FB40EBCFD",
+      "path": "Assets/Game/Tests/EditMode/FarmM1Assets/FarmM1AssetEditTests.cs",
+      "after": "F6EAD752F30B6D4E86B55370DBFA91715E2E0C8D74151AD34C9C1AB51BBAB223"
+    },
+    {
+      "before": null,
+      "path": "docs/validation/P7/compilation-fix-20260914.md",
+      "after": "C92A9BB991C436EF1891B71E954B37BF372FF33ED3CE4CE368C7DA1AF295E71D"
+    },
+    {
+      "before": "A40B7D1AD521EBE2555F2C2B4430F7AA5B30212DBAA94D6D91CAF267C438FE0E",
+      "path": "docs/validation/P7/defects.md",
+      "after": "70EDEB9EF41CC10819B4B928396162D57E983C36BED57DAE783215CB1CC87BC5"
+    },
+    {
+      "before": "FFB2332D223FFC67780001797553A727B15079B1627120BC6BA7AC8743CC6939",
+      "path": "docs/MVP1-P7-测试学习验证与文档同步报告.md",
+      "after": "4EF0B091A6BB97AA2FE95406EEBCFE31FE1FF5A23720D8672700939C44C3BF50"
+    },
+    {
+      "before": "132D69517EB0007F009E34AB242ED0FCD71C4950305CEC6BB863A264F58F2DD3",
+      "path": "docs/MVP1-执行方案.md",
+      "after": "FD09910F251124D75E1E3E4A93633D8396143866ADD2F8EEE11497F620B6CCDA"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+﻿本次仅备份并修改两份 Editor 源码与两份 P3 文档。GameplayScene 未由本脚本写入，前后 SHA256 相同：1A140B8EE15FBDBFE1F3DD646C16513A04AB81A1DE0C2E80FC9C821B79CF1922。保留所有历史采样与场景备份。

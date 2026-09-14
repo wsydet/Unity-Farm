@@ -1,0 +1,89 @@
+﻿using System;
+using System.Collections.Generic;
+using Game.Farm;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
+
+namespace Game.FarmM1
+{
+    public enum FarmSceneObjectKind { Ground, ControlCenter, Drone, Plot, LockedPlot, Well }
+
+    /// <summary>显式场景身份和纯表现；点击只请求选择，不执行农场操作。</summary>
+    [DisallowMultipleComponent]
+    public sealed class FarmInteractable : MonoBehaviour, IPointerClickHandler
+    {
+        #region 编辑器面板参数
+        [SerializeField] private FarmSceneObjectKind _kind;
+        [SerializeField] private string _stableId;
+        [SerializeField] private string _displayName;
+        [SerializeField] private string _initialCropId;
+        [SerializeField] private Transform _markerAnchor;
+        [SerializeField] private GameObject _selectionFeedback;
+        [SerializeField] private GameObject _cropVisual;
+        #endregion
+
+        // --------------------------------------------------------
+        #region 内部参数
+        private readonly List<RaycastResult> _hits = new List<RaycastResult>(16);
+        internal event Action<FarmInteractable> Clicked;
+        public FarmSceneObjectKind Kind => _kind;
+        public FarmId Id => new FarmId(_stableId);
+        public FarmId InitialCropId => new FarmId(_initialCropId);
+        public string DisplayName => _displayName;
+        public Transform MarkerAnchor => _markerAnchor;
+        public bool IsSelected => _selectionFeedback && _selectionFeedback.activeSelf;
+        #endregion
+
+        // --------------------------------------------------------
+        #region 外部方法
+        public void OnPointerClick(PointerEventData eventData)
+        {
+            if (eventData == null || eventData.button != PointerEventData.InputButton.Left
+                || eventData.dragging || !eventData.eligibleForClick || !EventSystem.current)
+                return;
+
+            // 同时检查按下与释放来源，拒绝 UI 起按后滑到世界的点击。
+            if (!(eventData.pointerPressRaycast.module is PhysicsRaycaster)
+                || !(eventData.pointerCurrentRaycast.module is PhysicsRaycaster))
+                return;
+            _hits.Clear();
+            EventSystem.current.RaycastAll(eventData, _hits);
+            bool overUI = false;
+            for (int i = 0; i < _hits.Count; i++)
+                if (_hits[i].module is GraphicRaycaster) { overUI = true; break; }
+            _hits.Clear();
+            if (!overUI) Clicked?.Invoke(this);
+        }
+
+        internal void SetSelected(bool selected)
+        {
+            if (_selectionFeedback) _selectionFeedback.SetActive(selected);
+        }
+
+        internal void PresentPlot(FarmPlotState state)
+        {
+            // P3 只呈现初始 Ready 状态；生长推进、动作、奖励链留给 P5。
+            if (_cropVisual) _cropVisual.SetActive(state != null && state.Phase != FarmPlotPhase.Empty);
+        }
+
+        public bool ValidateReferences(out string error)
+        {
+            error = null;
+            if (_kind != FarmSceneObjectKind.Ground
+                && (!Id.IsValid || string.IsNullOrWhiteSpace(_displayName)
+                    || !_markerAnchor || !_selectionFeedback))
+                error = name + ": ID、名称、MarkerAnchor 或 SelectionFeedback 缺失。";
+            else if (_kind == FarmSceneObjectKind.Plot && (!InitialCropId.IsValid || !_cropVisual))
+                error = name + ": 农田缺少 InitialCropId 或 CropVisual。";
+            else if (!TryGetComponent(out Collider collider) || !collider.enabled || collider.isTrigger)
+                error = name + ": 需要启用的非 Trigger Collider。";
+            else if (_markerAnchor && _markerAnchor != transform && !_markerAnchor.IsChildOf(transform))
+                error = name + ": MarkerAnchor 必须属于该对象。";
+            else if (_selectionFeedback && !_selectionFeedback.transform.IsChildOf(transform))
+                error = name + ": SelectionFeedback 必须是子对象。";
+            return error == null;
+        }
+        #endregion
+    }
+}

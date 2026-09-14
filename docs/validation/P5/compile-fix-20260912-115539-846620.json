@@ -1,0 +1,20 @@
+{
+  "source": "user-reported Unity CS1002; targeted source repair and file readback",
+  "timestamp": "2026-09-12T11:55:39.875121",
+  "backup": "docs\\backups\\P5\\compile-fix-20260912-115539-846620",
+  "unityCompilationVerified": false,
+  "testsExecuted": false,
+  "gateP5Passed": false,
+  "files": [
+    {
+      "path": "Assets\\Game\\UI\\Runtime\\Module\\FarmM1\\EUIFarmWorkspaceItem.cs",
+      "beforeSha256": "e99dec6368a583bea60bf87e86f6a95c4c9a6a3b25522abad655f588c07a09bc",
+      "afterSha256": "530045db0931deaaa206a38a2bd205babeeee6a15fa9345b79b937cf5674b8fd"
+    },
+    {
+      "path": "docs\\MVP1-P5-执行动作与反馈报告.md",
+      "beforeSha256": "953c0ab725bee9f0b6be15ed7c2396245cf038f5b04c83809bc1cb61e7b46daa",
+      "afterSha256": "df2b8c7797d7265959ad8ca763d81806a9d225c095d4edd7c277d15de5cb2e38"
+    }
+  ]
+}

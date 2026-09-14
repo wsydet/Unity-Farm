@@ -1,0 +1,252 @@
+{
+  "time": "2026-09-12T13:23:11.2168245+08:00",
+  "source": "Filesystem/static source review only",
+  "csharpFilesScanned": 16,
+  "checks": [
+    "Lexical delimiter balance and replacement-character scan only; not a compiler",
+    "M1 facts/record imports remain BCL plus Farm",
+    "No planned Binding/Packages/ProjectSettings writes",
+    "Existing EmberManaged blocks preserved in staged changes"
+  ],
+  "issues": [],
+  "protectedBeforeFinalInstall": [
+    {
+      "path": "Assets\\Game\\Module\\Farm\\Runtime\\FarmConfiguration.cs",
+      "hash": "2FA8C9B36CE41AFA86594ADF9F910914604F05618DEEFD4F16AC45F0CA8AFECD"
+    },
+    {
+      "path": "Assets\\Game\\Module\\Farm\\Runtime\\FarmConfiguration.cs.meta",
+      "hash": "31DAC137BB15C17CEA99777382AD95C68CE3410B071CC93E2022163EE1B8811C"
+    },
+    {
+      "path": "Assets\\Game\\Module\\Farm\\Runtime\\FarmId.cs",
+      "hash": "16816BDB438F90FA5BADE7E50DC31B522B273845664AA7D282B6D908C5D5BAB3"
+    },
+    {
+      "path": "Assets\\Game\\Module\\Farm\\Runtime\\FarmId.cs.meta",
+      "hash": "F60AD3B151EA451556AFF3A878397F0640278C832E761E42193B77333931602D"
+    },
+    {
+      "path": "Assets\\Game\\Module\\Farm\\Runtime\\FarmInstruction.cs",
+      "hash": "2FD3F47B99E97C844B3A814A0D5949F89354D1FC89D6EDC8A2D3CA09F9295F90"
+    },
+    {
+      "path": "Assets\\Game\\Module\\Farm\\Runtime\\FarmInstruction.cs.meta",
+      "hash": "0D0770BC8515FBEDBFF448F086D98EC8CC8243E995B4CCC969EF48AF428A3A0F"
+    },
+    {
+      "path": "Assets\\Game\\Module\\Farm\\Runtime\\FarmInstructionFormatter.cs",
+      "hash": "7EC7CDBC4F527A9FEB46FDD286ACDAAF425F59B4C5015EFA8330EA27A7A89ED6"
+    },
+    {
+      "path": "Assets\\Game\\Module\\Farm\\Runtime\\FarmInstructionFormatter.cs.meta",
+      "hash": "A2DD14F47098C190FB1A88F974A42842312695004EB7ACB30B531AC4C148FFF1"
+    },
+    {
+      "path": "Assets\\Game\\Module\\Farm\\Runtime\\FarmLifecycleRunner.Actions.cs",
+      "hash": "D49A0B7DD472F71028450060D9564F8EFA7928C6EFD080A72E9ECC93B6097B7E"
+    },
+    {
+      "path": "Assets\\Game\\Module\\Farm\\Runtime\\FarmLifecycleRunner.Actions.cs.meta",
+      "hash": "E561D40F7281EEECBB51553C34C97C76AF45BDA65B9CE20E2CD236B5CFA19291"
+    },
+    {
+      "path": "Assets\\Game\\Module\\Farm\\Runtime\\FarmLifecycleRunner.cs",
+      "hash": "40C07D125105015809F9B504BB39505745E488AB39F6291092CA202FD32B8C73"
+    },
+    {
+      "path": "Assets\\Game\\Module\\Farm\\Runtime\\FarmLifecycleRunner.cs.meta",
+      "hash": "BFA49B97E60EF60D3187F4792D8D1255FCD77E362A1584D57D6A2E777D20F3BA"
+    },
+    {
+      "path": "Assets\\Game\\Module\\Farm\\Runtime\\FarmObjectRegistry.cs",
+      "hash": "0DF312335B895FADDAA4B9D5CDFC3C1C51C1B00A2CBFE686FB1EEA58F2FD383B"
+    },
+    {
+      "path": "Assets\\Game\\Module\\Farm\\Runtime\\FarmObjectRegistry.cs.meta",
+      "hash": "3A7908F8AC53C6FC6437E047C458030859B5F617F6D462AB70EA430BB1A5FB16"
+    },
+    {
+      "path": "Assets\\Game\\Module\\Farm\\Runtime\\FarmOperationResult.cs",
+      "hash": "1D9216A48A1C61A109D380A56E5C124D0E2A6DD4E8032709968FF7F94CF9263A"
+    },
+    {
+      "path": "Assets\\Game\\Module\\Farm\\Runtime\\FarmOperationResult.cs.meta",
+      "hash": "4824CAAFECE09BFFA5A4CF31F3224695B6C25FF0892E60F5A78AA9CBD12AF743"
+    },
+    {
+      "path": "Assets\\Game\\Module\\Farm\\Runtime\\FarmSessionState.cs",
+      "hash": "398C8CC8E25162B9CB2BC1BAEA713AA233C27E6853F3EF4954AD377D7F77BB2E"
+    },
+    {
+      "path": "Assets\\Game\\Module\\Farm\\Runtime\\FarmSessionState.cs.meta",
+      "hash": "8E4D067FC1A15C028390CD101FA8228923311C3DF783D1B68773C903F495B822"
+    },
+    {
+      "path": "Assets\\Game\\Module\\Farm\\Runtime\\FarmState.cs",
+      "hash": "DC2E5D23D6810B1560B8D7C26931B49705A6E7AFCA064DB5C121A7B5B8CD9746"
+    },
+    {
+      "path": "Assets\\Game\\Module\\Farm\\Runtime\\FarmState.cs.meta",
+      "hash": "8F3E7A79A6C92FF9268667510AFBC13ADC1535A00E95F74D5BD7FD14DA1EBA04"
+    },
+    {
+      "path": "Assets\\Game\\Module\\Farm\\Runtime\\Game.Farm.Runtime.asmdef",
+      "hash": "8389E0900B135E8C26D21B4D57648FA2CB878CA5E4058561B60EC9DE2777F239"
+    },
+    {
+      "path": "Assets\\Game\\Module\\Farm\\Runtime\\Game.Farm.Runtime.asmdef.meta",
+      "hash": "9777FF276F7F759AE19C21EF97E68EB1EE6BDA5F4E9763BA2AA003502AA39A76"
+    },
+    {
+      "path": "Assets\\Game\\Module\\Farm\\Runtime\\README.md",
+      "hash": "415A5A079BBE2876668FAC756CD6882FAC7EEE4FB2A9795CB7B9B555D77DF116"
+    },
+    {
+      "path": "Assets\\Game\\Module\\Farm\\Runtime\\README.md.meta",
+      "hash": "13C6AB5CC9EBC5E165FEFD943D38FAD17C4CACA2BA59E073C613B80B2F12EBE9"
+    },
+    {
+      "path": "Assets\\Game\\Table\\Generated\\EmberTableArtifacts.manifest.json",
+      "hash": "93D75D80732EEB98986B323A33A178629899A7A364DC284166347BC20DE04621"
+    },
+    {
+      "path": "Assets\\Game\\Table\\Generated\\EmberTableArtifacts.manifest.json.meta",
+      "hash": "728A6D7CE2FD48469A841CBCC6C51A717175630C08E8600DA62A5E04B484E1D4"
+    },
+    {
+      "path": "Assets\\Game\\Table\\Generated\\Game_Farm_Table_CropRowTableBinding.TableBinding.g.cs",
+      "hash": "9BED3FCBBC1AE2C2195971CED634D38EAB43EFF39C580051C0EE1C81E82620B1"
+    },
+    {
+      "path": "Assets\\Game\\Table\\Generated\\Game_Farm_Table_CropRowTableBinding.TableBinding.g.cs.meta",
+      "hash": "C122A975CEFCB03B405BFB02CBE853957CB74512D27D9D2C2599387D3E37AE5C"
+    },
+    {
+      "path": "Assets\\Game\\Table\\Generated\\Game_Farm_Table_FarmRulesRowTableBinding.TableBinding.g.cs",
+      "hash": "DA6308FBAE4FBAAA65B3E5C75C97CD90948E040AAAE7BB159D1945DBC498A779"
+    },
+    {
+      "path": "Assets\\Game\\Table\\Generated\\Game_Farm_Table_FarmRulesRowTableBinding.TableBinding.g.cs.meta",
+      "hash": "18B6F757963B8B884CCEB62FFE7FBC40390EC096729F85BFC5A3F86BE69ED825"
+    },
+    {
+      "path": "Assets\\Game\\Table\\Generated\\GameTables.Catalog.g.cs",
+      "hash": "9F7F19877E13EB01BBC60078EC368AAEB01375B33FF6CAFFE2C88FECB42CACEC"
+    },
+    {
+      "path": "Assets\\Game\\Table\\Generated\\GameTables.Catalog.g.cs.meta",
+      "hash": "6CFF92938C6A56D6CBEF8C8F045D342F726DE2F6B53B873D3C218D8A63848411"
+    },
+    {
+      "path": "Assets\\Game\\UI\\Runtime\\Framework\\EUIBackgroundPage.Binding.cs",
+      "hash": "2576C0B76632303339948882D5D79A24146DEB500EA777478FF42564B44381E4"
+    },
+    {
+      "path": "Assets\\Game\\UI\\Runtime\\Framework\\EUILoadingPage.Binding.cs",
+      "hash": "0F8A5353988F4F4DC1FDA3111DC3AFB768EB95205CF07F32236A223F6F7348B3"
+    },
+    {
+      "path": "Assets\\Game\\UI\\Runtime\\Framework\\EUISceneUIPage.Binding.cs",
+      "hash": "98E02723EC0EFC8F3FFF438031C83EF7954FEDFF7DD7ABF89A7F99B7BB1151EC"
+    },
+    {
+      "path": "Assets\\Game\\UI\\Runtime\\Framework\\GMPage.Binding.cs",
+      "hash": "A5545804DBE9E8BC374ED9A209D53C78D77B8FADCEBA8F36392312D70AD50A24"
+    },
+    {
+      "path": "Assets\\Game\\UI\\Runtime\\GamePlayScene\\EUIGamePlayPage.Binding.cs",
+      "hash": "078A020CDD179A432014D8EEBC20015DD9F45CD9C0071920FD4F29844491E37B"
+    },
+    {
+      "path": "Assets\\Game\\UI\\Runtime\\MainScene\\EUIMainPage.Binding.cs",
+      "hash": "DC7FD58897BA244A2BEE573E5B71DBBDF75A11F3073904616855D782BF201501"
+    },
+    {
+      "path": "Assets\\Game\\UI\\Runtime\\Module\\FarmM1\\EUIFarmDragGhostItem.Binding.cs",
+      "hash": "088C2B20079FE997EA96BDE519DB5432367753FDF9F08D32F39FDF9828E7665E"
+    },
+    {
+      "path": "Assets\\Game\\UI\\Runtime\\Module\\FarmM1\\EUIFarmInstructionItem.Binding.cs",
+      "hash": "A871EE1D20D51ECFAE5EBF786D3558F3559844A65A408E458D12A94DF9B60FD6"
+    },
+    {
+      "path": "Assets\\Game\\UI\\Runtime\\Module\\FarmM1\\EUIFarmLogItem.Binding.cs",
+      "hash": "C66AA9614E3476B45F11F928CD6ED85606CCB303AEC694F9C53074560B73098C"
+    },
+    {
+      "path": "Assets\\Game\\UI\\Runtime\\Module\\FarmM1\\EUIFarmMarkerItem.Binding.cs",
+      "hash": "051ED68FAA780D9EFB933CC06165430EAF8B70D942B8B890B480F47A244D71EA"
+    },
+    {
+      "path": "Assets\\Game\\UI\\Runtime\\Module\\FarmM1\\EUIFarmMethodItem.Binding.cs",
+      "hash": "EDFA5377A5F7CD8CC71373B29D888884DBDE14179DB1203E61CE636F8EAECD50"
+    },
+    {
+      "path": "Assets\\Game\\UI\\Runtime\\Module\\FarmM1\\EUIFarmParameterItem.Binding.cs",
+      "hash": "DE81F7FDBD9A4FE5B1FFDFECD52AD1662473BA28E3EC9698F220742880611BF1"
+    },
+    {
+      "path": "Assets\\Game\\UI\\Runtime\\Module\\FarmM1\\EUIFarmReferenceItem.Binding.cs",
+      "hash": "31C198A10E41464A4F98D207A9992A49363A8D1FEB44BC6D86AEDAD3688E6968"
+    },
+    {
+      "path": "Assets\\Game\\UI\\Runtime\\Module\\FarmM1\\EUIFarmWorkspaceItem.Binding.cs",
+      "hash": "60ADF45DAB4F43DFA8319F059C9A850B45B197AAC4995FB202DCCE91CA9FA49D"
+    },
+    {
+      "path": "Assets\\Game\\UI\\Runtime\\Module\\SceneUI\\EUIBaseBubbleItem.Binding.cs",
+      "hash": "D344AB36EEA14D17C7B95293B632E4F2DB40785CD0AE9B939FD5716036DF1A4A"
+    },
+    {
+      "path": "Assets\\Game\\UI\\Runtime\\SettingScene\\EUISettingPage.Binding.cs",
+      "hash": "318A0A944DAEE0721D81AA90066D224E4EF8F1FE799CE8F2BAB7F455538632B5"
+    },
+    {
+      "path": "Assets\\Game\\Scenes\\FrameworkScene.unity",
+      "hash": "95677306F7F81032727EC0BD98E36BD51FE90E1E8E7E369B42132B0035BE4F64"
+    },
+    {
+      "path": "Assets\\Game\\Scenes\\FrameworkScene.unity.meta",
+      "hash": "47BCF5AE8272E96D8A9E562EE3FB1F2D7F53A62036D6FB5B05EB6E59C9095DA1"
+    },
+    {
+      "path": "Assets\\Game\\Scenes\\GameplayScene.unity",
+      "hash": "1A140B8EE15FBDBFE1F3DD646C16513A04AB81A1DE0C2E80FC9C821B79CF1922"
+    },
+    {
+      "path": "Assets\\Game\\Scenes\\GameplayScene.unity.meta",
+      "hash": "9871AEFA2A33475BE0EE4F1158084CB501C907C5E66EA38E3779565B0A59D06A"
+    },
+    {
+      "path": "Assets\\Game\\Scenes\\MainScene.unity",
+      "hash": "3C12262E96676D13EAB3AFD1910522A785D13D6D755D8503D3895D4F6ECBA661"
+    },
+    {
+      "path": "Assets\\Game\\Scenes\\MainScene.unity.meta",
+      "hash": "02389FEA4E3E5CA88224DE5B6A5447568A05C5BC6C05BEADF48DBC139F140740"
+    },
+    {
+      "path": "Assets\\Game\\Scenes\\SettingsScene.unity",
+      "hash": "98DC60B1997D3152AD3FD711A5E149399F999D0257D03F488FE137C0A781E763"
+    },
+    {
+      "path": "Assets\\Game\\Scenes\\SettingsScene.unity.meta",
+      "hash": "BC365827BA49D9555D85A41B5A4A03DE12389B89F9CFC1D8791CD77B40FE8450"
+    },
+    {
+      "path": "Packages\\manifest.json",
+      "hash": "3DFDD629CAB270BAD28726DA82EA443C669C99B41D24B323C38E072E0224580F"
+    },
+    {
+      "path": "Packages\\packages-lock.json",
+      "hash": "4B147326FC3B2FA74206DB47490403E08328FCC52358E9629FC86E3E3BE752A5"
+    }
+  ],
+  "unityCompilationVerified": false,
+  "editModeVerified": false,
+  "runtimeVerified": false,
+  "gateP6Passed": false,
+  "protectedChangesDuringFinalInstall": [],
+  "finalInstallCheckedAt": "2026-09-12T13:59:27.6739313+08:00"
+}

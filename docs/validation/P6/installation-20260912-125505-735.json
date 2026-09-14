@@ -1,0 +1,119 @@
+{
+  "time": "2026-09-12T12:55:05.7336649+08:00",
+  "scope": "UnityFarm only",
+  "backup": "C:\\Users\\wuyu\\My\\Unity Farm\\docs\\backups\\P6\\install-20260912-125505-654",
+  "files": [
+    {
+      "path": "Assets\\Game\\Module\\FarmM1\\Authoring\\FarmM1GuideFacts.cs",
+      "originalHash": null,
+      "hash": "4CBA0D055A9B7F2C351EEB931C2262B50964476132F0FD34C38F3AF2ACD0A230"
+    },
+    {
+      "path": "Assets\\Game\\Module\\FarmM1\\Authoring\\FarmM1GuideFacts.cs.meta",
+      "originalHash": null,
+      "hash": "F454694D2380B32CD65FFFEADD3D421917AA4CC6BA6B026D361B31981CFFF68A"
+    },
+    {
+      "path": "Assets\\Game\\Module\\FarmM1\\Authoring\\FarmM1ProgressRecord.cs",
+      "originalHash": null,
+      "hash": "82BB53F7CFD3C451966F9AD9EAB90BD363101C7B19792859E1715C61E3689F7C"
+    },
+    {
+      "path": "Assets\\Game\\Module\\FarmM1\\Authoring\\FarmM1ProgressRecord.cs.meta",
+      "originalHash": null,
+      "hash": "F36F7B7D81034541F8D6E9FFB4B8F19E42E844CC2A9E9B5E0BBE3141090F2695"
+    },
+    {
+      "path": "Assets\\Game\\Module\\FarmM1\\Editor\\FarmP6ProductBuilder.cs",
+      "originalHash": null,
+      "hash": "A3FD2F06033F954588C0D44F0B7AAE496B3F9D707CEB00956101C4BDA22441FF"
+    },
+    {
+      "path": "Assets\\Game\\Module\\FarmM1\\Editor\\FarmP6ProductBuilder.cs.meta",
+      "originalHash": null,
+      "hash": "52690BEC759825B837C25C3239FB3B5F935B69CD027DD3A44BE1E239A2AAF471"
+    },
+    {
+      "path": "Assets\\Game\\Module\\FarmM1\\Editor\\FarmP6SaveValidation.cs",
+      "originalHash": null,
+      "hash": "768553336076614D005BCFF93931F635D0F6C78F07702E7C333F4AA426BA0BE9"
+    },
+    {
+      "path": "Assets\\Game\\Module\\FarmM1\\Editor\\FarmP6SaveValidation.cs.meta",
+      "originalHash": null,
+      "hash": "536CBB07E4D23121088FFF32F3BD5562EE3AF8E627D85A905B122C376BD8966A"
+    },
+    {
+      "path": "Assets\\Game\\Module\\FarmM1\\Runtime\\FarmM1GuideConfig.cs",
+      "originalHash": null,
+      "hash": "F4A342C5863983EABBEA7CCCFCE5676D57E24571D6B32796920B78F88F65EED2"
+    },
+    {
+      "path": "Assets\\Game\\Module\\FarmM1\\Runtime\\FarmM1GuideConfig.cs.meta",
+      "originalHash": null,
+      "hash": "53427F6EA51E4A468D852556F5EF029B49C3E71B770B0428716F4FE47B8BB72E"
+    },
+    {
+      "path": "Assets\\Game\\Module\\FarmM1\\Runtime\\FarmM1Module.cs",
+      "originalHash": "3ECC20D386804DE9E70B3E11B3362D1EFED1A0D8739949DC84A98435D174E04B",
+      "hash": "3165EFDBC9884354DB662A342579BC4ABA7D695364C3081C742CEEB56D14A6A4"
+    },
+    {
+      "path": "Assets\\Game\\Module\\FarmM1\\Runtime\\FarmM1Module.Execution.cs",
+      "originalHash": "078CCF93B608F8FC332C673997CDBA90CCFC9D33AE6699CDEB0C8017BEB48A4B",
+      "hash": "4CED319426434FB3A6478A402EA0F15B8FB116549061209228B8A6DF5F326060"
+    },
+    {
+      "path": "Assets\\Game\\Module\\FarmM1\\Runtime\\FarmM1Module.Guide.cs",
+      "originalHash": null,
+      "hash": "B1C6A52A91B6650C4A6A09E3A13FBD1400579CCC0A15BE2F8B06F39AFCF858E6"
+    },
+    {
+      "path": "Assets\\Game\\Module\\FarmM1\\Runtime\\FarmM1Module.Guide.cs.meta",
+      "originalHash": null,
+      "hash": "6005E0B991A9F47CBCAE945280D8B0AF739EFC6B51B40368E0A2F3E666A27278"
+    },
+    {
+      "path": "Assets\\Game\\Module\\FarmM1\\Runtime\\FarmM1Module.Workspace.cs",
+      "originalHash": "11442777AE85B786BA9451D7D5B8D1C8E368409C9917996441FE226CDD9F0C61",
+      "hash": "F9F3D0F6ED9E152A8FFCCEEB0BCC7E2DB5D996010E1151A16745336C1E1DCAFC"
+    },
+    {
+      "path": "Assets\\Game\\Module\\Guide\\GuideModule.cs",
+      "originalHash": "8EBDD2E7F521D817C0CEF2776062F1C17D50513E664600A83B00204C0805EABE",
+      "hash": "A01ABDE052F25A6CFA15C6727AB3E4FD21E392B8F167822C5BD03DDEE715E5B7"
+    },
+    {
+      "path": "Assets\\Game\\State\\GameInitState.cs",
+      "originalHash": "DA423A1EDEAD835D1079332DB7B8546CEB0DB45AE838710045B22D518AE7FF67",
+      "hash": "ED7C2F7794F6DBECEAEAD187E9E045C5C1424BE729A59FC9A744378F0B14BDA5"
+    },
+    {
+      "path": "Assets\\Game\\Tests\\EditMode\\FarmM1Authoring\\FarmM1P6Tests.cs",
+      "originalHash": null,
+      "hash": "4CA24A89CDA2625F25061AC8E28CC0F05AF0F942808DA39EA73EF10FAE738096"
+    },
+    {
+      "path": "Assets\\Game\\Tests\\EditMode\\FarmM1Authoring\\FarmM1P6Tests.cs.meta",
+      "originalHash": null,
+      "hash": "65FC3C73661CA782EFCF557F351C31BC4D88DFDD635A3BAC1C2670E31DC91998"
+    },
+    {
+      "path": "Assets\\Game\\UI\\Runtime\\Module\\FarmM1\\EUIFarmWorkspaceItem.cs",
+      "originalHash": "530045DB0931DEAAA206A38A2BD205BABEEEE6A15FA9345B79B937CF5674B8FD",
+      "hash": "CF92BAD23276DB7064D562DFD1FFAB3D184F35B09EBCE9073AAF0DAC4201AE0B"
+    },
+    {
+      "path": "Assets\\Game\\UI\\Runtime\\Module\\FarmM1\\EUIFarmWorkspaceItem.Status.cs",
+      "originalHash": "3B56F380CB0EF4C9549935166578E44317229A61E9678162854510AC9725DC8F",
+      "hash": "BA45DBF18937CF5E51558BC66AA8FB988F582C9833F2DA7D1C7B6A73213B0E7A"
+    },
+    {
+      "path": "docs\\validation\\P6\\product-generation.request",
+      "originalHash": null,
+      "hash": "9772E1FEA3D5A367EC6D6E51344B8B0CE1EACD2E2EE62DD947B0106175E0EA72"
+    }
+  ],
+  "unityCompilationVerified": false,
+  "runtimeVerified": false
+}

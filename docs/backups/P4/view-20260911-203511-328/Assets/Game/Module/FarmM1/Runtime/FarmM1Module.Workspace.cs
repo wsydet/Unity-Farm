@@ -1,0 +1,148 @@
+﻿using System;
+using System.Collections.Generic;
+using Ember.Core;
+using Game.Farm;
+using UnityEngine;
+
+namespace Game.FarmM1
+{
+    /// <summary>由 EUI 页面显式注册；不查找场景，不包含生成字段。</summary>
+    public interface IFarmM1WorkspaceHost
+    {
+        bool IsWorkspaceInteractive { get; }
+        void SetWorkspace(FarmM1Workspace workspace);
+        void SetSelection(FarmId selectedId);
+    }
+
+    public sealed partial class FarmM1Module
+    {
+        #region 内部参数
+        private FarmM1Workspace _workspace;
+        private FarmM1ExecutionGate _executionGate;
+        private IFarmM1WorkspaceHost _workspaceHost;
+        private FarmM1DragController _dragController;
+        public FarmM1Workspace Workspace => _workspace;
+        public bool HasExecutionSource => _executionGate != null && _executionGate.IsConnected;
+        #endregion
+        // --------------------------------------------------------
+        #region 内部方法
+        private sealed class SceneObjects : IFarmM1SceneObjects
+        {
+            private readonly FarmM1SceneBinding _scene;
+            public IReadOnlyList<FarmId> PlotIds { get; }
+
+            internal SceneObjects(FarmM1SceneBinding scene)
+            {
+                _scene = scene;
+                PlotIds = Array.AsReadOnly(new[] { scene.Field1.Id, scene.Field2.Id });
+            }
+
+            private bool Available(FarmInteractable view, FarmId id)
+                => _scene && _scene.isActiveAndEnabled && view && view.isActiveAndEnabled
+                    && view.Id.Equals(id) && view.gameObject.scene == _scene.gameObject.scene
+                    && view.TryGetComponent(out Collider collider) && collider.enabled && !collider.isTrigger;
+
+            public bool IsDroneAvailable(FarmId id) => _scene && Available(_scene.Drone, id);
+            public bool IsPlotAvailable(FarmId id) => _scene && (Available(_scene.Field1, id) || Available(_scene.Field2, id));
+        }
+
+        private void CreateWorkspace()
+        {
+            _executionGate = new FarmM1ExecutionGate();
+            _workspace = new FarmM1Workspace(_session, new SceneObjects(_binding), _executionGate);
+            _workspaceHost?.SetWorkspace(_workspace);
+            _workspaceHost?.SetSelection(SelectedId);
+        }
+
+        private void ReleaseWorkspace()
+        {
+            // 先阻断所有晚到的指针/弹窗回调，再释放 Item 接线和业务状态。
+            _workspace?.SetViewAvailable(false);
+            if (_binding && _binding.Drone) _binding.Drone.BindDragController(null);
+            _dragController?.Dispose(); _dragController = null;
+            _workspaceHost?.SetWorkspace(null);
+            _workspaceHost?.SetSelection(default);
+            _workspace?.Dispose(); _workspace = null;
+            _executionGate?.Dispose(); _executionGate = null;
+        }
+
+        private void UpdateWorkspace()
+        {
+            if (_workspace == null) return;
+            _workspace.SetViewAvailable(_active && _attached && _workspaceHost != null
+                && _workspaceHost.IsWorkspaceInteractive && GameLauncher.IsValid
+                && GameLauncher.Instance.Fsm.Current is GameplayState);
+            _dragController?.Tick();
+        }
+
+        private void OnViewAvailabilityChanged(FarmInteractable view)
+        {
+            _workspace?.RefreshAvailability();
+            if (_selected == view && !view.isActiveAndEnabled)
+            {
+                view.SetSelected(false); _selected = null;
+                _workspaceHost?.SetSelection(default);
+            }
+        }
+        #endregion
+        // --------------------------------------------------------
+        #region 外部方法
+        internal bool BindWorkspaceHost(IFarmM1WorkspaceHost host)
+        {
+            if (host == null || (_workspaceHost != null && !ReferenceEquals(_workspaceHost, host))) return false;
+            if (ReferenceEquals(_workspaceHost, host)) return true;
+            _workspaceHost = host;
+            host.SetWorkspace(_workspace); // 模块/场景/页面任意到达顺序都可握手。
+            host.SetSelection(SelectedId);
+            return true;
+        }
+
+        internal void UnbindWorkspaceHost(IFarmM1WorkspaceHost host)
+        {
+            if (!ReferenceEquals(_workspaceHost, host)) return;
+            SuspendWorkspace(host);
+            if (_binding && _binding.Drone) _binding.Drone.BindDragController(null);
+            _dragController?.Dispose(); _dragController = null;
+            host.SetWorkspace(null);
+            _workspaceHost = null;
+        }
+
+        internal void SuspendWorkspace(IFarmM1WorkspaceHost host)
+        {
+            if (!ReferenceEquals(_workspaceHost, host)) return;
+            _workspace?.SetViewAvailable(false);
+            _dragController?.CancelAll();
+        }
+
+        internal void SetWorkspaceDragController(IFarmM1WorkspaceHost host, FarmM1DragController controller)
+        {
+            if (!ReferenceEquals(_workspaceHost, host) || _workspace == null)
+                throw new InvalidOperationException("只能给当前已绑定的 EUI 工作台接入拖拽。");
+            if (ReferenceEquals(_dragController, controller)) return;
+            _dragController?.Dispose(); _dragController = controller;
+            if (_binding && _binding.Drone) _binding.Drone.BindDragController(controller);
+        }
+
+        /// <summary>P5 执行端接入点。本轮不创建 Runner、不提供假 Run/Stop 或时间缩放。</summary>
+        internal void ConnectExecutionState(IFarmM1ExecutionState source)
+        {
+            if (_executionGate == null) throw new InvalidOperationException("农场会话尚未就绪。");
+            _executionGate.Connect(source);
+        }
+
+        internal bool Inspect(FarmId id)
+        {
+            if (!_active || !_attached || !GameLauncher.IsValid || !(GameLauncher.Instance.Fsm.Current is GameplayState)) return false;
+            foreach (var view in _views)
+            {
+                if (!view || !view.isActiveAndEnabled || !view.Id.Equals(id)) continue;
+                if (_selected) _selected.SetSelected(false);
+                _selected = view; _selected.SetSelected(true);
+                _workspaceHost?.SetSelection(id);
+                return true;
+            }
+            return false;
+        }
+        #endregion
+    }
+}

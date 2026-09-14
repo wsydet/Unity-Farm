@@ -1,0 +1,37 @@
+[
+  {
+    "path": "docs/validation/P4/method-text-repair.request",
+    "oldSha256": null,
+    "newSha256": "b17e1c198ac4ea55979f7a768b14de623f25b91ca1d9d0b6471b462c13d0e37e"
+  },
+  {
+    "path": "Assets/Game/Module/FarmM1/Editor/FarmP4UiBuilder.MethodTextRepair.cs",
+    "oldSha256": null,
+    "newSha256": "04a7c6224f07958e55340cfe22ff2025396b5e6314e90442c9427cd4caaf3d26"
+  },
+  {
+    "path": "Assets/Game/Module/FarmM1/Editor/FarmP4UiBuilder.MethodTextRepair.cs.meta",
+    "oldSha256": null,
+    "newSha256": "4b2cba2992e1488554a69b53c888bfa3c6f79f1870074bafadfe8b6f7e519e69"
+  },
+  {
+    "path": "Assets/Game/Module/FarmM1/Editor/FarmP4UiBuilder.Widgets.cs",
+    "oldSha256": "d16444bc6e5c1c8c9360b1d2ae1fbe9ef98a2d8f47705b09ebc35747da47b803",
+    "newSha256": "183483d20bc551f717a4d37630506ae0af45a8f79eafcd7a24bb6c98ae5cc372"
+  },
+  {
+    "path": "docs/validation/P4/method-text-fix.md",
+    "oldSha256": null,
+    "newSha256": "72ab2201b035af4fa1c0814815de3c9754c46ba2a6db38bc2e221f41269d8ceb"
+  },
+  {
+    "path": "docs/MVP1-执行方案.md",
+    "oldSha256": "3a02580f4c248fd1f30ecd5efbc7bcc37cf0f8d04c9a0f44427ec5b60e4ecffb",
+    "newSha256": "8c30586b3880bf640532fdbfdafa353d7fd71c5302e97fdeadd9d320860c4772"
+  },
+  {
+    "path": "docs/MVP1-P4-玩法工作台与拖拽报告.md",
+    "oldSha256": "4ac92f7a4c6086c6785b7eeb56628451993af70de5411ba9f728c7e4beaec344",
+    "newSha256": "a07100894227c8b1910ad978e7a5a21849d92e5b5068b9c59dd766b5f9252a03"
+  }
+]

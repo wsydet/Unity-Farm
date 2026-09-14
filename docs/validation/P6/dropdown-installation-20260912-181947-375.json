@@ -1,0 +1,49 @@
+{
+  "timestamp": "2026-09-12T18:19:47.5033311+08:00",
+  "backup": "C:\\Users\\wuyu\\My\\Unity Farm\\docs\\backups\\P6\\dropdown-install-20260912-181947-375",
+  "scope": "UnityFarm only",
+  "files": [
+    {
+      "path": "Assets/Game/Module/FarmM1/Editor/FarmP4UiBuilder.DropdownContrastRepair.cs",
+      "before": null,
+      "after": "D58015E482DCB34D9D1AC89A96AC94A58AE71EA0016983F60D86F7C42ED876A6"
+    },
+    {
+      "path": "Assets/Game/Module/FarmM1/Editor/FarmP4UiBuilder.DropdownContrastRepair.cs.meta",
+      "before": null,
+      "after": "6E3EC256F94964960B6038E20FEBC57B79E004869091A12955EA7A1AE16FAC38"
+    },
+    {
+      "path": "Assets/Game/Module/FarmM1/Editor/FarmP4UiBuilder.Widgets.cs",
+      "before": "5E4F29FED5E3CDE7202FD903D83C7C8C5060F3DB7AF80A49F74A217C9F7EE074",
+      "after": "03D643623462555B70269E24AE804AEE7AF45460CE683D75F974FAF626A657E6"
+    },
+    {
+      "path": "docs/validation/P6/dropdown-contrast.request",
+      "before": null,
+      "after": "4E436BB10F182E0EE6818B3A4EAEE7D64FA25BCCCE891B0E9C6FA3DBEF37EC34"
+    },
+    {
+      "path": "docs/validation/P6/manual-runtime-20260912.md",
+      "before": null,
+      "after": "49F6934A257AC5BDF7668096A0A2DF0C90C26CBF0B1F106F0E8BEBCD8360644B"
+    },
+    {
+      "path": "docs/MVP1-执行方案.md",
+      "before": "59412C17AA6C2AB9D6D5A7CA8064DB62ED9331684D42B2E066F82561F1B24C12",
+      "after": "EF18A7696EE84870AD5248034A125EE8FB6CDCDE890FE2D3F2B766BCD8FA61CC"
+    },
+    {
+      "path": "docs/MVP1-P6-引导保存与产品化收口报告.md",
+      "before": "6B0C0AE734B0357889745C2AB6397DE75C420CB483C08FC3C07D011126872CC7",
+      "after": "7217739868F671088CFA2F654DFBE7097DA3B13F70419EF9FBC5E86022ECA100"
+    },
+    {
+      "path": "docs/validation/P6/evidence-status.md",
+      "before": "8303833BA094810002B308E4E13589A011E99504D4C4EC5B99F54B8B32BB58ED",
+      "after": "443D2DB39B89A9F0373233311F44D65AA47DFF9E8C7FFD92F1A460DC98F31959"
+    }
+  ],
+  "unityCompilationVerified": false,
+  "prefabExecutionVerified": false
+}

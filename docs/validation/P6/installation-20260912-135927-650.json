@@ -1,0 +1,29 @@
+{
+  "time": "2026-09-12T13:59:27.6503842+08:00",
+  "scope": "UnityFarm only",
+  "backup": "C:\\Users\\wuyu\\My\\Unity Farm\\docs\\backups\\P6\\install-20260912-135927-625",
+  "files": [
+    {
+      "path": "docs\\MVP1-P6-引导保存与产品化收口报告.md",
+      "originalHash": "DF0BF7DB8607289D535D06E370AEF3F6F52F05E43ABAC6B9758543AB462A3559",
+      "hash": "6B0C0AE734B0357889745C2AB6397DE75C420CB483C08FC3C07D011126872CC7"
+    },
+    {
+      "path": "Assets\\Game\\Module\\FarmM1\\Authoring\\FarmM1GuideFacts.cs",
+      "originalHash": "114D2934D07FF4200354624DA71962131178F6EC2E79A3C3101EF293DD2F9195",
+      "hash": "C8E8D3BB41A2CFE3DBD590AE8778963D047B0F8880769B790A58018954F6A357"
+    },
+    {
+      "path": "Assets\\Game\\Module\\FarmM1\\Runtime\\FarmM1Module.Guide.cs",
+      "originalHash": "82E8D1DE0131B6D192216F91594969BD059EF3D89CDD069A545EC284CC7EF5E1",
+      "hash": "18E729010F77196D3C629E717A9C60FC469812C57F51B39E1140E6B7C49A285A"
+    },
+    {
+      "path": "Assets\\Game\\Tests\\EditMode\\FarmM1Authoring\\FarmM1P6Tests.cs",
+      "originalHash": "71F307AB87042A621C9D094B6FDF80ABB532D84DB42BA559538D7831DFCE7938",
+      "hash": "0DBC660DF5E33DA8F29CAB5DE8AF69B7562A06DF1D7982BBE1C25CEA6F7EEB73"
+    }
+  ],
+  "unityCompilationVerified": false,
+  "runtimeVerified": false
+}

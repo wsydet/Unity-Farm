@@ -1,0 +1,37 @@
+[
+  {
+    "path": "docs/validation/P4/manual-gate-20260911.md",
+    "oldSha256": null,
+    "newSha256": "dbce379cf6d57d0235397115573f58e42daa13ecbe2796a5bd18a9c1369d7655"
+  },
+  {
+    "path": "docs/MVP1-执行方案.md",
+    "oldSha256": "8c30586b3880bf640532fdbfdafa353d7fd71c5302e97fdeadd9d320860c4772",
+    "newSha256": "aea3f23cf36a11e5cc57a7d80d97fc4ea9a3cc40abc7b3c827fa5a5af53de69a"
+  },
+  {
+    "path": "docs/MVP1-P4-玩法工作台与拖拽报告.md",
+    "oldSha256": "a07100894227c8b1910ad978e7a5a21849d92e5b5068b9c59dd766b5f9252a03",
+    "newSha256": "1c94fe3e724f5203bc3add2b794157f990ac64d4bf99c387d03144cddad4b50c"
+  },
+  {
+    "path": "docs/validation/P4/ui-automation-status.md",
+    "oldSha256": "42803adc1256decd6e93a0491d29f855f1d6937a22d59157261926fc34da6e0b",
+    "newSha256": "b212ad8f2fb948439b2a0327761ddf0bd84966b71ad528ecd53fb63820a27bb2"
+  },
+  {
+    "path": "docs/validation/P4/method-text-fix.md",
+    "oldSha256": "72ab2201b035af4fa1c0814815de3c9754c46ba2a6db38bc2e221f41269d8ceb",
+    "newSha256": "3a72a5aa75ace7b22e8308c8cc5492f756583015775922d176ed6f0a9a86d30c"
+  },
+  {
+    "path": "docs/validation/P4/view-manual-checklist.md",
+    "oldSha256": "fbb453cab753e5e4edcca2e48a31142cbab804e35acc6cb675e5a2bd73f3be05",
+    "newSha256": "22c401c851c80ed32c7a0337132e8759357c22f2ea18b774dba8d9c54d686f4b"
+  },
+  {
+    "path": "docs/MVP1-P4-EUI制作清单.md",
+    "oldSha256": "a2e9a3b66fdeb3ad89cbcc9cffe0e214abff7acb10819f5c0a68647b6143b8ad",
+    "newSha256": "0c98be780e102dacee0baa0e007d1d9f2f0dd0e3bbf4aa453b701b596f62d5cf"
+  }
+]

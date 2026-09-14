@@ -1,0 +1,319 @@
+﻿using System;
+using System.Collections.Generic;
+using Ember.Basic;
+using Ember.Camera;
+using Ember.Core;
+using Ember.SceneUI;
+using Ember.SceneUI.Integration;
+using Game.Farm;
+using Game.Module;
+using Game.UI;
+using UnityEngine;
+using UnityEngine.EventSystems;
+
+namespace Game.FarmM1
+{
+    /// <summary>Gameplay 编排；持有唯一核心会话、P3 场景与 P4 工作台，不启动 P5 执行链。</summary>
+    [EmberModule(ModulePhase.Gameplay)]
+    public sealed partial class FarmM1Module : EmberSingleton<FarmM1Module>, IEmberModule, IEmberUpdate
+    {
+        #region 内部参数
+        private const string TAG = "Game.FarmM1";
+        private const int MARKER_VIEW_KEY = 1002;
+        private readonly Dictionary<FarmId, SceneUIModuleHandle> _markers = new Dictionary<FarmId, SceneUIModuleHandle>();
+        private FarmM1SceneBinding _binding;
+        private FarmSessionState _session;
+        private FarmInteractable[] _views;
+        private FarmInteractable _selected;
+        private SceneUIModule _sceneUI;
+        private bool _active;
+        private bool _attached;
+        private bool _sceneUISubscribed;
+        private bool _markerFailureReported;
+        public bool IsActive => _active;
+        public bool IsBound => _attached;
+        public FarmM1SceneBinding Binding => _binding;
+        public FarmId SelectedId => _selected ? _selected.Id : default;
+        public int RegisteredMarkerCount => _markers.Count;
+        #endregion
+
+        // --------------------------------------------------------
+        #region 内部方法
+        private void AttachIfReady()
+        {
+            if (!_active || !_binding || _attached) return;
+            if (!_binding.ValidateReferences(out string error)) throw new InvalidOperationException(error);
+            if (!EmberModuleCollector.TryGetInstance(out var collector)
+                || collector.IsModuleEnabled<PlayerControlModule>())
+                throw new InvalidOperationException("P3 要求 PlayerControlModule 保持关闭。");
+            if (!collector.TryGetModule(out GameTableModule table)
+                || !table.TryGetFarmConfiguration(out FarmConfiguration configuration))
+                throw new InvalidOperationException("GameTableModule 未提供有效 Farm 配置；不能使用默认数值。 ");
+            if (!collector.TryGetModule(out SceneUIModule sceneUI))
+                throw new InvalidOperationException("SceneUIModule 未装配。");
+            if (!EmberCameraManager.IsValid || !EmberCameraManager.Instance.MainCamera
+                || !EmberCameraManager.Instance.MainCamera.TryGetComponent(out PhysicsRaycaster raycaster)
+                || !raycaster.isActiveAndEnabled || !EventSystem.current)
+                throw new InvalidOperationException("FrameworkScene 主相机需要 PhysicsRaycaster 和既有 EventSystem。");
+
+            var candidate = new FarmSessionState(configuration);
+            RequireSuccess(candidate.RegisterPlot(_binding.Field1.Id, FarmPlotPhase.Ready, _binding.Field1.InitialCropId));
+            RequireSuccess(candidate.RegisterPlot(_binding.Field2.Id, FarmPlotPhase.Ready, _binding.Field2.InitialCropId));
+            RequireSuccess(candidate.RegisterDrone(_binding.Drone.Id));
+            // 锁定田、主控与水井只有场景身份，不登记为核心的可操作 Plot。
+            _session = candidate;
+            _sceneUI = sceneUI;
+            _views = _binding.GetObjects();
+            foreach (var view in _views)
+            {
+                view.SetSelected(false);
+                view.Clicked += OnClicked;
+                view.AvailabilityChanged += OnViewAvailabilityChanged;
+                if (_session.TryGetPlot(view.Id, out var plot)) view.PresentPlot(plot);
+            }
+            _binding.Ground.Clicked += OnClicked;
+            _attached = true;
+            CreateWorkspace();
+            ConnectSceneUI();
+            EmberDebug.LogInit(TAG, "P3 场景已绑定：6 个对象、2 块成熟田、1 架待命无人机。 ");
+        }
+
+        private void RequireSuccess(FarmOperationResult result)
+        {
+            if (!result.Succeeded) throw new InvalidOperationException("Farm 初始注册失败：" + result.Code + " " + result.Detail);
+        }
+
+        private void ConnectSceneUI()
+        {
+            if (!_attached || _sceneUI == null || !_sceneUI.IsActive) return;
+            if (!_sceneUISubscribed)
+            {
+                _sceneUI.ChannelReady += OnChannelReady;
+                _sceneUI.ChannelUnavailable += OnChannelUnavailable;
+                _sceneUISubscribed = true;
+                RegisterMarkers(); // 也覆盖 ChannelReady 早于订阅的情况。
+            }
+        }
+
+        private void OnChannelReady(SceneUIChannelKey key)
+        {
+            if (key == SceneUIModule.WorldChannel) RegisterMarkers();
+        }
+
+        private void OnChannelUnavailable(SceneUIChannelKey key, string error)
+        {
+            if (key != SceneUIModule.WorldChannel) return;
+            ClearMarkers();
+            EmberDebug.LogError(TAG, "SceneUI World Channel 不可用：" + error);
+        }
+
+        private void RegisterMarkers()
+        {
+            if (!_attached || _sceneUI == null
+                || _sceneUI.GetChannelState(SceneUIModule.WorldChannel) != SceneUIChannelState.Ready) return;
+            foreach (var view in _views)
+            {
+                if (_markers.TryGetValue(view.Id, out var old) && _sceneUI.IsSceneUIValid(old)) continue;
+                _markers.Remove(view.Id);
+                if (TryRegisterMarker(view, out var handle))
+                    _markers.Add(view.Id, handle);
+                else if (!_markerFailureReported)
+                {
+                    _markerFailureReported = true;
+                    EmberDebug.LogError(TAG, "P3 文字标记注册失败；检查 World Channel / Catalog 1002 / EUIFarmMarkerItem Binding。 ");
+                }
+            }
+        }
+
+        private bool TryRegisterMarker(FarmInteractable view, out SceneUIModuleHandle handle)
+        {
+            var visibility = SceneUIVisibilityPolicy.DefaultHide;
+            visibility.OutOfBoundsMode = SceneUIOutOfBoundsMode.Clamp;
+            visibility.ScreenPadding = 24f;
+            visibility.BoundsMode = SceneUIBoundsMode.FullRect;
+            return _sceneUI.TryRegisterSceneUI(SceneUIModule.WorldChannel,
+                new SceneUIModuleRequest
+                {
+                    ViewKey = new SceneUIViewKey(MARKER_VIEW_KEY),
+                    Anchor = new TransformSceneUIAnchor(view.MarkerAnchor),
+                    Binder = new MarkerBinder(GetMarkerText(view)),
+                    WorldOffset = Vector3.zero,
+                    UiOffset = Vector2.zero,
+                    UpdatePolicy = view.Kind == FarmSceneObjectKind.Drone
+                        ? SceneUIUpdatePolicy.PollPosition : SceneUIUpdatePolicy.Manual,
+                    VisibilityPolicy = visibility,
+                    ScalePolicy = SceneUIScalePolicy.Fixed,
+                    ViewLifetimePolicy = SceneUIViewLifetimePolicy.RecycleAfterDelay,
+                    RecycleDelaySeconds = 0.25f,
+                    SortingPriority = 0,
+                    ViewMetrics = default,
+                    OcclusionPolicy = SceneUIOcclusionPolicy.Disabled,
+                    BusinessVisible = true,
+                }, out handle);
+        }
+
+        private string GetMarkerText(FarmInteractable view)
+        {
+            switch (view.Kind)
+            {
+                case FarmSceneObjectKind.Plot:
+                    if (!_session.TryGetPlot(view.Id, out var plot))
+                        throw new InvalidOperationException("标记对应农田未注册：" + view.Id);
+                    if (plot.Phase == FarmPlotPhase.Empty) return view.DisplayName + " · 空地";
+                    if (!_session.Configuration.TryGetCrop(plot.CropId, out var crop))
+                        throw new InvalidOperationException("标记对应作物配置缺失：" + plot.CropId);
+                    return crop.DisplayName + (plot.Phase == FarmPlotPhase.Ready ? " · 成熟" : " · 生长中");
+                case FarmSceneObjectKind.Drone:
+                    if (!_session.TryGetDrone(view.Id, out var drone))
+                        throw new InvalidOperationException("标记对应无人机未注册：" + view.Id);
+                    return view.DisplayName + (drone.LocationId.IsValid ? " · 已到达" : " · 待命");
+                case FarmSceneObjectKind.ControlCenter:
+                case FarmSceneObjectKind.LockedPlot:
+                case FarmSceneObjectKind.Well:
+                    // 只读名称与冻结预告已显式保存在场景中，不在 UI 中复制规则数值。
+                    return view.DisplayName;
+                default:
+                    throw new InvalidOperationException("该场景对象不支持状态标记：" + view.Kind);
+            }
+        }
+
+        /// <summary>P3 每个 Entry 独立持有初始文字，不保留场景或会话引用；本阶段不推进农场状态。</summary>
+        private sealed class MarkerBinder : ISceneUIBinder
+        {
+            private readonly string _text;
+
+            internal MarkerBinder(string text) { _text = text; }
+
+            public void Bind(ISceneUIView view, SceneUIHandle handle) { RefreshContent(view); }
+
+            public void RefreshContent(ISceneUIView view)
+            {
+                if (!(view is EUIItemSceneUIView itemView)
+                    || !(itemView.GetLogic<EUIFarmMarkerItem>() is EUIFarmMarkerItem logic))
+                    throw new InvalidOperationException("Catalog 1002 必须绑定 EUIFarmMarkerItem。");
+                logic.SetStatus(_text);
+            }
+
+            public void Unbind(ISceneUIView view)
+            {
+                if (view is EUIItemSceneUIView itemView)
+                    itemView.GetLogic<EUIFarmMarkerItem>()?.ClearStatus();
+            }
+        }
+
+        private void OnClicked(FarmInteractable view)
+        {
+            if (!_active || !_attached) return;
+            // 模态 Settings 与转场期间拒绝世界选择，即使错误配置了 UI 射线遮挡。
+            if (!GameLauncher.IsValid || !(GameLauncher.Instance.Fsm.Current is GameplayState)) return;
+            var next = view.Kind == FarmSceneObjectKind.Ground || view == _selected ? null : view;
+            if (_selected) _selected.SetSelected(false);
+            _selected = next;
+            if (_selected) _selected.SetSelected(true);
+            _workspaceHost?.SetSelection(SelectedId);
+        }
+
+        private void ClearMarkers()
+        {
+            if (_sceneUI != null)
+                foreach (var handle in _markers.Values) _sceneUI.UnregisterSceneUI(handle);
+            _markers.Clear();
+        }
+
+        private void Detach()
+        {
+            ReleaseWorkspace();
+            if (_sceneUISubscribed && _sceneUI != null)
+            {
+                _sceneUI.ChannelReady -= OnChannelReady;
+                _sceneUI.ChannelUnavailable -= OnChannelUnavailable;
+            }
+            _sceneUISubscribed = false;
+            ClearMarkers();
+            if (_views != null)
+                foreach (var view in _views)
+                    if (view) { view.Clicked -= OnClicked; view.AvailabilityChanged -= OnViewAvailabilityChanged; view.SetSelected(false); }
+            if (_binding && _binding.Ground) _binding.Ground.Clicked -= OnClicked;
+            _views = null;
+            _selected = null;
+            _sceneUI = null;
+            _session = null;
+            _attached = false;
+            _markerFailureReported = false;
+        }
+        #endregion
+
+        // --------------------------------------------------------
+        #region 外部方法
+        void IEmberModule.OnInit()
+        {
+            if (_active) return;
+            _active = true;
+            try { AttachIfReady(); }
+            catch { _active = false; Detach(); throw; }
+        }
+
+        void IEmberModule.OnDestroy()
+        {
+            _active = false;
+            Detach();
+            if (_binding) _binding.ModuleReleased(this);
+            _binding = null;
+            _workspaceHost = null;
+            EmberDebug.LogCleanup(TAG, "P3 场景引用、选择订阅和 SceneUI 句柄已释放。 ");
+        }
+
+        void IEmberModule.ResetModuleData()
+        {
+            _active = false;
+            Detach();
+            // 新场景 Awake 可能已在本次 Reset 之前握手；保留该 pending binding。
+        }
+
+        void IEmberUpdate.Update()
+        {
+            if (_active && _attached && !_sceneUISubscribed) ConnectSceneUI();
+            UpdateWorkspace();
+            // P3 不启动 Runner，不推进动作、生长、金币或时间缩放。
+        }
+
+        internal bool Bind(FarmM1SceneBinding binding)
+        {
+            if (!binding) return false;
+            if (_binding == binding) return true;
+            if (_binding)
+            {
+                EmberDebug.LogError(TAG, "拒绝重复 FarmM1SceneBinding；先卸载原场景绑定。");
+                return false;
+            }
+            _binding = binding;
+            try { AttachIfReady(); return true; }
+            catch (Exception ex)
+            {
+                Detach(); _binding = null;
+                EmberDebug.LogError(TAG, ex.ToString());
+                return false;
+            }
+        }
+
+        internal void Unbind(FarmM1SceneBinding binding)
+        {
+            if (!ReferenceEquals(_binding, binding)) return;
+            Detach();
+            _binding = null;
+        }
+
+        public bool TryGetPlot(FarmId id, out FarmPlotState state)
+        {
+            state = null;
+            return _session != null && _session.TryGetPlot(id, out state);
+        }
+
+        public bool TryGetDrone(FarmId id, out FarmDroneState state)
+        {
+            state = null;
+            return _session != null && _session.TryGetDrone(id, out state);
+        }
+        #endregion
+    }
+}

@@ -1,0 +1,50 @@
+{
+  "files": [
+    {
+      "after": "CC9CF9B89EE97917FD2A95999FE5FCF55590E39B44533FF14E3A1465D4100FEF",
+      "path": "Assets/Game/Tests/PlayMode/FarmM1/FarmM1PlayModeFixture.cs",
+      "before": "1AEDE31FC974547DF00DE346EDB28348C36C781B255872C2DE53B63B50C7D6A8"
+    },
+    {
+      "after": "FFE498E7A6793CD9FA7E55E1CA34CC3EBA1E9F89EB58EB0BA8C4F648E410BA8B",
+      "path": "Assets/Game/Tests/PlayMode/FarmM1/FarmM1PlayModeTests.cs",
+      "before": "C9B315E5BF75D2584D909C3CFC52C6295FAE82DB7A30E572E2159579C80E3416"
+    },
+    {
+      "after": "75648CB1CD21BAF7A72CB1652FF6BA7341410EB273FBB7A0FA0507D04AD9C3D4",
+      "path": "docs/MVP1-执行方案.md",
+      "before": "FD09910F251124D75E1E3E4A93633D8396143866ADD2F8EEE11497F620B6CCDA"
+    },
+    {
+      "after": "4B9A38514E495585855CF7456DFB6D0B9A554E563FE75AA22821A0B41DC9855E",
+      "path": "docs/MVP1-P7-测试学习验证与文档同步报告.md",
+      "before": "4EF0B091A6BB97AA2FE95406EEBCFE31FE1FF5A23720D8672700939C44C3BF50"
+    },
+    {
+      "after": "9B0D7DEAADF2988D0FB41FF888FA6C0621D4C4B9EACA074949047F50F65E3856",
+      "path": "docs/validation/P7/defects.md",
+      "before": "70EDEB9EF41CC10819B4B928396162D57E983C36BED57DAE783215CB1CC87BC5"
+    },
+    {
+      "after": "CF03B6B17D402C3A7BC9568BA85778B669BB866BE3BF7804E52824EC2F0ABE20",
+      "path": "docs/validation/P7/playmode-feedback-20260914.md",
+      "before": null
+    },
+    {
+      "after": "78D614C3D1132ADEB52248D7C233186FD946A6B17E88C5E7FAA8BF93A268FF59",
+      "path": "docs/validation/P7/README.md",
+      "before": "48F5A163D7140729F4DBA2562B051A6CD0E687242931AA502C3019024D099341"
+    },
+    {
+      "after": "D8575349E5ABCDC30D91D694146798928A00484479A136AB9FA8E122C26E2AE3",
+      "path": "docs/validation/P7/results/TestResults_20260914_160706.xml",
+      "before": null
+    }
+  ],
+  "status": "playmode-test-fix-installed-pending-revalidation",
+  "installedAt": "2026-09-14T16:13:54.6556619+08:00",
+  "unityCompilationVerified": false,
+  "testsExecuted": false,
+  "gateP7Passed": false,
+  "backup": "docs/backups/P7/playmode-fix-20260914-161354-468"
+}

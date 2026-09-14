@@ -1,0 +1,20 @@
+{
+  "testsExecuted": false,
+  "status": "source-fix-installed-pending-unity-validation",
+  "gateP7Passed": false,
+  "files": [
+    {
+      "after": "5A0C1CDFFC2D248619FCED8EE6953E06303810707327A83588F5CEE0DD3CC9B8",
+      "path": "Assets/Game/Tests/PlayMode/FarmM1/FarmM1PlayModeFixture.cs",
+      "before": "CC9CF9B89EE97917FD2A95999FE5FCF55590E39B44533FF14E3A1465D4100FEF"
+    },
+    {
+      "after": "09D2AA04651D3B68DDC0A6DD83F7BC6CA733A8D7B9A1CD251D25DD95F76912C7",
+      "path": "docs/validation/P7/playmode-feedback-20260914.md",
+      "before": "CF03B6B17D402C3A7BC9568BA85778B669BB866BE3BF7804E52824EC2F0ABE20"
+    }
+  ],
+  "installedAt": "2026-09-14T16:47:21.8932530+08:00",
+  "backup": "docs/backups/P7/page-api-fix-20260914-164721-827",
+  "unityCompilationVerified": false
+}

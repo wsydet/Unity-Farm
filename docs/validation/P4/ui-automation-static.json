@@ -1,0 +1,13 @@
+{
+  "skill": "ember-eui-build",
+  "skillDirectory": "C:\\Users\\wuyu\\My\\Unity Farm\\.agents\\skills\\ember-eui-build",
+  "restrictedFrontmatterAndUiMetadata": "passed",
+  "referenceLinks": "passed",
+  "editorSourceFiles": 4,
+  "delimiterAndRegionCheck": "passed",
+  "newGuidUniqueness": "passed",
+  "frameworkApis": "Compared 4 actual package sources against reference source; identical after newline normalization",
+  "bundledQuickValidator": "Unavailable: PyYAML dependency is missing; restricted-shape checks used instead",
+  "unityCompilationVerified": false,
+  "resourceGenerationVerified": false
+}

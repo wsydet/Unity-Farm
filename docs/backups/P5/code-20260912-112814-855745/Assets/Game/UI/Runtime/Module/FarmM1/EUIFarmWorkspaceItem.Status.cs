@@ -1,0 +1,60 @@
+﻿using Game.Farm;
+using Game.FarmM1;
+
+namespace Game.UI
+{
+    public partial class EUIFarmWorkspaceItem
+    {
+        #region 内部方法
+        private FarmInteractable ObjectFor(FarmId id)
+        {
+            if (_objects != null)
+                foreach (var view in _objects)
+                    if (view && view.Id.Equals(id)) return view;
+            return null;
+        }
+
+        private string ObjectName(FarmId id)
+        {
+            var view = ObjectFor(id);
+            return view ? view.DisplayName + " (" + id.Value + ")" : id.Value ?? "未指定";
+        }
+
+        private void RefreshStatus()
+        {
+            var progress = _workspace.Progress;
+            Txt_Coins.text = "金币 " + progress.Coins;
+            Txt_WheatTotal.text = "小麦累计 " + progress.GetYield(new FarmId("wheat"));
+            Txt_CarrotTotal.text = "胡萝卜累计 " + progress.GetYield(new FarmId("carrot"));
+            Txt_RunState.text = _workspace.IsRunning ? "运行中 · 编辑锁定" : "编排模式";
+            var selected = ObjectFor(_module.SelectedId);
+            bool available = selected && selected.isActiveAndEnabled;
+            Cg_Drone.gameObject.SetActive(available && selected.Kind == FarmSceneObjectKind.Drone);
+            Cg_Plot.gameObject.SetActive(available && selected.Kind == FarmSceneObjectKind.Plot);
+            Cg_Well.gameObject.SetActive(available && selected.Kind == FarmSceneObjectKind.Well);
+            Cg_LockedPlot.gameObject.SetActive(available && selected.Kind == FarmSceneObjectKind.LockedPlot);
+            Btn_CloseContext.interactable = available;
+            if (!available) return;
+            if (selected.Kind == FarmSceneObjectKind.Drone && _workspace.TryGetDrone(selected.Id, out var drone))
+            {
+                Txt_DroneName.text = ObjectName(drone.Id);
+                Txt_DroneState.text = _workspace.IsRunning ? "状态：运行中" : "状态：待命";
+                Txt_DronePosition.text = "位置：" + (drone.LocationId.IsValid ? ObjectName(drone.LocationId) : "初始停靠点");
+            }
+            else if (selected.Kind == FarmSceneObjectKind.Plot && _workspace.TryGetPlot(selected.Id, out var plot))
+            {
+                Txt_PlotName.text = ObjectName(plot.Id);
+                Txt_PlotState.text = "状态：" + (plot.Phase == FarmPlotPhase.Ready ? "成熟" : plot.Phase == FarmPlotPhase.Growing ? "生长中" : "空地")
+                    + (plot.IsWet ? " · 湿润" : "");
+                bool hasCrop = _workspace.Configuration.TryGetCrop(plot.CropId, out var crop);
+                Txt_PlotCrop.text = "作物：" + (hasCrop ? crop.DisplayName : "无");
+                Txt_PlotGrowth.text = "剩余生长：" + plot.GrowthRemaining.ToString("0.##") + " 秒";
+                Txt_PlotYield.text = "单次产量：" + (hasCrop ? crop.YieldAmount.ToString() : "—");
+                Txt_PlotPrice.text = "单价：" + (hasCrop ? crop.UnitPrice + "g" : "—");
+            }
+            else if (selected.Kind == FarmSceneObjectKind.Well) Txt_WellInfo.text = "水井\nM1 浇水不消耗水量。";
+            else if (selected.Kind == FarmSceneObjectKind.LockedPlot) Txt_LockedPlotInfo.text = "锁定田地\n15g · M2 开放解锁";
+        }
+        #endregion
+    }
+}

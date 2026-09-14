@@ -1,0 +1,215 @@
+﻿# MVP1 P3：GameplayScene 垂直切片报告
+
+> 日期：2026-09-10；变更归属：**仅 UnityFarm 项目**。  
+> 当前结论（基础场景部分收口，完整 Gate 仍待完成）：**已落盘编排、选择、位置标记接入代码、场景制作器及接线采样工具；用户已于 2026-09-10 18:37 执行场景制作器并保存 GameplayScene；正式文字气泡尚待用户制作。Gate P3 未通过。**  
+> 本轮停在 P3；没有开始 P4/P5，也没有重做 P0～P2。
+
+## 1. 审计与保留基线
+
+- 已阅读五份项目输入文档及框架 AGENTS、CLAUDE、改动分流、API 速查、SceneUI 参考；对照 ModuleCollector、GameplayState、UpdateManager、CameraRegistration、InputManager、SceneUIModule/基类、EUIItemSceneUIView、实际 EUI Binding 和 Cinemachine 3.1.7 源码。
+- 以执行方案冻结决定为准：旧里程碑中逐田 Update、CropData ScriptableObject、三个生命周期槽与 Action 指令示例均不采纳。策划只冻结区域关系、10×10 地面、1×1 田与无人机 y=1.5，未给出所有对象精确坐标；本文第 4 节是本轮选定的场景布局参数。
+- `manifest.json` 与 `packages-lock.json` 仍为 com.ember v0.12.2，lock commit 为 `86ef24a7dd1bf361f2e0f6c9f9ac99c8ab1ec33f`。项目 `Packages/com.ember` 只有既有 Basic 子目录，本轮没有修改；也没有修改 Library/PackageCache。
+- 当前模板 source3d-2p5d 0.3.1 / base 0.6.0 不重新部署。框架源码仓库全程只读。
+- P2 的 74 项测试（核心 58、Table 16）及 P2 Gate 保持用户手动确认通过；本轮没有 MCP 测试结果或新的 XML。
+- 项目已有大量未跟踪 Assets/docs、manifest/lock、渲染设置、ProjectSettings 与解决方案修改。落盘前对 825 个既有 Assets/docs/manifest/lock/构建列表文件建立 SHA-256 清单；不清理、不提交、不覆盖无关内容。
+
+实际场景为 `Assets/Game/Scenes/GameplayScene.unity`。构建列表还包含 FrameworkScene、MainScene、SettingsScene。本轮不修改构建列表、FrameworkScene、状态类或页面路由。实际启动链是 FrameworkScene → GameMainState → 加载 GameplayScene → 场景 Awake 握手 → GameplayState.OnEnter → Gameplay Phase OnInit → 打开 EUIGamePlayPage。
+
+制作前审计的 GameplayScene 根节点（历史基线）：
+
+```text
+GamePlay Directional Light
+GamePlayCamera
+  GamePlayCinemachineCamera  [CinemachineCamera / EmberCameraRegistration / CinemachineFollow]
+  LookAt
+    Sphere
+Level
+  Ground
+  Cube                      [SceneUIObject]
+  Dynamic SceneUI Cube      [SceneUIObject / SceneUIAutoMover]
+  CameraMovementBounds
+[Spike] Drag Input Validation [完整 P1 验证区]
+```
+
+相机注册键为 `Gameplay.Main`，Activate On Awake=true，Force=false；原相机为约 35.264°/45°、OrthographicSize=10，并 Follow LookAt。PlayerControlModule 已是 Enabled=false，保持源码不变。
+
+FrameworkScene 已有 PhysicsRaycaster、单 EventSystem 和 InputSystemUIInputModule。P3 通过该事件链消费点击，不初始化另一套输入，不修改 InputActionAsset，也不启用相机输入。
+
+EUIGamePlayPanel 实际 `BgImage.m_IsActive=0`；不能仅凭其 Image 色值/射线字段判定页面遮挡。保留该用户修改，不提前做 P4-01。CanvasScaler=2560×1440 / Match 0.5。页面实际生成的字段只有 Btn_Back 和 Btn_Settings，本轮未改 Binding。
+
+## 2. 已落盘内容与备份
+
+**用户已执行制作菜单并保存 GameplayScene。证据为用户提供的 FarmM1SceneBuilder.Build 成功日志；随后磁盘核对确认 FarmM1 根节点和十个非零显式绑定引用已写入场景。此记录不是 MCP 自动验证，也不证明运行或 Gate 通过。**
+
+初始备份目录：`docs/backups/P3/20260910-pre-p3/`。
+
+| 文件 | 用途 |
+|---|---|
+| GameplayScene.unity.backup | 原始场景字节备份，含全部 P1 接线 |
+| GameplayScene.unity.meta.backup | 保留原场景 GUID 的恢复文件 |
+| SHA256.txt | 原场景及 meta 的 SHA-256 |
+| existing-files-sha256.json | 修改前 825 个文件的校验清单 |
+
+本次制作备份已实际生成于 `docs/backups/P3/build-20260910-183727-533/`，包含 `GameplayScene.unity.backup`、`GameplayScene.unity.meta.backup`、`README.txt`，三文件已核实存在。制作器先备份执行当时已保存的场景，再修改并保存；初始备份仍保留。
+
+恢复方式：退出 Play Mode、关闭 GameplayScene，按需选择正确时间点的备份，将 `.unity.backup` 复制回 `Assets/Game/Scenes/GameplayScene.unity`，将 `.unity.meta.backup` 复制回对应 `.meta`，再在 Unity 打开该场景。不要把旧备份直接覆盖仍有未保存编辑的场景。新脚本无需删除；无 FarmM1SceneBinding 时模块不创建农场会话。
+
+本轮新增源码：
+
+| 文件（相对 Assets/Game/Module/FarmM1） | 职责 | 程序集 |
+|---|---|---|
+| Runtime/FarmM1Module.cs | Gameplay 生命周期、核心初始化、选择、SceneUI 句柄 | Assembly-CSharp |
+| Scene/FarmM1SceneBinding.cs | 显式场景引用与握手、字段完整性校验 | Assembly-CSharp |
+| Scene/FarmInteractable.cs | 场景身份、Collider 点击转发、选中与作物显隐 | Assembly-CSharp |
+| Editor/FarmM1SceneBuilder.cs | 用户主动执行的场景制作菜单、备份和保护 | Assembly-CSharp-Editor |
+| Editor/FarmM1SceneBindingEditor.cs | Inspector 状态与有界接线采样 | Assembly-CSharp-Editor |
+
+新文件和目录配有 `.meta`。本轮没有新增 asmdef：GameTableModule、SceneUIModule、现有 EUI 都在 Assembly-CSharp，新增 asmdef 无法反向引用它们。最小接入沿用当前程序集，命名空间为 `Game.FarmM1`；编辑器为 `Game.FarmM1.Editor`。
+
+依赖方向：Assembly-CSharp 中的 FarmM1 → Game.Farm.Runtime / GameTableModule / SceneUIModule / Ember.Core、Camera、SceneUI / Unity、Cinemachine、uGUI。GameTableModule → FarmTableAdapter → 不可变 FarmConfiguration。`Game.Farm.Runtime` 的空 references、noEngineReferences=true 完全不变；正式核心和 FarmM1 均不引用 DragInputSpike。
+
+文档修改：更新 `MVP1-执行方案.md`，新增本报告。没有修改 Table Row、CSV、Binding、Catalog、Manifest 或 ETBL；没有修改 EUI 生成区、Prefab、P1 源码、PlayerControlModule、框架或模板快照。
+
+## 3. 生命周期与输入契约
+
+1. FarmM1Module 使用 `[EmberModule(ModulePhase.Gameplay)]`，继承现有 EmberSingleton 以满足 Collector 发现契约。所有业务数据是模块实例字段，没有新增静态业务缓存或静态场景注册表。
+2. Binding.Awake / OnEnable 通过已发现的 Collector.TryGetModule 握手。它们不访问 FarmM1Module.Instance 创建实例，也不调用 OnInit 或启动 Runner。
+3. 绑定先到：模块保留 pending binding，等待 Phase OnInit。模块先到：OnInit 进入等待状态，Bind 后再初始化。两条路径只附着一次；不同 Binding 同时登记会明确拒绝。
+4. 热重进时 Collector 在 OnInit 前执行 ResetModuleData；此时新场景 Awake 可能已经完成，故 Reset 清掉旧运行数据但保留新 pending binding。
+5. 真正附着时检查 PlayerControl 关闭、GameTableModule 配置就绪、SceneUIModule 已装配、框架主相机与 PhysicsRaycaster/EventSystem 可用。配置错误没有硬编码默认值兜底。
+6. 只构造一个 FarmSessionState，注册 field_1/Ready/wheat、field_2/Ready/carrot、drone_a/无目标位置。水井、主控和 field_3 不登记为可操作 Plot。视图消费核心初始状态；不调用 Harvest/Plant/Water/MoveTo、Runner 或 Advance。
+7. Module 用 IEmberUpdate 等待 SceneUIModule 激活，再订阅 ChannelReady/Unavailable 并立即检查已经就绪的 Channel。没有逐田 Update、计时协程、相机移动或奖励结算。Ready 回调注册前检查现有句柄，防止重复。
+8. 点击经既有 EventSystem / PhysicsRaycaster 到 FarmInteractable，只转发选择请求。检查鼠标左键、有效 click、无拖动、按下/释放均为 Physics；再次 RaycastAll，如果命中任何 GraphicRaycaster 则拒绝世界选择。Settings 不在 Gameplay 顶层时也拒绝。
+9. 点击新对象：旧描边关闭、新描边开启；再次点击同对象或点击农场空地：取消。P3 不弹出 P4 面板，也没有正式拖拽。点击不改变田地、无人机逻辑位置或进度。
+10. Binding.OnDisable/OnDestroy 精确 Unbind；Module.OnDestroy 清除所有标记、点击订阅、Channel 订阅、选择、会话与场景引用。场景先卸载或模块先退出均幂等。禁止跨场景缓存旧句柄。
+
+## 4. 已执行制作菜单的场景变更
+
+菜单：`Ember/UnityFarm/MVP1/P3/Build Gameplay Slice`。
+
+只允许在非 Play Mode、已保存且当前激活的 GameplayScene 执行。缺少审计对象、重复同名根节点、相机组件不符、PlayerControl 重新开启或已有 FarmM1 根节点时明确停止。菜单不会自动开关其他场景，不覆盖既有 FarmM1。
+
+- 把 Level 下 Ground/Cube/Dynamic SceneUI Cube/CameraMovementBounds，以及 LookAt/Sphere 移到新的 `[P3 Archive] Template Demo (inactive)`，整体停用。保留原对象、组件和引用，消除演示渲染/移动/SceneUI 干扰。
+- 只停用正式场景中的 `[Spike] Drag Input Validation` 根节点，保留整个原型层级；不修改 P1 Module、脚本、构建器或验证成果。P1 模块保持原装配但无活动场景绑定，不启动验证。
+- 保留 GamePlayCamera、GamePlayCinemachineCamera、LookAt、主光源和 Gameplay.Main 注册器。停用闲置 PlayerControlSceneBinding 与 CinemachineFollow，清空相机 Follow/LookAt 目标；注册器字段不变。
+- 最终相机按用户要求恢复 source3d-2p5d：世界位置 `(-20,20,-20)`、旋转 `(35.264,45,0)`、Lens Orthographic、Size=10、Dutch=0；父对象位置/旋转为零、缩放为一。用户已保存，磁盘核对一致。首次制作器曾使用 `(6,14,-14)/(45,0,0)/Size 7` 左半屏构图，该决定已撤销。本次制作器保留既有相机构图，只解除运动驱动；检查器采用最终模板参数及全画面安全边界。右侧工作台预留与上下空间仍需真实布局验收，不能沿用旧构图结论。
+- 新材质路径：`Assets/GameResource/FarmM1/Materials/执行时间戳/`，使用 URP/Lit。色板区分草地、棕土、金麦、橙胡萝卜、蓝无人机、灰井和蓝水面。九株装饰作物是可辨认的网格造型，不表示核心产量。
+
+```text
+FarmM1 [FarmM1SceneBinding]
+  Ground [Plane / MeshCollider / FarmInteractable(Ground)]
+  Fence [4 Rails + 4 Posts，均无交互 Collider]
+  ControlCenter [BoxCollider / FarmInteractable]
+    Building / Roof / Antenna / Signal
+    MarkerAnchor / SelectionFeedback (4 Edges，初始隐藏)
+  DroneA [BoxCollider / FarmInteractable]
+    Body(Capsule) / Wings / Indicator
+    MarkerAnchor / SelectionFeedback
+  Field_1 [BoxCollider / FarmInteractable]
+    Soil / ReadyCrop(9 Crops + 9 Leaves)
+    MarkerAnchor / SelectionFeedback
+  Field_2 [同上]
+  Field_3_Locked [BoxCollider / FarmInteractable]
+    LockedSoil / Lock / LockShackle
+    MarkerAnchor / SelectionFeedback
+  Well [BoxCollider / FarmInteractable]
+    StoneBase(Cylinder) / Water(Cylinder)
+    MarkerAnchor / SelectionFeedback
+```
+
+| 对象 / 稳定 ID | 根世界坐标 | 核心/预告状态 | 本地 MarkerAnchor |
+|---|---|---|---|
+| Ground / 无业务 ID | (0,0,0)，Plane scale=(1,1,1)，实际 10×10 | 取消选择表面 | 无 |
+| ControlCenter / control_center | (-3,0,-3) | 仅场景身份 | (0,2.1,0) |
+| DroneA / drone_a | (0,1.5,-1.7) | 核心待命、未到达目标 | (0,0.7,0) |
+| Field_1 / field_1 | (-2,0,2) | wheat / Ready | (0,1,0) |
+| Field_2 / field_2 | (2,0,2) | carrot / Ready | (0,1,0) |
+| Field_3_Locked / field_3 | (0,0,0.4) | 锁定、15g、M2，不进核心 Plot | (0,1,0) |
+| Well / well | (3,0,-3) | M1 不消耗水 | (0,1.2,0) |
+
+两块田土壤 Primitive scale=(1,0.1,1)，本地 y=0.05；围栏沿 x/z=±4.85。主体 Collider 都在挂 FarmInteractable 的根节点，装饰与选择描边不带 Collider；无人机 Collider center=(0,0,0)、size=(1.2,0.6,0.65)。
+
+FarmM1SceneBinding Inspector 字段一一拖入：Gameplay Camera=原 CinemachineCamera；Camera Registration=同对象的 EmberCameraRegistration；Main Light=原主光源；Ground/Control Center/Drone/Field1/Field2/Locked Field/Well=表中对应 FarmInteractable。制作器通过 SerializedObject 写入这些引用。
+
+每个对象的 FarmInteractable 设置 Kind/Stable Id/Display Name，Marker Anchor=自己的子节点，Selection Feedback=自己的描边子根；两田另填 Initial Crop Id=wheat/carrot，Crop Visual=自己的 ReadyCrop。Ground 只填 Kind，不使用 ID/标记/描边/作物引用。
+
+## 5. SceneUI 接入与用户资源清单
+
+目前只复用现有 World Channel、EUISceneUIPage/BubbleRoot、Catalog 1001、EUIBaseBubbleItem 图片气泡；无需新 Canvas、EventSystem 或 SceneUIObject。六个标记由 FarmM1Module 统一注册；无人机 Dynamic，其余 Static，Anchor 指向各对象的显式 MarkerAnchor，世界偏移为零。相机最终投影继续使用原 Cinemachine 更新源。
+
+实际 EUIBaseBubbleItem.Binding.cs 没有任何控件字段，Prefab 只有不接收射线的 Image。故现有标记只能说明位置，**不能声称已有“成熟/待命/15g/M2”文字反馈**。该部分使 P3-12 与 P3 Gate 保持未完成。本轮未复制临时 UI、未绕过 Binding 找文本、未创建依赖虚构字段的业务类。
+
+用户需制作一个最小正式 EUI Item（不属于 P4 工作台）：
+
+1. 通过项目 EUI 开发中心创建 Item `EUIFarmMarkerItem`，Prefab 保存到 `Assets/GameResource/Resources/UI/Module/FarmM1/Prefabs/EUIFarmMarkerItem.prefab`。业务代码路径使用 `Module/FarmM1`，预期生成目录 `Assets/Game/UI/Runtime/Module/FarmM1/`；最终以开发中心实际路径为准。
+2. 根：RectTransform，尺寸建议 230×64，pivot=(0.5,0)，scale=(1,1,1)；EUIBinding 角色 Item，业务模式；CanvasGroup.blocksRaycasts=false、interactable=false。不挂 Canvas、GraphicRaycaster、EventSystem 或 SceneUIViewBehaviour。
+3. 层级：根 → Background(Image，铺满、深色、Raycast Target=false)；根 → `m_Txt_Status`(TextMeshProUGUI，左右内距 10、上下内距 6、字号 24、居中、Raycast Target=false)。字体使用项目已有且包含中文的 TMP Font Asset，先预览“主控中心、小麦、胡萝卜、成熟、待命、锁定、15g、M2、水井”。不要新增下载字体。
+4. 在 EUIBinding 中按正常工具扫描/登记 TextMeshProUGUI，期望业务绑定名 `Txt_Status`（这是**制作要求**，不是已生成字段）；初始文本为“对象状态”。本资源不需要按钮或拖拽事件，也不需要动态列表。
+5. 在现有 `Assets/GameResource/Resources/UI/Module/SceneUI/SceneUIViewCatalog.asset` 增加 Key=1002，Prefab=新 Item，Prewarm=6，MaxPooled=8，Metrics 采用 Prefab；保留 1001。1002 是本轮预留的新产品标记键，本轮代码仍使用 1001。
+6. 执行正式 Binding 生成并确认 Prefab、用户逻辑文件和 `.Binding.cs` 已落盘。不要手填生成文件。后续读取真实类型、字段与 ControlMap 后，才添加用户 partial 的文本赋值方法和对象独立 Binder，把 FarmM1 注册切换到 1002。
+7. 后续文案数据来源：两田的作物名来自当前会话 Configuration；Ready 来自 FarmPlotState；无人机从 FarmDroneState 得到待命；field_3 使用冻结的锁定预告；水井为 M1 只读预告。不能在 View 再定义生长时间、产量、奖励或水规则。
+
+无需制作 HUD、工作台、引用槽、卡片、参数弹窗、事件日志或拖拽资源。现有 Gameplay 页面继续保留设置/返回按钮；背景保持已停用状态。若 Game View 显示其他装饰挡住农场，记录具体对象后仅调整该资源，不打开 P4 工作台开发。
+
+## 6. 验证证据与下一步操作
+
+本会话可用工具清单没有 Unity MCP。没有通过其他入口触发 Unity 编译，没有使用 dotnet、BatchMode、Editor.log、进程轮询或等待自动刷新代替验证。
+
+已执行的是磁盘/源码审计与静态检查：实际层级及 GUID、模板/包引用、程序集边界、生成绑定内容、输入和生命周期 API、已有文件哈希保护、新文件/meta 配对及源码结构检查。**这些均不等于编译或 Play Mode 通过。** 具体静态结果见 [交付静态检查](validation/P3/static-delivery-20260910.md)。
+
+2026-09-10 用户制作结果补记：成功日志给出备份 `build-20260910-183727-533`。磁盘可见 FarmM1 已启用，SceneBinding 的相机、注册器、光源及七个交互对象引用均非零；PlayerControlSceneBinding 已停用。现已找到用户执行的 Play Mode 接线采样 `wiring-20260910-184822-534.md`（失败项 0），正式 EUIFarmMarkerItem 尚未落盘。历史静态交付记录保留原时间点结论。后续先做步骤 3、5～8 的运行检查，再完成步骤 4 的正式文字资源；完整 Gate 仍须所有验收。
+
+用户操作顺序：
+
+1. **请在 Unity 中手动触发编译**。本次未完成 Unity 编译验证；若报错，将首条编译错误及其完整堆栈发回当前对话。不要改生成 Binding 或放宽 P2 测试绕过错误。
+2. **已完成：**用户在 Unity 执行 `Ember/UnityFarm/MVP1/P3/Build Gameplay Slice` 并保存场景，备份见第 2 节。无需重复执行制作菜单。
+3. 选中 FarmM1，检查第 4 节 Inspector 引用，点击“检查当前接线并保存采样记录”。该按钮只检查当前状态，结果写入 `docs/validation/P3/wiring-时间戳.md`，不修改核心、不伪造 Gate。
+4. 完成第 5 节正式文字 Item 与 Binding 生成后，提供实际生成文件用于业务接入。在此之前可验证 Primitive、选择和图片位置标记，但不能勾选完整 P3-12。
+5. 打开 FrameworkScene 并 Play，经主菜单进入 Gameplay。验证六个对象、一块 10×10 地面与围栏可见；无 Missing Script/Prefab、空绑定或重复 EventSystem。此时图片标记应为 6 个，位于现有 BubbleRoot 内。
+6. 按 WASD、在地面按住鼠标拖动、滚动滚轮：场景相机位置/旋转/Size 不变。不要把仅检查 Enabled=false 当成该行为已通过。
+7. 依次点击六对象：只出现一个选择描边；再点同对象或空地取消。点击设置/返回、在 UI 按下后滑向物体再松开，不误选背后对象；Settings 模态期间不能选择场景。右键/拖动不应变成选择。
+8. 运行中选中 FarmM1 再保存接线采样；确认 field_1=Ready/wheat、field_2=Ready/carrot、drone_a=待命、field_3 不在核心 Plot 注册表。观察一分钟不能自行收获或产生金币。
+9. Gameplay → Main → Gameplay 往返至少 3 次，逐次采样：每次仍是 6 个有效标记、一套绑定、两块成熟田，没有旧场景对象引用、重复回调或重复气泡。再进行 Settings Push/Pop，选择不会穿透，恢复后能正常点击。离开后 SceneUI 诊断不应保留农场 Entry。
+10. 手动将 Game View 分别切为 **1920×1080** 和 **2560×1440**，分别截图、点击、检查对象/标记/按钮无遮挡和完整显示。采样工具的 16:9 几何投影检查不等于真实分辨率切换或截图验收。
+11. 在 Test Runner 重跑 `Game.Farm.Tests.EditMode` 与 `Game.Farm.Table.Tests.EditMode` 既有 74 项，保存 XML。既往用户确认通过继续保留，但不能当成本次 P3 回归结果。
+
+如菜单已生成 FarmM1，重复执行会拒绝覆盖；修改布局请直接编辑已有对象，或明确选择正确备份恢复后再制作。失败时场景 Undo 回滚，本次独立材质文件夹保留，避免清理时误删用户资源。
+
+## 7. P3-01～P3-13 与 Gate
+
+| 任务 | 本轮状态 | 证据与剩余边界 |
+|---|---|---|
+| P3-01 备份、清理演示 | 完成 | 用户制作成功日志、执行前备份；基本运行检查通过 |
+| P3-02 保留必要对象 | 完成 | 接线采样有效，主光源、输出相机与输入链检查通过 |
+| P3-03 固定相机 | 完成最终参数恢复 | 最终保存值与模板一致；两档分辨率画面另属 Gate 待验 |
+| P3-04 PlayerControl 关闭 | 完成 | 模块/场景绑定关闭；用户基本运行检查通过 |
+| P3-05 地面/围栏 | 完成 | 已制作保存、用户基本运行检查通过 |
+| P3-06 主控 | 完成 | 同上 |
+| P3-07 无人机/Collider | 完成 | 同上，接线与核心待命采样通过 |
+| P3-08 两块田 | 完成 | 接线采样 Ready/wheat 与 Ready/carrot 通过 |
+| P3-09 锁定田 | Primitive 完成 | 采样确认 field_3 不进入核心；文字预告仍归 P3-12 待接入 |
+| P3-10 水井 | Primitive 完成 | 用户基本运行检查通过；文字预告仍归 P3-12 待接入 |
+| P3-11 显式绑定 | 完成 | Play Mode 接线采样有效、模块激活绑定当前场景 |
+| P3-12 SceneUI | 未完成 | 图片标记 6 个已验证；正式文字 Item/Binding 与业务接入仍待完成 |
+| P3-13 点击/反馈 | 基本操作手动通过 | 用户回复“测试没问题”；长期往返与最终构图回归仍待 Gate 验收 |
+
+**Gate P3：未通过。此次收口限于基础场景及已确认的基本操作，不代表完整 P3 验收；不进入 P4。**
+
+当前没有请求框架升级、模板升级或其他阶段扩展。后续继续工作仍限于 P3，不能因代码已落盘就开始 P4。
+
+## 8. 本次收口：证据、相机修订与剩余工作
+
+- 用户在基本运行检查步骤之后确认“测试没问题”，作为从 FrameworkScene 进入、基础接线、点击/取消与输入控制检查的手动反馈；没有扩展为未要求执行的全部 Gate 项。
+- 已读取 [用户 Play Mode 接线采样](validation/P3/wiring-20260910-184822-534.md)：失败项 0。该文件由用户在 Unity 点击采样按钮生成，不是 MCP 结果。记录使用旧相机 `(45,0,0)/Size 7`，实际窗口 `747×1940`；其中 16:9 数据是计算的投影，不能作为 1920×1080 或 2560×1440 的实际验证。
+- 用户最后保存的相机位置、旋转、Size、Follow 状态与第 4 节一致。这里只做磁盘核对，没有把“现在应该可以了”记为最终构图完整运行复验。
+- 修正 `Editor/FarmM1SceneBuilder.cs`：不再覆盖相机位置、旋转、Size 与 Dutch。修正 `Editor/FarmM1SceneBindingEditor.cs`：同步 35.264°/45° 与 Size 10，补世界位置/Dutch 检查；横向标记边界由旧左半屏 [0.04,0.49] 改为画面安全范围 [0.04,0.96]，纵向仍为 [0.12,0.88]。这是用户相机构图修订的同步，不改变 P2 断言；工作台预留和完整文字边界仍须人工验收。
+- 本次没有修改 GameplayScene、运行时模块、P1/P2、CSV/ETBL、EUI/Binding/Catalog、框架或模板。没有新增程序集，没有 Git 提交。
+
+剩余工作（全部仍在 P3）：
+
+1. 用户按第 5 节制作 EUIFarmMarkerItem 并运行正式 Binding 生成；读取真实产物后接入文字与 1002 标记。
+2. 手动编译本次 Editor 改动，在最终相机下重新保存运行采样；以 1920×1080、2560×1440 分别检查完整对象、标记、点击及后续工作台空间。
+3. Gameplay ↔ Main 往返至少三次，以及 Settings Push/Pop，验证标记回收、订阅解除与 UI 不穿透。
+4. 重跑现有 74 项 P2 测试，保存结果；既往用户确认不替代本次 P3 回归。
+
+当前 Unity MCP 不可用，本次未完成 Unity 编译验证。请在 Unity 中手动触发编译；如果仍有报错，请将首条编译错误及其完整堆栈发回当前对话。

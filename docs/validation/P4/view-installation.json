@@ -1,0 +1,107 @@
+{
+  "installedAt": "2026-09-11T20:35:12.2530147+08:00",
+  "scope": "UnityFarm P4 view logic only",
+  "backup": "C:\\Users\\wuyu\\My\\Unity Farm\\docs\\backups\\P4\\view-20260911-203511-328",
+  "files": [
+    {
+      "path": "Assets/Game/UI/Runtime/Module/FarmM1/FarmM1ViewItems.cs",
+      "oldSha256": null,
+      "newSha256": "d80804375429eb7ed883af461cdbeef113a4f5fdd6cde9528021fc93a677f0e0"
+    },
+    {
+      "path": "Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmReferenceItem.cs",
+      "oldSha256": "5ed0910e72711c386cc92c9d70e603b5367b2a2d424e010be743009b06466253",
+      "newSha256": "016b58f2861c647b6b8d2f79a7f89580dd9619b564fb4a08b49e4bce1abcffa6"
+    },
+    {
+      "path": "Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmMethodItem.cs",
+      "oldSha256": "8d8cd69527a950571bbaa243588908fe9e46cbaec12e2570975c5f702ba99f15",
+      "newSha256": "de02f9581188a162a84f090ca5618595dea30f1ebcabc42c820603845b9bdde8"
+    },
+    {
+      "path": "Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmInstructionItem.cs",
+      "oldSha256": "4cb19db2f904e6c70427bd62c8337d124fb05ac8ebf39096ffcd61aa49edafe4",
+      "newSha256": "d707c436d7823cbdce17b013a5ccf5e8ef378864503ef2c2c06e2bd58290f6e8"
+    },
+    {
+      "path": "Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmDragGhostItem.cs",
+      "oldSha256": "4569b9bec91c1d85148c138a3647e5106171a3fe61d30580ba700ae4a0f832fe",
+      "newSha256": "58b60435b7f1c4a8f8554f354d8be5deaad56f4cfc0c3e4780a279d9b9eeb8c1"
+    },
+    {
+      "path": "Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmLogItem.cs",
+      "oldSha256": "d5e21166e45dd5a646e9734f4882065074ea451093fdcef21a309dbe0c1ef2b6",
+      "newSha256": "367a46f77260a580853a5b86063f725badb76495ed9c1ae025f0312cb368bf5b"
+    },
+    {
+      "path": "Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmParameterItem.cs",
+      "oldSha256": "c6b5704e54b86a0db62dbd43a1920bfb22482cb890c212f1bcf105213aadd22f",
+      "newSha256": "91d1f731bbae8d316807a921676a446272ca52212770ec4e5bef131f54035a86"
+    },
+    {
+      "path": "Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmWorkspaceItem.cs",
+      "oldSha256": "bb9aa8a63b435c510cd6c432b54323d586978ce6feff834643d1d47accc8c494",
+      "newSha256": "931a5181dd73e7b21400bf7ae0d5a108e8e2f6fc9e62de8d785ff994168b8bbc"
+    },
+    {
+      "path": "Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmWorkspaceItem.Status.cs",
+      "oldSha256": null,
+      "newSha256": "ab66cd3c7b33f7e64778e7327d42518181b4b7d5d7612ac2cb81f919f854c30f"
+    },
+    {
+      "path": "Assets/Game/UI/Runtime/GamePlayScene/EUIGamePlayPage.FarmM1.View.cs",
+      "oldSha256": null,
+      "newSha256": "d5a5f4df9ecca2396e1da39352a59caed07ceeca808118656e3ed42808dbf120"
+    },
+    {
+      "path": "Assets/Game/Module/FarmM1/Runtime/FarmM1Module.Workspace.cs",
+      "oldSha256": "f30b59e48ceb701f14a2f85cc0f1a4c1fef4e6bbb4f4e49c3a2d2aef69c8d022",
+      "newSha256": "8692bd1f48362d026257f5b742e9ee944c0a593f1a2b2ce5b83ce501bfdf66a8"
+    },
+    {
+      "path": "docs/MVP1-P4-玩法工作台与拖拽报告.md",
+      "oldSha256": "70bb74615b89492d08c5da4e9da4bd7167475a8582b66ef98cb365880fc7d1bc",
+      "newSha256": "4ac92f7a4c6086c6785b7eeb56628451993af70de5411ba9f728c7e4beaec344"
+    },
+    {
+      "path": "docs/validation/P4/ui-automation-status.md",
+      "oldSha256": "c371f9250bcdb16857d79afcaacda378ddc1f0399710737ee0454d7208518e09",
+      "newSha256": "42803adc1256decd6e93a0491d29f855f1d6937a22d59157261926fc34da6e0b"
+    },
+    {
+      "path": "docs/validation/P4/view-manual-checklist.md",
+      "oldSha256": null,
+      "newSha256": "fbb453cab753e5e4edcca2e48a31142cbab804e35acc6cb675e5a2bd73f3be05"
+    },
+    {
+      "path": "docs/MVP1-执行方案.md",
+      "oldSha256": "e42eb0e2925c30bc5d1a226e3efa816d050c4563f6085e45547ca22140a768a5",
+      "newSha256": "3a02580f4c248fd1f30ecd5efbc7bcc37cf0f8d04c9a0f44427ec5b60e4ecffb"
+    },
+    {
+      "path": "Assets/Game/UI/Runtime/Module/FarmM1/FarmM1ViewItems.cs.meta",
+      "oldSha256": null,
+      "newSha256": "8f217949370fd970389555a96d3024cd2c220b4ae45ccba8fb05c4ee009ea815"
+    },
+    {
+      "path": "Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmWorkspaceItem.Status.cs.meta",
+      "oldSha256": null,
+      "newSha256": "c859f31795c5c2d1fc9b9ddf8da52249f2c7e85fb2baad4ea86e5d0ece60da04"
+    },
+    {
+      "path": "Assets/Game/UI/Runtime/GamePlayScene/EUIGamePlayPage.FarmM1.View.cs.meta",
+      "oldSha256": null,
+      "newSha256": "2455b7c6c755acefece104e64043d0568bf67a3f5f3cf72b7b9ea8319394d03e"
+    },
+    {
+      "path": "docs/validation/P4/view-static.json",
+      "oldSha256": null,
+      "newSha256": "419523a196a234284ad77f09b151cf849425774ffae5438c81eb69ca5870ae5b"
+    }
+  ],
+  "protectedFilesVerified": 890,
+  "unityCompilationVerified": false,
+  "runtimeVerified": false,
+  "testsExecuted": false,
+  "gateP4": "pending manual view compilation and acceptance"
+}
