@@ -1,0 +1,157 @@
+{
+    "schemaVersion": 1,
+    "skills": [
+        {
+            "id": "ember-eui-build",
+            "repository": "https://github.com/wsydet/ember-unity-framework.git",
+            "revision": "main",
+            "commit": "203d010255b9fcf3cb862a2964ea1222b31e0f67",
+            "installedAtUtc": "2026-09-14T12:12:27.7036402Z",
+            "files": [
+                {
+                    "path": "SKILL.md",
+                    "sha256": "33bde2d2e4e371d4dbed58b14b982fe3ff9f68c69f9a9bf83caf49188efce2c2"
+                },
+                {
+                    "path": "agents/openai.yaml",
+                    "sha256": "a496b24983fd287502fc953f85ac3c6220f0de382191a5c42aa2ce8e25413d94"
+                },
+                {
+                    "path": "assets/EmberEuiSkillAdapter.cs",
+                    "sha256": "0f0f400b37e23e6aa65fccc429f9e8eec53d69a15706d5a2270b08dea0a92611"
+                },
+                {
+                    "path": "references/editor-api.md",
+                    "sha256": "0200662f8ee140405d42b68aba9f2fb6e7d70b85d281a81cbf2d9658c6231312"
+                }
+            ]
+        },
+        {
+            "id": "ember-commit-review",
+            "repository": "https://github.com/wsydet/ember-unity-framework.git",
+            "revision": "main",
+            "commit": "ddd8053f8aa6f5dd9786d8d1209e1cee1fc5b1e7",
+            "installedAtUtc": "2026-09-14T12:32:17.4865786Z",
+            "files": [
+                {
+                    "path": "SKILL.md",
+                    "sha256": "06e3a9e4e518c1654c358848e591b8f77a0c12178582b18579b3f53d6980bf5d"
+                },
+                {
+                    "path": "agents/openai.yaml",
+                    "sha256": "a7ecc81a5ed07d1f2d6ee975ec526c37799d6cdbe84042bee5811d0a81aebaa9"
+                }
+            ]
+        },
+        {
+            "id": "ember-region-organizer",
+            "repository": "https://github.com/wsydet/ember-unity-framework.git",
+            "revision": "main",
+            "commit": "ddd8053f8aa6f5dd9786d8d1209e1cee1fc5b1e7",
+            "installedAtUtc": "2026-09-14T12:32:18.4640683Z",
+            "files": [
+                {
+                    "path": "SKILL.md",
+                    "sha256": "bc78aa373bafb5ffc3d2c96090580bb869f5b39160ae6c8e39b8179aa492eb8f"
+                },
+                {
+                    "path": "agents/openai.yaml",
+                    "sha256": "b7486f2573feff2bc8582bf7a0718387215054953711d30cddc19f1e7cb1db63"
+                }
+            ]
+        },
+        {
+            "id": "ember-solution-design",
+            "repository": "https://github.com/wsydet/ember-unity-framework.git",
+            "revision": "main",
+            "commit": "ddd8053f8aa6f5dd9786d8d1209e1cee1fc5b1e7",
+            "installedAtUtc": "2026-09-14T12:32:19.1704592Z",
+            "files": [
+                {
+                    "path": "SKILL.md",
+                    "sha256": "88c92f4dccb05a86cab365cac933593c8f7d4329326362be799d731606438508"
+                },
+                {
+                    "path": "agents/openai.yaml",
+                    "sha256": "800ba75abdd9f4b266e302a9fc7ad1931d3a32873b60d06c96b5c6814e010e4f"
+                }
+            ]
+        },
+        {
+            "id": "ember-package-scan",
+            "repository": "https://github.com/wsydet/ember-unity-framework.git",
+            "revision": "main",
+            "commit": "ddd8053f8aa6f5dd9786d8d1209e1cee1fc5b1e7",
+            "installedAtUtc": "2026-09-14T12:32:20.6728559Z",
+            "files": [
+                {
+                    "path": "SKILL.md",
+                    "sha256": "89424bffc1ea08d2eb00023dd31965515df9912cc4eeab8cb41329e7f5230581"
+                },
+                {
+                    "path": "agents/openai.yaml",
+                    "sha256": "de34b487a91941cde628e8839dec2936f5059b7774486f46002e07e19a8da91f"
+                }
+            ]
+        },
+        {
+            "id": "ember-odin-inspector",
+            "repository": "https://github.com/wsydet/ember-unity-framework.git",
+            "revision": "main",
+            "commit": "ddd8053f8aa6f5dd9786d8d1209e1cee1fc5b1e7",
+            "installedAtUtc": "2026-09-14T12:32:22.7075713Z",
+            "files": [
+                {
+                    "path": "SKILL.md",
+                    "sha256": "ef62061c36a7143e9ace2ed74cc68f0e45c0d4f78b8a2767052da63f1677447f"
+                },
+                {
+                    "path": "agents/openai.yaml",
+                    "sha256": "e67601e970f1218df36321a834f897c6d9473c71ae6c5b66884f98375ff6bbba"
+                },
+                {
+                    "path": "references/inspector-review.md",
+                    "sha256": "9986f5eb0bbf1d7b72767fee0090fed451fca334e0b2b54e75a1c86734eea782"
+                }
+            ]
+        },
+        {
+            "id": "ember-doc-maintenance",
+            "repository": "https://github.com/wsydet/ember-unity-framework.git",
+            "revision": "main",
+            "commit": "ddd8053f8aa6f5dd9786d8d1209e1cee1fc5b1e7",
+            "installedAtUtc": "2026-09-14T12:32:23.6064802Z",
+            "files": [
+                {
+                    "path": "SKILL.md",
+                    "sha256": "1aebe89ca340442950d758ef59fe2a25630286937feafdf84deca43253817366"
+                },
+                {
+                    "path": "agents/openai.yaml",
+                    "sha256": "ca7fe8e0b777bd83b0c557ff2b2e7e05f2a8ea161ed1dfca045b532d7b42b559"
+                },
+                {
+                    "path": "scripts/audit_docs.py",
+                    "sha256": "287b8f658ab9ef5d0f7f89b672be42f0fb56bcceb3cc468a8ddd526ee07853ee"
+                }
+            ]
+        },
+        {
+            "id": "ember-odin-capture-style",
+            "repository": "https://github.com/wsydet/ember-unity-framework.git",
+            "revision": "main",
+            "commit": "ddd8053f8aa6f5dd9786d8d1209e1cee1fc5b1e7",
+            "installedAtUtc": "2026-09-14T12:32:24.2541512Z",
+            "files": [
+                {
+                    "path": "SKILL.md",
+                    "sha256": "a3e176c01a50098c61cb11c2546debb5a8397fe20b69e4961998077f86ff24d1"
+                },
+                {
+                    "path": "agents/openai.yaml",
+                    "sha256": "762c383c115a9372077a6e64a884a78914f4ebda7383aded81a548d5fd123e86"
+                }
+            ]
+        }
+    ]
+}

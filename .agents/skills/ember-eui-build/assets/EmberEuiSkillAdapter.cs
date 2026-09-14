@@ -1,6 +1,5 @@
 using System;
 using System.Linq;
-using System.Reflection;
 using Ember.UIExtension;
 using Ember.UIExtension.Editor;
 using UnityEditor;
@@ -11,21 +10,7 @@ namespace Game.Editor.Automation
     /// <summary>技能使用的 Editor 调用适配器；调用现有生成器，不自行渲染或写 Binding。</summary>
     internal static class EmberEuiSkillAdapter
     {
-        #region 内部方法
-        private static MethodInfo ResolveGenerator()
-        {
-            var signature = new[] { typeof(EUIBinding), typeof(bool), typeof(bool), typeof(bool), typeof(string).MakeByRefType() };
-            var method = typeof(EUIBindingCodeGenUtility).GetMethod("TryGenerateCode",
-                BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public, null, signature, null);
-            if (method == null || method.ReturnType != typeof(bool))
-                throw new InvalidOperationException("UI 中心统一生成接口签名已变化，请先核对消费工程实际 com.ember 源码。");
-            return method;
-        }
-        #endregion
-        // --------------------------------------------------------
         #region 外部方法
-        internal static void CheckGenerator() { ResolveGenerator(); }
-
         internal static void Validate(EUIBinding binding)
         {
             var result = EUIBindingEditorUtility.ValidateBinding(binding);
@@ -57,11 +42,8 @@ namespace Game.Editor.Automation
         {
             var binding = savedPrefab.GetComponent<EUIBinding>();
             Validate(binding);
-            object[] arguments = { binding, false, false, false, null };
-            bool success;
-            try { success = (bool)ResolveGenerator().Invoke(null, arguments); }
-            catch (TargetInvocationException exception) { throw exception.InnerException ?? exception; }
-            if (!success) throw new InvalidOperationException("UI 中心生成失败：" + arguments[4]);
+            if (!EUIBindingCodeGenUtility.TryRegenerateCode(binding, out string error))
+                throw new InvalidOperationException("UI 中心生成失败：" + error);
             return EUIBindingEditorUtility.GetBindingSnapshot(binding);
         }
 

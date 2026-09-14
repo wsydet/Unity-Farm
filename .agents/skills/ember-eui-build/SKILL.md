@@ -9,8 +9,9 @@ description: 使用 Ember UI 开发中心的创建、绑定与生成接口，制
 
 ## 确认工程和接口
 
-- 读取目标工程的代理规则、EUI 生成设置、既有页面和已生成代码。UnityFarm 改动先按框架的 `unityfarm-change-routing.md` 分流。
+- 读取目标工程的代理规则、EUI 生成设置、既有页面和已生成代码。从消费项目发现的改动按实际包内 `Documentation~/maintenance/unityfarm-change-routing.md` 分流；产品界面留在项目。
 - 以消费工程实际解析的 `com.ember` 源码为准，不能只看另一开发仓库的最新版本。读取 [接口说明](references/editor-api.md)，再核对实际签名。
+- 本技能由 Ember 框架仓库统一维护，通过 `Ember/UPM Manager → AI Skill` 安装到当前项目。使用适配器前确认公开的 `EUIBindingCodeGenUtility.TryRegenerateCode` 已存在；旧框架先通过 UPM Manager 升级，不把新适配器复制到缺少该 API 的项目。已部署的旧适配器与业务调用按实际差异迁移，不重复定义同名类。
 - 列清新建或修改的 Prefab、角色、类名、输出目录、绑定字段、嵌套所有权、默认状态。用户明确要求代做资源时，直接实施，不再要求用户逐个制作或批准同一动作。
 
 ## 编辑器制作流程
@@ -18,7 +19,7 @@ description: 使用 Ember UI 开发中心的创建、绑定与生成接口，制
 1. 新 UI 使用 `EUICreationService.TryBuildPlan` 预检，通过后调用 `Create`。所有目标先预检；同名资源转为检查/修改，不能删掉用户资源重建。业务界面使用 `Business`，可复用控件使用 `Item`。
 2. 备份拟修改的资产、元数据和生成文件。通过 `PrefabUtility.LoadPrefabContents` 编辑正式资源，在 `finally` 中 `UnloadPrefabContents`。不用运行时 `Awake` 搭界面，不手写 Prefab YAML。
 3. 用 Unity UI/TMP 组件建立控件及 Layout/ScrollRect/Dropdown 的实际引用；从项目现有资源取得字体和图片。再次生成只更新绑定，默认不重新执行美术布局。
-4. 使用 `EUIBindingEditorUtility` 登记/核对真实对象和类型。读取刚保存的 Prefab，再调用现有生成器。可将 [生成适配器](assets/EmberEuiSkillAdapter.cs) 复制进项目 Editor 目录；先核对内部生成入口的准确签名。
+4. 使用 `EUIBindingEditorUtility` 登记/核对真实对象和类型。保存并重新加载 Prefab 资源，通过公开的 `EUIBindingCodeGenUtility.TryRegenerateCode` 重新生成。可使用 [生成适配器](assets/EmberEuiSkillAdapter.cs)；项目已有适配器时先比较调用方，避免重复复制。新增目录要处于合适的 Editor 程序集内。
 5. 保存实际绑定快照、生成文件路径及错误。生成成功后读取 `.Binding.cs` 与 ControlMap，才写 `.cs` 用户区或独立用户 partial。禁止手写生成字段、修改 `.Binding.cs` 或 EmberManaged。
 6. 由 EUI 生命周期创建/释放 Item、事件与拖拽状态。通过 Unity MCP 做有界编译和必要验证；资源生成报告不能替代编译、运行或视觉验证。
 

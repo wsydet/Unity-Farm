@@ -1,6 +1,6 @@
 # UI 中心接口核对
 
-核对基线：com.ember 0.12.5。路径相对实际解析的包目录；版本变化时阅读源码确认，以下是定位线索。
+核对基线：框架 0.13.0（v0.13.0）。安装目录声明需要 `eui-regenerate-v1` 能力；仅有 0.12.5～0.12.11 的版本号不足以证明公开 API 已存在。路径相对实际解析的包目录；版本变化时阅读源码确认。
 
 | 位置 | 用途 |
 |---|---|
@@ -30,14 +30,15 @@ if (!result.Success) throw new InvalidOperationException(result.Error);
 
 Create 不自动 Refresh；调用方完成一批修改后统一刷新。检查 `RequiresRefresh`、`WaitingForCompilation` 只能判断请求状态，不能当成编译通过。
 
-重新生成的统一入口在此版本是 internal：
+对已保存项目 Prefab 的重新生成使用公开入口：
 
 ```csharp
-static bool TryGenerateCode(EUIBinding binding, bool showConfirmation,
-    bool createPrefabIfNeeded, bool refreshAssets, out string error)
+public static bool TryRegenerateCode(EUIBinding binding, out string error)
 ```
 
-技能适配器先核对完整签名，再以 `false, false, false` 调用同一入口，不复制模板渲染逻辑、不绕过失败和项目模式校验。失败保留产物及错误，不盲目重试。
+调用前使用 `AssetDatabase.LoadAssetAtPath<GameObject>` 读取刚保存的 Prefab，再取根 EUIBinding；临时场景对象或未保存的 Prefab Contents 不是这个入口的输入。入口不弹窗、不创建 Prefab、不主动 Refresh，内部仍经过原生成器的模式、配置、路径和包内资产检查。成功后由调用方统一刷新，不等于编译通过。适配器直接调用该公开 API，不再反射 internal 方法。
+
+UnityFarm 早期部署的适配器通过反射调用五参数 `TryGenerateCode`。框架保留此内部入口兼容旧调用，但不建议新项目继续复制旧适配器。更新已有适配器时同时检查 `CheckGenerator` 等旧调用方；仅更新技能文件夹不会自动修改项目 Assets。
 
 绑定路径相对当前 Item 根；根自身用空字符串。`SetBindings` 整体替换条目，未包含 `IsFramework`，只用于本次新建 Item。对既有 Page 使用 SerializedObject 精确追加授权条目，保留其原有模式和受保护条目。
 
