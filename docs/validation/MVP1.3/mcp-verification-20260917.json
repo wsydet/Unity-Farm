@@ -1,0 +1,85 @@
+{
+  "date": "2026-09-17",
+  "scope": "UnityFarm only",
+  "gitHead": "77cb337b3b23a30d08c5e92c31c0713eec18f443",
+  "workingTree": "dirty; existing user changes preserved",
+  "instance": "Unity Farm@9b9a07276ac82114",
+  "unityVersion": "6000.5.4f1",
+  "projectRoot": "C:/Users/wuyu/My/Unity Farm",
+  "initialReadiness": {
+    "ready_for_tools": true,
+    "is_compiling": false,
+    "is_playing": false,
+    "scene": "Assets/Game/Scenes/FrameworkScene.unity"
+  },
+  "refresh": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"success\":true,\"message\":\"Refresh requested.\",\"error\":null,\"data\":{\"refresh_triggered\":true,\"compile_requested\":true,\"resulting_state\":\"idle\",\"hint\":\"If Unity enters compilation/domain reload, poll the mcpforunity://editor/state resource until data.advice.ready_for_tools is true.\"},\"hint\":null}"
+      }
+    ],
+    "structuredContent": {
+      "result": {
+        "success": true,
+        "message": "Refresh requested.",
+        "error": null,
+        "data": {
+          "refresh_triggered": true,
+          "compile_requested": true,
+          "resulting_state": "idle",
+          "hint": "If Unity enters compilation/domain reload, poll the mcpforunity://editor/state resource until data.advice.ready_for_tools is true."
+        },
+        "hint": null
+      }
+    },
+    "isError": false
+  },
+  "compileState": "{\"server\":\"unityMCP\",\"uri\":\"mcpforunity://editor/state\",\"contents\":[{\"uri\":\"mcpforunity://editor/state\",\"mimeType\":\"text/plain\",\"text\":\"{\\\"success\\\":false,\\\"message\\\":null,\\\"error\\\":\\\"Unity session not ready for 'get_editor_state' (ping not answered); please retry\\\",\\\"data\\\":null,\\\"hint\\\":\\\"retry\\\"}\"}]}",
+  "console": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"success\":false,\"message\":null,\"error\":\"Unity session not ready for 'read_console' (ping not answered); please retry\",\"data\":null,\"hint\":\"retry\"}"
+      }
+    ],
+    "structuredContent": {
+      "success": false,
+      "message": null,
+      "error": "Unity session not ready for 'read_console' (ping not answered); please retry",
+      "data": null,
+      "hint": "retry"
+    },
+    "isError": false
+  },
+  "conclusion": {
+    "compilationVerified": false,
+    "editModeTestsRun": false,
+    "playModeTestsRun": false,
+    "visualVerified": false,
+    "runtimeSampled": false,
+    "playerPrefsAccessed": false,
+    "automaticValidationStopped": true,
+    "reason": "First post-refresh editor-state query failed: ping not answered. Console query also failed. No retry or fallback."
+  },
+  "uiGeneration": {
+    "source": "ui-generation.json",
+    "status": "saved-and-regenerated",
+    "time": "2026-09-17T11:08:46.7277014+08:00",
+    "prefabsSaved": 6,
+    "guideAssetsSaved": 2,
+    "bindingFilesGenerated": 5,
+    "rerun": false
+  },
+  "pendingMarkers": {
+    "P6/save-backup-pointer.txt": false,
+    "P7/runtime/automated-save.pending": false,
+    "MVP1.2/runtime/automated-save.pending": false,
+    "MVP1.3/runtime/automated-save.pending": false
+  },
+  "userEvidence": {
+    "noCompileErrorsReported": true,
+    "mvp13TechnicalAcceptance": false,
+    "humanLearningResults": false
+  }
+}

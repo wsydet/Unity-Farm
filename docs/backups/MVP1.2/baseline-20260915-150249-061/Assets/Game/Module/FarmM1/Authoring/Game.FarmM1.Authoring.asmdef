@@ -1,0 +1,7 @@
+{
+  "name": "Game.FarmM1.Authoring",
+  "rootNamespace": "Game.FarmM1",
+  "references": ["Game.Farm.Runtime"],
+  "autoReferenced": true,
+  "noEngineReferences": true
+}

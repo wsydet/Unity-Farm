@@ -1,0 +1,51 @@
+﻿using System;
+using UnityEngine;
+using UnityEngine.EventSystems;
+
+namespace Game.FarmM1
+{
+    /// <summary>放置策略在目标侧注入，高亮仅切换正式资源组 alpha，不覆盖美术颜色。</summary>
+    [DisallowMultipleComponent]
+    public sealed class FarmM1DropTarget : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IDropHandler
+    {
+        #region 内部参数
+        private FarmM1DragController _controller;
+        private Func<PointerEventData, FarmM1DropPolicy> _policy;
+        private CanvasGroup _accept;
+        private CanvasGroup _reject;
+        #endregion
+        // --------------------------------------------------------
+        #region 生命周期
+        private void OnEnable() { _controller?.Register(this); }
+        private void OnDisable() { _controller?.Unregister(this); }
+        private void OnDestroy() { Release(); }
+        #endregion
+        // --------------------------------------------------------
+        #region 外部方法
+        public void Configure(FarmM1DragController controller, Func<PointerEventData, FarmM1DropPolicy> policy,
+            CanvasGroup accept, CanvasGroup reject)
+        {
+            Release(); _controller = controller; _policy = policy; _accept = accept; _reject = reject;
+            SetFeedback(null);
+            if (isActiveAndEnabled) _controller?.Register(this);
+        }
+
+        public void Release()
+        {
+            _controller?.Unregister(this); SetFeedback(null);
+            _controller = null; _policy = null; _accept = null; _reject = null;
+        }
+
+        internal FarmM1DropPolicy GetPolicy(PointerEventData data) => _policy?.Invoke(data);
+        internal void SetFeedback(bool? accepted)
+        {
+            if (_accept) { _accept.alpha = accepted == true ? 1 : 0; _accept.blocksRaycasts = false; _accept.interactable = false; }
+            if (_reject) { _reject.alpha = accepted == false ? 1 : 0; _reject.blocksRaycasts = false; _reject.interactable = false; }
+        }
+
+        public void OnPointerEnter(PointerEventData data) { _controller?.Hover(this, data, true); }
+        public void OnPointerExit(PointerEventData data) { _controller?.Hover(this, data, false); }
+        public void OnDrop(PointerEventData data) { _controller?.Drop(this, data); }
+        #endregion
+    }
+}

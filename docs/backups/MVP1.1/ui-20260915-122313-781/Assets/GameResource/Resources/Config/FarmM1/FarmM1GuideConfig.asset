@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0b138c721494610ab7e9ced5c14164b, type: 3}
+  m_Name: FarmM1GuideConfig
+  m_EditorClassIdentifier: Assembly-CSharp::Game.FarmM1.FarmM1GuideConfig
+  entries:
+  - id: 6100
+    sequenceOrder: 1
+    define: {fileID: 11400000, guid: 28c9876929279184dae45eac6fafe074, type: 2}
+    stringParams: []
+    intParams: 
+  goals:
+  - "\u6B22\u8FCE\u6765\u5230 UnityFarm\u3002\u70B9\u51FB\u4E3B\u63A7\u4E2D\u5FC3\uFF0C\u770B\u770B\u65E0\u4EBA\u673A\u5F15\u7528\u4E0E\u4E24\u4E2A\u4EE3\u7801\u69FD\u3002"
+  - "\u5EFA\u7ACB\u5F15\u7528\uFF1A\u5C06\u573A\u666F\u65E0\u4EBA\u673A\u62D6\u5165
+    drones[0]\u3002"
+  - "\u8BA4\u8BC6 Start\uFF1A\u5C06 ReportStatus \u52A0\u5165 Start \u5E76\u8FD0\u884C\uFF0C\u89C2\u5BDF\u4E00\u6B21\u62A5\u544A\u3002"
+  - "\u8BA4\u8BC6 Update\uFF1A\u505C\u6B62\u540E\u5728 Update \u52A0\u5165 ReportStatus\uFF0C\u518D\u8FD0\u884C\u5E76\u89C2\u5BDF\u81F3\u5C11\u4E24\u904D\u3002"
+  - "\u5355\u7530\u5B9E\u9A8C\uFF1A\u5728 Update \u7F16\u6392 field_1 \u7684 MoveTo
+    \u4E0E Harvest\uFF0C\u8FD0\u884C\u5E76\u89C2\u5BDF\u540E\u7EED\u7ED3\u679C\u3002"
+  - "\u53CC\u7530\u8C03\u5EA6\uFF1A\u5148\u91CD\u7F6E\u7EC3\u4E60\uFF1B\u8BA9\u65E0\u4EBA\u673A\u6301\u7EED\u7167\u6599\u4E24\u5757\u7530\uFF0C\u6210\u529F\u6536\u83B7\u540E\u8865\u79CD\u3002"
+  - "\u5F62\u6210\u5FAA\u73AF\uFF1A\u4FDD\u6301\u53CC\u7530\u6536\u83B7\u4E0E\u8865\u79CD\uFF0C\u4E24\u79CD\u4F5C\u7269\u5404\u6210\u529F\u6536\u83B7\u81F3\u5C11\u4E24\u6B21\uFF0C\u91D1\u5E01\u8FBE\u5230
+    15g\u3002"

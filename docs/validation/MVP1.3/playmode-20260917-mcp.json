@@ -1,0 +1,48 @@
+{
+  "result": {
+    "success": true,
+    "message": "Test job status retrieved.",
+    "error": null,
+    "data": {
+      "job_id": "929bd29976e842bea5d821fb1e1e947d",
+      "status": "failed",
+      "mode": "PlayMode",
+      "started_unix_ms": 1789621536013,
+      "finished_unix_ms": 1789621819827,
+      "last_update_unix_ms": 1789621819827,
+      "progress": {
+        "completed": 12,
+        "total": 12,
+        "current_test_full_name": null,
+        "current_test_started_unix_ms": 1789621783754,
+        "last_finished_test_full_name": "Game.FarmM1.Tests.PlayMode.FarmM1PlayModeTests.ThreeSceneReentriesAndSettingsReleaseOldWorkspaceAndSubscriptions",
+        "last_finished_unix_ms": 1789621819723,
+        "stuck_suspected": false,
+        "editor_is_focused": true,
+        "blocked_reason": null,
+        "failures_so_far": [
+          {
+            "full_name": "Game.FarmM1.Tests.PlayMode.FarmM1PlayModeTests.FailedCardUsesUnscaledTimeAndDoesNotBlockNextRow",
+            "message": "  2x也应保留足够阅读时间。\r\n  Expected: not equal to RGBA(0.860, 0.910, 0.850, 1.000)\r\n  But was:  RGBA(0.860, 0.910, 0.850, 1.000)\r\n"
+          },
+          {
+            "full_name": "Game.FarmM1.Tests.PlayMode.FarmM1PlayModeTests.FourSpeedsScaleActualGrowthAndMovementTogether",
+            "message": "  等待超时：补种后开始跨田移动\r\n  Expected: True\r\n  But was:  False\r\n"
+          },
+          {
+            "full_name": "Game.FarmM1.Tests.PlayMode.FarmM1PlayModeTests.RealSceneThreeRegrowthCyclesPersistAndResetWithoutDuplicateCompletion",
+            "message": "  Expected: in range (29,30)\r\n  But was:  26.448565109m\r\n"
+          },
+          {
+            "full_name": "Game.FarmM1.Tests.PlayMode.FarmM1PlayModeTests.SceneReferenceAndPickerUseSameInlineSlotWithoutMovingSources",
+            "message": "System.ArgumentOutOfRangeException : Index was out of range. Must be non-negative and less than the size of the collection.\r\nParameter name: index"
+          }
+        ],
+        "failures_capped": false
+      },
+      "error": null,
+      "result": null
+    },
+    "hint": null
+  }
+}

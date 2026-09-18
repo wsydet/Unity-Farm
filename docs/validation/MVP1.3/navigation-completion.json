@@ -1,0 +1,18 @@
+{
+    "task": "UnityFarm-MVP1.3-FunctionNavigation-20260917-v1",
+    "status": "inherited-prefabs-validated-and-guide-saved",
+    "time": "2026-09-17T16:41:23.9018379+08:00",
+    "backup": "C:\\Users\\wuyu\\My\\Unity Farm\\docs/backups/MVP1.3/navigation-guide-20260917-164123-940",
+    "error": "",
+    "unityCompilationVerified": false,
+    "runtimeVerified": false,
+    "saved": [
+        "Assets/GameResource/Resources/Config/FarmM1/FarmM1GuideConfig.asset",
+        "Assets/GameResource/Resources/Config/FarmM1/FarmM1Guide.asset"
+    ],
+    "bindings": [
+        "Assets/GameResource/Resources/UI/Module/FarmM1/Prefabs/EUIFarmWorkspaceItem.prefab / 69 serialized references present",
+        "Assets/GameResource/Resources/UI/Common/Prefabs/EUIGamePlayPanel.prefab / 69 serialized references present"
+    ],
+    "generatedFiles": []
+}

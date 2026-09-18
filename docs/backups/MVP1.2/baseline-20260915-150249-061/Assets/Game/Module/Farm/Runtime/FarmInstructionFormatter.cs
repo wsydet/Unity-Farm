@@ -1,0 +1,71 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Globalization;
+
+namespace Game.Farm
+{
+    /// <summary>结构化指令的中文展示；固定对象映射不依赖列表排序，不解析玩家文本。</summary>
+    public sealed class FarmInstructionFormatter
+    {
+        #region 内部参数
+        private readonly FarmSessionState _world;
+        private readonly FarmInstructionExecutor _validator;
+        #endregion
+        // --------------------------------------------------------
+        #region 外部方法
+        public FarmInstructionFormatter(FarmSessionState world)
+        {
+            _world = world ?? throw new ArgumentNullException(nameof(world));
+            _validator = new FarmInstructionExecutor(world);
+        }
+
+        public static string MethodName(FarmMethod method)
+        {
+            switch (method)
+            {
+                case FarmMethod.ReportStatus: return "报告状态";
+                case FarmMethod.MoveTo: return "移动到";
+                case FarmMethod.Harvest: return "收获";
+                case FarmMethod.Plant: return "播种";
+                case FarmMethod.Water: return "浇水";
+                default: return "未知方法";
+            }
+        }
+
+        public static string ObjectName(FarmId id)
+        {
+            switch (id.Value)
+            {
+                case "drone_a": return "无人机[0]";
+                case "field_1": return "田地[0]";
+                case "field_2": return "田地[1]";
+                case "field_3": return "田地[2]";
+                case "control_center": return "主控中心";
+                case "well": return "水井";
+                default: return id.IsValid ? "未知对象" : "未指定";
+            }
+        }
+
+        public static string PhaseName(FarmLifecyclePhase phase)
+            => phase == FarmLifecyclePhase.Start ? "开始时（Start）" : "重复执行（Update）";
+
+        public FarmOperationResult TryFormat(FarmInstruction instruction, IReadOnlyList<FarmId> receivers, out string text)
+        {
+            text = null;
+            FarmOperationResult result = _validator.Validate(instruction, receivers);
+            if (!result.Succeeded) return result;
+            string argument = "";
+            if (instruction.NeedsTarget) argument = ObjectName(instruction.TargetId);
+            else if (instruction.CropId.IsValid)
+            {
+                _world.Configuration.TryGetCrop(instruction.CropId, out var crop);
+                argument = crop.DisplayName.Replace("\r", " ").Replace("\n", " ")
+                    .Replace("\u2028", " ").Replace("\u2029", " ");
+            }
+            text = "无人机[" + instruction.ReceiverSlot.ToString(CultureInfo.InvariantCulture) + "]."
+                + MethodName(instruction.Method) + "(" + argument + ");";
+            return result;
+        }
+        #endregion
+    }
+}

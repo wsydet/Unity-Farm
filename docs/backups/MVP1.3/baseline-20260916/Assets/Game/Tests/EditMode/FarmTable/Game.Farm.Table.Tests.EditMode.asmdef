@@ -1,0 +1,18 @@
+{
+  "name": "Game.Farm.Table.Tests.EditMode",
+  "rootNamespace": "Game.Farm.Table.Tests",
+  "references": [
+    "Game.Farm.Runtime",
+    "Game.Farm.Table.Runtime",
+    "Game.Farm.Table.Editor",
+    "Ember.Table.Runtime",
+    "Ember.Table.Editor"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ],
+  "autoReferenced": false
+}

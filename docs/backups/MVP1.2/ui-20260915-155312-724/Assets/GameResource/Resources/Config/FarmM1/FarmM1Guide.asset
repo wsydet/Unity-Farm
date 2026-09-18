@@ -1,0 +1,951 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36c7447268914884bb4a7db71e50600e, type: 3}
+  m_Name: FarmM1Guide
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Module.Guide.GuideDefine
+  baseSkipAll:
+    rid: -2
+  guideSteps:
+  - name: "0 \xB7 \u6B22\u8FCE\u6765\u5230 UnityFarm\u3002\u70B9\u51FB\u4E3B\u63A7\u4E2D\u5FC3\uFF0C\u770B\u770B\u65E0\u4EBA\u673A\u5F15\u7528\u4E0E\u4E24\u4E2A\u4EE3\u7801\u69FD\u3002"
+    needUpdate: 0
+    startEvents: []
+    startConditionsToSkipAll:
+      rid: -2
+    startConditionsToSkip:
+      rid: 5169949006952136819
+    startConditionsToSuccess:
+      rid: -2
+    startExecutors: []
+    endEvents:
+    - rid: 5169949006952136820
+    - rid: 5169949006952136821
+    - rid: 5169949006952136822
+    - rid: 5169949006952136823
+    - rid: 5169949006952136824
+    - rid: 5169949006952136825
+    - rid: 5169949006952136826
+    - rid: 5169949006952136827
+    endConditionsToFinishAll:
+      rid: -2
+    endConditionsToCancelAll:
+      rid: -2
+    endConditionsToCancel:
+      rid: -2
+    endConditionsToSuccess:
+      rid: 5169949006952136828
+    endExecutors: []
+  - name: "1 \xB7 \u5EFA\u7ACB\u5F15\u7528\uFF1A\u5C06\u573A\u666F\u65E0\u4EBA\u673A\u62D6\u5165
+      \u65E0\u4EBA\u673A[0]\u3002"
+    needUpdate: 0
+    startEvents: []
+    startConditionsToSkipAll:
+      rid: -2
+    startConditionsToSkip:
+      rid: 5169949006952136829
+    startConditionsToSuccess:
+      rid: -2
+    startExecutors: []
+    endEvents:
+    - rid: 5169949006952136830
+    - rid: 5169949006952136831
+    - rid: 5169949006952136832
+    - rid: 5169949006952136833
+    - rid: 5169949006952136834
+    - rid: 5169949006952136835
+    - rid: 5169949006952136836
+    - rid: 5169949006952136837
+    endConditionsToFinishAll:
+      rid: -2
+    endConditionsToCancelAll:
+      rid: -2
+    endConditionsToCancel:
+      rid: -2
+    endConditionsToSuccess:
+      rid: 5169949006952136838
+    endExecutors: []
+  - name: "2 \xB7 \u8BA4\u8BC6 \u5F00\u59CB\u65F6\uFF08Start\uFF09\uFF1A\u5C06 \u62A5\u544A\u72B6\u6001
+      \u52A0\u5165 \u5F00\u59CB\u65F6\uFF08Start\uFF09 \u5E76\u8FD0\u884C\uFF0C\u89C2\u5BDF\u4E00\u6B21\u62A5\u544A\u3002"
+    needUpdate: 0
+    startEvents: []
+    startConditionsToSkipAll:
+      rid: -2
+    startConditionsToSkip:
+      rid: 5169949006952136839
+    startConditionsToSuccess:
+      rid: -2
+    startExecutors: []
+    endEvents:
+    - rid: 5169949006952136840
+    - rid: 5169949006952136841
+    - rid: 5169949006952136842
+    - rid: 5169949006952136843
+    - rid: 5169949006952136844
+    - rid: 5169949006952136845
+    - rid: 5169949006952136846
+    - rid: 5169949006952136847
+    endConditionsToFinishAll:
+      rid: -2
+    endConditionsToCancelAll:
+      rid: -2
+    endConditionsToCancel:
+      rid: -2
+    endConditionsToSuccess:
+      rid: 5169949006952136848
+    endExecutors: []
+  - name: "3 \xB7 \u8BA4\u8BC6 \u91CD\u590D\u6267\u884C\uFF08Update\uFF09\uFF1A\u505C\u6B62\u540E\u5728
+      \u91CD\u590D\u6267\u884C\uFF08Update\uFF09 \u52A0\u5165 \u62A5\u544A\u72B6\u6001\uFF0C\u518D\u8FD0\u884C\u5E76\u89C2\u5BDF\u81F3\u5C11\u4E24\u904D\u3002"
+    needUpdate: 0
+    startEvents: []
+    startConditionsToSkipAll:
+      rid: -2
+    startConditionsToSkip:
+      rid: 5169949006952136849
+    startConditionsToSuccess:
+      rid: -2
+    startExecutors: []
+    endEvents:
+    - rid: 5169949006952136850
+    - rid: 5169949006952136851
+    - rid: 5169949006952136852
+    - rid: 5169949006952136853
+    - rid: 5169949006952136854
+    - rid: 5169949006952136855
+    - rid: 5169949006952136856
+    - rid: 5169949006952136857
+    endConditionsToFinishAll:
+      rid: -2
+    endConditionsToCancelAll:
+      rid: -2
+    endConditionsToCancel:
+      rid: -2
+    endConditionsToSuccess:
+      rid: 5169949006952136858
+    endExecutors: []
+  - name: "4 \xB7 \u5355\u7530\u5B9E\u9A8C\uFF1A\u5728 \u91CD\u590D\u6267\u884C\uFF08Update\uFF09
+      \u7F16\u6392\u79FB\u52A8\u5230\u7530\u5730[0]\u4E0E\u6536\u83B7\u5C0F\u9EA6\uFF0C\u89C2\u5BDF\u5F53\u524D\u4F4D\u7F6E\u3001\u4F5C\u7269\u548C\u540E\u7EED\u5931\u8D25\u3002"
+    needUpdate: 0
+    startEvents: []
+    startConditionsToSkipAll:
+      rid: -2
+    startConditionsToSkip:
+      rid: 5169949006952136859
+    startConditionsToSuccess:
+      rid: -2
+    startExecutors: []
+    endEvents:
+    - rid: 5169949006952136860
+    - rid: 5169949006952136861
+    - rid: 5169949006952136862
+    - rid: 5169949006952136863
+    - rid: 5169949006952136864
+    - rid: 5169949006952136865
+    - rid: 5169949006952136866
+    - rid: 5169949006952136867
+    endConditionsToFinishAll:
+      rid: -2
+    endConditionsToCancelAll:
+      rid: -2
+    endConditionsToCancel:
+      rid: -2
+    endConditionsToSuccess:
+      rid: 5169949006952136868
+    endExecutors: []
+  - name: "5 \xB7 \u53CC\u7530\u8C03\u5EA6\uFF1A\u5148\u91CD\u7F6E\u7EC3\u4E60\uFF1B\u8BA9\u65E0\u4EBA\u673A\u6301\u7EED\u7167\u6599\u4E24\u5757\u7530\uFF0C\u6210\u529F\u6536\u83B7\u540E\u64AD\u79CD\uFF1B\u89C2\u5BDF\u6BCF\u6761\u4F5C\u4E1A\u5B9E\u9645\u4F5C\u7528\u5728\u54EA\u91CC\u3002"
+    needUpdate: 0
+    startEvents: []
+    startConditionsToSkipAll:
+      rid: -2
+    startConditionsToSkip:
+      rid: 5169949006952136869
+    startConditionsToSuccess:
+      rid: -2
+    startExecutors: []
+    endEvents:
+    - rid: 5169949006952136870
+    - rid: 5169949006952136871
+    - rid: 5169949006952136872
+    - rid: 5169949006952136873
+    - rid: 5169949006952136874
+    - rid: 5169949006952136875
+    - rid: 5169949006952136876
+    - rid: 5169949006952136877
+    endConditionsToFinishAll:
+      rid: -2
+    endConditionsToCancelAll:
+      rid: -2
+    endConditionsToCancel:
+      rid: -2
+    endConditionsToSuccess:
+      rid: 5169949006952136878
+    endExecutors: []
+  - name: "6 \xB7 \u5F62\u6210\u5FAA\u73AF\uFF1A\u4FDD\u6301\u53CC\u7530\u6536\u83B7\u4E0E\u8865\u79CD\uFF0C\u4E24\u79CD\u4F5C\u7269\u5404\u6210\u529F\u6536\u83B7\u81F3\u5C11\u4E24\u6B21\uFF0C\u91D1\u5E01\u8FBE\u5230
+      15g\u3002"
+    needUpdate: 0
+    startEvents: []
+    startConditionsToSkipAll:
+      rid: -2
+    startConditionsToSkip:
+      rid: 5169949006952136879
+    startConditionsToSuccess:
+      rid: -2
+    startExecutors: []
+    endEvents:
+    - rid: 5169949006952136880
+    - rid: 5169949006952136881
+    - rid: 5169949006952136882
+    - rid: 5169949006952136883
+    - rid: 5169949006952136884
+    - rid: 5169949006952136885
+    - rid: 5169949006952136886
+    - rid: 5169949006952136887
+    endConditionsToFinishAll:
+      rid: -2
+    endConditionsToCancelAll:
+      rid: -2
+    endConditionsToCancel:
+      rid: -2
+    endConditionsToSuccess:
+      rid: 5169949006952136888
+    endExecutors: []
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 5169949006952136819
+      type: {class: GuideCondition, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        conditionType: 6
+        conditionParams:
+          rid: 5169949006952136889
+    - rid: 5169949006952136820
+      type: {class: GuideEvent, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        eventType: 6
+        eventParam:
+          rid: 5169949006952136890
+    - rid: 5169949006952136821
+      type: {class: GuideEvent, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        eventType: 6
+        eventParam:
+          rid: 5169949006952136891
+    - rid: 5169949006952136822
+      type: {class: GuideEvent, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        eventType: 6
+        eventParam:
+          rid: 5169949006952136892
+    - rid: 5169949006952136823
+      type: {class: GuideEvent, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        eventType: 6
+        eventParam:
+          rid: 5169949006952136893
+    - rid: 5169949006952136824
+      type: {class: GuideEvent, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        eventType: 6
+        eventParam:
+          rid: 5169949006952136894
+    - rid: 5169949006952136825
+      type: {class: GuideEvent, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        eventType: 6
+        eventParam:
+          rid: 5169949006952136895
+    - rid: 5169949006952136826
+      type: {class: GuideEvent, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        eventType: 6
+        eventParam:
+          rid: 5169949006952136896
+    - rid: 5169949006952136827
+      type: {class: GuideEvent, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        eventType: 6
+        eventParam:
+          rid: 5169949006952136897
+    - rid: 5169949006952136828
+      type: {class: GuideCondition, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        conditionType: 6
+        conditionParams:
+          rid: 5169949006952136898
+    - rid: 5169949006952136829
+      type: {class: GuideCondition, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        conditionType: 6
+        conditionParams:
+          rid: 5169949006952136899
+    - rid: 5169949006952136830
+      type: {class: GuideEvent, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        eventType: 6
+        eventParam:
+          rid: 5169949006952136900
+    - rid: 5169949006952136831
+      type: {class: GuideEvent, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        eventType: 6
+        eventParam:
+          rid: 5169949006952136901
+    - rid: 5169949006952136832
+      type: {class: GuideEvent, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        eventType: 6
+        eventParam:
+          rid: 5169949006952136902
+    - rid: 5169949006952136833
+      type: {class: GuideEvent, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        eventType: 6
+        eventParam:
+          rid: 5169949006952136903
+    - rid: 5169949006952136834
+      type: {class: GuideEvent, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        eventType: 6
+        eventParam:
+          rid: 5169949006952136904
+    - rid: 5169949006952136835
+      type: {class: GuideEvent, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        eventType: 6
+        eventParam:
+          rid: 5169949006952136905
+    - rid: 5169949006952136836
+      type: {class: GuideEvent, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        eventType: 6
+        eventParam:
+          rid: 5169949006952136906
+    - rid: 5169949006952136837
+      type: {class: GuideEvent, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        eventType: 6
+        eventParam:
+          rid: 5169949006952136907
+    - rid: 5169949006952136838
+      type: {class: GuideCondition, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        conditionType: 6
+        conditionParams:
+          rid: 5169949006952136908
+    - rid: 5169949006952136839
+      type: {class: GuideCondition, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        conditionType: 6
+        conditionParams:
+          rid: 5169949006952136909
+    - rid: 5169949006952136840
+      type: {class: GuideEvent, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        eventType: 6
+        eventParam:
+          rid: 5169949006952136910
+    - rid: 5169949006952136841
+      type: {class: GuideEvent, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        eventType: 6
+        eventParam:
+          rid: 5169949006952136911
+    - rid: 5169949006952136842
+      type: {class: GuideEvent, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        eventType: 6
+        eventParam:
+          rid: 5169949006952136912
+    - rid: 5169949006952136843
+      type: {class: GuideEvent, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        eventType: 6
+        eventParam:
+          rid: 5169949006952136913
+    - rid: 5169949006952136844
+      type: {class: GuideEvent, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        eventType: 6
+        eventParam:
+          rid: 5169949006952136914
+    - rid: 5169949006952136845
+      type: {class: GuideEvent, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        eventType: 6
+        eventParam:
+          rid: 5169949006952136915
+    - rid: 5169949006952136846
+      type: {class: GuideEvent, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        eventType: 6
+        eventParam:
+          rid: 5169949006952136916
+    - rid: 5169949006952136847
+      type: {class: GuideEvent, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        eventType: 6
+        eventParam:
+          rid: 5169949006952136917
+    - rid: 5169949006952136848
+      type: {class: GuideCondition, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        conditionType: 6
+        conditionParams:
+          rid: 5169949006952136918
+    - rid: 5169949006952136849
+      type: {class: GuideCondition, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        conditionType: 6
+        conditionParams:
+          rid: 5169949006952136919
+    - rid: 5169949006952136850
+      type: {class: GuideEvent, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        eventType: 6
+        eventParam:
+          rid: 5169949006952136920
+    - rid: 5169949006952136851
+      type: {class: GuideEvent, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        eventType: 6
+        eventParam:
+          rid: 5169949006952136921
+    - rid: 5169949006952136852
+      type: {class: GuideEvent, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        eventType: 6
+        eventParam:
+          rid: 5169949006952136922
+    - rid: 5169949006952136853
+      type: {class: GuideEvent, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        eventType: 6
+        eventParam:
+          rid: 5169949006952136923
+    - rid: 5169949006952136854
+      type: {class: GuideEvent, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        eventType: 6
+        eventParam:
+          rid: 5169949006952136924
+    - rid: 5169949006952136855
+      type: {class: GuideEvent, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        eventType: 6
+        eventParam:
+          rid: 5169949006952136925
+    - rid: 5169949006952136856
+      type: {class: GuideEvent, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        eventType: 6
+        eventParam:
+          rid: 5169949006952136926
+    - rid: 5169949006952136857
+      type: {class: GuideEvent, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        eventType: 6
+        eventParam:
+          rid: 5169949006952136927
+    - rid: 5169949006952136858
+      type: {class: GuideCondition, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        conditionType: 6
+        conditionParams:
+          rid: 5169949006952136928
+    - rid: 5169949006952136859
+      type: {class: GuideCondition, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        conditionType: 6
+        conditionParams:
+          rid: 5169949006952136929
+    - rid: 5169949006952136860
+      type: {class: GuideEvent, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        eventType: 6
+        eventParam:
+          rid: 5169949006952136930
+    - rid: 5169949006952136861
+      type: {class: GuideEvent, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        eventType: 6
+        eventParam:
+          rid: 5169949006952136931
+    - rid: 5169949006952136862
+      type: {class: GuideEvent, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        eventType: 6
+        eventParam:
+          rid: 5169949006952136932
+    - rid: 5169949006952136863
+      type: {class: GuideEvent, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        eventType: 6
+        eventParam:
+          rid: 5169949006952136933
+    - rid: 5169949006952136864
+      type: {class: GuideEvent, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        eventType: 6
+        eventParam:
+          rid: 5169949006952136934
+    - rid: 5169949006952136865
+      type: {class: GuideEvent, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        eventType: 6
+        eventParam:
+          rid: 5169949006952136935
+    - rid: 5169949006952136866
+      type: {class: GuideEvent, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        eventType: 6
+        eventParam:
+          rid: 5169949006952136936
+    - rid: 5169949006952136867
+      type: {class: GuideEvent, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        eventType: 6
+        eventParam:
+          rid: 5169949006952136937
+    - rid: 5169949006952136868
+      type: {class: GuideCondition, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        conditionType: 6
+        conditionParams:
+          rid: 5169949006952136938
+    - rid: 5169949006952136869
+      type: {class: GuideCondition, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        conditionType: 6
+        conditionParams:
+          rid: 5169949006952136939
+    - rid: 5169949006952136870
+      type: {class: GuideEvent, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        eventType: 6
+        eventParam:
+          rid: 5169949006952136940
+    - rid: 5169949006952136871
+      type: {class: GuideEvent, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        eventType: 6
+        eventParam:
+          rid: 5169949006952136941
+    - rid: 5169949006952136872
+      type: {class: GuideEvent, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        eventType: 6
+        eventParam:
+          rid: 5169949006952136942
+    - rid: 5169949006952136873
+      type: {class: GuideEvent, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        eventType: 6
+        eventParam:
+          rid: 5169949006952136943
+    - rid: 5169949006952136874
+      type: {class: GuideEvent, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        eventType: 6
+        eventParam:
+          rid: 5169949006952136944
+    - rid: 5169949006952136875
+      type: {class: GuideEvent, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        eventType: 6
+        eventParam:
+          rid: 5169949006952136945
+    - rid: 5169949006952136876
+      type: {class: GuideEvent, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        eventType: 6
+        eventParam:
+          rid: 5169949006952136946
+    - rid: 5169949006952136877
+      type: {class: GuideEvent, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        eventType: 6
+        eventParam:
+          rid: 5169949006952136947
+    - rid: 5169949006952136878
+      type: {class: GuideCondition, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        conditionType: 6
+        conditionParams:
+          rid: 5169949006952136948
+    - rid: 5169949006952136879
+      type: {class: GuideCondition, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        conditionType: 6
+        conditionParams:
+          rid: 5169949006952136949
+    - rid: 5169949006952136880
+      type: {class: GuideEvent, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        eventType: 6
+        eventParam:
+          rid: 5169949006952136950
+    - rid: 5169949006952136881
+      type: {class: GuideEvent, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        eventType: 6
+        eventParam:
+          rid: 5169949006952136951
+    - rid: 5169949006952136882
+      type: {class: GuideEvent, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        eventType: 6
+        eventParam:
+          rid: 5169949006952136952
+    - rid: 5169949006952136883
+      type: {class: GuideEvent, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        eventType: 6
+        eventParam:
+          rid: 5169949006952136953
+    - rid: 5169949006952136884
+      type: {class: GuideEvent, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        eventType: 6
+        eventParam:
+          rid: 5169949006952136954
+    - rid: 5169949006952136885
+      type: {class: GuideEvent, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        eventType: 6
+        eventParam:
+          rid: 5169949006952136955
+    - rid: 5169949006952136886
+      type: {class: GuideEvent, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        eventType: 6
+        eventParam:
+          rid: 5169949006952136956
+    - rid: 5169949006952136887
+      type: {class: GuideEvent, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        eventType: 6
+        eventParam:
+          rid: 5169949006952136957
+    - rid: 5169949006952136888
+      type: {class: GuideCondition, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        conditionType: 6
+        conditionParams:
+          rid: 5169949006952136958
+    - rid: 5169949006952136889
+      type: {class: GuideCondParamCompareInt, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        intParamIndex: 0
+        op: 0
+        value: 1
+    - rid: 5169949006952136890
+      type: {class: GuideEventParamCustom, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        key: 6101
+    - rid: 5169949006952136891
+      type: {class: GuideEventParamCustom, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        key: 6102
+    - rid: 5169949006952136892
+      type: {class: GuideEventParamCustom, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        key: 6103
+    - rid: 5169949006952136893
+      type: {class: GuideEventParamCustom, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        key: 6104
+    - rid: 5169949006952136894
+      type: {class: GuideEventParamCustom, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        key: 6105
+    - rid: 5169949006952136895
+      type: {class: GuideEventParamCustom, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        key: 6106
+    - rid: 5169949006952136896
+      type: {class: GuideEventParamCustom, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        key: 6107
+    - rid: 5169949006952136897
+      type: {class: GuideEventParamCustom, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        key: 6108
+    - rid: 5169949006952136898
+      type: {class: GuideCondParamCompareInt, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        intParamIndex: 0
+        op: 0
+        value: 1
+    - rid: 5169949006952136899
+      type: {class: GuideCondParamCompareInt, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        intParamIndex: 1
+        op: 0
+        value: 1
+    - rid: 5169949006952136900
+      type: {class: GuideEventParamCustom, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        key: 6101
+    - rid: 5169949006952136901
+      type: {class: GuideEventParamCustom, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        key: 6102
+    - rid: 5169949006952136902
+      type: {class: GuideEventParamCustom, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        key: 6103
+    - rid: 5169949006952136903
+      type: {class: GuideEventParamCustom, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        key: 6104
+    - rid: 5169949006952136904
+      type: {class: GuideEventParamCustom, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        key: 6105
+    - rid: 5169949006952136905
+      type: {class: GuideEventParamCustom, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        key: 6106
+    - rid: 5169949006952136906
+      type: {class: GuideEventParamCustom, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        key: 6107
+    - rid: 5169949006952136907
+      type: {class: GuideEventParamCustom, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        key: 6108
+    - rid: 5169949006952136908
+      type: {class: GuideCondParamCompareInt, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        intParamIndex: 1
+        op: 0
+        value: 1
+    - rid: 5169949006952136909
+      type: {class: GuideCondParamCompareInt, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        intParamIndex: 2
+        op: 0
+        value: 1
+    - rid: 5169949006952136910
+      type: {class: GuideEventParamCustom, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        key: 6101
+    - rid: 5169949006952136911
+      type: {class: GuideEventParamCustom, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        key: 6102
+    - rid: 5169949006952136912
+      type: {class: GuideEventParamCustom, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        key: 6103
+    - rid: 5169949006952136913
+      type: {class: GuideEventParamCustom, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        key: 6104
+    - rid: 5169949006952136914
+      type: {class: GuideEventParamCustom, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        key: 6105
+    - rid: 5169949006952136915
+      type: {class: GuideEventParamCustom, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        key: 6106
+    - rid: 5169949006952136916
+      type: {class: GuideEventParamCustom, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        key: 6107
+    - rid: 5169949006952136917
+      type: {class: GuideEventParamCustom, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        key: 6108
+    - rid: 5169949006952136918
+      type: {class: GuideCondParamCompareInt, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        intParamIndex: 2
+        op: 0
+        value: 1
+    - rid: 5169949006952136919
+      type: {class: GuideCondParamCompareInt, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        intParamIndex: 3
+        op: 0
+        value: 1
+    - rid: 5169949006952136920
+      type: {class: GuideEventParamCustom, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        key: 6101
+    - rid: 5169949006952136921
+      type: {class: GuideEventParamCustom, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        key: 6102
+    - rid: 5169949006952136922
+      type: {class: GuideEventParamCustom, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        key: 6103
+    - rid: 5169949006952136923
+      type: {class: GuideEventParamCustom, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        key: 6104
+    - rid: 5169949006952136924
+      type: {class: GuideEventParamCustom, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        key: 6105
+    - rid: 5169949006952136925
+      type: {class: GuideEventParamCustom, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        key: 6106
+    - rid: 5169949006952136926
+      type: {class: GuideEventParamCustom, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        key: 6107
+    - rid: 5169949006952136927
+      type: {class: GuideEventParamCustom, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        key: 6108
+    - rid: 5169949006952136928
+      type: {class: GuideCondParamCompareInt, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        intParamIndex: 3
+        op: 0
+        value: 1
+    - rid: 5169949006952136929
+      type: {class: GuideCondParamCompareInt, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        intParamIndex: 4
+        op: 0
+        value: 1
+    - rid: 5169949006952136930
+      type: {class: GuideEventParamCustom, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        key: 6101
+    - rid: 5169949006952136931
+      type: {class: GuideEventParamCustom, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        key: 6102
+    - rid: 5169949006952136932
+      type: {class: GuideEventParamCustom, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        key: 6103
+    - rid: 5169949006952136933
+      type: {class: GuideEventParamCustom, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        key: 6104
+    - rid: 5169949006952136934
+      type: {class: GuideEventParamCustom, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        key: 6105
+    - rid: 5169949006952136935
+      type: {class: GuideEventParamCustom, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        key: 6106
+    - rid: 5169949006952136936
+      type: {class: GuideEventParamCustom, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        key: 6107
+    - rid: 5169949006952136937
+      type: {class: GuideEventParamCustom, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        key: 6108
+    - rid: 5169949006952136938
+      type: {class: GuideCondParamCompareInt, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        intParamIndex: 4
+        op: 0
+        value: 1
+    - rid: 5169949006952136939
+      type: {class: GuideCondParamCompareInt, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        intParamIndex: 5
+        op: 0
+        value: 1
+    - rid: 5169949006952136940
+      type: {class: GuideEventParamCustom, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        key: 6101
+    - rid: 5169949006952136941
+      type: {class: GuideEventParamCustom, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        key: 6102
+    - rid: 5169949006952136942
+      type: {class: GuideEventParamCustom, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        key: 6103
+    - rid: 5169949006952136943
+      type: {class: GuideEventParamCustom, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        key: 6104
+    - rid: 5169949006952136944
+      type: {class: GuideEventParamCustom, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        key: 6105
+    - rid: 5169949006952136945
+      type: {class: GuideEventParamCustom, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        key: 6106
+    - rid: 5169949006952136946
+      type: {class: GuideEventParamCustom, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        key: 6107
+    - rid: 5169949006952136947
+      type: {class: GuideEventParamCustom, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        key: 6108
+    - rid: 5169949006952136948
+      type: {class: GuideCondParamCompareInt, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        intParamIndex: 5
+        op: 0
+        value: 1
+    - rid: 5169949006952136949
+      type: {class: GuideCondParamCompareInt, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        intParamIndex: 6
+        op: 0
+        value: 1
+    - rid: 5169949006952136950
+      type: {class: GuideEventParamCustom, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        key: 6101
+    - rid: 5169949006952136951
+      type: {class: GuideEventParamCustom, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        key: 6102
+    - rid: 5169949006952136952
+      type: {class: GuideEventParamCustom, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        key: 6103
+    - rid: 5169949006952136953
+      type: {class: GuideEventParamCustom, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        key: 6104
+    - rid: 5169949006952136954
+      type: {class: GuideEventParamCustom, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        key: 6105
+    - rid: 5169949006952136955
+      type: {class: GuideEventParamCustom, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        key: 6106
+    - rid: 5169949006952136956
+      type: {class: GuideEventParamCustom, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        key: 6107
+    - rid: 5169949006952136957
+      type: {class: GuideEventParamCustom, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        key: 6108
+    - rid: 5169949006952136958
+      type: {class: GuideCondParamCompareInt, ns: Game.Module.Guide, asm: Assembly-CSharp}
+      data:
+        intParamIndex: 6
+        op: 0
+        value: 1

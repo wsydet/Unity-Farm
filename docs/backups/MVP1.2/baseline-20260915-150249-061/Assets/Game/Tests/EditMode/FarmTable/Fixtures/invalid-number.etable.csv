@@ -1,0 +1,2 @@
+id,display_name,growth_seconds,yield_amount,unit_price,unlocked
+test_crop,测试,not-a-number,1,1,true

@@ -1,0 +1,143 @@
+﻿using System;
+using System.Collections.Generic;
+
+namespace Game.Farm
+{
+    public enum FarmLifecyclePhase { Start, Update }
+    public enum FarmMethod { ReportStatus, MoveTo, Harvest, Plant, Water }
+
+    /// <summary>编辑器替换整条指令，不能修改运行中的指令实例。文本不是执行输入。</summary>
+    public sealed class FarmInstruction
+    {
+        #region 内部参数
+        public FarmLifecyclePhase Phase { get; }
+        public int ReceiverSlot { get; }
+        public FarmMethod Method { get; }
+        public FarmId TargetId { get; }
+        public FarmId CropId { get; }
+        public int Order { get; }
+        public bool NeedsTarget => Method == FarmMethod.MoveTo || Method == FarmMethod.Water;
+        public string MethodId
+        {
+            get
+            {
+                switch (Method)
+                {
+                    case FarmMethod.ReportStatus: return "report_status";
+                    case FarmMethod.MoveTo: return "move_to";
+                    case FarmMethod.Harvest: return "harvest";
+                    case FarmMethod.Plant: return "plant";
+                    case FarmMethod.Water: return "water";
+                    default: return null;
+                }
+            }
+        }
+        #endregion
+        // --------------------------------------------------------
+        #region 外部方法
+        public FarmInstruction(FarmLifecyclePhase phase, int receiverSlot, FarmMethod method,
+            FarmId targetId = default, FarmId cropId = default, int order = 0)
+        {
+            Phase = phase; ReceiverSlot = receiverSlot; Method = method;
+            TargetId = targetId; CropId = cropId; Order = order;
+        }
+
+        internal FarmInstruction Copy() => new FarmInstruction(Phase, ReceiverSlot, Method, TargetId, CropId, Order);
+        #endregion
+    }
+
+    public sealed class FarmProgramSnapshot
+    {
+        #region 内部参数
+        public IReadOnlyList<FarmId> Receivers { get; }
+        public IReadOnlyList<FarmInstruction> Start { get; }
+        public IReadOnlyList<FarmInstruction> Update { get; }
+        #endregion
+        // --------------------------------------------------------
+        #region 内部方法
+        internal FarmProgramSnapshot(IList<FarmId> receivers, IList<FarmInstruction> instructions)
+        {
+            Receivers = new List<FarmId>(receivers).AsReadOnly();
+            var start = new List<FarmInstruction>();
+            var update = new List<FarmInstruction>();
+            foreach (FarmInstruction instruction in instructions)
+                (instruction.Phase == FarmLifecyclePhase.Start ? start : update).Add(instruction.Copy());
+            // Order 相同是校验错误，不依赖 List.Sort 的不稳定排序。
+            start.Sort((a, b) => a.Order.CompareTo(b.Order));
+            update.Sort((a, b) => a.Order.CompareTo(b.Order));
+            Start = start.AsReadOnly(); Update = update.AsReadOnly();
+        }
+        #endregion
+    }
+
+    public sealed class FarmInstructionExecutor
+    {
+        #region 内部参数
+        private readonly FarmSessionState _world;
+        private readonly Func<FarmId, bool> _plotAvailable;
+        #endregion
+        // --------------------------------------------------------
+        #region 外部方法
+        public FarmInstructionExecutor(FarmSessionState world, Func<FarmId, bool> plotAvailable = null)
+        { _world = world ?? throw new ArgumentNullException(nameof(world)); _plotAvailable = plotAvailable; }
+
+        public FarmOperationResult Validate(FarmInstruction instruction, IReadOnlyList<FarmId> receivers)
+        {
+            if (instruction == null || instruction.MethodId == null || instruction.Order < 0
+                || (instruction.Phase != FarmLifecyclePhase.Start && instruction.Phase != FarmLifecyclePhase.Update))
+                return new FarmOperationResult(FarmResultCode.InvalidInstruction);
+            if (receivers == null || instruction.ReceiverSlot < 0 || instruction.ReceiverSlot >= receivers.Count)
+                return new FarmOperationResult(FarmResultCode.InvalidReceiverSlot);
+            FarmId receiver = receivers[instruction.ReceiverSlot];
+            if (!receiver.IsValid || !_world.TryGetDrone(receiver, out _))
+                return new FarmOperationResult(FarmResultCode.ReceiverMissing);
+            bool needsTarget = instruction.NeedsTarget;
+            bool needsCrop = instruction.Method == FarmMethod.Harvest || instruction.Method == FarmMethod.Plant;
+            if ((needsTarget && !instruction.TargetId.IsValid) || (!needsTarget && instruction.TargetId.Value != null)
+                || (needsCrop && !instruction.CropId.IsValid) || (!needsCrop && instruction.CropId.Value != null))
+                return new FarmOperationResult(FarmResultCode.InvalidInstruction);
+            if (needsTarget && !_world.TryGetPlot(instruction.TargetId, out _))
+                return new FarmOperationResult(FarmResultCode.TargetNotFound);
+            if (needsCrop)
+            {
+                if (!_world.Configuration.TryGetCrop(instruction.CropId, out CropConfig crop))
+                    return new FarmOperationResult(FarmResultCode.InvalidConfiguration);
+                if (!crop.Unlocked) return new FarmOperationResult(FarmResultCode.CropLocked);
+            }
+            return new FarmOperationResult(FarmResultCode.Success);
+        }
+
+        public FarmOperationResult Execute(FarmInstruction instruction, IReadOnlyList<FarmId> receivers)
+        {
+            FarmOperationResult validation = Validate(instruction, receivers);
+            if (!validation.Succeeded) return new FarmOperationResult(validation.Code, validation.Detail,
+                receiverId: instruction != null && receivers != null && instruction.ReceiverSlot >= 0
+                    && instruction.ReceiverSlot < receivers.Count ? receivers[instruction.ReceiverSlot] : default,
+                targetId: instruction?.TargetId ?? default, cropId: instruction?.CropId ?? default);
+            FarmId drone = receivers[instruction.ReceiverSlot];
+            // 快照只保存作物与当前位置作业意图，每次执行重新解析已到达位置。
+            FarmId target = instruction.TargetId;
+            if (instruction.Method == FarmMethod.Harvest || instruction.Method == FarmMethod.Plant)
+            {
+                _world.TryGetDrone(drone, out var state);
+                target = state.LocationId;
+                if (!target.IsValid)
+                    return new FarmOperationResult(FarmResultCode.DroneNotInPosition,
+                        receiverId: drone, cropId: instruction.CropId);
+                if (!_world.TryGetPlot(target, out _) || (_plotAvailable != null && !_plotAvailable(target)))
+                    return new FarmOperationResult(FarmResultCode.TargetNotFound,
+                        receiverId: drone, targetId: target, cropId: instruction.CropId);
+            }
+            switch (instruction.Method)
+            {
+                case FarmMethod.ReportStatus: return _world.ReportStatus(drone);
+                case FarmMethod.MoveTo: return _world.MoveTo(drone, instruction.TargetId);
+                case FarmMethod.Harvest: return _world.Harvest(drone, target, instruction.CropId);
+                case FarmMethod.Plant: return _world.Plant(drone, target, instruction.CropId);
+                case FarmMethod.Water: return _world.Water(drone, instruction.TargetId);
+                default: return new FarmOperationResult(FarmResultCode.InvalidInstruction);
+            }
+        }
+        #endregion
+    }
+}

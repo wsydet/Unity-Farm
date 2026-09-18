@@ -1,31 +1,33 @@
 # UnityFarm 文档入口
 
-**当前版本为MVP1：P0～P7开发交付已收口，正在进入MVP1验证与调整。验证、必要调整和复验完成后，用户确认转阶段，才进入MVP2。** MVP2在既有文件中也称M2，目前只是候选需求池；没有既定P8，不启动MVP2方案实施。
+**2026-09-17：MVP1.3 本轮修改结束，等待用户玩法验证与反馈，再决定继续修改或进入下一阶段。** 主要源码、正式 EUI/Guide 和三页签函数入口已落盘；S4 未收口，未技术签收。未验证项保留，不继续自动实施，不启动 M2。
+
+最近已获用户整体技术确认的基线是 MVP1.1；P0～P7 收口保持。MVP1.2 的资源报告与局部采样保留历史，不能用这些或旧版用户确认代替 MVP1.3 验收。
 
 ## 现在看什么
 
-1. [MVP1验证与调整](MVP1-验证与调整.md)：当前工作范围、反馈方法、修复与复验，以及转入MVP2的条件。
-2. [MVP1执行方案](MVP1-执行方案.md)：冻结规则、P0～P7任务和各阶段历史；当前版本v1.19。
-3. [P7最终收口](validation/P7/manual-closeout-20260914.md)：用户整体技术手动验收的来源，不能当成全量自动证据或真人学习通过。
-4. [当前证据与环境](validation/P7/post-closeout-status-20260914.md)：存档恢复已落盘、当前依赖变化、尚待验证的材料。
+1. [MVP1.3本轮收束记录](validation/MVP1.3/stage-closeout-20260917.md)：当前交付、原始证据、未验证项和等待反馈的决定。
+2. [MVP1验证与调整](MVP1-验证与调整.md)：试玩与反馈方式；由用户决定后续范围。
+3. [三页签实施记录](validation/MVP1.3/function-navigation-20260917.md)：创建函数、添加到 Start/Update、同页拖拽的操作路径与正式资源状态。
+4. [MVP1.3修改方案 v0.3](MVP1.3-修改方案.md)与[交接](MVP1.3-实施交接.md)：当前产品契约及反馈后接手顺序。
+5. [MVP1执行方案 v1.26](MVP1-执行方案.md)：版本优先级、P0～P7 与后续增量历史；[MVP1.1收口](validation/MVP1.1/manual-closeout-20260915.md)保留已确认基线。
 
-## 进行验证时
+## 验证资料
 
 | 用途 | 入口 |
 |---|---|
-| 手动操作步骤 | [开发者技术指南快照](validation/P7/manual-guide-20260914.md)，只复用操作方法，文中旧状态属于当时记录；不要发给新手 |
-| 完整技术标准 | [技术清单](validation/P7/technical-checklist.md)与[覆盖矩阵](validation/P7/coverage-matrix.md) |
-| 新的验证／调整证据 | [MVP1验证记录入口](validation/MVP1/README.md)，以后按实际日期留存，保留P7原始结果 |
-| 新手安排 | [真人学习验证](validation/P7/post-mvp1-learning-validation.md) |
-| 给新手 | [无答案任务卡](validation/P7/participant-task.md) |
-| 主持自用 | [主持手册](validation/P7/facilitator-only.md)与[每人观察表](validation/P7/participant-result-template.md) |
-| 学习结果 | [汇总表](validation/P7/learning-results.md)，当前没有有效个体记录，未验证 |
-| 已有问题 | [P7缺陷历史](validation/P7/defects.md)，新问题附复现与复验，不凭偏好判阻断 |
+| 当前验证标准与缺口 | [MVP1.3验证入口](validation/MVP1.3/README.md)，已有部分技术证据，完整 T01～T16 验收待完成 |
+| 原测试与四项修正 | [落盘核查](validation/MVP1.3/implementation-audit-20260917.md)、[修正记录](validation/MVP1.3/four-failures-fix-20260917.md)，不改写失败为通过 |
+| 1.3新手材料 | [无答案任务卡](validation/MVP1.3/participant-task.md)、[主持材料](validation/MVP1.3/facilitator-only.md)，实际玩法核对后冻结版本 |
+| 学习结果 | [汇总表](validation/P7/learning-results.md)，暂无有效个体结果，用户试玩和真人学习分别记录 |
+| 前版资料 | [MVP1.2记录](validation/MVP1.2/README.md)、[MVP1.1收口](validation/MVP1.1/manual-closeout-20260915.md)、[P7收口](validation/P7/manual-closeout-20260914.md)，保留各自历史语义 |
+| 前版内容说明 | [已实现内容总结](MVP1-已实现游戏内容总结.md)，正文为1.2基线，1.3变化以当前方案和收束记录为准 |
 
 ## 产品与后续
 
 - [MVP1里程碑](MVP里程碑-Milestone-1.md)、[GDD](游戏策划文档-GDD.md)、[资源与成长体系](游戏内容设计-资源与成长体系.md)。
 - [外驱与自驱教学路线](设计-外驱与自驱-MonoBehaviour教学路线.md)、[玩家学习路线](玩家学习路线图-技术清单.md)、[技术评估](技术评估-维度选择与MVP难度.md)。
+- [MVP2执行方案草案](MVP2-执行方案.md)、[后续MVP与教学路线](MVP后续教学路线.md)。
 - [MVP2候选池与立项条件](M2-Backlog.md)：等待MVP1验证、调整、复验和用户转阶段确认，不当作已批准排期。
 
 ## 历史报告

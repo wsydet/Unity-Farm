@@ -1,0 +1,10 @@
+{
+  "name": "Game.FarmM1.Tests.PlayMode",
+  "rootNamespace": "Game.FarmM1.Tests.PlayMode",
+  "references": ["Game.Farm.Runtime", "Game.FarmM1.Authoring", "Ember.Core.Runtime", "Ember.Basic.Runtime", "Ember.UI.Runtime", "UnityEngine.UI", "Unity.TextMeshPro"],
+  "includePlatforms": [],
+  "optionalUnityReferences": ["TestAssemblies"],
+  "autoReferenced": false,
+  "defineConstraints": ["UNITY_INCLUDE_TESTS"],
+  "noEngineReferences": false
+}

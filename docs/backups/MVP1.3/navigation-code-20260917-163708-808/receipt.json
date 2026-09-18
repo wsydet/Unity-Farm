@@ -1,0 +1,67 @@
+[
+  {
+    "path": "Assets/Game/Module/FarmM1/Runtime/FarmM1WorkbenchView.cs",
+    "before": "7DB695AC7159A1AE548C2842F11480A917F31D6A674C5B34EA168CF82A22DA48",
+    "after": "EDEF464D5BB799DDF7D6D49C06EE4ADF0B561FFE6230E0B18E6DE0045988A38D"
+  },
+  {
+    "path": "Assets/Game/Module/FarmM1/Runtime/FarmM1FunctionCardView.cs",
+    "before": null,
+    "after": "21AB497A3AD0D9B670A66C83B3EDDA50C557E710CF8EFD65EA45E039464AFD3D"
+  },
+  {
+    "path": "Assets/Game/Module/FarmM1/Runtime/FarmM1FunctionCardView.cs.meta",
+    "before": null,
+    "after": "B73F3E94982C14900029819AC880EFD8292F623B8748A985A1D174A6D73B39D9"
+  },
+  {
+    "path": "Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmMethodItem.cs",
+    "before": "1E156A0FB2FAC96D9CD753FD8D34DEB580A18A419C5990C730C3EAA2D344BCA4",
+    "after": "9D4E68E64C0B24779BADC4D36789488C4547E34DD9CACA6521090BB301F394D0"
+  },
+  {
+    "path": "Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmWorkspaceItem.Desktop.cs",
+    "before": "80BC744623AF0C3E7676DA4C0154FFF50BE8BE796E67B27C2C1EA0C3612F9ABF",
+    "after": "294E36170D3F225B3D621620CC82221D86476C53EC4D941F0D30D3B150D827B5"
+  },
+  {
+    "path": "Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmWorkspaceItem.Functions.cs",
+    "before": null,
+    "after": "05A5A584C20150B26087CD3CA35088C6C660BA475ADC2E6CF2CADEF9AACD22B4"
+  },
+  {
+    "path": "Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmWorkspaceItem.Functions.cs.meta",
+    "before": null,
+    "after": "50F338F042720A84B4EF3698A408C3272A147ECD58BEA927EADB3336EB870437"
+  },
+  {
+    "path": "Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmInstructionItem.cs",
+    "before": "B588A0B82B90F3213511AA2BAC5A1600909023F7718894B23E587EFC188571DA",
+    "after": "E45A0F26DEC038E53074E4E98CD51FCA9A2AE70E3D838B45A6D3245252D51804"
+  },
+  {
+    "path": "Assets/Game/Module/FarmM1/Editor/FarmMvp13UiBuilder.cs",
+    "before": "5B04592FA73A74722287BF19B84D750A5A5703B20D205B79220083BF5AB0C3E8",
+    "after": "30804A53799FA3942E905D12235D1E1938020969E0907860B9ED2976D60979AE"
+  },
+  {
+    "path": "Assets/Game/Module/FarmM1/Editor/FarmMvp13UiBuilder.Navigation.cs",
+    "before": null,
+    "after": "746076E54CCF4E7D45FA3383FFB936DCD73413645FED867EA8245FDF375DA1F3"
+  },
+  {
+    "path": "Assets/Game/Module/FarmM1/Editor/FarmMvp13UiBuilder.Navigation.cs.meta",
+    "before": null,
+    "after": "411EC388C835ACDA1C86CCDD819431AE6C5E7F91DD6D602330822A868811C532"
+  },
+  {
+    "path": "Assets/Game/Tests/PlayMode/FarmM1/FarmM1FunctionNavigationTests.cs",
+    "before": null,
+    "after": "1F2834964E91D91F7FA84DACBA1E38AEDF8840ED1C6B28AB63DFB1B8EBA77528"
+  },
+  {
+    "path": "Assets/Game/Tests/PlayMode/FarmM1/FarmM1FunctionNavigationTests.cs.meta",
+    "before": null,
+    "after": "16019892AFAC859347D317C1A81DE7D8CF3EEA09844C0F3C229B489104BFBCAC"
+  }
+]

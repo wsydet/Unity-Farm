@@ -1,0 +1,60 @@
+ M Assets/Game/Module/Farm/Runtime/FarmInstruction.cs
+ M Assets/Game/Module/Farm/Runtime/FarmInstructionFormatter.cs
+ M Assets/Game/Module/Farm/Runtime/FarmLifecycleRunner.cs
+ M Assets/Game/Module/Farm/Runtime/README.md
+ M Assets/Game/Module/FarmM1/Authoring/FarmM1DragSession.cs
+ M Assets/Game/Module/FarmM1/Authoring/FarmM1Execution.cs
+ M Assets/Game/Module/FarmM1/Authoring/FarmM1GuideFacts.cs
+ M Assets/Game/Module/FarmM1/Authoring/FarmM1Workspace.Execution.cs
+ M Assets/Game/Module/FarmM1/Authoring/FarmM1Workspace.cs
+ M Assets/Game/Module/FarmM1/Authoring/FarmM1WorkspaceContracts.cs
+ M Assets/Game/Module/FarmM1/Editor/FarmP4UiBuilder.Layout.cs
+ M Assets/Game/Module/FarmM1/Editor/FarmP4UiBuilder.Widgets.cs
+ M Assets/Game/Module/FarmM1/Editor/FarmP5RuntimeRecording.cs
+ M Assets/Game/Module/FarmM1/Runtime/FarmM1DragController.cs
+ M Assets/Game/Module/FarmM1/Runtime/FarmM1GuideConfig.cs
+ M Assets/Game/Module/FarmM1/Runtime/FarmM1Module.Execution.cs
+ M Assets/Game/Module/FarmM1/Runtime/FarmM1Module.Guide.cs
+ M Assets/Game/Module/FarmM1/Runtime/FarmM1Module.cs
+ M Assets/Game/Module/FarmM1/Scene/FarmM1SceneActions.cs
+ M Assets/Game/Tests/EditMode/Farm/FarmActionRunnerEditTests.cs
+ M Assets/Game/Tests/EditMode/Farm/FarmRunnerEditTests.cs
+ M Assets/Game/Tests/EditMode/Farm/FarmTestWorld.cs
+ M Assets/Game/Tests/EditMode/FarmM1Assets/FarmM1AssetEditTests.cs
+ M Assets/Game/Tests/EditMode/FarmM1Authoring/FarmM1AuthoringTests.cs
+ M Assets/Game/Tests/EditMode/FarmM1Authoring/FarmM1ExecutionEditTests.cs
+ M Assets/Game/Tests/EditMode/FarmM1Authoring/FarmM1P6Tests.cs
+ M Assets/Game/Tests/EditMode/FarmM1Authoring/FarmM1P7EditTests.cs
+ M Assets/Game/Tests/PlayMode/FarmM1/FarmM1PlayModeTests.cs
+ M Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmInstructionItem.cs
+ M Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmMethodItem.cs
+ M Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmParameterItem.cs
+ M Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmReferenceItem.cs
+ M Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmWorkspaceItem.Status.cs
+ M Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmWorkspaceItem.cs
+ M Assets/Game/UI/Runtime/Module/FarmM1/FarmM1ViewItems.cs
+ M Assets/GameResource/Resources/Config/FarmM1/FarmM1Guide.asset
+ M Assets/GameResource/Resources/Config/FarmM1/FarmM1GuideConfig.asset
+ M Assets/GameResource/Resources/UI/Common/Prefabs/EUIGamePlayPanel.prefab
+ M Assets/GameResource/Resources/UI/Module/FarmM1/Prefabs/EUIFarmDragGhostItem.prefab
+ M Assets/GameResource/Resources/UI/Module/FarmM1/Prefabs/EUIFarmInstructionItem.prefab
+ M Assets/GameResource/Resources/UI/Module/FarmM1/Prefabs/EUIFarmLogItem.prefab
+ M Assets/GameResource/Resources/UI/Module/FarmM1/Prefabs/EUIFarmMethodItem.prefab
+ M Assets/GameResource/Resources/UI/Module/FarmM1/Prefabs/EUIFarmParameterItem.prefab
+ M Assets/GameResource/Resources/UI/Module/FarmM1/Prefabs/EUIFarmReferenceItem.prefab
+ M Assets/GameResource/Resources/UI/Module/FarmM1/Prefabs/EUIFarmWorkspaceItem.prefab
+ M docs/MVP1-执行方案.md
+ M docs/MVP1-验证与调整.md
+ M docs/MVP里程碑-Milestone-1.md
+ M docs/validation/P7/facilitator-only.md
+ M docs/validation/P7/manual-guide-20260914.md
+ M docs/validation/P7/post-mvp1-learning-validation.md
+?? Assets/Game/Module/FarmM1/Editor/FarmMvp11UiBuilder.cs
+?? Assets/Game/Module/FarmM1/Editor/FarmMvp11UiBuilder.cs.meta
+?? docs/MVP1-已实现游戏内容总结.md
+?? docs/MVP1.1-修改方案.md
+?? docs/MVP1.2-修改方案.md
+?? docs/MVP2-执行方案.md
+?? docs/backups/MVP1.1/
+?? docs/backups/MVP1.2/
+?? docs/validation/MVP1.1/

@@ -1,0 +1,397 @@
+ M Assets/Game/Module/Farm/Runtime/FarmInstruction.cs
+ M Assets/Game/Module/Farm/Runtime/FarmInstructionFormatter.cs
+ M Assets/Game/Module/Farm/Runtime/FarmLifecycleRunner.cs
+ M Assets/Game/Module/Farm/Runtime/README.md
+ M Assets/Game/Module/FarmM1/Authoring/FarmM1DragSession.cs
+ M Assets/Game/Module/FarmM1/Authoring/FarmM1Execution.cs
+ M Assets/Game/Module/FarmM1/Authoring/FarmM1GuideFacts.cs
+ M Assets/Game/Module/FarmM1/Authoring/FarmM1Workspace.Execution.cs
+ M Assets/Game/Module/FarmM1/Authoring/FarmM1Workspace.cs
+ M Assets/Game/Module/FarmM1/Authoring/FarmM1WorkspaceContracts.cs
+ M Assets/Game/Module/FarmM1/Editor/FarmP4UiBuilder.Layout.cs
+ M Assets/Game/Module/FarmM1/Editor/FarmP4UiBuilder.Widgets.cs
+ M Assets/Game/Module/FarmM1/Editor/FarmP5RuntimeRecording.cs
+ M Assets/Game/Module/FarmM1/Editor/FarmP7SaveRecovery.cs
+ M Assets/Game/Module/FarmM1/Runtime/FarmM1DragController.cs
+ M Assets/Game/Module/FarmM1/Runtime/FarmM1GuideConfig.cs
+ M Assets/Game/Module/FarmM1/Runtime/FarmM1Module.Execution.cs
+ M Assets/Game/Module/FarmM1/Runtime/FarmM1Module.Guide.cs
+ M Assets/Game/Module/FarmM1/Runtime/FarmM1Module.Workspace.cs
+ M Assets/Game/Module/FarmM1/Runtime/FarmM1Module.cs
+ M Assets/Game/Module/FarmM1/Scene/FarmInteractable.cs
+ M Assets/Game/Module/FarmM1/Scene/FarmM1SceneActions.cs
+ M Assets/Game/Tests/EditMode/Farm/FarmActionRunnerEditTests.cs
+ M Assets/Game/Tests/EditMode/Farm/FarmRunnerEditTests.cs
+ M Assets/Game/Tests/EditMode/Farm/FarmTestWorld.cs
+ M Assets/Game/Tests/EditMode/FarmM1Assets/FarmM1AssetEditTests.cs
+ M Assets/Game/Tests/EditMode/FarmM1Authoring/FarmM1AuthoringTests.cs
+ M Assets/Game/Tests/EditMode/FarmM1Authoring/FarmM1ExecutionEditTests.cs
+ M Assets/Game/Tests/EditMode/FarmM1Authoring/FarmM1P6Tests.cs
+ M Assets/Game/Tests/EditMode/FarmM1Authoring/FarmM1P7EditTests.cs
+ M Assets/Game/Tests/PlayMode/FarmM1/FarmM1PlayModeFixture.cs
+ M Assets/Game/Tests/PlayMode/FarmM1/FarmM1PlayModeTests.cs
+ M Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmInstructionItem.Binding.cs
+ M Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmInstructionItem.cs
+ M Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmMethodItem.cs
+ M Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmParameterItem.cs
+ M Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmReferenceItem.Binding.cs
+ M Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmReferenceItem.cs
+ M Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmWorkspaceItem.Binding.cs
+ M Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmWorkspaceItem.Status.cs
+ M Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmWorkspaceItem.cs
+ M Assets/Game/UI/Runtime/Module/FarmM1/FarmM1ViewItems.cs
+ M Assets/GameResource/Resources/Config/FarmM1/FarmM1Guide.asset
+ M Assets/GameResource/Resources/Config/FarmM1/FarmM1GuideConfig.asset
+ M Assets/GameResource/Resources/UI/Common/Prefabs/EUIGamePlayPanel.prefab
+ M Assets/GameResource/Resources/UI/Module/FarmM1/Prefabs/EUIFarmDragGhostItem.prefab
+ M Assets/GameResource/Resources/UI/Module/FarmM1/Prefabs/EUIFarmInstructionItem.prefab
+ M Assets/GameResource/Resources/UI/Module/FarmM1/Prefabs/EUIFarmLogItem.prefab
+ M Assets/GameResource/Resources/UI/Module/FarmM1/Prefabs/EUIFarmMethodItem.prefab
+ M Assets/GameResource/Resources/UI/Module/FarmM1/Prefabs/EUIFarmParameterItem.prefab
+ M Assets/GameResource/Resources/UI/Module/FarmM1/Prefabs/EUIFarmReferenceItem.prefab
+ M Assets/GameResource/Resources/UI/Module/FarmM1/Prefabs/EUIFarmWorkspaceItem.prefab
+ M "Unity Farm.slnx"
+ M docs/M2-Backlog.md
+ M docs/MVP1-执行方案.md
+ M docs/MVP1-验证与调整.md
+ M docs/MVP里程碑-Milestone-1.md
+ M docs/README.md
+ M docs/validation/MVP1/README.md
+ M docs/validation/P7/README.md
+ M docs/validation/P7/facilitator-only.md
+ M docs/validation/P7/manual-guide-20260914.md
+ M docs/validation/P7/post-mvp1-learning-validation.md
+ M docs/技术评估-维度选择与MVP难度.md
+ M docs/游戏内容设计-资源与成长体系.md
+ M docs/游戏策划文档-GDD.md
+ M docs/玩家学习路线图-技术清单.md
+ M docs/设计-外驱与自驱-MonoBehaviour教学路线.md
+?? Assets/Game/Module/FarmM1/Authoring/FarmM1Workspace.References.cs
+?? Assets/Game/Module/FarmM1/Authoring/FarmM1Workspace.References.cs.meta
+?? Assets/Game/Module/FarmM1/Editor/FarmMvp11UiBuilder.cs
+?? Assets/Game/Module/FarmM1/Editor/FarmMvp11UiBuilder.cs.meta
+?? Assets/Game/Module/FarmM1/Editor/FarmMvp12UiBuilder.cs
+?? Assets/Game/Module/FarmM1/Editor/FarmMvp12UiBuilder.cs.meta
+?? Assets/Game/Module/FarmM1/Runtime/FarmM1ParameterSlotView.cs
+?? Assets/Game/Module/FarmM1/Runtime/FarmM1ParameterSlotView.cs.meta
+?? Assets/Game/Module/FarmM1/Runtime/FarmM1ReferenceHover.cs
+?? Assets/Game/Module/FarmM1/Runtime/FarmM1ReferenceHover.cs.meta
+?? Assets/Game/Tests/EditMode/FarmM1Authoring/FarmM1ReferenceParameterTests.cs
+?? Assets/Game/Tests/EditMode/FarmM1Authoring/FarmM1ReferenceParameterTests.cs.meta
+?? Assets/Game/Tests/PlayMode/FarmM1/FarmM1ReferencePlayModeTests.cs
+?? Assets/Game/Tests/PlayMode/FarmM1/FarmM1ReferencePlayModeTests.cs.meta
+?? docs/MVP1-已实现游戏内容总结.md
+?? docs/MVP1.1-修改方案.md
+?? docs/MVP1.2-修改方案.md
+?? docs/MVP1.3-修改方案.md
+?? docs/MVP1.3-实施交接.md
+?? docs/MVP2-执行方案.md
+?? docs/MVP后续教学路线.md
+?? docs/backups/MVP1.1/ui-20260915-122313-781/Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmDragGhostItem.Binding.cs
+?? docs/backups/MVP1.1/ui-20260915-122313-781/Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmDragGhostItem.Binding.cs.meta
+?? docs/backups/MVP1.1/ui-20260915-122313-781/Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmInstructionItem.Binding.cs
+?? docs/backups/MVP1.1/ui-20260915-122313-781/Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmInstructionItem.Binding.cs.meta
+?? docs/backups/MVP1.1/ui-20260915-122313-781/Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmLogItem.Binding.cs
+?? docs/backups/MVP1.1/ui-20260915-122313-781/Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmLogItem.Binding.cs.meta
+?? docs/backups/MVP1.1/ui-20260915-122313-781/Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmMethodItem.Binding.cs
+?? docs/backups/MVP1.1/ui-20260915-122313-781/Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmMethodItem.Binding.cs.meta
+?? docs/backups/MVP1.1/ui-20260915-122313-781/Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmParameterItem.Binding.cs
+?? docs/backups/MVP1.1/ui-20260915-122313-781/Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmParameterItem.Binding.cs.meta
+?? docs/backups/MVP1.1/ui-20260915-122313-781/Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmReferenceItem.Binding.cs
+?? docs/backups/MVP1.1/ui-20260915-122313-781/Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmReferenceItem.Binding.cs.meta
+?? docs/backups/MVP1.1/ui-20260915-122313-781/Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmWorkspaceItem.Binding.cs
+?? docs/backups/MVP1.1/ui-20260915-122313-781/Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmWorkspaceItem.Binding.cs.meta
+?? docs/backups/MVP1.1/ui-20260915-122313-781/Assets/GameResource/Resources/Config/FarmM1/FarmM1Guide.asset
+?? docs/backups/MVP1.1/ui-20260915-122313-781/Assets/GameResource/Resources/Config/FarmM1/FarmM1Guide.asset.meta
+?? docs/backups/MVP1.1/ui-20260915-122313-781/Assets/GameResource/Resources/Config/FarmM1/FarmM1GuideConfig.asset
+?? docs/backups/MVP1.1/ui-20260915-122313-781/Assets/GameResource/Resources/Config/FarmM1/FarmM1GuideConfig.asset.meta
+?? docs/backups/MVP1.1/ui-20260915-122313-781/Assets/GameResource/Resources/UI/Common/Prefabs/EUIGamePlayPanel.prefab
+?? docs/backups/MVP1.1/ui-20260915-122313-781/Assets/GameResource/Resources/UI/Common/Prefabs/EUIGamePlayPanel.prefab.meta
+?? docs/backups/MVP1.1/ui-20260915-122313-781/Assets/GameResource/Resources/UI/Module/FarmM1/Prefabs/EUIFarmDragGhostItem.prefab
+?? docs/backups/MVP1.1/ui-20260915-122313-781/Assets/GameResource/Resources/UI/Module/FarmM1/Prefabs/EUIFarmDragGhostItem.prefab.meta
+?? docs/backups/MVP1.1/ui-20260915-122313-781/Assets/GameResource/Resources/UI/Module/FarmM1/Prefabs/EUIFarmInstructionItem.prefab
+?? docs/backups/MVP1.1/ui-20260915-122313-781/Assets/GameResource/Resources/UI/Module/FarmM1/Prefabs/EUIFarmInstructionItem.prefab.meta
+?? docs/backups/MVP1.1/ui-20260915-122313-781/Assets/GameResource/Resources/UI/Module/FarmM1/Prefabs/EUIFarmLogItem.prefab
+?? docs/backups/MVP1.1/ui-20260915-122313-781/Assets/GameResource/Resources/UI/Module/FarmM1/Prefabs/EUIFarmLogItem.prefab.meta
+?? docs/backups/MVP1.1/ui-20260915-122313-781/Assets/GameResource/Resources/UI/Module/FarmM1/Prefabs/EUIFarmMethodItem.prefab
+?? docs/backups/MVP1.1/ui-20260915-122313-781/Assets/GameResource/Resources/UI/Module/FarmM1/Prefabs/EUIFarmMethodItem.prefab.meta
+?? docs/backups/MVP1.1/ui-20260915-122313-781/Assets/GameResource/Resources/UI/Module/FarmM1/Prefabs/EUIFarmParameterItem.prefab
+?? docs/backups/MVP1.1/ui-20260915-122313-781/Assets/GameResource/Resources/UI/Module/FarmM1/Prefabs/EUIFarmParameterItem.prefab.meta
+?? docs/backups/MVP1.1/ui-20260915-122313-781/Assets/GameResource/Resources/UI/Module/FarmM1/Prefabs/EUIFarmReferenceItem.prefab
+?? docs/backups/MVP1.1/ui-20260915-122313-781/Assets/GameResource/Resources/UI/Module/FarmM1/Prefabs/EUIFarmReferenceItem.prefab.meta
+?? docs/backups/MVP1.1/ui-20260915-122313-781/Assets/GameResource/Resources/UI/Module/FarmM1/Prefabs/EUIFarmWorkspaceItem.prefab
+?? docs/backups/MVP1.1/ui-20260915-122313-781/Assets/GameResource/Resources/UI/Module/FarmM1/Prefabs/EUIFarmWorkspaceItem.prefab.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/Farm/Runtime.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/Farm/Runtime/FarmConfiguration.cs
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/Farm/Runtime/FarmConfiguration.cs.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/Farm/Runtime/FarmId.cs
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/Farm/Runtime/FarmId.cs.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/Farm/Runtime/FarmInstruction.cs
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/Farm/Runtime/FarmInstruction.cs.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/Farm/Runtime/FarmInstructionFormatter.cs
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/Farm/Runtime/FarmInstructionFormatter.cs.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/Farm/Runtime/FarmLifecycleRunner.Actions.cs
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/Farm/Runtime/FarmLifecycleRunner.Actions.cs.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/Farm/Runtime/FarmLifecycleRunner.cs
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/Farm/Runtime/FarmLifecycleRunner.cs.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/Farm/Runtime/FarmObjectRegistry.cs
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/Farm/Runtime/FarmObjectRegistry.cs.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/Farm/Runtime/FarmOperationResult.cs
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/Farm/Runtime/FarmOperationResult.cs.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/Farm/Runtime/FarmSessionState.cs
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/Farm/Runtime/FarmSessionState.cs.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/Farm/Runtime/FarmState.cs
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/Farm/Runtime/FarmState.cs.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/Farm/Runtime/Game.Farm.Runtime.asmdef
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/Farm/Runtime/Game.Farm.Runtime.asmdef.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/Farm/Runtime/README.md
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/Farm/Runtime/README.md.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/FarmM1/Authoring.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/FarmM1/Authoring/FarmM1DragSession.cs
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/FarmM1/Authoring/FarmM1DragSession.cs.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/FarmM1/Authoring/FarmM1Execution.cs
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/FarmM1/Authoring/FarmM1Execution.cs.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/FarmM1/Authoring/FarmM1GuideFacts.cs
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/FarmM1/Authoring/FarmM1GuideFacts.cs.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/FarmM1/Authoring/FarmM1ProgressRecord.cs
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/FarmM1/Authoring/FarmM1ProgressRecord.cs.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/FarmM1/Authoring/FarmM1Workspace.Execution.cs
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/FarmM1/Authoring/FarmM1Workspace.Execution.cs.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/FarmM1/Authoring/FarmM1Workspace.cs
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/FarmM1/Authoring/FarmM1Workspace.cs.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/FarmM1/Authoring/FarmM1WorkspaceContracts.cs
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/FarmM1/Authoring/FarmM1WorkspaceContracts.cs.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/FarmM1/Authoring/Game.FarmM1.Authoring.asmdef
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/FarmM1/Authoring/Game.FarmM1.Authoring.asmdef.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/FarmM1/Editor.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/FarmM1/Editor/EmberEuiSkillAdapter.cs
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/FarmM1/Editor/EmberEuiSkillAdapter.cs.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/FarmM1/Editor/FarmM1SceneBindingEditor.cs
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/FarmM1/Editor/FarmM1SceneBindingEditor.cs.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/FarmM1/Editor/FarmM1SceneBuilder.cs
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/FarmM1/Editor/FarmM1SceneBuilder.cs.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/FarmM1/Editor/FarmMvp11UiBuilder.cs
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/FarmM1/Editor/FarmMvp11UiBuilder.cs.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/FarmM1/Editor/FarmP4UiBuilder.DropdownContrastRepair.cs
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/FarmM1/Editor/FarmP4UiBuilder.DropdownContrastRepair.cs.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/FarmM1/Editor/FarmP4UiBuilder.Layout.cs
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/FarmM1/Editor/FarmP4UiBuilder.Layout.cs.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/FarmM1/Editor/FarmP4UiBuilder.MethodTextRepair.cs
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/FarmM1/Editor/FarmP4UiBuilder.MethodTextRepair.cs.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/FarmM1/Editor/FarmP4UiBuilder.Widgets.cs
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/FarmM1/Editor/FarmP4UiBuilder.Widgets.cs.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/FarmM1/Editor/FarmP4UiBuilder.cs
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/FarmM1/Editor/FarmP4UiBuilder.cs.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/FarmM1/Editor/FarmP5RuntimeRecording.cs
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/FarmM1/Editor/FarmP5RuntimeRecording.cs.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/FarmM1/Editor/FarmP6ProductBuilder.cs
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/FarmM1/Editor/FarmP6ProductBuilder.cs.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/FarmM1/Editor/FarmP6RuntimeSnapshot.cs
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/FarmM1/Editor/FarmP6RuntimeSnapshot.cs.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/FarmM1/Editor/FarmP6SaveValidation.cs
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/FarmM1/Editor/FarmP6SaveValidation.cs.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/FarmM1/Editor/FarmP7SaveRecovery.cs
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/FarmM1/Editor/FarmP7SaveRecovery.cs.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/FarmM1/Runtime.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/FarmM1/Runtime/FarmM1DragController.cs
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/FarmM1/Runtime/FarmM1DragController.cs.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/FarmM1/Runtime/FarmM1DropTarget.cs
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/FarmM1/Runtime/FarmM1DropTarget.cs.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/FarmM1/Runtime/FarmM1GuideConfig.cs
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/FarmM1/Runtime/FarmM1GuideConfig.cs.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/FarmM1/Runtime/FarmM1MethodDragSource.cs
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/FarmM1/Runtime/FarmM1MethodDragSource.cs.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/FarmM1/Runtime/FarmM1Module.Execution.cs
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/FarmM1/Runtime/FarmM1Module.Execution.cs.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/FarmM1/Runtime/FarmM1Module.Guide.cs
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/FarmM1/Runtime/FarmM1Module.Guide.cs.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/FarmM1/Runtime/FarmM1Module.Workspace.cs
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/FarmM1/Runtime/FarmM1Module.Workspace.cs.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/FarmM1/Runtime/FarmM1Module.cs
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/FarmM1/Runtime/FarmM1Module.cs.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/FarmM1/Scene.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/FarmM1/Scene/FarmInteractable.Presentation.cs
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/FarmM1/Scene/FarmInteractable.Presentation.cs.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/FarmM1/Scene/FarmInteractable.cs
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/FarmM1/Scene/FarmInteractable.cs.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/FarmM1/Scene/FarmM1SceneActions.cs
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/FarmM1/Scene/FarmM1SceneActions.cs.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/FarmM1/Scene/FarmM1SceneBinding.cs
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Module/FarmM1/Scene/FarmM1SceneBinding.cs.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Tests/EditMode.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Tests/EditMode/Farm.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Tests/EditMode/Farm/FarmActionRunnerEditTests.cs
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Tests/EditMode/Farm/FarmActionRunnerEditTests.cs.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Tests/EditMode/Farm/FarmRunnerEditTests.cs
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Tests/EditMode/Farm/FarmRunnerEditTests.cs.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Tests/EditMode/Farm/FarmStateEditTests.cs
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Tests/EditMode/Farm/FarmStateEditTests.cs.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Tests/EditMode/Farm/FarmTestWorld.cs
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Tests/EditMode/Farm/FarmTestWorld.cs.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Tests/EditMode/Farm/Game.Farm.Tests.EditMode.asmdef
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Tests/EditMode/Farm/Game.Farm.Tests.EditMode.asmdef.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Tests/EditMode/FarmM1Assets.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Tests/EditMode/FarmM1Assets/FarmM1AssetEditTests.cs
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Tests/EditMode/FarmM1Assets/FarmM1AssetEditTests.cs.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Tests/EditMode/FarmM1Assets/Game.FarmM1.Assets.Tests.EditMode.asmdef
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Tests/EditMode/FarmM1Assets/Game.FarmM1.Assets.Tests.EditMode.asmdef.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Tests/EditMode/FarmM1Authoring.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Tests/EditMode/FarmM1Authoring/FarmM1AuthoringTests.cs
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Tests/EditMode/FarmM1Authoring/FarmM1AuthoringTests.cs.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Tests/EditMode/FarmM1Authoring/FarmM1ExecutionEditTests.cs
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Tests/EditMode/FarmM1Authoring/FarmM1ExecutionEditTests.cs.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Tests/EditMode/FarmM1Authoring/FarmM1P6Tests.cs
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Tests/EditMode/FarmM1Authoring/FarmM1P6Tests.cs.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Tests/EditMode/FarmM1Authoring/FarmM1P7EditTests.cs
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Tests/EditMode/FarmM1Authoring/FarmM1P7EditTests.cs.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Tests/EditMode/FarmM1Authoring/Game.FarmM1.Authoring.Tests.EditMode.asmdef
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Tests/EditMode/FarmM1Authoring/Game.FarmM1.Authoring.Tests.EditMode.asmdef.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Tests/EditMode/FarmTable.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Tests/EditMode/FarmTable/FarmTableEditTests.cs
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Tests/EditMode/FarmTable/FarmTableEditTests.cs.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Tests/EditMode/FarmTable/Fixtures.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Tests/EditMode/FarmTable/Fixtures/duplicate-id.etable.csv
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Tests/EditMode/FarmTable/Fixtures/duplicate-id.etable.csv.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Tests/EditMode/FarmTable/Fixtures/invalid-number.etable.csv
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Tests/EditMode/FarmTable/Fixtures/invalid-number.etable.csv.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Tests/EditMode/FarmTable/Fixtures/invalid-range.etable.csv
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Tests/EditMode/FarmTable/Fixtures/invalid-range.etable.csv.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Tests/EditMode/FarmTable/Fixtures/missing-column.etable.csv
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Tests/EditMode/FarmTable/Fixtures/missing-column.etable.csv.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Tests/EditMode/FarmTable/Game.Farm.Table.Tests.EditMode.asmdef
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Tests/EditMode/FarmTable/Game.Farm.Table.Tests.EditMode.asmdef.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Tests/PlayMode.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Tests/PlayMode/FarmM1.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Tests/PlayMode/FarmM1/FarmM1PlayModeFixture.cs
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Tests/PlayMode/FarmM1/FarmM1PlayModeFixture.cs.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Tests/PlayMode/FarmM1/FarmM1PlayModeTests.cs
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Tests/PlayMode/FarmM1/FarmM1PlayModeTests.cs.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Tests/PlayMode/FarmM1/Game.FarmM1.Tests.PlayMode.asmdef
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/Tests/PlayMode/FarmM1/Game.FarmM1.Tests.PlayMode.asmdef.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmDragGhostItem.Binding.cs
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmDragGhostItem.Binding.cs.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmDragGhostItem.cs
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmDragGhostItem.cs.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmInstructionItem.Binding.cs
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmInstructionItem.Binding.cs.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmInstructionItem.cs
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmInstructionItem.cs.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmLogItem.Binding.cs
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmLogItem.Binding.cs.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmLogItem.cs
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmLogItem.cs.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmMarkerItem.Binding.cs
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmMarkerItem.Binding.cs.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmMarkerItem.cs
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmMarkerItem.cs.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmMethodItem.Binding.cs
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmMethodItem.Binding.cs.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmMethodItem.cs
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmMethodItem.cs.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmParameterItem.Binding.cs
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmParameterItem.Binding.cs.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmParameterItem.cs
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmParameterItem.cs.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmReferenceItem.Binding.cs
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmReferenceItem.Binding.cs.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmReferenceItem.cs
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmReferenceItem.cs.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmWorkspaceItem.Binding.cs
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmWorkspaceItem.Binding.cs.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmWorkspaceItem.Execution.cs
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmWorkspaceItem.Execution.cs.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmWorkspaceItem.Status.cs
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmWorkspaceItem.Status.cs.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmWorkspaceItem.cs
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmWorkspaceItem.cs.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/UI/Runtime/Module/FarmM1/FarmM1ViewItems.cs
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/Game/UI/Runtime/Module/FarmM1/FarmM1ViewItems.cs.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/GameResource/Resources/Config/FarmM1/FarmM1Guide.asset
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/GameResource/Resources/Config/FarmM1/FarmM1Guide.asset.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/GameResource/Resources/Config/FarmM1/FarmM1GuideConfig.asset
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/GameResource/Resources/Config/FarmM1/FarmM1GuideConfig.asset.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/GameResource/Resources/UI/Common/Prefabs/EUIGamePlayPanel.prefab
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/GameResource/Resources/UI/Common/Prefabs/EUIGamePlayPanel.prefab.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/GameResource/Resources/UI/Module/FarmM1/Animator.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/GameResource/Resources/UI/Module/FarmM1/Atlas.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/GameResource/Resources/UI/Module/FarmM1/Material.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/GameResource/Resources/UI/Module/FarmM1/Prefabs.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/GameResource/Resources/UI/Module/FarmM1/Prefabs/EUIFarmDragGhostItem.prefab
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/GameResource/Resources/UI/Module/FarmM1/Prefabs/EUIFarmDragGhostItem.prefab.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/GameResource/Resources/UI/Module/FarmM1/Prefabs/EUIFarmInstructionItem.prefab
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/GameResource/Resources/UI/Module/FarmM1/Prefabs/EUIFarmInstructionItem.prefab.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/GameResource/Resources/UI/Module/FarmM1/Prefabs/EUIFarmLogItem.prefab
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/GameResource/Resources/UI/Module/FarmM1/Prefabs/EUIFarmLogItem.prefab.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/GameResource/Resources/UI/Module/FarmM1/Prefabs/EUIFarmMarkerItem.prefab
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/GameResource/Resources/UI/Module/FarmM1/Prefabs/EUIFarmMarkerItem.prefab.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/GameResource/Resources/UI/Module/FarmM1/Prefabs/EUIFarmMethodItem.prefab
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/GameResource/Resources/UI/Module/FarmM1/Prefabs/EUIFarmMethodItem.prefab.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/GameResource/Resources/UI/Module/FarmM1/Prefabs/EUIFarmParameterItem.prefab
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/GameResource/Resources/UI/Module/FarmM1/Prefabs/EUIFarmParameterItem.prefab.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/GameResource/Resources/UI/Module/FarmM1/Prefabs/EUIFarmReferenceItem.prefab
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/GameResource/Resources/UI/Module/FarmM1/Prefabs/EUIFarmReferenceItem.prefab.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/GameResource/Resources/UI/Module/FarmM1/Prefabs/EUIFarmWorkspaceItem.prefab
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/GameResource/Resources/UI/Module/FarmM1/Prefabs/EUIFarmWorkspaceItem.prefab.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/Assets/GameResource/Resources/UI/Module/FarmM1/Shader.meta
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/docs/MVP1-已实现游戏内容总结.md
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/docs/MVP1-执行方案.md
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/docs/MVP1-验证与调整.md
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/docs/MVP1.2-修改方案.md
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/docs/MVP里程碑-Milestone-1.md
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/git-status.txt
+?? docs/backups/MVP1.2/baseline-20260915-150249-061/manifest.json
+?? docs/backups/MVP1.2/current-docs-20260915-152555-950/docs/MVP1-已实现游戏内容总结.md
+?? docs/backups/MVP1.2/current-docs-20260915-152555-950/docs/MVP1-执行方案.md
+?? docs/backups/MVP1.2/current-docs-20260915-152555-950/docs/MVP1-验证与调整.md
+?? docs/backups/MVP1.2/current-docs-20260915-152555-950/docs/MVP1.1-修改方案.md
+?? docs/backups/MVP1.2/current-docs-20260915-152555-950/docs/MVP1.2-修改方案.md
+?? docs/backups/MVP1.2/current-docs-20260915-152555-950/docs/README.md
+?? docs/backups/MVP1.2/current-docs-20260915-152555-950/manifest.json
+?? docs/backups/MVP1.2/ui-20260915-155312-724/Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmInstructionItem.Binding.cs
+?? docs/backups/MVP1.2/ui-20260915-155312-724/Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmInstructionItem.Binding.cs.meta
+?? docs/backups/MVP1.2/ui-20260915-155312-724/Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmInstructionItem.cs
+?? docs/backups/MVP1.2/ui-20260915-155312-724/Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmInstructionItem.cs.meta
+?? docs/backups/MVP1.2/ui-20260915-155312-724/Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmReferenceItem.Binding.cs
+?? docs/backups/MVP1.2/ui-20260915-155312-724/Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmReferenceItem.Binding.cs.meta
+?? docs/backups/MVP1.2/ui-20260915-155312-724/Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmReferenceItem.cs
+?? docs/backups/MVP1.2/ui-20260915-155312-724/Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmReferenceItem.cs.meta
+?? docs/backups/MVP1.2/ui-20260915-155312-724/Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmWorkspaceItem.Binding.cs
+?? docs/backups/MVP1.2/ui-20260915-155312-724/Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmWorkspaceItem.Binding.cs.meta
+?? docs/backups/MVP1.2/ui-20260915-155312-724/Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmWorkspaceItem.Execution.cs
+?? docs/backups/MVP1.2/ui-20260915-155312-724/Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmWorkspaceItem.Execution.cs.meta
+?? docs/backups/MVP1.2/ui-20260915-155312-724/Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmWorkspaceItem.Status.cs
+?? docs/backups/MVP1.2/ui-20260915-155312-724/Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmWorkspaceItem.Status.cs.meta
+?? docs/backups/MVP1.2/ui-20260915-155312-724/Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmWorkspaceItem.cs
+?? docs/backups/MVP1.2/ui-20260915-155312-724/Assets/Game/UI/Runtime/Module/FarmM1/EUIFarmWorkspaceItem.cs.meta
+?? docs/backups/MVP1.2/ui-20260915-155312-724/Assets/GameResource/Resources/Config/FarmM1/FarmM1Guide.asset
+?? docs/backups/MVP1.2/ui-20260915-155312-724/Assets/GameResource/Resources/Config/FarmM1/FarmM1Guide.asset.meta
+?? docs/backups/MVP1.2/ui-20260915-155312-724/Assets/GameResource/Resources/Config/FarmM1/FarmM1GuideConfig.asset
+?? docs/backups/MVP1.2/ui-20260915-155312-724/Assets/GameResource/Resources/Config/FarmM1/FarmM1GuideConfig.asset.meta
+?? docs/backups/MVP1.2/ui-20260915-155312-724/Assets/GameResource/Resources/UI/Common/Prefabs/EUIGamePlayPanel.prefab
+?? docs/backups/MVP1.2/ui-20260915-155312-724/Assets/GameResource/Resources/UI/Common/Prefabs/EUIGamePlayPanel.prefab.meta
+?? docs/backups/MVP1.2/ui-20260915-155312-724/Assets/GameResource/Resources/UI/Module/FarmM1/Prefabs/EUIFarmInstructionItem.prefab
+?? docs/backups/MVP1.2/ui-20260915-155312-724/Assets/GameResource/Resources/UI/Module/FarmM1/Prefabs/EUIFarmInstructionItem.prefab.meta
+?? docs/backups/MVP1.2/ui-20260915-155312-724/Assets/GameResource/Resources/UI/Module/FarmM1/Prefabs/EUIFarmReferenceItem.prefab
+?? docs/backups/MVP1.2/ui-20260915-155312-724/Assets/GameResource/Resources/UI/Module/FarmM1/Prefabs/EUIFarmReferenceItem.prefab.meta
+?? docs/backups/MVP1.2/ui-20260915-155312-724/Assets/GameResource/Resources/UI/Module/FarmM1/Prefabs/EUIFarmWorkspaceItem.prefab
+?? docs/backups/MVP1.2/ui-20260915-155312-724/Assets/GameResource/Resources/UI/Module/FarmM1/Prefabs/EUIFarmWorkspaceItem.prefab.meta
+?? docs/prototypes/MVP1.3-ui/README.md
+?? docs/prototypes/MVP1.3-ui/app-desktop.js
+?? docs/prototypes/MVP1.3-ui/desktop.js
+?? docs/prototypes/MVP1.3-ui/index.html
+?? docs/prototypes/MVP1.3-ui/layout-mac.css
+?? docs/prototypes/MVP1.3-ui/layout-v13.css
+?? docs/prototypes/MVP1.3-ui/layout-v2.css
+?? docs/prototypes/MVP1.3-ui/scene-desktop.js
+?? docs/validation/MVP1.1/README.md
+?? docs/validation/MVP1.1/manual-closeout-20260915.md
+?? docs/validation/MVP1.1/ui-generation.json
+?? docs/validation/MVP1.1/ui.request.consumed-20260915-121324-624
+?? docs/validation/MVP1.2/README.md
+?? docs/validation/MVP1.2/git-status-after.txt
+?? docs/validation/MVP1.2/runtime-20260915-171420-670.md
+?? docs/validation/MVP1.2/static-audit.json
+?? docs/validation/MVP1.2/teaching.md
+?? docs/validation/MVP1.2/ui-generation.json
+?? docs/validation/MVP1.2/ui.request.consumed-20260915-155031-980
+?? docs/validation/MVP1.3/README.md
