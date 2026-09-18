@@ -14,6 +14,23 @@
       "dependencies": {},
       "hash": "09df625025574daf213c4efc97b4eb6e235791a9"
     },
+    "com.coplaydev.unity-mcp": {
+      "version": "https://github.com/CoplayDev/unity-mcp.git?path=/MCPForUnity#4ce7dd3cc54e37e2ed6dc59cb5a047f3dccb3f50",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {
+        "com.unity.modules.animation": "1.0.0",
+        "com.unity.modules.imageconversion": "1.0.0",
+        "com.unity.modules.physics": "1.0.0",
+        "com.unity.modules.physics2d": "1.0.0",
+        "com.unity.modules.uielements": "1.0.0",
+        "com.unity.modules.screencapture": "1.0.0",
+        "com.unity.modules.unitywebrequest": "1.0.0",
+        "com.unity.nuget.newtonsoft-json": "3.0.2",
+        "com.unity.test-framework": "1.1.31"
+      },
+      "hash": "4ce7dd3cc54e37e2ed6dc59cb5a047f3dccb3f50"
+    },
     "com.demigiant.dotween": {
       "version": "https://github.com/wsydet/ember-thirdparty-upm.git?path=/com.demigiant.dotween#dotween-v1.2.815",
       "depth": 0,
@@ -22,7 +39,7 @@
       "hash": "470c394c8ad61e71ec95bf6e34d2e0dcf1a7e7e9"
     },
     "com.ember": {
-      "version": "https://github.com/wsydet/ember-unity-framework.git?path=/Packages/com.ember#v0.13.1",
+      "version": "https://github.com/wsydet/ember-unity-framework.git?path=/Packages/com.ember#v0.13.2",
       "depth": 0,
       "source": "git",
       "dependencies": {
@@ -31,7 +48,7 @@
         "com.unity.inputsystem": "1.19.0",
         "com.unity.ugui": "2.5.0"
       },
-      "hash": "ddd8053f8aa6f5dd9786d8d1209e1cee1fc5b1e7"
+      "hash": "cc9dc1cf6414785ce59ec2ce492c52cbdc5b17a7"
     },
     "com.flyingworm.consolepro": {
       "version": "https://github.com/wsydet/ember-thirdparty-upm.git?path=/com.flyingworm.consolepro#consolepro-v3.9.81",
@@ -172,6 +189,13 @@
     "com.unity.nuget.mono-cecil": {
       "version": "1.11.6",
       "depth": 3,
+      "source": "registry",
+      "dependencies": {},
+      "url": "https://packages.unity.com"
+    },
+    "com.unity.nuget.newtonsoft-json": {
+      "version": "3.2.2",
+      "depth": 1,
       "source": "registry",
       "dependencies": {},
       "url": "https://packages.unity.com"
