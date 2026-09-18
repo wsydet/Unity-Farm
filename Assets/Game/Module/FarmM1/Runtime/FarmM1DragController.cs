@@ -42,7 +42,9 @@ namespace Game.FarmM1
             _item.Show();
             _group.blocksRaycasts = false; _group.interactable = false;
             _label.raycastTarget = false;
-            _label.text = payload.Kind == FarmM1DragKind.Drone ? payload.DroneId.Value : payload.Method.ToString();
+            _label.text = payload.Kind == FarmM1DragKind.Drone ? FarmInstructionFormatter.ObjectName(payload.DroneId)
+                : payload.Kind == FarmM1DragKind.FieldReference ? FarmInstructionFormatter.ObjectName(payload.FieldId) + " · 引用"
+                : FarmInstructionFormatter.MethodName(payload.Method);
             _item.RectTransform.SetAsLastSibling();
         }
 
@@ -74,8 +76,10 @@ namespace Game.FarmM1
         private UnityEngine.Object _source;
         private FarmM1DropTarget _hovered;
         private bool _disposed;
+        private int _releaseFrame = -1;
         public bool IsDragging => !_disposed && _session.IsDragging;
         public event Action<FarmOperationResult> DropCompleted;
+        public event Action CancelRequested;
         #endregion
         // --------------------------------------------------------
         #region 内部方法
@@ -84,7 +88,7 @@ namespace Game.FarmM1
             if (_session.IsDragging) return;
             _visual.Hide();
             foreach (var target in _targets) if (target) target.SetFeedback(null);
-            _source = null; _hovered = null; _pointerData = null;
+            _source = null; _hovered = null; _pointerData = null; _releaseFrame = -1;
         }
 
         private void UpdateTargets()
@@ -133,7 +137,11 @@ namespace Game.FarmM1
 
         public void End(UnityEngine.Object source, PointerEventData data)
         {
-            if (!_disposed && data != null && _session.Owns(source, data.pointerId)) _session.Cancel();
+            if (!_disposed && data != null && _session.Owns(source, data.pointerId))
+            {
+                _session.Cancel();
+                DropCompleted?.Invoke(new FarmOperationResult(FarmResultCode.InvalidArgument, "未放入可接收的槽位，原值保留。"));
+            }
         }
 
         internal void Register(FarmM1DropTarget target) { if (!_disposed && target) _targets.Add(target); }
@@ -170,6 +178,7 @@ namespace Game.FarmM1
             if (_disposed) return;
             _session.Cancel();
             _workspace.CancelParameters(_workspace.Pending);
+            CancelRequested?.Invoke();
         }
 
         /// <summary>由现有 FarmM1Module.Update 驱动；Esc 属于现有 Input System，不另建输入模块。</summary>
@@ -180,7 +189,15 @@ namespace Game.FarmM1
                 || (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame))
             { CancelAll(); return; }
             if (IsDragging && !_source) { _session.Cancel(); return; }
-            if (IsDragging) UpdateTargets();
+            if (IsDragging && _releaseFrame >= 0 && Time.frameCount > _releaseFrame)
+            { _session.Cancel(); return; }
+            if (IsDragging)
+            {
+                // 跨页隐藏了源物体后，EventSystem不再给源发OnDrag；仍使用同一指针事件数据更新Ghost。
+                if (_pointerData != null) Move(_source, _pointerData);
+                if (Mouse.current != null && Mouse.current.leftButton.wasReleasedThisFrame) _releaseFrame = Time.frameCount;
+                UpdateTargets();
+            }
         }
 
         public void Dispose()
@@ -191,7 +208,7 @@ namespace Game.FarmM1
             _session.Changed -= OnSessionChanged;
             _disposed = true;
             foreach (var target in new List<FarmM1DropTarget>(_targets)) if (target) target.Release();
-            _targets.Clear(); DropCompleted = null;
+            _targets.Clear(); DropCompleted = null; CancelRequested = null;
         }
         #endregion
     }

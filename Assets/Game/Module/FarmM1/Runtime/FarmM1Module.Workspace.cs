@@ -22,6 +22,9 @@ namespace Game.FarmM1
         private IFarmM1WorkspaceHost _workspaceHost;
         private FarmM1DragController _dragController;
         private SceneObjects _workspaceScene;
+        private object _referenceHoverOwner;
+        private FarmInteractable _referenceHoverView;
+        private long _referenceHoverRevision;
         public FarmM1Workspace Workspace => _workspace;
         public bool HasExecutionSource => _executionGate != null && _executionGate.IsConnected;
         #endregion
@@ -30,11 +33,15 @@ namespace Game.FarmM1
         private sealed class SceneObjects : IFarmM1SceneObjects
         {
             private readonly FarmM1SceneBinding _scene;
+            private readonly FarmInteractable _drone;
+            private readonly FarmInteractable _field1;
+            private readonly FarmInteractable _field2;
             public IReadOnlyList<FarmId> PlotIds { get; }
 
             internal SceneObjects(FarmM1SceneBinding scene)
             {
                 _scene = scene;
+                _drone = scene.Drone; _field1 = scene.Field1; _field2 = scene.Field2;
                 PlotIds = Array.AsReadOnly(new[] { scene.Field1.Id, scene.Field2.Id });
             }
 
@@ -43,8 +50,9 @@ namespace Game.FarmM1
                     && view.Id.Equals(id) && view.gameObject.scene == _scene.gameObject.scene
                     && view.TryGetComponent(out Collider collider) && collider.enabled && !collider.isTrigger;
 
-            public bool IsDroneAvailable(FarmId id) => _scene && Available(_scene.Drone, id);
-            public bool IsPlotAvailable(FarmId id) => _scene && (Available(_scene.Field1, id) || Available(_scene.Field2, id));
+            public bool IsDroneAvailable(FarmId id) => _scene && _scene.Drone == _drone && Available(_drone, id);
+            public bool IsPlotAvailable(FarmId id) => _scene
+                && ((_scene.Field1 == _field1 && Available(_field1, id)) || (_scene.Field2 == _field2 && Available(_field2, id)));
         }
 
         private void CreateWorkspace()
@@ -62,8 +70,9 @@ namespace Game.FarmM1
         {
             // 先阻断所有晚到的指针/弹窗回调，再释放 Item 接线和业务状态。
             SuspendM1Guide();
+            ClearReferenceHighlight();
             _workspace?.SetViewAvailable(false);
-            if (_binding && _binding.Drone) _binding.Drone.BindDragController(null);
+            BindReferenceDragSources(null);
             _dragController?.Dispose(); _dragController = null;
             _workspaceHost?.SetWorkspace(null);
             _workspaceHost?.SetSelection(default);
@@ -79,10 +88,13 @@ namespace Game.FarmM1
                 && _workspaceHost.IsWorkspaceInteractive && GameLauncher.IsValid
                 && GameLauncher.Instance.Fsm.Current is GameplayState);
             _dragController?.Tick();
+            if (!_workspace.CanEdit || _workspace.Revision != _referenceHoverRevision
+                || !_referenceHoverView || !_referenceHoverView.isActiveAndEnabled) ClearReferenceHighlight();
         }
 
         private void OnViewAvailabilityChanged(FarmInteractable view)
         {
+            if (_referenceHoverView == view && !view.isActiveAndEnabled) ClearReferenceHighlight();
             _workspace?.RefreshAvailability();
             if (_selected == view && !view.isActiveAndEnabled)
             {
@@ -107,7 +119,7 @@ namespace Game.FarmM1
         {
             if (!ReferenceEquals(_workspaceHost, host)) return;
             SuspendWorkspace(host);
-            if (_binding && _binding.Drone) _binding.Drone.BindDragController(null);
+            BindReferenceDragSources(null);
             _dragController?.Dispose(); _dragController = null;
             host.SetWorkspace(null);
             _workspaceHost = null;
@@ -120,6 +132,7 @@ namespace Game.FarmM1
             _workspace?.SetViewAvailable(false);
             _dragController?.CancelAll();
             StopExecution("页面已暂停；保留农场与指令，返回后可重新运行。");
+            _speed = 1; Time.timeScale = 1;
         }
 
         internal void SetWorkspaceDragController(IFarmM1WorkspaceHost host, FarmM1DragController controller)
@@ -128,7 +141,41 @@ namespace Game.FarmM1
                 throw new InvalidOperationException("只能给当前已绑定的 EUI 工作台接入拖拽。");
             if (ReferenceEquals(_dragController, controller)) return;
             _dragController?.Dispose(); _dragController = controller;
-            if (_binding && _binding.Drone) _binding.Drone.BindDragController(controller);
+            if (controller != null) controller.CancelRequested += ClearReferenceHighlight;
+            BindReferenceDragSources(controller);
+        }
+
+        private void BindReferenceDragSources(FarmM1DragController controller)
+        {
+            if (!_binding) return;
+            foreach (var view in new[] { _binding.Drone, _binding.Field1, _binding.Field2 })
+                if (view) view.BindDragController(controller);
+        }
+
+        internal void HighlightReference(object owner, FarmId id, bool entered)
+        {
+            if (!entered)
+            {
+                if (ReferenceEquals(owner, _referenceHoverOwner)) ClearReferenceHighlight();
+                return;
+            }
+            ClearReferenceHighlight();
+            if (_workspace == null || !_workspace.CanEdit || !_binding) return;
+            if (id.Value != "field_3" && !_workspace.IsFieldReferenceAvailable(id)) return;
+            foreach (var view in new[] { _binding.Field1, _binding.Field2, _binding.LockedField })
+            {
+                if (!view || !view.isActiveAndEnabled || !view.Id.Equals(id)) continue;
+                _referenceHoverOwner = owner; _referenceHoverView = view;
+                _referenceHoverRevision = _workspace.Revision;
+                view.SetReferenceHighlighted(true);
+                return;
+            }
+        }
+
+        private void ClearReferenceHighlight()
+        {
+            if (_referenceHoverView) _referenceHoverView.SetReferenceHighlighted(false);
+            _referenceHoverView = null; _referenceHoverOwner = null;
         }
 
         /// <summary>本会话仅连接一个正式执行源，不能替换它绕过编辑锁。</summary>

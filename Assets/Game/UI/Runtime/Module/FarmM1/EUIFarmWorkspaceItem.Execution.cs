@@ -15,7 +15,7 @@ namespace Game.UI
         private void Run() { Report(_module.RunExecution()); }
         private void Stop() { Report(_module.StopExecution("已停止；保留世界、累计产量与指令。")); }
         private void Reset() { Report(_module.ResetExecution()); }
-        private void HalfSpeed() { Report(_module.SetExecutionSpeed(0.5f)); }
+        private void HalfSpeed() { Report(_module.SetExecutionSpeed(0.25f)); }
         private void NormalSpeed() { Report(_module.SetExecutionSpeed(1)); }
         private void DoubleSpeed() { Report(_module.SetExecutionSpeed(2)); }
 
@@ -45,7 +45,7 @@ namespace Game.UI
             Btn_Run.interactable = ready && _workspace.CanEdit && _workspace.Pending == null;
             Btn_Stop.interactable = ready && _workspace.IsRunning;
             Btn_Reset.interactable = ready && (_workspace.IsRunning || _workspace.CanEdit);
-            Btn_SpeedHalf.interactable = ready && _module.ExecutionSpeed != 0.5f;
+            Btn_SpeedHalf.interactable = ready && _module.ExecutionSpeed != 0.25f;
             Btn_SpeedNormal.interactable = ready && _module.ExecutionSpeed != 1;
             Btn_SpeedDouble.interactable = ready && _module.ExecutionSpeed != 2;
         }

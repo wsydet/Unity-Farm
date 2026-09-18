@@ -5,7 +5,7 @@ using NUnit.Framework;
 
 namespace Game.FarmM1.Tests
 {
-    public sealed class FarmM1AuthoringTests
+    public sealed partial class FarmM1AuthoringTests
     {
         #region 内部参数
         private readonly FarmId _drone = new FarmId("drone_a");
@@ -45,6 +45,8 @@ namespace Game.FarmM1.Tests
             internal void Set(bool running, bool notify = true) { IsRunning = running; if (notify) _changed?.Invoke(); }
         }
 
+        private void CreateJob() { Assert.That(_workspace.CreateDefinition("测试执行卡", out _).Succeeded); }
+
         private void Assign() { Assert.That(_workspace.SetReceiver(0, _drone).Succeeded, Is.True); }
         private FarmInstruction AddReport(FarmLifecyclePhase phase = FarmLifecyclePhase.Start)
         {
@@ -72,7 +74,7 @@ namespace Game.FarmM1.Tests
                 Assert.That(rows[i].Order, Is.EqualTo(i));
                 Assert.That(rows[i].Phase, Is.EqualTo(phase));
                 Assert.That(_workspace.Format(rows[i], out var text).Succeeded, Is.True);
-                Assert.That(text, Does.StartWith("drones[0]."));
+                Assert.That(text, Does.StartWith("无人机[0]."));
             }
         }
         #endregion
@@ -138,54 +140,57 @@ namespace Game.FarmM1.Tests
             Assign(); var row = AddReport();
             Assert.That(_workspace.Pending, Is.Null);
             Assert.That(_workspace.Format(row, out var text).Succeeded, Is.True);
-            Assert.That(text, Is.EqualTo("drones[0].ReportStatus();"));
+            Assert.That(text, Is.EqualTo("无人机[0].报告状态();"));
             AssertUntouchedWorld();
         }
 
         [TestCase(FarmMethod.MoveTo)]
-        [TestCase(FarmMethod.Harvest)]
         [TestCase(FarmMethod.Plant)]
         [TestCase(FarmMethod.Water)]
         public void ParameterizedDropIsAtomicAndUsesStructuredIds(FarmMethod method)
         {
-            Assign();
-            Assert.That(_workspace.Add(method, FarmLifecyclePhase.Update, 0).Succeeded, Is.True);
-            Assert.That(_workspace.Update, Is.Empty);
+            Assign(); CreateJob();
+            Assert.That(_workspace.Add(method, FarmLifecyclePhase.Job, 0).Succeeded, Is.True);
+            Assert.That(_workspace.DefinitionBody, Is.Empty);
             var draft = _workspace.Pending;
             var crop = draft.NeedsCrop ? _crop : default;
-            Assert.That(_workspace.Confirm(draft, 0, _field1, crop).Succeeded, Is.True);
+            var target = draft.NeedsTarget ? _field1 : default;
+            Assert.That(_workspace.Confirm(draft, 0, target, crop).Succeeded, Is.True);
             Assert.That(_workspace.Pending, Is.Null);
-            Assert.That(_workspace.Update[0].Method, Is.EqualTo(method));
-            Assert.That(_workspace.Update[0].TargetId, Is.EqualTo(_field1));
-            Assert.That(_workspace.Update[0].CropId, Is.EqualTo(crop));
-            Assert.That(_workspace.Format(_workspace.Update[0], out var text).Succeeded, Is.True);
-            Assert.That(text, Does.Contain("\"field_1\""));
+            Assert.That(_workspace.DefinitionBody[0].Method, Is.EqualTo(method));
+            Assert.That(_workspace.DefinitionBody[0].TargetId, Is.EqualTo(target));
+            Assert.That(_workspace.DefinitionBody[0].CropId, Is.EqualTo(crop));
+            Assert.That(_workspace.Format(_workspace.DefinitionBody[0], out var text).Succeeded, Is.True);
+            Assert.That(text, Does.Contain(draft.NeedsTarget ? "田地[0]" : "测试作物"));
             AssertUntouchedWorld();
         }
 
         [Test]
         public void CancelAndStalePopupCallbacksCannotLeaveHalfInstructions()
         {
-            Assign(); _workspace.Add(FarmMethod.Harvest, FarmLifecyclePhase.Start, 0);
+            Assign(); CreateJob(); _workspace.Add(FarmMethod.MoveTo, FarmLifecyclePhase.Job, 0);
             var old = _workspace.Pending;
             _workspace.CancelParameters(old);
-            _workspace.Add(FarmMethod.Plant, FarmLifecyclePhase.Start, 0);
+            _workspace.Add(FarmMethod.Plant, FarmLifecyclePhase.Job, 0);
             var current = _workspace.Pending;
             _workspace.CancelParameters(old);
             Assert.That(_workspace.Confirm(old, 0, _field1, _crop).Succeeded, Is.False);
             Assert.That(_workspace.Pending, Is.SameAs(current));
             _workspace.CancelParameters(current);
-            Assert.That(_workspace.Start, Is.Empty);
+            Assert.That(_workspace.DefinitionBody, Is.Empty);
         }
 
         [Test]
         public void CancelEditingKeepsOriginalRowAndItsOrder()
         {
-            Assign(); var row = AddReport();
+            Assign(); CreateJob();
+            _workspace.Add(FarmMethod.MoveTo, FarmLifecyclePhase.Job, 0);
+            _workspace.Confirm(_workspace.Pending, 0, _field1);
+            var row = _workspace.DefinitionBody[0];
             Assert.That(_workspace.BeginEdit(row).Succeeded, Is.True);
             _workspace.CancelParameters(_workspace.Pending);
-            Assert.That(_workspace.Start[0], Is.SameAs(row));
-            AssertOrdered(_workspace.Start, FarmLifecyclePhase.Start);
+            Assert.That(_workspace.DefinitionBody[0], Is.SameAs(row));
+            AssertOrdered(_workspace.DefinitionBody, FarmLifecyclePhase.Job);
         }
 
         [Test]
@@ -193,6 +198,9 @@ namespace Game.FarmM1.Tests
         {
             Assign();
             CollectionAssert.AreEqual(new[] { _field1, _field2 }, _workspace.GetTargetCandidates(0, FarmMethod.MoveTo));
+            Assert.That(_workspace.GetTargetCandidates(0, FarmMethod.Harvest), Is.Empty);
+            Assert.That(_workspace.GetTargetCandidates(0, FarmMethod.Plant), Is.Empty);
+            Assert.That(_workspace.GetCropCandidates(0, FarmMethod.Harvest), Is.Empty);
             Assert.That(_workspace.GetCropCandidates(0, FarmMethod.Plant).Count, Is.EqualTo(1));
             Assert.That(_workspace.GetCropCandidates(0, FarmMethod.Plant)[0].Id, Is.EqualTo(_crop));
             _scene.Plots.Remove(_field1);
@@ -204,11 +212,23 @@ namespace Game.FarmM1.Tests
         }
 
         [Test]
+        public void FieldDisplayIndexDoesNotShiftWhenEarlierFieldIsUnavailable()
+        {
+            Assign(); CreateJob(); _scene.Plots.Remove(_field1);
+            Assert.That(_workspace.Add(FarmMethod.MoveTo, FarmLifecyclePhase.Job, 0).Succeeded);
+            Assert.That(_workspace.Confirm(_workspace.Pending, 0, _field2).Succeeded);
+            Assert.That(_workspace.Format(_workspace.DefinitionBody[0], out var text).Succeeded);
+            Assert.That(text, Is.EqualTo("无人机[0].移动到(田地[1]);"));
+            Assert.That(_workspace.GetTargetCandidates(0, FarmMethod.MoveTo), Is.EqualTo(new[] { _field2 }));
+            Assert.That(FarmInstructionFormatter.ObjectName(new FarmId("field_3")), Is.EqualTo("田地[2]"));
+        }
+
+        [Test]
         public void ConfirmationRevalidatesCurrentObjectsAndRejectsExtraArguments()
         {
-            Assign(); _workspace.Add(FarmMethod.Harvest, FarmLifecyclePhase.Start, 0);
+            Assign(); CreateJob(); _workspace.Add(FarmMethod.Plant, FarmLifecyclePhase.Job, 0);
             var draft = _workspace.Pending;
-            Assert.That(_workspace.Confirm(draft, 0, _field1, _lockedCrop).Code, Is.EqualTo(FarmResultCode.CropLocked));
+            Assert.That(_workspace.Confirm(draft, 0, default, _lockedCrop).Code, Is.EqualTo(FarmResultCode.CropLocked));
             Assert.That(_workspace.Confirm(draft, 0, new FarmId("field_3"), _crop).Succeeded, Is.False);
             _scene.Plots.Remove(_field1);
             Assert.That(_workspace.Confirm(draft, 0, _field1, _crop).Succeeded, Is.False);
@@ -237,8 +257,8 @@ namespace Game.FarmM1.Tests
         [Test]
         public void RunningStateBlocksEveryMutationAndCancelsOpenDraft()
         {
-            Assign(); var row = AddReport();
-            _workspace.Add(FarmMethod.Plant, FarmLifecyclePhase.Update, 0);
+            Assign(); CreateJob(); var row = AddReport();
+            _workspace.Add(FarmMethod.Plant, FarmLifecyclePhase.Job, 0);
             var draft = _workspace.Pending;
             long revision = _workspace.Revision;
             _execution.Set(true);
@@ -270,13 +290,13 @@ namespace Game.FarmM1.Tests
         [Test]
         public void PageSuspensionCancelsDraftAndRejectsLateConfirmation()
         {
-            Assign(); _workspace.Add(FarmMethod.Water, FarmLifecyclePhase.Start, 0);
+            Assign(); CreateJob(); _workspace.Add(FarmMethod.Water, FarmLifecyclePhase.Job, 0);
             var draft = _workspace.Pending;
             _workspace.SetViewAvailable(false);
             Assert.That(_workspace.Pending, Is.Null);
             _workspace.SetViewAvailable(true);
             Assert.That(_workspace.Confirm(draft, 0, _field1).Succeeded, Is.False);
-            Assert.That(_workspace.Start, Is.Empty);
+            Assert.That(_workspace.DefinitionBody, Is.Empty);
         }
 
         [Test]
@@ -303,16 +323,16 @@ namespace Game.FarmM1.Tests
         [Test]
         public void MethodDragEndsBeforeOpeningParameterDraft()
         {
-            Assign();
+            Assign(); CreateJob();
             using (var drag = new FarmM1DragSession(_workspace))
             {
-                drag.Begin(this, 1, new FarmM1DragPayload(FarmMethod.Harvest));
-                Assert.That(drag.Drop(new FarmM1DropPolicy(FarmLifecyclePhase.Update, 0), 1).Succeeded, Is.True);
+                drag.Begin(this, 1, new FarmM1DragPayload(FarmMethod.Plant));
+                Assert.That(drag.Drop(new FarmM1DropPolicy(FarmLifecyclePhase.Job, 0, _workspace.SelectedDefinitionId), 1).Succeeded, Is.True);
                 Assert.That(drag.IsDragging, Is.False);
                 Assert.That(_workspace.Pending, Is.Not.Null);
-                Assert.That(_workspace.Update, Is.Empty);
+                Assert.That(_workspace.DefinitionBody, Is.Empty);
                 _workspace.CancelParameters(_workspace.Pending);
-                Assert.That(_workspace.Update, Is.Empty);
+                Assert.That(_workspace.DefinitionBody, Is.Empty);
             }
         }
 

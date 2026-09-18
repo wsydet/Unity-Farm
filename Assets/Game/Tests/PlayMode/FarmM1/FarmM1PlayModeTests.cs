@@ -14,7 +14,7 @@ using UnityEngine.UI;
 
 namespace Game.FarmM1.Tests.PlayMode
 {
-    public sealed class FarmM1PlayModeTests : FarmM1PlayModeFixture
+    public sealed partial class FarmM1PlayModeTests : FarmM1PlayModeFixture
     {
         #region 内部方法
         private Component SceneObject(string name) => Read<Component>(Binding, name);
@@ -80,6 +80,8 @@ namespace Game.FarmM1.Tests.PlayMode
         {
             Vector3 position = source.transform.position;
             ExecuteEvents.Execute(source.gameObject, data, ExecuteEvents.beginDragHandler);
+            if (!target.gameObject.activeInHierarchy)
+                ExecuteEvents.Execute(DesktopControl<Button>("ProgramTab").gameObject, data, ExecuteEvents.pointerEnterHandler);
             var rect = (RectTransform)target.transform;
             var canvas = target.GetComponentInParent<Canvas>().rootCanvas;
             data.position = RectTransformUtility.WorldToScreenPoint(canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera,
@@ -102,11 +104,11 @@ namespace Game.FarmM1.Tests.PlayMode
             ReferenceDrone();
             Add(FarmMethod.ReportStatus, FarmLifecyclePhase.Start);
             Add(FarmMethod.MoveTo, FarmLifecyclePhase.Update, "field_1");
-            Add(FarmMethod.Harvest, FarmLifecyclePhase.Update, "field_1", "wheat");
-            Add(FarmMethod.Plant, FarmLifecyclePhase.Update, "field_1", "wheat");
+            Add(FarmMethod.Harvest, FarmLifecyclePhase.Update);
+            Add(FarmMethod.Plant, FarmLifecyclePhase.Update, default, "wheat");
             Add(FarmMethod.MoveTo, FarmLifecyclePhase.Update, "field_2");
-            Add(FarmMethod.Harvest, FarmLifecyclePhase.Update, "field_2", "carrot");
-            Add(FarmMethod.Plant, FarmLifecyclePhase.Update, "field_2", "carrot");
+            Add(FarmMethod.Harvest, FarmLifecyclePhase.Update);
+            Add(FarmMethod.Plant, FarmLifecyclePhase.Update, default, "carrot");
         }
         #endregion
 
@@ -124,6 +126,9 @@ namespace Game.FarmM1.Tests.PlayMode
             Assert.That(Read<bool>(Module, "GuideSubscriptionActive"), Is.True);
             foreach (string name in new[] { "ControlCenter", "Drone", "Field1", "Field2", "Well", "LockedField" })
             {
+                DesktopControl<Button>("FoldControl").onClick.Invoke();
+                Widget<Button>(View, "Btn_CloseContext").onClick.Invoke();
+                yield return null;
                 var source = SceneObject(name);
                 ExecuteEvents.Execute(source.gameObject, WorldPointer(source), ExecuteEvents.pointerClickHandler);
                 Assert.That(Read<FarmId>(Module, "SelectedId"), Is.EqualTo(Read<FarmId>(source, "Id")));
@@ -157,11 +162,14 @@ namespace Game.FarmM1.Tests.PlayMode
             Drop(field, target, WorldPointer(field));
             Assert.That(Workspace.Receivers[0].IsValid, Is.False);
             Drop(drone, target, WorldPointer(drone));
-            var methods = Field<List<EUIItem>>(View, "_methods");
+            var methods = Field<List<EUIItem>>(View, "_inspectorMethods");
             ExecuteEvents.Execute(drone.gameObject, WorldPointer(drone), ExecuteEvents.pointerClickHandler);
             Assert.That(Read<FarmId>(Module, "SelectedId"), Is.EqualTo(new FarmId("drone_a")));
             Assert.That(Widget<CanvasGroup>(View, "Cg_Drone").gameObject.activeInHierarchy, Is.True);
             // 面板刚由隐藏变为显示；让正常 Canvas 布局完成后再读取 Grid 中卡片的坐标。
+            yield return null;
+            DesktopControl<Button>("ProgramTab").onClick.Invoke();
+            DesktopControl<Button>("LifecycleTab").onClick.Invoke();
             yield return null;
             var report = Widget<Component>(methods[0].Logic, "DragSource");
             for (int i = 0; i < 20; i++)
@@ -184,14 +192,21 @@ namespace Game.FarmM1.Tests.PlayMode
         public IEnumerator ParameterCandidatesCancellationAndRuntimeLockUseRealWidgets()
         {
             Assert.That(Workspace.GetReceiverCandidates(), Is.Empty);
-            ReferenceDrone();
-            Assert.That(Workspace.Add(FarmMethod.Harvest, FarmLifecyclePhase.Update, 0).Succeeded, Is.True);
+            ReferenceDrone(); Workspace.CreateDefinition("参数练习", out _);
+            DesktopControl<Button>("ProgramTab").onClick.Invoke();
+            Assert.That(Workspace.Add(FarmMethod.Harvest, FarmLifecyclePhase.Job, 0).Succeeded, Is.True);
+            Assert.That(Workspace.Pending, Is.Null, "无参数收获直接提交，不打开选择器。");
+            Assert.That(Field<EUIItem>(View, "_parameterItem").GameObject.activeSelf, Is.False);
+            Assert.That(Workspace.Clear(FarmLifecyclePhase.Job).Succeeded);
+            Assert.That(Workspace.Add(FarmMethod.Plant, FarmLifecyclePhase.Job, 0).Succeeded, Is.True);
             var parameter = Field<EUILogic>(View, "_parameter");
             Assert.That(Widget<TMP_Dropdown>(parameter, "Dropdown_Receiver").options.Count, Is.EqualTo(1));
-            Assert.That(Widget<TMP_Dropdown>(parameter, "Dropdown_Target").options.Count, Is.EqualTo(2));
+            Assert.That(Widget<TMP_Dropdown>(parameter, "Dropdown_Target").options, Is.Empty);
+            Assert.That(Widget<CanvasGroup>(parameter, "Cg_Target").gameObject.activeSelf, Is.False);
+            Assert.That(Widget<TMP_Dropdown>(parameter, "Dropdown_Receiver").interactable, Is.False);
             Assert.That(Widget<TMP_Dropdown>(parameter, "Dropdown_Crop").options.Count, Is.EqualTo(2));
             Widget<Button>(parameter, "Btn_Cancel").onClick.Invoke();
-            Assert.That(Workspace.Update, Is.Empty);
+            Assert.That(Workspace.DefinitionBody, Is.Empty);
             Assert.That(Workspace.Pending, Is.Null);
             var row = Add(FarmMethod.ReportStatus, FarmLifecyclePhase.Start);
             Widget<Button>(View, "Btn_Run").onClick.Invoke();
@@ -205,11 +220,64 @@ namespace Game.FarmM1.Tests.PlayMode
         }
 
         [UnityTest]
+        public IEnumerator FailedCardUsesUnscaledTimeAndDoesNotBlockNextRow()
+        {
+            ReferenceDrone();
+            Add(FarmMethod.Plant, FarmLifecyclePhase.Start, crop: "wheat");
+            // 报告必须在同一执行卡的失败行之后；Start 报告会在 PumpJob 前执行。
+            Add(FarmMethod.ReportStatus, FarmLifecyclePhase.Job);
+            DesktopControl<Button>("ProgramTab").onClick.Invoke();
+            var row = Field<List<EUIItem>>(View, "_updateRows")[0];
+            var surface = row.GameObject.GetComponent<Image>();
+            Color normal = surface.color;
+            var outcomes = new List<FarmInstructionOutcome>();
+            Action<FarmInstructionOutcome> observe = outcomes.Add;
+            Workspace.OutcomeRecorded += observe;
+            try
+            {
+                foreach (float speed in new[] { .25f, 1f, 2f, 5f })
+                {
+                    outcomes.Clear();
+                    float started = Time.unscaledTime;
+                    Control("RunExecution"); Control("SetExecutionSpeed", speed);
+                    Assert.That(outcomes.Count, Is.EqualTo(2), "失败不能阻塞同一执行卡的下一行。");
+                    Assert.That(outcomes[0].Instruction.Method, Is.EqualTo(FarmMethod.Plant));
+                    Assert.That(outcomes[0].Result.Code, Is.EqualTo(FarmResultCode.DroneNotInPosition));
+                    Assert.That(outcomes[1].Instruction.Method, Is.EqualTo(FarmMethod.ReportStatus));
+                    Assert.That(outcomes[1].Result.Succeeded, Is.True);
+                    Assert.That(outcomes[1].JobId, Is.EqualTo(outcomes[0].JobId).And.GreaterThan(0));
+                    Assert.That(Workspace.Log.Any(entry => entry.Text.Contains("播种执行失败，失败原因：无人机当前不在田地上")), Is.True);
+                    Assert.That(Workspace.Progress.Coins, Is.Zero);
+                    Assert.That(Widget<TMP_Text>(row.Logic, "Txt_Order").text, Does.StartWith("!"));
+                    // 固定 WaitForSecondsRealtime 可能因长帧越过整个红卡窗口；逐帧按实际 UI 时钟核对。
+                    float expires = Field<float>(row.Logic, "_failureUntil");
+                    Assert.That(expires - started, Is.EqualTo(.6f).Within(.01f), speed + "x 红卡界面秒数");
+                    do
+                    {
+                        Assert.That(surface.color, Is.Not.EqualTo(normal), speed + "x 尚未到提示截止时间");
+                        yield return null;
+                    } while (Time.unscaledTime < expires);
+                    yield return Until(() => surface.color == normal, speed + "x 红卡到期清除", 2);
+                    Control("ResetExecution");
+                    Assert.That(surface.color, Is.EqualTo(normal));
+                }
+                Control("RunExecution");
+                Assert.That(surface.color, Is.Not.EqualTo(normal));
+                Control("ResetExecution");
+                Assert.That(surface.color, Is.EqualTo(normal), "重置立即清除失败视觉。");
+                Assert.That(Workspace.Remove(Workspace.DefinitionBody[0]).Succeeded);
+                yield return Frames();
+                Assert.That(Field<List<EUIItem>>(View, "_updateRows")[0].GameObject.GetComponent<Image>().color, Is.EqualTo(normal));
+            }
+            finally { Workspace.OutcomeRecorded -= observe; }
+        }
+
+        [UnityTest]
         public IEnumerator ThirtyMovementCancellationsAndResetsLeaveNoActionOrReward()
         {
             ReferenceDrone();
             Add(FarmMethod.MoveTo, FarmLifecyclePhase.Start, "field_1");
-            Add(FarmMethod.Harvest, FarmLifecyclePhase.Update, "field_1", "wheat");
+            Add(FarmMethod.Harvest, FarmLifecyclePhase.Update);
             Vector3 checkpoint = SceneObject("Drone").transform.position;
             for (int i = 0; i < 30; i++)
             {
@@ -271,7 +339,7 @@ namespace Game.FarmM1.Tests.PlayMode
             {
                 if (outcome.Instruction.Method == FarmMethod.Harvest && outcome.Result.Succeeded)
                 {
-                    var target = SceneObject(outcome.Instruction.TargetId.Value == "field_1" ? "Field1" : "Field2");
+                    var target = SceneObject(outcome.Result.TargetId.Value == "field_1" ? "Field1" : "Field2");
                     var delta = SceneObject("Drone").transform.position - target.transform.position;
                     Assert.That(new Vector2(delta.x, delta.z).magnitude, Is.LessThan(.01f), "收获必须在真实抵达后。");
                 }
@@ -297,9 +365,18 @@ namespace Game.FarmM1.Tests.PlayMode
                 yield return LeaveFarm(); yield return EnterFarm();
                 Assert.That(Total.coins, Is.EqualTo(saved.coins));
                 Assert.That(Read<bool>(Module, "GuideSubscriptionActive"), Is.False);
-                Assert.That(Plot("field_1").Phase, Is.EqualTo(FarmPlotPhase.Growing));
-                Assert.That(Plot("field_1").GrowthRemaining, Is.EqualTo(30m));
-                Assert.That(Plot("field_2").GrowthRemaining, Is.EqualTo(20m));
+                Assert.That(Read<bool>(Module, "IsExecuting"), Is.False, "重入不自动启动主控。");
+                Assert.That(Read<decimal>(Module, "ControlSeconds"), Is.Zero);
+                decimal enteredWorldSeconds = Read<decimal>(Module, "WorldSeconds");
+                Assert.That(enteredWorldSeconds, Is.GreaterThan(0), "加载页面期间世界仍正常生长。");
+                foreach (string fieldId in new[] { "field_1", "field_2" })
+                {
+                    var plot = Plot(fieldId);
+                    Assert.That(Workspace.Configuration.TryGetCrop(plot.CropId, out var crop), Is.True);
+                    decimal expected = Math.Max(0, crop.GrowthSeconds - enteredWorldSeconds);
+                    Assert.That(plot.GrowthRemaining, Is.EqualTo(expected).Within(.001m), fieldId);
+                    Assert.That(plot.Phase, Is.EqualTo(expected > 0 ? FarmPlotPhase.Growing : FarmPlotPhase.Ready));
+                }
                 Control("ResetExecution");
                 Assert.That(Total.coins, Is.EqualTo(saved.coins));
                 Assert.That(Total.completed, Is.True);
@@ -309,31 +386,46 @@ namespace Game.FarmM1.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator ThreeSpeedsScaleActualGrowthAndMovementTogether()
+        public IEnumerator FourSpeedsScaleActualGrowthAndMovementTogether()
         {
-            foreach (float speed in new[] { .5f, 1f, 2f })
+            foreach (float speed in new[] { .25f, 1f, 2f, 5f })
             {
                 ReferenceDrone();
                 Add(FarmMethod.MoveTo, FarmLifecyclePhase.Start, "field_1");
-                Add(FarmMethod.Harvest, FarmLifecyclePhase.Start, "field_1", "wheat");
-                Add(FarmMethod.Plant, FarmLifecyclePhase.Start, "field_1", "wheat");
+                Add(FarmMethod.Harvest, FarmLifecyclePhase.Start);
+                Add(FarmMethod.Plant, FarmLifecyclePhase.Start, default, "wheat");
+                var runner = Read<FarmLifecycleRunner>(Module, "ExecutionRunner");
+                Control("RunExecution");
+                // 先通过正式作业补种，等待持久的完成状态，不轮询可能在长帧中一闪而过的 CurrentInstruction。
+                yield return Until(() => runner.JobsCompletedCount == 1, speed + "x 测量前完成补种作业");
+                Control("StopExecution", new object[] { null });
+                Assert.That(Plot("field_1").Phase, Is.EqualTo(FarmPlotPhase.Growing));
+                Assert.That(Workspace.Clear(FarmLifecyclePhase.Job).Succeeded, Is.True);
                 Add(FarmMethod.MoveTo, FarmLifecyclePhase.Start, "field_2");
-                Control("SetExecutionSpeed", speed); Control("RunExecution");
-                yield return Until(() => Read<FarmInstruction>(Module, "CurrentInstruction")?.TargetId.Value == "field_2",
-                    "补种后开始跨田移动");
+                Control("RunExecution"); Control("SetExecutionSpeed", speed);
+                Assert.That(runner.CurrentInstruction?.TargetId.Value, Is.EqualTo("field_2"), speed + "x 已同步进入待测移动");
                 Vector3 before = SceneObject("Drone").transform.position;
                 Vector3 destination = SceneObject("Field2").transform.position;
                 destination.y = before.y;
                 float remainingDistance = Vector3.Distance(before, destination);
+                Assert.That(remainingDistance, Is.GreaterThan(.45f), "移动距离应超过最短表现时长对应的距离。");
                 decimal growth = Plot("field_1").GrowthRemaining;
-                float scaled = 0;
-                for (int frame = 0; frame < 4; frame++) { yield return null; scaled += Time.deltaTime; }
+                decimal world = Read<decimal>(Module, "WorldSeconds");
+                decimal scaled = 0;
+                for (int frame = 0; frame < 4; frame++)
+                {
+                    yield return null;
+                    scaled += (decimal)Time.unscaledDeltaTime * (decimal)speed;
+                }
                 float distance = Vector3.Distance(before, SceneObject("Drone").transform.position);
-                Assert.That(Time.timeScale, Is.EqualTo(speed));
-                Assert.That((double)(growth - Plot("field_1").GrowthRemaining), Is.EqualTo((double)scaled).Within(.03));
-                Assert.That(distance, Is.EqualTo(Mathf.Min(remainingDistance, scaled * 3f)).Within(.06f));
+                Assert.That(Time.timeScale, Is.EqualTo(1));
+                Assert.That(Read<float>(Module, "ExecutionSpeed"), Is.EqualTo(speed));
+                Assert.That(Read<decimal>(Module, "WorldSeconds") - world, Is.EqualTo(scaled).Within(.03m), speed + "x 世界倍率");
+                Assert.That(growth - Plot("field_1").GrowthRemaining, Is.EqualTo(Math.Min(growth, scaled)).Within(.03m), speed + "x 生长倍率");
+                Assert.That(distance, Is.EqualTo(Mathf.Min(remainingDistance, (float)scaled * 3f)).Within(.06f), speed + "x 移动倍率");
                 Control("StopExecution", new object[] { null }); Control("ResetExecution");
                 Assert.That(Workspace.Clear(FarmLifecyclePhase.Start).Succeeded, Is.True);
+                Assert.That(Workspace.Clear(FarmLifecyclePhase.Job).Succeeded, Is.True);
             }
         }
         #endregion

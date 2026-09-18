@@ -16,8 +16,7 @@ namespace Game.UI
 
         private string ObjectName(FarmId id)
         {
-            var view = ObjectFor(id);
-            return view ? view.DisplayName + " (" + id.Value + ")" : id.Value ?? "未指定";
+            return FarmInstructionFormatter.ObjectName(id);
         }
 
         private void RefreshStatus()
@@ -26,8 +25,8 @@ namespace Game.UI
             Txt_Coins.text = "金币 " + progress.coins;
             Txt_WheatTotal.text = "小麦累计 " + progress.wheatYield;
             Txt_CarrotTotal.text = "胡萝卜累计 " + progress.carrotYield;
-            Txt_RunState.text = (_workspace.IsRunning ? "运行中" : "已停止") + " · " + _module.ExecutionSpeed.ToString("0.#") + "x"
-                + "\nStart " + _module.StartCount + " · Update " + _module.UpdateCount;
+            Txt_RunState.text = (_module.IsExecutionPaused ? "已暂停" : _workspace.IsRunning ? "运行中" : "已停止") + " · " + _module.ExecutionSpeed.ToString("0.##") + "x"
+                + "\n开始时（Start） " + _module.StartCount + "\n重复执行（Update） " + _module.UpdateCount;
             RefreshExecutionButtons();
             var selected = ObjectFor(_module.SelectedId);
             bool available = selected && selected.isActiveAndEnabled;
@@ -36,7 +35,7 @@ namespace Game.UI
             Cg_Well.gameObject.SetActive(available && selected.Kind == FarmSceneObjectKind.Well);
             Cg_LockedPlot.gameObject.SetActive(available && selected.Kind == FarmSceneObjectKind.LockedPlot);
             Btn_CloseContext.interactable = available;
-            if (!available) return;
+            if (!available) { RefreshDesktop(); return; }
             if (selected.Kind == FarmSceneObjectKind.Drone && _workspace.TryGetDrone(selected.Id, out var drone))
             {
                 Txt_DroneName.text = ObjectName(drone.Id);
@@ -56,6 +55,7 @@ namespace Game.UI
             }
             else if (selected.Kind == FarmSceneObjectKind.Well) Txt_WellInfo.text = "水井\nM1 浇水不消耗水量。";
             else if (selected.Kind == FarmSceneObjectKind.LockedPlot) Txt_LockedPlotInfo.text = (progress.coins >= 15 ? "第三块田 · 仍锁定\n已达到 15g 预告门槛；M2 开放购买。" : "第三块田 · 锁定\n15g · M2 开放购买。");
+            RefreshDesktop();
         }
         #endregion
     }

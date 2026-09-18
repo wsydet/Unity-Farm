@@ -114,11 +114,29 @@ namespace Game.FarmM1.Tests.PlayMode
 
         protected FarmInstruction Add(FarmMethod method, FarmLifecyclePhase phase, string target = null, string crop = null)
         {
-            var rows = phase == FarmLifecyclePhase.Start ? Workspace.Start : Workspace.Update;
+            if (method != FarmMethod.ReportStatus)
+            {
+                string name = "集成测试作业 " + phase;
+                string id = Workspace.Definitions.FirstOrDefault(d => d.Name == name)?.Id;
+                if (id == null) Assert.That(Workspace.CreateDefinition(name, out id).Succeeded);
+                Workspace.SelectDefinition(id);
+                var triggers = phase == FarmLifecyclePhase.Start ? Workspace.Start : Workspace.Update;
+                if (!triggers.Any(row => row.CalledDefinitionId == id)) Assert.That(Workspace.AddCall(id, phase, triggers.Count).Succeeded);
+                phase = FarmLifecyclePhase.Job;
+            }
+            var rows = phase == FarmLifecyclePhase.Job ? Workspace.DefinitionBody : phase == FarmLifecyclePhase.Start ? Workspace.Start : Workspace.Update;
             Assert.That(Workspace.Add(method, phase, rows.Count).Succeeded, Is.True);
             if (Workspace.Pending != null)
                 Assert.That(Workspace.Confirm(Workspace.Pending, 0, new FarmId(target), new FarmId(crop)).Succeeded, Is.True);
-            return rows[rows.Count - 1];
+            else Assert.That(target == null && crop == null, Is.True, "无参数调用不能隐含旧参数。");
+            return phase == FarmLifecyclePhase.Job ? Workspace.DefinitionBody.Last() : rows.Last();
+        }
+
+        protected T DesktopControl<T>(string name) where T : UnityEngine.Object
+        {
+            var desktop = Widget<Component>(View, "DesktopView");
+            var field = desktop.GetType().GetField(name, BindingFlags.Public | BindingFlags.Instance);
+            Assert.That(field, Is.Not.Null, name); return (T)field.GetValue(desktop);
         }
 
         protected void ReferenceDrone()
@@ -142,10 +160,13 @@ namespace Game.FarmM1.Tests.PlayMode
             _ownsBackup = false;
             Module = null;
             Assert.That(LogAssert.ignoreFailingMessages, Is.False, "不得屏蔽真实 Error/Assert/Exception。");
-            string directory = Path.GetFullPath(Path.Combine(Application.dataPath, "../docs/validation/P7/runtime"));
+            string validation = Path.GetFullPath(Path.Combine(Application.dataPath, "../docs/validation"));
+            foreach (string pending in new[] { "P7/runtime/automated-save.pending", "P6/save-backup-pointer.txt", "MVP1.2/runtime/automated-save.pending" })
+                Assert.That(File.Exists(Path.Combine(validation, pending)), Is.False, "存在历史待恢复备份：" + pending);
+            string directory = Path.Combine(validation, "MVP1.3/runtime");
             Directory.CreateDirectory(directory);
             _pointerPath = Path.Combine(directory, "automated-save.pending");
-            Assert.That(File.Exists(_pointerPath), Is.False, "存在中断测试的存档备份；先按 P7 手册恢复，禁止覆盖。");
+            Assert.That(File.Exists(_pointerPath), Is.False, "存在中断测试的存档备份；先按 MVP1.3 记录核对恢复，禁止覆盖。");
             // Test Runner 应从 Edit Mode 启动；若已有游戏，拒绝接管用户正在进行的 Gameplay。
             if (GameLauncher.IsValid)
                 Assert.That(GameLauncher.Instance.Fsm.Current, Is.InstanceOf<MainState>(), "请从 Edit Mode 运行测试。");

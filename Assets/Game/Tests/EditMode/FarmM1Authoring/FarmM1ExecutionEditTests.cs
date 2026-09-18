@@ -39,11 +39,7 @@ namespace Game.FarmM1.Tests
         }
         private FarmInstruction Add(FarmMethod method, FarmLifecyclePhase phase, FarmId target = default, FarmId crop = default)
         {
-            var rows = phase == FarmLifecyclePhase.Start ? _workspace.Start : _workspace.Update;
-            Assert.That(_workspace.Add(method, phase, rows.Count).Succeeded);
-            if (method != FarmMethod.ReportStatus)
-                Assert.That(_workspace.Confirm(_workspace.Pending, 0, target, crop).Succeeded);
-            return rows[rows.Count - 1];
+            return FarmM1TestProgram.Add(_workspace, method, phase, target, crop);
         }
         private void Cycle()
         {
@@ -79,7 +75,7 @@ namespace Game.FarmM1.Tests
         [Test]
         public void RealRunnerLocksBeforeFirstActionAndUnlocksAfterCancellation()
         {
-            var row = Add(FarmMethod.ReportStatus, FarmLifecyclePhase.Start);
+            var row = Add(FarmMethod.Harvest, FarmLifecyclePhase.Start);
             bool entered = false; bool cancelled = false;
             _driver.Before = () =>
             {
@@ -102,7 +98,8 @@ namespace Game.FarmM1.Tests
         public void PendingDraftOrInvalidSceneRejectsRunBeforeAnyAction()
         {
             int actions = 0; _driver.Before = () => actions++;
-            _workspace.Add(FarmMethod.MoveTo, FarmLifecyclePhase.Start, 0);
+            _workspace.CreateDefinition("待填参数", out _);
+            _workspace.Add(FarmMethod.MoveTo, FarmLifecyclePhase.Job, 0);
             Assert.That(_execution.Run().Code, Is.EqualTo(FarmResultCode.Busy));
             _workspace.CancelParameters(_workspace.Pending);
             Add(FarmMethod.MoveTo, FarmLifecyclePhase.Start, _a);
@@ -116,37 +113,39 @@ namespace Game.FarmM1.Tests
         public void SingleFieldFailureCanBeCorrectedAndResetKeepsEditedInstructions()
         {
             Add(FarmMethod.MoveTo, FarmLifecyclePhase.Update, _a);
-            Add(FarmMethod.Harvest, FarmLifecyclePhase.Update, _a, _crop);
-            _execution.Run(); Cycle();
-            Assert.That(_world.Progress.Coins, Is.EqualTo(14));
-            Cycle();
-            Assert.That(_execution.Runner.LastOutcomes[0].Result.Code, Is.EqualTo(FarmResultCode.AlreadyThere));
-            Assert.That(_execution.Runner.LastOutcomes[1].Result.Code, Is.EqualTo(FarmResultCode.Empty));
-            Assert.That(_world.Progress.Coins, Is.EqualTo(14));
-            _execution.Stop();
-            Assert.That(_workspace.Move(_workspace.Update[0], FarmLifecyclePhase.Start, 0).Succeeded);
-            Assert.That(_execution.Reset().Succeeded);
-            Assert.That(_workspace.Start.Single().Method, Is.EqualTo(FarmMethod.MoveTo));
-            Assert.That(_workspace.Update.Single().Method, Is.EqualTo(FarmMethod.Harvest));
-            Assert.That(_world.Progress.Coins, Is.Zero);
+            Add(FarmMethod.Harvest, FarmLifecyclePhase.Update);
             _execution.Run(); Cycle(); Cycle();
-            Assert.That(_execution.Runner.StartCount, Is.EqualTo(1));
-            Assert.That(_execution.Runner.UpdateCount, Is.EqualTo(2));
             Assert.That(_world.Progress.Coins, Is.EqualTo(14));
+            Assert.That(_execution.Runner.LastOutcomes.Last().Result.Code, Is.EqualTo(FarmResultCode.Empty));
+            _execution.Stop();
+            string id = _workspace.Definitions.Single().Id;
+            _workspace.SelectDefinition(id); Add(FarmMethod.Plant, FarmLifecyclePhase.Update, crop: _crop);
+            Assert.That(_execution.Reset().Succeeded);
+            Assert.That(_workspace.FindDefinition(id).Body.Count, Is.EqualTo(3));
+            Assert.That(_workspace.Update.Single().CalledDefinitionId, Is.EqualTo(id));
+            _execution.Run(); Cycle(); Cycle();
+            Assert.That(_execution.Runner.UpdateCount, Is.EqualTo(2)); Assert.That(_world.Progress.Coins, Is.EqualTo(14));
         }
 
         [Test]
         public void AlternatingFailuresMergeByTargetAndTrackLatestEntry()
         {
-            Add(FarmMethod.Harvest, FarmLifecyclePhase.Update, _a, _crop);
-            Add(FarmMethod.Harvest, FarmLifecyclePhase.Update, _b, _crop);
+            Add(FarmMethod.MoveTo, FarmLifecyclePhase.Update, _a);
+            Add(FarmMethod.Plant, FarmLifecyclePhase.Update, crop: _crop);
+            Add(FarmMethod.MoveTo, FarmLifecyclePhase.Update, _b);
+            Add(FarmMethod.Plant, FarmLifecyclePhase.Update, crop: _crop);
+            int failures = 0;
+            _workspace.OutcomeRecorded += o => { if (!o.Result.Succeeded) failures++; };
             _execution.Run(); Cycle(); Cycle(); Cycle();
-            var logs = _workspace.Log.Where(x => x.IsExecution).ToArray();
-            Assert.That(logs.Length, Is.EqualTo(2));
-            Assert.That(logs.All(x => x.Count == 3));
+            var logs = _workspace.Log.Where(x => x.IsExecution && x.Level == FarmM1LogLevel.Warning).ToArray();
+            Assert.That(logs.Length, Is.EqualTo(6));
+            Assert.That(logs.All(x => x.Count == 1));
             Assert.That(logs[0].MergeKey, Is.Not.EqualTo(logs[1].MergeKey));
-            Assert.That(_workspace.LatestLog, Is.SameAs(logs[1]));
+            Assert.That(_workspace.LatestLog, Is.SameAs(logs[5]));
             Assert.That(_world.Progress.Coins, Is.Zero);
+            Assert.That(failures, Is.EqualTo(6), "日志合并仍逐条发送失败事件。");
+            Assert.That(logs[0].Text, Does.Contain("播种执行失败，失败原因：田地[0]"));
+            Assert.That(logs[1].Text, Does.Contain("播种执行失败，失败原因：田地[1]"));
         }
 
         [Test]
@@ -186,11 +185,11 @@ namespace Game.FarmM1.Tests
         [Test]
         public void ExceptionUnlocksOnlyAfterDriverCleanupAndAllowsRerun()
         {
-            Add(FarmMethod.ReportStatus, FarmLifecyclePhase.Start);
-            _driver.Before = () => throw new InvalidOperationException("injected");
+            Add(FarmMethod.Harvest, FarmLifecyclePhase.Start);
+            _driver.Before = () => throw new ApplicationException("injected");
             bool cancelled = false;
             _driver.Cancelled = () => { cancelled = true; Assert.That(_workspace.CanEdit, Is.False); };
-            Assert.Throws<InvalidOperationException>(() => _execution.Run());
+            Assert.Throws<ApplicationException>(() => _execution.Run());
             Assert.That(cancelled);
             Assert.That(_workspace.CanEdit);
             _driver.Before = null; _driver.Cancelled = null;
@@ -201,7 +200,7 @@ namespace Game.FarmM1.Tests
         public void ResetRestoresPresentationBeforeUnlockAndDoesNotAllowRewardFarming()
         {
             Add(FarmMethod.MoveTo, FarmLifecyclePhase.Start, _a);
-            Add(FarmMethod.Harvest, FarmLifecyclePhase.Update, _a, _crop);
+            Add(FarmMethod.Harvest, FarmLifecyclePhase.Update);
             for (int i = 0; i < 3; i++)
             {
                 _execution.Run(); Cycle();
@@ -220,14 +219,16 @@ namespace Game.FarmM1.Tests
         }
 
         [Test]
-        public void StatusMergeUsesLatestPhaseWhileKeyStaysIndependentOfPhase()
+        public void StatusLogsKeepStartAndUpdateIdentitySeparate()
         {
             Add(FarmMethod.ReportStatus, FarmLifecyclePhase.Start);
             Add(FarmMethod.ReportStatus, FarmLifecyclePhase.Update);
             _execution.Run(); Cycle();
-            var entry = _workspace.Log.Single(x => x.IsExecution);
-            Assert.That(entry.Count, Is.EqualTo(2));
-            Assert.That(entry.Text, Does.StartWith("Update #1"));
+            var entries = _workspace.Log.Where(x => x.IsExecution).ToArray();
+            Assert.That(entries.Length, Is.EqualTo(2));
+            Assert.That(entries.All(e => e.Count == 1));
+            Assert.That(entries[0].Text, Does.Contain("开始时（Start） #1"));
+            Assert.That(entries[1].Text, Does.Contain("重复执行（Update） #1"));
         }
         #endregion
     }

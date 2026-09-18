@@ -49,16 +49,13 @@ namespace Game.FarmM1.Tests
 
         private void Add(FarmMethod method, FarmLifecyclePhase phase, FarmId target = default, FarmId crop = default)
         {
-            var rows = phase == FarmLifecyclePhase.Start ? _workspace.Start : _workspace.Update;
-            Assert.That(_workspace.Add(method, phase, rows.Count).Succeeded, Is.True);
-            if (_workspace.Pending != null)
-                Assert.That(_workspace.Confirm(_workspace.Pending, 0, target, crop).Succeeded, Is.True);
+            FarmM1TestProgram.Add(_workspace, method, phase, target, crop);
         }
 
         private void FinishPass()
         {
             long target = _execution.Runner.UpdateCount + 1;
-            for (int i = 0; i < 1000 && _execution.Runner.UpdateCount < target; i++)
+            for (int i = 0; i < 1000 && (_execution.Runner.UpdateCount < target || _execution.Runner.HasPendingAction); i++)
                 Assert.That(_execution.Advance(.01m).Succeeded, Is.True);
             Assert.That(_execution.Runner.UpdateCount, Is.EqualTo(target), "有界推进必须完成整遍。");
         }
@@ -106,7 +103,7 @@ namespace Game.FarmM1.Tests
         public void HundredRunStopResetRoundsKeepProgramAndNeverAccumulateRolledBackRewards()
         {
             Add(FarmMethod.MoveTo, FarmLifecyclePhase.Start, _a);
-            Add(FarmMethod.Harvest, FarmLifecyclePhase.Update, _a, _wheat);
+            Add(FarmMethod.Harvest, FarmLifecyclePhase.Update);
             var rows = _workspace.Start.Concat(_workspace.Update).ToArray();
             for (int round = 0; round < 100; round++)
             {
@@ -117,7 +114,7 @@ namespace Game.FarmM1.Tests
                 long count = _execution.Runner.UpdateCount;
                 Assert.That(coins, Is.EqualTo(round % 2 == 0 ? 6 : 0));
                 Assert.That(_execution.Stop().Succeeded, Is.True);
-                Assert.That(_execution.Advance(100m).Code, Is.EqualTo(FarmResultCode.NotRunning));
+                Assert.That(_execution.Advance(100m).Succeeded);
                 Assert.That(_execution.Runner.UpdateCount, Is.EqualTo(count));
                 Assert.That(_world.Progress.Coins, Is.EqualTo(coins));
                 Assert.That(_execution.Runner.HasPendingAction, Is.False);

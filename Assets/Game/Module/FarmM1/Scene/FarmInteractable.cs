@@ -27,6 +27,8 @@ namespace Game.FarmM1
         #region 内部参数
         private readonly List<RaycastResult> _hits = new List<RaycastResult>(16);
         private FarmM1DragController _dragController;
+        private bool _selectedState;
+        private bool _referenceHighlighted;
         internal event Action<FarmInteractable> Clicked;
         internal event Action<FarmInteractable> AvailabilityChanged;
         public FarmSceneObjectKind Kind => _kind;
@@ -34,7 +36,8 @@ namespace Game.FarmM1
         public FarmId InitialCropId => new FarmId(_initialCropId);
         public string DisplayName => _displayName;
         public Transform MarkerAnchor => _markerAnchor;
-        public bool IsSelected => _selectionFeedback && _selectionFeedback.activeSelf;
+        public bool IsSelected => _selectedState;
+        public bool IsReferenceHighlighted => _referenceHighlighted;
         #endregion
 
         // --------------------------------------------------------
@@ -55,9 +58,13 @@ namespace Game.FarmM1
 
         public void OnBeginDrag(PointerEventData eventData)
         {
-            if (_kind != FarmSceneObjectKind.Drone || !isActiveAndEnabled || _dragController == null
+            if ((_kind != FarmSceneObjectKind.Drone && _kind != FarmSceneObjectKind.Plot)
+                || !isActiveAndEnabled || _dragController == null
                 || eventData == null || !(eventData.pointerPressRaycast.module is PhysicsRaycaster)) return;
-            _dragController.Begin(this, eventData, new FarmM1DragPayload(Id));
+            // EventSystem 先跨过 dragThreshold 才调用此处；即使拒绝拖拽，也不再当作场景点击。
+            eventData.eligibleForClick = false;
+            _dragController.Begin(this, eventData, _kind == FarmSceneObjectKind.Drone
+                ? new FarmM1DragPayload(Id) : new FarmM1DragPayload(FarmM1DragKind.FieldReference, Id));
         }
 
         public void OnDrag(PointerEventData eventData) { _dragController?.Move(this, eventData); }
@@ -85,7 +92,14 @@ namespace Game.FarmM1
 
         internal void SetSelected(bool selected)
         {
-            if (_selectionFeedback) _selectionFeedback.SetActive(selected);
+            _selectedState = selected;
+            if (_selectionFeedback) _selectionFeedback.SetActive(_selectedState || _referenceHighlighted);
+        }
+
+        internal void SetReferenceHighlighted(bool highlighted)
+        {
+            _referenceHighlighted = highlighted;
+            if (_selectionFeedback) _selectionFeedback.SetActive(_selectedState || _referenceHighlighted);
         }
 
         internal void PresentPlot(FarmPlotState state, FarmConfiguration configuration = null)

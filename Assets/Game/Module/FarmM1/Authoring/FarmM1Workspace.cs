@@ -21,6 +21,8 @@ namespace Game.FarmM1
         private bool _disposed;
         private long _logSequence;
         public IReadOnlyList<FarmId> Receivers { get; }
+        // 固定编号来自正式场景契约，不因可用性或候选排序发生重排。
+        public IReadOnlyList<FarmId> FieldReferences { get; }
         public IReadOnlyList<FarmInstruction> Start { get; }
         public IReadOnlyList<FarmInstruction> Update { get; }
         public IReadOnlyList<FarmM1EditLogEntry> Log { get; }
@@ -46,22 +48,25 @@ namespace Game.FarmM1
         }
 
         private List<FarmInstruction> ListFor(FarmLifecyclePhase phase)
-            => phase == FarmLifecyclePhase.Start ? _start : phase == FarmLifecyclePhase.Update ? _update : null;
+            => phase == FarmLifecyclePhase.Start ? _start : phase == FarmLifecyclePhase.Update ? _update : phase == FarmLifecyclePhase.Job ? DefinitionRows(SelectedDefinitionId) : null;
 
         private bool ReceiverValid(int slot)
             => slot == 0 && IsDroneAvailable(_receivers[slot]);
 
         private bool Locate(FarmInstruction row, out List<FarmInstruction> list, out int index)
         {
-            list = row == null ? null : ListFor(row.Phase);
+            list = row == null ? null : row.Phase == FarmLifecyclePhase.Job ? DefinitionRows(row.DefinitionId) : ListFor(row.Phase);
             index = list?.IndexOf(row) ?? -1;
             return index >= 0;
         }
 
         private FarmOperationResult Validate(FarmInstruction row)
         {
-            if (!ReceiverValid(row.ReceiverSlot)) return new FarmOperationResult(FarmResultCode.ReceiverMissing, "先把场景无人机拖入 drones[0]。");
-            if (row.Method != FarmMethod.ReportStatus && !_scene.IsPlotAvailable(row.TargetId))
+            if (row == null) return new FarmOperationResult(FarmResultCode.InvalidInstruction);
+            if (row.Method == FarmMethod.TryStartJob && FindDefinition(row.CalledDefinitionId) == null)
+                return new FarmOperationResult(FarmResultCode.InvalidInstruction, "调用定义已丢失。 ");
+            if (!ReceiverValid(row.ReceiverSlot)) return new FarmOperationResult(FarmResultCode.ReceiverMissing, "先把场景无人机拖入 无人机[0]。");
+            if (row.NeedsTarget && !IsFieldReferenceAvailable(row.TargetId))
                 return new FarmOperationResult(FarmResultCode.TargetNotFound, "目标已失效或不是可操作田地。");
             // 复用 P2 的方法、参数、目标、作物校验，不能重新实现收获或生长规则。
             return _validator.Validate(row, Receivers);
@@ -73,7 +78,7 @@ namespace Game.FarmM1
             {
                 var row = list[i];
                 if (row.Order != i || row.Phase != phase)
-                    list[i] = new FarmInstruction(phase, row.ReceiverSlot, row.Method, row.TargetId, row.CropId, i);
+                    list[i] = new FarmInstruction(phase, row.ReceiverSlot, row.Method, row.TargetId, row.CropId, i, row.DefinitionId, row.CalledDefinitionId);
             }
         }
 
@@ -81,6 +86,7 @@ namespace Game.FarmM1
         {
             Reindex(_start, FarmLifecyclePhase.Start);
             Reindex(_update, FarmLifecyclePhase.Update);
+            ReindexDefinitions();
             Revision++;
             AppendLog(message);
             Changed?.Invoke();
@@ -112,9 +118,10 @@ namespace Game.FarmM1
             _validator = new FarmInstructionExecutor(world);
             _formatter = new FarmInstructionFormatter(world);
             Receivers = Array.AsReadOnly(_receivers);
+            FieldReferences = Array.AsReadOnly(new[] { new FarmId("field_1"), new FarmId("field_2"), new FarmId("field_3") });
             Start = _start.AsReadOnly(); Update = _update.AsReadOnly(); Log = _log.AsReadOnly();
             _execution.Changed += OnExecutionChanged;
-            AppendLog("点击场景对象查看；把无人机拖入 drones[0]，再拖方法卡编排 Start / Update。");
+            AppendLog("点击场景对象查看；把无人机拖入 无人机[0]，在程序页创建执行卡；生命周期只放报告状态或执行卡调用。");
         }
 
         public void SetViewAvailable(bool available)
@@ -134,18 +141,17 @@ namespace Game.FarmM1
         public IReadOnlyList<FarmId> GetTargetCandidates(int receiverSlot, FarmMethod method)
         {
             var ids = new List<FarmId>();
-            if (_disposed || !ReceiverValid(receiverSlot) || method == FarmMethod.ReportStatus
+            if (_disposed || !ReceiverValid(receiverSlot) || (method != FarmMethod.MoveTo && method != FarmMethod.Water)
                 || !Enum.IsDefined(typeof(FarmMethod), method)) return ids.AsReadOnly();
-            foreach (var id in _scene.PlotIds)
-                if (_scene.IsPlotAvailable(id) && _world.TryGetPlot(id, out _) && !ids.Contains(id)) ids.Add(id);
-            ids.Sort();
+            foreach (var id in FieldReferences)
+                if (IsFieldReferenceAvailable(id)) ids.Add(id);
             return ids.AsReadOnly();
         }
 
         public IReadOnlyList<CropConfig> GetCropCandidates(int receiverSlot, FarmMethod method)
         {
             var crops = new List<CropConfig>();
-            if (!_disposed && ReceiverValid(receiverSlot) && (method == FarmMethod.Harvest || method == FarmMethod.Plant))
+            if (!_disposed && ReceiverValid(receiverSlot) && method == FarmMethod.Plant)
                 foreach (var crop in _world.Configuration.Crops) if (crop.Unlocked) crops.Add(crop);
             return crops.AsReadOnly();
         }
@@ -153,13 +159,13 @@ namespace Game.FarmM1
         public FarmOperationResult SetReceiver(int slot, FarmId id)
         {
             var check = CheckEdit(); if (!check.Succeeded) return check;
-            if (slot != 0) return new FarmOperationResult(FarmResultCode.InvalidReceiverSlot, "M1 只有 drones[0] 开放。");
+            if (slot != 0) return new FarmOperationResult(FarmResultCode.InvalidReceiverSlot, "M1 只有 无人机[0] 开放。");
             if (id.Value != null && !IsDroneAvailable(id)) return new FarmOperationResult(FarmResultCode.ReceiverMissing);
             if (_receivers[slot].Equals(id)) return new FarmOperationResult(FarmResultCode.Success);
-            if (id.Value == null && (_start.Count != 0 || _update.Count != 0))
+            if (id.Value == null && (_start.Count != 0 || _update.Count != 0 || HasDefinitionRows))
                 return new FarmOperationResult(FarmResultCode.ObjectInUse, "先删除引用此无人机的指令，再清空引用。");
             _receivers[slot] = id;
-            CommitChange(id.IsValid ? "drones[0] = " + id : "已清空 drones[0]。");
+            CommitChange(id.IsValid ? "已建立 " + FarmInstructionFormatter.ObjectName(id) + " 引用" : "已清空 无人机[0]。");
             return new FarmOperationResult(FarmResultCode.Success);
         }
 
@@ -169,23 +175,25 @@ namespace Game.FarmM1
             var list = ListFor(phase);
             if (list == null || index < 0 || index > list.Count || !Enum.IsDefined(typeof(FarmMethod), method))
                 return new FarmOperationResult(FarmResultCode.InvalidInstruction);
-            if (!ReceiverValid(receiverSlot)) return new FarmOperationResult(FarmResultCode.ReceiverMissing, "先建立 drones[0] 引用。");
+            if (!ReceiverValid(receiverSlot)) return new FarmOperationResult(FarmResultCode.ReceiverMissing, "先建立 无人机[0] 引用。");
+            if (method == FarmMethod.TryStartJob || (phase != FarmLifecyclePhase.Job && method != FarmMethod.ReportStatus))
+                return new FarmOperationResult(FarmResultCode.InvalidInstruction, "等待型动作请放入执行卡；生命周期使用报告或调用入口。");
             return new FarmOperationResult(FarmResultCode.Success);
         }
 
         public FarmOperationResult Add(FarmMethod method, FarmLifecyclePhase phase, int index, int receiverSlot = 0)
         {
             var check = CanAdd(method, phase, index, receiverSlot); if (!check.Succeeded) return check;
-            if (method != FarmMethod.ReportStatus)
+            if (method != FarmMethod.ReportStatus && method != FarmMethod.Harvest)
             {
-                Pending = new FarmM1ParameterDraft(phase, method, index, receiverSlot, _receivers[receiverSlot], Revision);
+                Pending = new FarmM1ParameterDraft(phase, method, index, receiverSlot, _receivers[receiverSlot], Revision, definitionId: phase == FarmLifecyclePhase.Job ? SelectedDefinitionId : null);
                 Changed?.Invoke();
                 return check;
             }
-            var row = new FarmInstruction(phase, receiverSlot, method, order: index);
+            var row = new FarmInstruction(phase, receiverSlot, method, order: index, definitionId: phase == FarmLifecyclePhase.Job ? SelectedDefinitionId : null);
             check = Validate(row); if (!check.Succeeded) return check;
             ListFor(phase).Insert(index, row);
-            CommitChange(phase + ": 添加 ReportStatus();");
+            CommitChange(FarmInstructionFormatter.PhaseName(phase) + ": 添加 " + FarmInstructionFormatter.MethodName(method) + "();");
             return check;
         }
 
@@ -193,8 +201,9 @@ namespace Game.FarmM1
         {
             var check = CheckEdit(); if (!check.Succeeded) return check;
             if (!Locate(row, out _, out int index)) return new FarmOperationResult(FarmResultCode.InvalidInstruction, "指令行已变化，请重试。");
+            if (!row.NeedsTarget && !row.NeedsCrop) return new FarmOperationResult(FarmResultCode.InvalidInstruction, "该方法没有参数。");
             if (!ReceiverValid(row.ReceiverSlot)) return new FarmOperationResult(FarmResultCode.ReceiverMissing);
-            Pending = new FarmM1ParameterDraft(row.Phase, row.Method, index, row.ReceiverSlot, _receivers[row.ReceiverSlot], Revision, row);
+            Pending = new FarmM1ParameterDraft(row.Phase, row.Method, index, row.ReceiverSlot, _receivers[row.ReceiverSlot], Revision, row, row.DefinitionId);
             Changed?.Invoke();
             return check;
         }
@@ -206,7 +215,9 @@ namespace Game.FarmM1
                 return new FarmOperationResult(FarmResultCode.InvalidInstruction, "参数窗口已过期。");
             if (slot != draft.ReceiverSlot || !ReceiverValid(slot) || !_receivers[slot].Equals(draft.ReceiverId))
                 return new FarmOperationResult(FarmResultCode.ReceiverMissing);
-            var row = new FarmInstruction(draft.Phase, slot, draft.Method, target, crop, draft.Index);
+            if (draft.Phase == FarmLifecyclePhase.Job && draft.DefinitionId != SelectedDefinitionId)
+                return new FarmOperationResult(FarmResultCode.InvalidInstruction, "编辑目标已变化。");
+            var row = new FarmInstruction(draft.Phase, slot, draft.Method, target, crop, draft.Index, draft.DefinitionId);
             check = Validate(row); if (!check.Succeeded) return check;
             var list = ListFor(draft.Phase);
             if (draft.Original == null) list.Insert(draft.Index, row);
@@ -218,7 +229,7 @@ namespace Game.FarmM1
             }
             Pending = null;
             _formatter.TryFormat(row, Receivers, out string text);
-            CommitChange(draft.Phase + ": " + (draft.Original == null ? "添加 " : "修改 ") + text);
+            CommitChange(FarmInstructionFormatter.PhaseName(draft.Phase) + ": " + (draft.Original == null ? "添加 " : "修改 ") + text);
             return check;
         }
 
@@ -231,10 +242,13 @@ namespace Game.FarmM1
 
         public FarmOperationResult Remove(FarmInstruction row)
         {
-            var check = CheckEdit(); if (!check.Succeeded) return check;
+            var check = CheckEdit(true); if (!check.Succeeded) return check;
+            if (Pending != null && !ReferenceEquals(Pending.Original, row))
+                return new FarmOperationResult(FarmResultCode.Busy, "请先完成当前参数草稿。");
             if (!Locate(row, out var list, out int index)) return new FarmOperationResult(FarmResultCode.InvalidInstruction);
+            Pending = null;
             list.RemoveAt(index);
-            CommitChange(row.Phase + ": 删除第 " + (index + 1) + " 行。");
+            CommitChange(FarmInstructionFormatter.PhaseName(row.Phase) + ": 删除第 " + (index + 1) + " 行。");
             return check;
         }
 
@@ -243,6 +257,9 @@ namespace Game.FarmM1
             var check = CheckEdit(); if (!check.Succeeded) return check;
             if (!Locate(row, out var source, out _)) return new FarmOperationResult(FarmResultCode.InvalidInstruction);
             var target = ListFor(phase);
+            if ((phase == FarmLifecyclePhase.Job && row.Method == FarmMethod.TryStartJob)
+                || (phase != FarmLifecyclePhase.Job && row.Method != FarmMethod.ReportStatus && row.Method != FarmMethod.TryStartJob))
+                return new FarmOperationResult(FarmResultCode.InvalidInstruction, "动作只能放执行卡，调用只能放生命周期。");
             if (target == null || destinationIndex < 0 || destinationIndex > target.Count - (source == target ? 1 : 0))
                 return new FarmOperationResult(FarmResultCode.InvalidArgument);
             return Validate(row);
@@ -256,8 +273,8 @@ namespace Game.FarmM1
             var target = ListFor(phase);
             if (source == target && index == destinationIndex) return check;
             source.RemoveAt(index);
-            target.Insert(destinationIndex, new FarmInstruction(phase, row.ReceiverSlot, row.Method, row.TargetId, row.CropId, destinationIndex));
-            CommitChange(row.Phase + " 第 " + (index + 1) + " 行 → " + phase + " 第 " + (destinationIndex + 1) + " 行。");
+            target.Insert(destinationIndex, new FarmInstruction(phase, row.ReceiverSlot, row.Method, row.TargetId, row.CropId, destinationIndex, phase == FarmLifecyclePhase.Job ? SelectedDefinitionId : null, row.CalledDefinitionId));
+            CommitChange(FarmInstructionFormatter.PhaseName(row.Phase) + " 第 " + (index + 1) + " 行 → " + FarmInstructionFormatter.PhaseName(phase) + " 第 " + (destinationIndex + 1) + " 行。");
             return check;
         }
 
@@ -267,7 +284,7 @@ namespace Game.FarmM1
             var list = ListFor(phase);
             if (list == null) return new FarmOperationResult(FarmResultCode.InvalidInstruction);
             if (list.Count == 0) return check;
-            list.Clear(); CommitChange("已清空 " + phase + "。");
+            list.Clear(); CommitChange("已清空 " + FarmInstructionFormatter.PhaseName(phase) + "。");
             return check;
         }
 
@@ -276,6 +293,8 @@ namespace Game.FarmM1
             text = null;
             if (_disposed || !Locate(row, out _, out _)) return new FarmOperationResult(FarmResultCode.InvalidInstruction);
             var check = Validate(row);
+            if (check.Succeeded && row.Method == FarmMethod.TryStartJob)
+            { text = "尝试启动：" + FindDefinition(row.CalledDefinitionId).Name + "()"; return check; }
             return check.Succeeded ? _formatter.TryFormat(row, Receivers, out text) : check;
         }
 
@@ -306,10 +325,11 @@ namespace Game.FarmM1
             _execution.Changed -= OnExecutionChanged;
             Pending = null; _viewAvailable = false;
             Array.Clear(_receivers, 0, _receivers.Length);
-            _start.Clear(); _update.Clear(); _log.Clear();
+            _start.Clear(); _update.Clear(); _definitions.Clear(); _log.Clear();
             _world = null; _scene = null; _execution = null; _validator = null; _formatter = null;
             Changed?.Invoke();
             Changed = null;
+            OutcomeRecorded = null;
         }
         #endregion
     }

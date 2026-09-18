@@ -28,17 +28,23 @@ namespace Game.FarmM1.Tests
         private sealed class Driver : IFarmActionDriver
         {
             public IFarmActionWait BeforeExecute(FarmInstruction instruction, FarmId receiver) => null;
-            public IFarmActionWait Present(FarmInstructionOutcome outcome) => null;
+            public IFarmActionWait Present(FarmInstructionOutcome outcome) => outcome.Result.Succeeded ? new Wait() : null;
             public void Cancel() { }
+        }
+
+        private sealed class Wait : IFarmTimedActionWait
+        {
+            public decimal RemainingSeconds { get; private set; } = .3m;
+            public bool Advance(decimal seconds) { RemainingSeconds = Math.Max(0, RemainingSeconds - seconds); return RemainingSeconds == 0; }
+            public void Cancel() { RemainingSeconds = 0; }
         }
 
         private FarmInstruction Add(FarmMethod method, FarmLifecyclePhase phase, FarmId target = default, FarmId crop = default)
         {
-            var list = phase == FarmLifecyclePhase.Start ? _workspace.Start : _workspace.Update;
-            Assert.That(_workspace.Add(method, phase, list.Count).Succeeded);
-            if (_workspace.Pending != null) Assert.That(_workspace.Confirm(_workspace.Pending, 0, target, crop).Succeeded);
-            _facts.ObserveEdit(_workspace);
-            return list[list.Count - 1];
+            if (method != FarmMethod.ReportStatus && _workspace.Definitions.Count == 0)
+            { _workspace.CreateDefinition("回归作业 " + phase, out _); _facts.ObserveEdit(_workspace); }
+            var row = FarmM1TestProgram.Add(_workspace, method, phase, target, crop);
+            _facts.ObserveEdit(_workspace); return row;
         }
 
         private void Run()
@@ -89,10 +95,11 @@ namespace Game.FarmM1.Tests
             _facts.ObserveEdit(_workspace);
             Assert.That(_workspace.SetReceiver(0, new FarmId("drone_a")).Succeeded);
             Assert.That(_facts.ObserveEdit(_workspace));
-            Assert.That(_facts.CompletedFacts[1], Is.EqualTo(1));
+            Assert.That(_facts.CompletedFacts[0], Is.Zero, "引用本身不是完整快速调用事实");
             _workspace.SetReceiver(0, new FarmId("drone_a"));
             Assert.That(_facts.ObserveEdit(_workspace), Is.False);
-            _workspace.Add(FarmMethod.Harvest, FarmLifecyclePhase.Update, 0);
+            _workspace.CreateDefinition("空卡", out _); _facts.ObserveEdit(_workspace);
+            _workspace.Add(FarmMethod.MoveTo, FarmLifecyclePhase.Job, 0);
             _workspace.CancelParameters(_workspace.Pending);
             Assert.That(_facts.ObserveEdit(_workspace), Is.False);
             Assert.That(_workspace.Update, Is.Empty);
@@ -106,10 +113,10 @@ namespace Game.FarmM1.Tests
             Add(FarmMethod.ReportStatus, FarmLifecyclePhase.Start);
             Add(FarmMethod.ReportStatus, FarmLifecyclePhase.Update);
             Run(); Cycles(1);
-            Assert.That(_facts.CompletedFacts[2], Is.EqualTo(1));
-            Assert.That(_facts.CompletedFacts[3], Is.Zero);
+            Assert.That(_facts.CompletedFacts[0], Is.Zero);
+            Assert.That(_facts.CompletedFacts[1], Is.Zero);
             Cycles(1);
-            Assert.That(_facts.CompletedFacts[3], Is.EqualTo(1));
+            Assert.That(_facts.CompletedFacts[0], Is.EqualTo(1));
             Assert.That(_facts.CompletedFacts[6], Is.Zero);
         }
 
@@ -117,23 +124,20 @@ namespace Game.FarmM1.Tests
         public void SingleFieldFailureDoesNotAdvanceUntilPlayerEditsAndRunsCorrection()
         {
             _workspace.SetReceiver(0, new FarmId("drone_a"));
-            var move = Add(FarmMethod.MoveTo, FarmLifecyclePhase.Update, A);
-            Add(FarmMethod.Harvest, FarmLifecyclePhase.Update, A, Wheat);
-            Run(); Cycles(2);
-            Assert.That(_facts.SawSingleFailure);
-            Assert.That(_facts.CompletedFacts[4], Is.Zero);
-            Assert.That(_world.Progress.GetHarvestCount(Wheat), Is.EqualTo(1));
-            Assert.That(_execution.Stop().Succeeded);
-            Assert.That(_workspace.Move(move, FarmLifecyclePhase.Start, 0).Succeeded);
-            _facts.ObserveEdit(_workspace);
-            Assert.That(_facts.CompletedFacts[4], Is.Zero, "编辑本身不能伪造修正结果");
+            Add(FarmMethod.MoveTo, FarmLifecyclePhase.Start, A);
+            Add(FarmMethod.Harvest, FarmLifecyclePhase.Start);
+            Assert.That(_facts.CompletedFacts[1], Is.EqualTo(1));
+            Assert.That(_facts.CompletedFacts[2], Is.Zero, "创建和编辑不等于执行完成");
             Run(); Cycles(1);
-            Assert.That(_facts.CompletedFacts[4], Is.EqualTo(1));
-            Assert.That(_world.Progress.Coins, Is.EqualTo(6));
+            Assert.That(_facts.CompletedFacts[2], Is.EqualTo(1));
+            Assert.That(_execution.Stop().Succeeded);
+            var call = _workspace.Start.Single();
+            Assert.That(_workspace.Move(call, FarmLifecyclePhase.Update, 0).Succeeded);
+            _facts.ObserveEdit(_workspace); Run(); Cycles(2);
+            Assert.That(_facts.SawSingleFailure);
+            Assert.That(_facts.CompletedFacts[5], Is.Zero, "单田失败不能伪造双田复验");
             _execution.Reset(); _facts.ResetPractice();
-            Assert.That(_facts.ResetForTwoFields);
-            Assert.That(_facts.CompletedFacts[4], Is.EqualTo(1), "知识事实保留");
-            Assert.That(_world.Progress.Coins, Is.Zero, "奖励仍按 P5 回滚");
+            Assert.That(_facts.CompletedFacts[2], Is.EqualTo(1)); Assert.That(_world.Progress.Coins, Is.Zero);
         }
 
         [Test]
@@ -141,19 +145,78 @@ namespace Game.FarmM1.Tests
         {
             _workspace.SetReceiver(0, new FarmId("drone_a"));
             Add(FarmMethod.MoveTo, FarmLifecyclePhase.Update, A);
-            Add(FarmMethod.Harvest, FarmLifecyclePhase.Update, A, Wheat);
-            Add(FarmMethod.Plant, FarmLifecyclePhase.Update, A, Wheat);
+            Add(FarmMethod.Harvest, FarmLifecyclePhase.Update);
+            Add(FarmMethod.Plant, FarmLifecyclePhase.Update, default, Wheat);
             Add(FarmMethod.MoveTo, FarmLifecyclePhase.Update, B);
-            Add(FarmMethod.Harvest, FarmLifecyclePhase.Update, B, Carrot);
-            Add(FarmMethod.Plant, FarmLifecyclePhase.Update, B, Carrot);
+            Add(FarmMethod.Harvest, FarmLifecyclePhase.Update);
+            Add(FarmMethod.Plant, FarmLifecyclePhase.Update, default, Carrot);
             Run(); Cycles(1);
-            Assert.That(_facts.CompletedFacts[5], Is.EqualTo(1));
+            Assert.That(_facts.CompletedFacts[3], Is.EqualTo(1));
             Assert.That(_facts.CompletedFacts[6], Is.Zero);
             for (int i = 0; i < 60 && _facts.CompletedFacts[6] == 0; i++) Cycles(1);
             Assert.That(_facts.CompletedFacts[6], Is.EqualTo(1));
             Assert.That(_world.Progress.GetHarvestCount(Wheat), Is.GreaterThanOrEqualTo(2));
             Assert.That(_world.Progress.GetHarvestCount(Carrot), Is.GreaterThanOrEqualTo(2));
             Assert.That(_world.Progress.Coins, Is.GreaterThanOrEqualTo(15));
+        }
+
+        [Test]
+        public void DifferentDefinitionCompletionCannotProveTutorialDefinitionRan()
+        {
+            _workspace.SetReceiver(0, new FarmId("drone_a"));
+            Add(FarmMethod.MoveTo, FarmLifecyclePhase.Start, A);
+            Add(FarmMethod.Harvest, FarmLifecyclePhase.Start);
+            string tutorial = _workspace.SelectedDefinitionId;
+            _workspace.CreateDefinition("另一张卡", out string other);
+            _workspace.Add(FarmMethod.ReportStatus, FarmLifecyclePhase.Job, 0);
+            _workspace.AddCall(other, FarmLifecyclePhase.Start, 0);
+            _facts.ObserveEdit(_workspace); Run(); Cycles(2);
+            Assert.That(_execution.Runner.CompletedJobs(other), Is.EqualTo(1));
+            Assert.That(_execution.Runner.CompletedJobs(tutorial), Is.Zero);
+            Assert.That(_facts.CompletedFacts[2], Is.Zero);
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void DeletedTutorialDefinitionCanBeRecreatedAndCompleteRemainingGuide(bool resetPractice)
+        {
+            _workspace.SetReceiver(0, new FarmId("drone_a"));
+            Add(FarmMethod.MoveTo, FarmLifecyclePhase.Start, A);
+            Add(FarmMethod.Harvest, FarmLifecyclePhase.Start);
+            string deleted = _workspace.SelectedDefinitionId;
+            Assert.That(_facts.CompletedFacts[1], Is.EqualTo(1));
+            Assert.That(_facts.CompletedFacts[2], Is.Zero);
+
+            Assert.That(_workspace.Clear(FarmLifecyclePhase.Start).Succeeded);
+            Assert.That(_workspace.DeleteDefinition(deleted).Succeeded);
+            _facts.ObserveEdit(_workspace);
+            if (resetPractice)
+            {
+                Assert.That(_execution.Reset().Succeeded);
+                _facts.ResetPractice();
+            }
+            Assert.That(_facts.CompletedFacts[1], Is.EqualTo(1), "删除不撤销已完成的学习事实");
+
+            Add(FarmMethod.MoveTo, FarmLifecyclePhase.Start, A);
+            Add(FarmMethod.Harvest, FarmLifecyclePhase.Start);
+            Add(FarmMethod.Plant, FarmLifecyclePhase.Start, crop: Wheat);
+            Add(FarmMethod.MoveTo, FarmLifecyclePhase.Start, B);
+            Add(FarmMethod.Harvest, FarmLifecyclePhase.Start);
+            Add(FarmMethod.Plant, FarmLifecyclePhase.Start, crop: Carrot);
+            string replacement = _workspace.SelectedDefinitionId;
+            Assert.That(replacement, Is.Not.EqualTo(deleted));
+            Assert.That(_facts.CompletedFacts[2], Is.Zero, "重建和编辑不能代替实际执行");
+            Assert.That(_facts.CompletedFacts[3], Is.EqualTo(1));
+
+            Run(); Cycles(3);
+            Assert.That(_facts.CompletedFacts[2], Is.EqualTo(1), "新定义完成Start后继续推进");
+            Assert.That(_execution.Runner.CompletedJobs(replacement, FarmLifecyclePhase.Start), Is.EqualTo(1));
+            Assert.That(_execution.Stop().Succeeded);
+            Assert.That(_workspace.Move(_workspace.Start.Single(), FarmLifecyclePhase.Update, 0).Succeeded);
+            _facts.ObserveEdit(_workspace);
+            Run();
+            for (int i = 0; i < 60 && _facts.CompletedFacts[6] == 0; i++) Cycles(1);
+            Assert.That(_facts.CompletedFacts.Skip(4), Is.All.EqualTo(1), "后续循环、双田复验和目标均可完成");
         }
 
         [Test]

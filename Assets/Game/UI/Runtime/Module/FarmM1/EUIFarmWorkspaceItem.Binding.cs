@@ -2,7 +2,7 @@
  * author       : Bingo
  * prefab name  : EUIFarmWorkspaceItem
  * page name    : 
- * update time  : 2026/9/11 20:17:23
+ * update time  : 2026/9/17 16:38:56
  * ============================================================
  * 本文件为自动生成，请勿修改
 */
@@ -30,22 +30,22 @@ namespace Game.UI
         private TMP_Text Txt_CarrotTotal;
 
         /// <summary>
-        /// HUD/m_Txt_RunState
+        /// Workbench/m_Txt_RunState
         /// </summary>
         private TMP_Text Txt_RunState;
 
         /// <summary>
-        /// HUD/m_Btn_Run
+        /// Workbench/m_Btn_Run
         /// </summary>
         private Button Btn_Run;
 
         /// <summary>
-        /// HUD/m_Btn_Stop
+        /// Workbench/m_Btn_Stop
         /// </summary>
         private Button Btn_Stop;
 
         /// <summary>
-        /// HUD/m_Btn_Reset
+        /// Workbench/m_Btn_Reset
         /// </summary>
         private Button Btn_Reset;
 
@@ -65,157 +65,157 @@ namespace Game.UI
         private Button Btn_SpeedDouble;
 
         /// <summary>
-        /// Workbench/m_ReferenceContent
+        /// Workbench/ReferencesPage/m_ReferenceContent
         /// </summary>
         private UnityEngine.RectTransform ReferenceContent;
 
         /// <summary>
-        /// Workbench/StartSection/m_Btn_ClearStart
+        /// Workbench/ProgramPage/StartSection/m_Btn_ClearStart
         /// </summary>
         private Button Btn_ClearStart;
 
         /// <summary>
-        /// Workbench/StartSection/m_StartDrop
+        /// Workbench/ProgramPage/StartSection/m_StartDrop
         /// </summary>
         private Game.FarmM1.FarmM1DropTarget StartDrop;
 
         /// <summary>
-        /// Workbench/StartSection/m_StartDrop/m_Scroll_Start/Viewport/m_StartContent
+        /// Workbench/ProgramPage/StartSection/m_StartDrop/m_Scroll_Start/Viewport/m_StartContent
         /// </summary>
         private UnityEngine.RectTransform StartContent;
 
         /// <summary>
-        /// Workbench/StartSection/m_StartDrop/m_Scroll_Start
+        /// Workbench/ProgramPage/StartSection/m_StartDrop/m_Scroll_Start
         /// </summary>
         private ScrollRect Scroll_Start;
 
         /// <summary>
-        /// Workbench/StartSection/m_StartDrop/m_Cg_StartAccept
+        /// Workbench/ProgramPage/StartSection/m_StartDrop/m_Cg_StartAccept
         /// </summary>
         private CanvasGroup Cg_StartAccept;
 
         /// <summary>
-        /// Workbench/StartSection/m_StartDrop/m_Cg_StartReject
+        /// Workbench/ProgramPage/StartSection/m_StartDrop/m_Cg_StartReject
         /// </summary>
         private CanvasGroup Cg_StartReject;
 
         /// <summary>
-        /// Workbench/UpdateSection/m_Btn_ClearUpdate
+        /// Workbench/ProgramPage/UpdateSection/m_Btn_ClearUpdate
         /// </summary>
         private Button Btn_ClearUpdate;
 
         /// <summary>
-        /// Workbench/UpdateSection/m_UpdateDrop
+        /// Workbench/ProgramPage/UpdateSection/m_UpdateDrop
         /// </summary>
         private Game.FarmM1.FarmM1DropTarget UpdateDrop;
 
         /// <summary>
-        /// Workbench/UpdateSection/m_UpdateDrop/m_Scroll_Update/Viewport/m_UpdateContent
+        /// Workbench/ProgramPage/UpdateSection/m_UpdateDrop/m_Scroll_Update/Viewport/m_UpdateContent
         /// </summary>
         private UnityEngine.RectTransform UpdateContent;
 
         /// <summary>
-        /// Workbench/UpdateSection/m_UpdateDrop/m_Scroll_Update
+        /// Workbench/ProgramPage/UpdateSection/m_UpdateDrop/m_Scroll_Update
         /// </summary>
         private ScrollRect Scroll_Update;
 
         /// <summary>
-        /// Workbench/UpdateSection/m_UpdateDrop/m_Cg_UpdateAccept
+        /// Workbench/ProgramPage/UpdateSection/m_UpdateDrop/m_Cg_UpdateAccept
         /// </summary>
         private CanvasGroup Cg_UpdateAccept;
 
         /// <summary>
-        /// Workbench/UpdateSection/m_UpdateDrop/m_Cg_UpdateReject
+        /// Workbench/ProgramPage/UpdateSection/m_UpdateDrop/m_Cg_UpdateReject
         /// </summary>
         private CanvasGroup Cg_UpdateReject;
 
         /// <summary>
-        /// Workbench/m_Btn_CloseContext
+        /// Inspector/m_Btn_CloseContext
         /// </summary>
         private Button Btn_CloseContext;
 
         /// <summary>
-        /// Workbench/m_Cg_Drone
+        /// Inspector/Body/m_Cg_Drone
         /// </summary>
         private CanvasGroup Cg_Drone;
 
         /// <summary>
-        /// Workbench/m_Cg_Drone/m_Txt_DroneName
+        /// Inspector/Body/m_Cg_Drone/m_Txt_DroneName
         /// </summary>
         private TMP_Text Txt_DroneName;
 
         /// <summary>
-        /// Workbench/m_Cg_Drone/m_Txt_DroneState
+        /// Inspector/Body/m_Cg_Drone/m_Txt_DroneState
         /// </summary>
         private TMP_Text Txt_DroneState;
 
         /// <summary>
-        /// Workbench/m_Cg_Drone/m_Txt_DronePosition
+        /// Inspector/Body/m_Cg_Drone/m_Txt_DronePosition
         /// </summary>
         private TMP_Text Txt_DronePosition;
 
         /// <summary>
-        /// Workbench/m_Cg_Drone/m_MethodContent
+        /// Workbench/ReferencesPage/m_MethodContent
         /// </summary>
         private UnityEngine.RectTransform MethodContent;
 
         /// <summary>
-        /// Workbench/m_Cg_Plot
+        /// Inspector/Body/m_Cg_Plot
         /// </summary>
         private CanvasGroup Cg_Plot;
 
         /// <summary>
-        /// Workbench/m_Cg_Plot/m_Txt_PlotName
+        /// Inspector/Body/m_Cg_Plot/m_Txt_PlotName
         /// </summary>
         private TMP_Text Txt_PlotName;
 
         /// <summary>
-        /// Workbench/m_Cg_Plot/m_Txt_PlotState
+        /// Inspector/Body/m_Cg_Plot/m_Txt_PlotState
         /// </summary>
         private TMP_Text Txt_PlotState;
 
         /// <summary>
-        /// Workbench/m_Cg_Plot/m_Txt_PlotCrop
+        /// Inspector/Body/m_Cg_Plot/m_Txt_PlotCrop
         /// </summary>
         private TMP_Text Txt_PlotCrop;
 
         /// <summary>
-        /// Workbench/m_Cg_Plot/m_Txt_PlotGrowth
+        /// Inspector/Body/m_Cg_Plot/m_Txt_PlotGrowth
         /// </summary>
         private TMP_Text Txt_PlotGrowth;
 
         /// <summary>
-        /// Workbench/m_Cg_Plot/m_Txt_PlotYield
+        /// Inspector/Body/m_Cg_Plot/m_Txt_PlotYield
         /// </summary>
         private TMP_Text Txt_PlotYield;
 
         /// <summary>
-        /// Workbench/m_Cg_Plot/m_Txt_PlotPrice
+        /// Inspector/Body/m_Cg_Plot/m_Txt_PlotPrice
         /// </summary>
         private TMP_Text Txt_PlotPrice;
 
         /// <summary>
-        /// Workbench/m_Cg_Well
+        /// Inspector/Body/m_Cg_Well
         /// </summary>
         private CanvasGroup Cg_Well;
 
         /// <summary>
-        /// Workbench/m_Cg_Well/m_Txt_WellInfo
+        /// Inspector/Body/m_Cg_Well/m_Txt_WellInfo
         /// </summary>
         private TMP_Text Txt_WellInfo;
 
         /// <summary>
-        /// Workbench/m_Cg_LockedPlot
+        /// Inspector/Body/m_Cg_LockedPlot
         /// </summary>
         private CanvasGroup Cg_LockedPlot;
 
         /// <summary>
-        /// Workbench/m_Cg_LockedPlot/m_Txt_LockedPlotInfo
+        /// Inspector/Body/m_Cg_LockedPlot/m_Txt_LockedPlotInfo
         /// </summary>
         private TMP_Text Txt_LockedPlotInfo;
 
         /// <summary>
-        /// Workbench/m_Txt_EditHint
+        /// m_Txt_EditHint
         /// </summary>
         private TMP_Text Txt_EditHint;
 
@@ -268,6 +268,11 @@ namespace Game.UI
         /// GhostRoot
         /// </summary>
         private UnityEngine.RectTransform GhostRoot;
+
+        /// <summary>
+        /// 
+        /// </summary>
+        private Game.FarmM1.FarmM1WorkbenchView DesktopView;
 
 
 
@@ -325,6 +330,7 @@ namespace Game.UI
             LogTemplate = ControlMap["LogTemplate"] as UnityEngine.RectTransform;
             ParameterRoot = ControlMap["ParameterRoot"] as UnityEngine.RectTransform;
             GhostRoot = ControlMap["GhostRoot"] as UnityEngine.RectTransform;
+            DesktopView = ControlMap["DesktopView"] as Game.FarmM1.FarmM1WorkbenchView;
 
     }
 }

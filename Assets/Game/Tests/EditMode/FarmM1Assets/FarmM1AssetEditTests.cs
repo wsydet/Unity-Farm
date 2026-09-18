@@ -133,7 +133,14 @@ namespace Game.FarmM1.Tests
             {
                 var goals = config.FindProperty("goals");
                 Assert.That(goals.arraySize, Is.EqualTo(7));
-                for (int i = 0; i < 7; i++) Assert.That(goals.GetArrayElementAtIndex(i).stringValue, Is.Not.Empty);
+                for (int i = 0; i < 7; i++)
+                {
+                    string text = goals.GetArrayElementAtIndex(i).stringValue;
+                    Assert.That(text, Is.Not.Empty);
+                    foreach (string legacy in new[] { "drones[", "field_1", "ReportStatus", "MoveTo", "Harvest", "Plant", "收获小麦", "收错作物" })
+                        Assert.That(text, Does.Not.Contain(legacy), "先执行 MVP1.3 正式 UI 与引导制作菜单。");
+                }
+                Assert.That(goals.GetArrayElementAtIndex(1).stringValue, Does.Contain("空卡").And.Contain("田地引用"));
                 var entries = config.FindProperty("entries");
                 Assert.That(entries.arraySize, Is.EqualTo(1));
                 var definition = entries.GetArrayElementAtIndex(0).FindPropertyRelative("define").objectReferenceValue;
@@ -150,6 +157,60 @@ namespace Game.FarmM1.Tests
                         Assert.That(step.FindPropertyRelative("endEvents").arraySize, Is.GreaterThan(0));
                     }
                 }
+            }
+        }
+
+        [Test]
+        public void Mvp13DesktopHasSerializedControlsAndIndependentRoots()
+        {
+            foreach (string path in new[] {
+                "Assets/GameResource/Resources/UI/Module/FarmM1/Prefabs/EUIFarmWorkspaceItem.prefab",
+                "Assets/GameResource/Resources/UI/Common/Prefabs/EUIGamePlayPanel.prefab" })
+            {
+                var root = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+                var desktop = root.GetComponentsInChildren<MonoBehaviour>(true)
+                    .Single(c => c && c.GetType().FullName == "Game.FarmM1.FarmM1WorkbenchView");
+                foreach (var field in desktop.GetType().GetFields(BindingFlags.Public | BindingFlags.Instance))
+                    if (typeof(UnityEngine.Object).IsAssignableFrom(field.FieldType))
+                        Assert.That(field.GetValue(desktop), Is.Not.Null, path + " / " + field.Name);
+                var control = (Transform)desktop.GetType().GetField("ControlRoot").GetValue(desktop);
+                foreach (string field in new[] { "QuickBar", "InspectorRoot" })
+                {
+                    var go = (GameObject)desktop.GetType().GetField(field).GetValue(desktop);
+                    Assert.That(go.transform.IsChildOf(control), Is.False, field + "不能跟随主控一起隐藏");
+                }
+                Assert.That(desktop.transform.Find("LogPanel").IsChildOf(control), Is.False);
+                var image = desktop.GetComponent<UnityEngine.UI.Image>();
+                Assert.That(!image || !image.raycastTarget, Is.True, "透明根不能遮住地图");
+            }
+        }
+
+        [Test]
+        public void Mvp12InlineSlotAndReferenceSourcesHaveRealSerializedControls()
+        {
+            foreach (string path in new[] {
+                "Assets/GameResource/Resources/UI/Module/FarmM1/Prefabs/EUIFarmWorkspaceItem.prefab",
+                "Assets/GameResource/Resources/UI/Common/Prefabs/EUIGamePlayPanel.prefab" })
+            {
+                var root = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+                var all = root.GetComponentsInChildren<MonoBehaviour>(true);
+                var slot = all.SingleOrDefault(c => c && c.GetType().Name == "FarmM1ParameterSlotView");
+                Assert.That(slot, Is.Not.Null, "先执行 MVP1.2 正式制作菜单：" + path);
+                using (var serialized = new SerializedObject(slot))
+                {
+                    foreach (string field in new[] { "_label", "_closing", "_drop", "_hover", "_accept", "_reject" })
+                        Assert.That(serialized.FindProperty(field).objectReferenceValue, Is.Not.Null, field);
+                    var drop = (Component)serialized.FindProperty("_drop").objectReferenceValue;
+                    Assert.That(drop.gameObject, Is.EqualTo(slot.gameObject), "点击与 Drop 是同一槽。");
+                }
+                Assert.That(slot.name, Is.EqualTo("m_Btn_EditParameters"));
+                Assert.That(slot.transform.parent.Find("Handle"), Is.Not.Null);
+                Assert.That(slot.transform.IsChildOf(slot.transform.parent.Find("Handle")), Is.False);
+                var reference = all.Single(c => c && c.GetType().Name == "FarmM1MethodDragSource"
+                    && c.gameObject.name == "ReferenceTemplate");
+                Assert.That(reference.GetComponents<MonoBehaviour>().Any(c => c.GetType().Name == "FarmM1ReferenceHover"), Is.True);
+                Assert.That(root.GetComponentsInChildren<Transform>(true).Count(t => t.name == "FieldReferencesLabel"), Is.EqualTo(1));
+                CheckTree(root);
             }
         }
         #endregion

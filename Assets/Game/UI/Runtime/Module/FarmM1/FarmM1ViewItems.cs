@@ -43,17 +43,7 @@ namespace Game.UI
         }
 
         internal static string MethodName(FarmMethod method)
-        {
-            switch (method)
-            {
-                case FarmMethod.ReportStatus: return "报告状态";
-                case FarmMethod.MoveTo: return "移动到田地";
-                case FarmMethod.Harvest: return "收获作物";
-                case FarmMethod.Plant: return "播种作物";
-                case FarmMethod.Water: return "浇水";
-                default: return "未知方法";
-            }
-        }
+            => FarmInstructionFormatter.MethodName(method);
 
         internal static string Error(FarmOperationResult result)
         {
@@ -61,14 +51,14 @@ namespace Game.UI
             switch (result.Code)
             {
                 case FarmResultCode.Success: return string.Empty;
-                case FarmResultCode.ReceiverMissing: return "先把场景无人机拖入 drones[0]。";
-                case FarmResultCode.InvalidReceiverSlot: return "M1 仅开放 drones[0]。";
+                case FarmResultCode.ReceiverMissing: return "先把场景无人机拖入 无人机[0]。";
+                case FarmResultCode.InvalidReceiverSlot: return "M1 仅开放 无人机[0]。";
                 case FarmResultCode.TargetNotFound: return "目标田地已不可用，请重新选择。";
                 case FarmResultCode.CropLocked: return "该作物尚未解锁。";
                 case FarmResultCode.ObjectInUse: return "请先删除引用此无人机的指令。";
                 case FarmResultCode.AlreadyRunning: return "停止后编辑。";
                 case FarmResultCode.Busy: return "当前不能编辑，请先结束参数选择。";
-                default: return "操作未完成，请检查引用和参数（" + result.Code + "）。";
+                default: return "操作未完成，请检查引用和参数。";
             }
         }
         #endregion

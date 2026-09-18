@@ -8,9 +8,10 @@ namespace Game.Farm.Tests
     public sealed class FarmActionRunnerEditTests
     {
         #region 内部方法
-        private sealed class TimedWait : IFarmActionWait
+        private sealed class TimedWait : IFarmTimedActionWait
         {
             private decimal _remaining;
+            public decimal RemainingSeconds => Math.Max(0, _remaining);
             private readonly Action _complete;
             private readonly Action _cancel;
             private bool _finished;
@@ -78,9 +79,9 @@ namespace Game.Farm.Tests
             var rows = new[]
             {
                 f.Instruction(FarmMethod.MoveTo, f.PlotB, order: 0, phase: FarmLifecyclePhase.Start),
-                f.Instruction(FarmMethod.Harvest, f.PlotB, f.CropB, 1, FarmLifecyclePhase.Start)
+                f.Instruction(FarmMethod.Harvest, default, default, 1, FarmLifecyclePhase.Start)
             };
-            runner.Run(f.Receivers, rows);
+            f.RunProgram(runner, f.Receivers, rows);
             Assert.That(runner.CurrentInstruction.Method, Is.EqualTo(FarmMethod.MoveTo));
             Assert.That(runner.StartCount, Is.EqualTo(1));
             f.World.TryGetDrone(f.Drone, out var inFlight);
@@ -101,7 +102,7 @@ namespace Game.Farm.Tests
         {
             var f = new FarmTestWorld(); var driver = new Driver(f.World);
             var runner = new FarmLifecycleRunner(f.World, driver);
-            runner.Run(f.Receivers, new[] { f.Instruction(FarmMethod.MoveTo, f.PlotB, phase: FarmLifecyclePhase.Start) });
+            f.RunProgram(runner, f.Receivers, new[] { f.Instruction(FarmMethod.MoveTo, f.PlotB, phase: FarmLifecyclePhase.Start) });
             runner.Advance(0.2m);
             var wait = driver.LastWait;
             string stoppedState = f.Fingerprint();
@@ -110,11 +111,37 @@ namespace Game.Farm.Tests
             Assert.That(f.Fingerprint(), Is.EqualTo(stoppedState));
             Assert.That(driver.Moving, Is.False);
             Assert.That(runner.CurrentInstruction, Is.Null);
-            Assert.That(runner.Advance(50m).Code, Is.EqualTo(FarmResultCode.NotRunning));
+            Assert.That(runner.Advance(50m).Succeeded);
+            Assert.That(f.World.ElapsedSeconds, Is.EqualTo(50.2m));
             Assert.That(f.World.Harvest(f.Drone, f.PlotA, f.CropA).Code, Is.EqualTo(FarmResultCode.DroneNotInPosition));
-            runner.Run(f.Receivers, new[] { f.Instruction(FarmMethod.MoveTo, f.PlotB, phase: FarmLifecyclePhase.Start) });
+            f.RunProgram(runner, f.Receivers, new[] { f.Instruction(FarmMethod.MoveTo, f.PlotB, phase: FarmLifecyclePhase.Start) });
             AdvanceUntil(runner, () => runner.CurrentInstruction == null);
             Assert.That(f.World.Harvest(f.Drone, f.PlotB, f.CropB).Succeeded);
+        }
+
+        [Test]
+        public void PlantWaitsForArrivalAndCancelledMovementCannotLeaveAWorkLocation()
+        {
+            var f = new FarmTestWorld(FarmPlotPhase.Empty); var driver = new Driver(f.World);
+            var runner = new FarmLifecycleRunner(f.World, driver);
+            var rows = new[] {
+                f.Instruction(FarmMethod.MoveTo, f.PlotB, phase: FarmLifecyclePhase.Start),
+                f.Instruction(FarmMethod.Plant, crop: f.CropA, order: 1, phase: FarmLifecyclePhase.Start)
+            };
+            Assert.That(f.RunProgram(runner, f.Receivers, rows).Succeeded);
+            runner.Advance(.2m);
+            var executor = new FarmInstructionExecutor(f.World);
+            Assert.That(executor.Execute(f.Instruction(FarmMethod.Plant, crop: f.CropA), f.Receivers).Code,
+                Is.EqualTo(FarmResultCode.DroneNotInPosition));
+            runner.Stop();
+            Assert.That(executor.Execute(f.Instruction(FarmMethod.Plant, crop: f.CropA), f.Receivers).Code,
+                Is.EqualTo(FarmResultCode.DroneNotInPosition));
+            Assert.That(f.Plot(f.PlotB).Phase, Is.EqualTo(FarmPlotPhase.Empty));
+            Assert.That(f.RunProgram(runner, f.Receivers, rows).Succeeded);
+            AdvanceUntil(runner, () => runner.CurrentInstruction == null);
+            Assert.That(f.World.TryGetDrone(f.Drone, out var arrived));
+            Assert.That(arrived.LocationId, Is.EqualTo(f.PlotB));
+            Assert.That(f.Plot(f.PlotB).CropId, Is.EqualTo(f.CropA));
         }
 
         [Test]
@@ -123,8 +150,8 @@ namespace Game.Farm.Tests
             var f = new FarmTestWorld(); var driver = new Driver(f.World);
             var runner = new FarmLifecycleRunner(f.World, driver);
             string checkpoint = f.Fingerprint();
-            var rows = new[] { f.Instruction(FarmMethod.Harvest, f.PlotA, f.CropA, phase: FarmLifecyclePhase.Start) };
-            runner.Run(f.Receivers, rows);
+            var rows = new[] { f.Instruction(FarmMethod.Harvest, default, default, phase: FarmLifecyclePhase.Start) };
+            f.RunProgram(runner, f.Receivers, rows);
             Assert.That(f.World.Progress.Coins, Is.EqualTo(14));
             runner.Stop();
             Assert.That(f.World.Progress.Coins, Is.EqualTo(14));
@@ -136,37 +163,30 @@ namespace Game.Farm.Tests
         }
 
         [Test]
-        public void CountsWholeLists_WaitsOnlyRemainingCycleTime_AndNeverCatchesUp()
+        public void CountsCallbacksImmediately_AnchorsGrid_AndNeverCatchesUp()
         {
-            var f = new FarmTestWorld(); var driver = new Driver(f.World) { FeedbackSeconds = 0.2m };
+            var f = new FarmTestWorld(); var driver = new Driver(f.World);
             var runner = new FarmLifecycleRunner(f.World, driver);
             runner.Run(f.Receivers, new[] { f.Instruction(FarmMethod.ReportStatus) });
-            runner.Advance(1m); // 首轮开始。
-            Assert.That(runner.UpdateCount, Is.Zero);
-            runner.Advance(0.2m);
-            Assert.That(runner.UpdateCount, Is.EqualTo(1));
-            runner.Advance(0.79m);
+            runner.Advance(1m); Assert.That(runner.UpdateCount, Is.EqualTo(1));
             Assert.That(runner.CurrentInstruction, Is.Null);
-            runner.Advance(0.01m);
-            Assert.That(runner.CurrentInstruction, Is.Not.Null);
-            runner.Advance(100m); // 只完成当前一轮。
-            Assert.That(runner.UpdateCount, Is.EqualTo(2));
-            runner.Advance(0m); // 只开始下一轮，不补跑欠下的遍数。
-            Assert.That(runner.UpdateCount, Is.EqualTo(2));
-            Assert.That(runner.ExecuteUpdate().Code, Is.EqualTo(FarmResultCode.Busy));
+            runner.Advance(.2m); Assert.That(runner.UpdateCount, Is.EqualTo(1));
+            runner.Advance(.8m); Assert.That(runner.UpdateCount, Is.EqualTo(2));
+            runner.Advance(100m); Assert.That(runner.UpdateCount, Is.EqualTo(3));
+            runner.Advance(0m); Assert.That(runner.UpdateCount, Is.EqualTo(3));
+            Assert.That(driver.Events, Is.Empty, "生命周期报告不进入等待型表现驱动。");
             Assert.That(runner.Advance(-1m).Code, Is.EqualTo(FarmResultCode.InvalidArgument));
         }
 
         [Test]
         public void LongActionsDoNotAddAnotherWholeSecondAfterCompletion()
         {
-            var f = new FarmTestWorld(); var driver = new Driver(f.World) { FeedbackSeconds = 1.2m };
+            var f = new FarmTestWorld(); var driver = new Driver(f.World) { MoveSeconds = 3.4m };
             var runner = new FarmLifecycleRunner(f.World, driver);
-            runner.Run(f.Receivers, new[] { f.Instruction(FarmMethod.ReportStatus) });
-            runner.Advance(1m); runner.Advance(1.2m);
-            Assert.That(runner.UpdateCount, Is.EqualTo(1));
-            runner.Advance(0.01m);
-            Assert.That(runner.CurrentInstruction, Is.Not.Null);
+            f.RunProgram(runner, f.Receivers, new[] { f.Instruction(FarmMethod.MoveTo, f.PlotB) });
+            runner.Advance(1m); runner.Advance(1m); runner.Advance(1m);
+            Assert.That(runner.UpdateCount, Is.EqualTo(3)); Assert.That(runner.JobsCompletedCount, Is.Zero);
+            Assert.That(driver.Moving, Is.True); Assert.That(runner.BusySkippedCount, Is.EqualTo(2));
         }
 
         [Test]
@@ -176,13 +196,14 @@ namespace Game.Farm.Tests
             var runner = new FarmLifecycleRunner(f.World, driver);
             var invalid = new[] { f.Instruction(FarmMethod.ReportStatus, phase: FarmLifecyclePhase.Start),
                 f.Instruction(FarmMethod.Plant, new FarmId("missing"), f.CropA) };
-            Assert.That(runner.Run(f.Receivers, invalid).Code, Is.EqualTo(FarmResultCode.TargetNotFound));
+            Assert.That(f.RunProgram(runner, f.Receivers, invalid).Code, Is.EqualTo(FarmResultCode.InvalidInstruction));
             Assert.That(driver.Events, Is.Empty);
             var rows = f.Cycle();
-            runner.Run(f.Receivers, rows);
+            var completed = new List<FarmInstructionOutcome>(); runner.InstructionCompleted += completed.Add;
+            f.RunProgram(runner, f.Receivers, rows);
             rows.Clear(); f.Receivers.Clear();
-            AdvanceUntil(runner, () => runner.UpdateCount == 1);
-            Assert.That(runner.LastOutcomes.Count, Is.EqualTo(6));
+            AdvanceUntil(runner, () => runner.JobsCompletedCount == 1);
+            Assert.That(completed.Count, Is.EqualTo(6));
             Assert.That(f.World.Progress.Coins, Is.EqualTo(26));
         }
 
@@ -193,11 +214,11 @@ namespace Game.Farm.Tests
             var f = new FarmTestWorld();
             var driver = new Driver(f.World) { ThrowBefore = !afterCommit, ThrowPresent = afterCommit };
             var runner = new FarmLifecycleRunner(f.World, driver);
-            Assert.Throws<InvalidOperationException>(() => runner.Run(f.Receivers,
-                new[] { f.Instruction(FarmMethod.ReportStatus, phase: FarmLifecyclePhase.Start) }));
-            Assert.That(runner.IsRunning, Is.False);
-            Assert.That(runner.HasPendingAction, Is.False);
-            Assert.That(driver.Events.Last(), Is.EqualTo("driver.cancel"));
+            var rows = new[] { f.Instruction(FarmMethod.Water, f.PlotA, phase: FarmLifecyclePhase.Start) };
+            if (afterCommit) Assert.Throws<InvalidOperationException>(() => f.RunProgram(runner, f.Receivers, rows));
+            else { Assert.That(f.RunProgram(runner, f.Receivers, rows).Succeeded); Assert.That(runner.JobsAbortedCount, Is.EqualTo(1)); }
+            Assert.That(runner.IsRunning, Is.EqualTo(!afterCommit));
+            Assert.That(runner.HasPendingAction, Is.False); Assert.That(driver.Events.Last(), Is.EqualTo("driver.cancel"));
         }
 
         [Test]
@@ -222,7 +243,7 @@ namespace Game.Farm.Tests
                     Assert.That(outcome.Result.Quantity, Is.Zero);
                 }
             };
-            runner.Run(f.Receivers, f.Cycle());
+            f.RunProgram(runner, f.Receivers, f.Cycle());
             AdvanceUntil(runner, () => f.World.Progress.GetHarvestCount(f.CropA) >= 4
                 && f.World.Progress.GetHarvestCount(f.CropB) >= 4);
             Assert.That(successes, Is.GreaterThanOrEqualTo(8));
@@ -232,14 +253,15 @@ namespace Game.Farm.Tests
             runner.Stop();
         }
 
-        [TestCase(0.5)]
+        [TestCase(0.25)]
+        [TestCase(5.0)]
         [TestCase(1.0)]
         [TestCase(2.0)]
         public void SameScaledTimeAcceleratesGrowthAndActionsTogether(double scale)
         {
             var f = new FarmTestWorld(FarmPlotPhase.Growing); var driver = new Driver(f.World) { MoveSeconds = 2m };
             var runner = new FarmLifecycleRunner(f.World, driver);
-            runner.Run(f.Receivers, new[] { f.Instruction(FarmMethod.MoveTo, f.PlotB, phase: FarmLifecyclePhase.Start) });
+            f.RunProgram(runner, f.Receivers, new[] { f.Instruction(FarmMethod.MoveTo, f.PlotB, phase: FarmLifecyclePhase.Start) });
             decimal step = 0.1m * (decimal)scale;
             int frames = (int)(2m / step);
             for (int i = 0; i < frames; i++) runner.Advance(step);
@@ -253,12 +275,12 @@ namespace Game.Farm.Tests
         {
             var f = new FarmTestWorld(); var driver = new Driver(f.World) { ThrowPresent = true };
             var runner = new FarmLifecycleRunner(f.World, driver);
-            var rows = new[] { f.Instruction(FarmMethod.Harvest, f.PlotA, f.CropA, phase: FarmLifecyclePhase.Start) };
-            Assert.Throws<InvalidOperationException>(() => runner.Run(f.Receivers, rows));
+            var rows = new[] { f.Instruction(FarmMethod.Harvest, default, default, phase: FarmLifecyclePhase.Start) };
+            Assert.Throws<InvalidOperationException>(() => f.RunProgram(runner, f.Receivers, rows));
             Assert.That(f.World.Progress.Coins, Is.EqualTo(14));
             Assert.That(runner.IsRunning, Is.False);
             driver.ThrowPresent = false;
-            runner.Run(f.Receivers, rows);
+            f.RunProgram(runner, f.Receivers, rows);
             Assert.That(runner.LastOutcomes.Single().Result.Code, Is.EqualTo(FarmResultCode.Empty));
             Assert.That(f.World.Progress.Coins, Is.EqualTo(14));
         }

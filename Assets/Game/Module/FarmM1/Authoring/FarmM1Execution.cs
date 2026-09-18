@@ -33,7 +33,8 @@ namespace Game.FarmM1
         {
             _world = world ?? throw new ArgumentNullException(nameof(world));
             _workspace = workspace ?? throw new ArgumentNullException(nameof(workspace));
-            Runner = new FarmLifecycleRunner(world, actions ?? throw new ArgumentNullException(nameof(actions)));
+            Runner = new FarmLifecycleRunner(world, actions ?? throw new ArgumentNullException(nameof(actions)),
+                id => workspace.TryGetPlot(id, out _));
             Runner.InstructionCompleted += OnOutcome;
         }
 
@@ -47,7 +48,7 @@ namespace Game.FarmM1
             {
                 _locked = true;
                 Changed?.Invoke(); // 同步取消草稿/拖拽并锁住全部写入口，然后才启动 Runner。
-                var result = Runner.Run(receivers, rows);
+                var result = Runner.Run(receivers, rows, new System.Collections.Generic.List<FarmJobDefinition>(_workspace.Definitions));
                 if (!result.Succeeded) Unlock();
                 return result;
             }
@@ -72,6 +73,18 @@ namespace Game.FarmM1
                 throw;
             }
             finally { _busy = false; }
+        }
+
+        public FarmOperationResult Pause()
+        {
+            if (_disposed || _busy) return new FarmOperationResult(FarmResultCode.Busy);
+            var result = Runner.Pause(); Changed?.Invoke(); return result;
+        }
+
+        public FarmOperationResult Resume()
+        {
+            if (_disposed || _busy) return new FarmOperationResult(FarmResultCode.Busy);
+            var result = Runner.Resume(); Changed?.Invoke(); return result;
         }
 
         public FarmOperationResult Stop()

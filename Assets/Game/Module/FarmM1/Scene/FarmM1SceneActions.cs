@@ -23,7 +23,7 @@ namespace Game.FarmM1
         #endregion
         // --------------------------------------------------------
         #region 内部方法
-        private sealed class Wait : IFarmActionWait
+        private sealed class Wait : IFarmTimedActionWait
         {
             private readonly decimal _duration;
             private Action<float> _sample;
@@ -31,6 +31,7 @@ namespace Game.FarmM1
             private Action _cancel;
             private decimal _elapsed;
             private bool _done;
+            public decimal RemainingSeconds => _done ? 0 : _duration - _elapsed;
             internal Wait(decimal duration, Action<float> sample, Action complete, Action cancel = null)
             { _duration = duration; _sample = sample; _complete = complete; _cancel = cancel; }
             public bool Advance(decimal seconds)
@@ -93,7 +94,7 @@ namespace Game.FarmM1
                 case FarmMethod.Water: return (result.Refreshed ? "刷新湿润" : "浇水成功") + "\n生长 +"
                     + ((_world.Configuration.Rules.WetGrowthMultiplier - 1) * 100).ToString("0.#") + "%";
                 case FarmMethod.MoveTo: return "无人机已到达";
-                default: return "状态报告\n" + (result.TargetId.IsValid ? result.TargetId.Value : "尚未到达农田");
+                default: return "状态报告\n" + (result.TargetId.IsValid ? FarmInstructionFormatter.ObjectName(result.TargetId) : "尚未到达农田");
             }
         }
 
@@ -127,7 +128,7 @@ namespace Game.FarmM1
             }
             _water.transform.position = target.transform.position + Vector3.up * 0.2f;
             _water.transform.rotation = Quaternion.Euler(-90, 0, 0);
-            _water.Play(); _water.Emit(12);
+            _water.Play(); _water.Emit(12); _water.Pause();
         }
         #endregion
         // --------------------------------------------------------
@@ -146,8 +147,8 @@ namespace Game.FarmM1
         {
             if (_disposed || !_scene || !_scene.Drone || !_scene.Drone.isActiveAndEnabled)
                 throw new InvalidOperationException("无人机场景对象已失效。");
-            DroneStatus = instruction.Method + " · 执行中";
-            if (instruction.Method == FarmMethod.ReportStatus) return null;
+            DroneStatus = FarmInstructionFormatter.MethodName(instruction.Method) + " · 执行中";
+            if (!instruction.NeedsTarget) return null;
             var target = Target(instruction.TargetId);
             if (!target || !target.isActiveAndEnabled) throw new InvalidOperationException("目标田场景对象已失效。");
             if (instruction.Method != FarmMethod.MoveTo) return null;
@@ -158,7 +159,7 @@ namespace Game.FarmM1
             // 速度仅为表现参数；统一由 Runner 传入的缩放秒驱动。
             decimal duration = (decimal)Mathf.Max(0.15f, Vector3.Distance(from, to) / 3f);
             IsMoving = true;
-            DroneStatus = "飞向 " + instruction.TargetId;
+            DroneStatus = "飞向 " + FarmInstructionFormatter.ObjectName(instruction.TargetId);
             return new Wait(duration, t =>
             {
                 if (!drone || !target || !target.isActiveAndEnabled) throw new InvalidOperationException("移动中场景对象失效。");
@@ -171,8 +172,8 @@ namespace Game.FarmM1
         {
             var result = outcome.Result;
             FeedbackText = ShortFeedback(outcome);
-            DroneStatus = outcome.Instruction.Method + " · " + (result.Succeeded ? "成功" : ShortFailure(result.Code));
-            _feedbackTarget = outcome.Instruction.Method == FarmMethod.ReportStatus ? _scene.Drone : Target(outcome.Instruction.TargetId);
+            DroneStatus = FarmInstructionFormatter.MethodName(outcome.Instruction.Method) + " · " + (result.Succeeded ? "成功" : ShortFailure(result.Code));
+            _feedbackTarget = outcome.Instruction.Method == FarmMethod.ReportStatus ? _scene.Drone : Target(result.TargetId);
             if (result.Succeeded)
             {
                 _scene.Drone.SetActionFlash(new Color(0.25f, 1, 0.45f));
@@ -181,9 +182,16 @@ namespace Game.FarmM1
                 else if (_feedbackTarget && outcome.Instruction.Method == FarmMethod.Harvest)
                     _feedbackTarget.SetActionFlash(new Color(1, 0.8f, 0.25f));
             }
-            // 失败也给短暂阅读窗口，但没有成功闪灯、水花或奖励。
-            decimal duration = result.Succeeded ? (outcome.Instruction.Method == FarmMethod.Water ? 0.45m : 0.3m) : 0.2m;
-            return new Wait(duration, null, ClearFeedback, ClearFeedback);
+            // 失败视觉由卡片使用界面时间呈现，不增加 Runner 等待。
+            if (!result.Succeeded) { ClearFeedback(); return null; }
+            decimal duration = outcome.Instruction.Method == FarmMethod.Water ? 0.45m : 0.3m;
+            float sampled = 0;
+            return new Wait(duration, t =>
+            {
+                if (outcome.Instruction.Method != FarmMethod.Water || !_water) return;
+                float elapsed = t * (float)duration;
+                _water.Simulate(elapsed - sampled, true, false, false); sampled = elapsed;
+            }, ClearFeedback, ClearFeedback);
         }
 
         internal void PresentWorld()

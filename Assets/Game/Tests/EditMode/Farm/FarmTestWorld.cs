@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
 using System.Text;
 using NUnit.Framework;
 
@@ -42,12 +43,29 @@ namespace Game.Farm.Tests
         internal List<FarmInstruction> Cycle() => new List<FarmInstruction>
         {
             Instruction(FarmMethod.MoveTo, PlotA, order: 0),
-            Instruction(FarmMethod.Harvest, PlotA, CropA, 1),
-            Instruction(FarmMethod.Plant, PlotA, CropA, 2),
+            Instruction(FarmMethod.Harvest, default, default, 1),
+            Instruction(FarmMethod.Plant, default, CropA, 2),
             Instruction(FarmMethod.MoveTo, PlotB, order: 3),
-            Instruction(FarmMethod.Harvest, PlotB, CropB, 4),
-            Instruction(FarmMethod.Plant, PlotB, CropB, 5),
+            Instruction(FarmMethod.Harvest, default, default, 4),
+            Instruction(FarmMethod.Plant, default, CropB, 5),
         };
+
+        internal FarmOperationResult RunProgram(FarmLifecycleRunner runner, IList<FarmId> receivers, IList<FarmInstruction> instructions)
+        {
+            if (instructions == null || instructions.Any(row => row == null || (row.Phase != FarmLifecyclePhase.Start && row.Phase != FarmLifecyclePhase.Update)))
+                return runner.Run(receivers, instructions);
+            var triggers = new List<FarmInstruction>(); var definitions = new List<FarmJobDefinition>();
+            foreach (var phase in new[] { FarmLifecyclePhase.Start, FarmLifecyclePhase.Update })
+            {
+                var rows = instructions.Where(row => row.Phase == phase).ToArray();
+                if (rows.All(row => row.Method == FarmMethod.ReportStatus)) { triggers.AddRange(rows); continue; }
+                string id = "test-" + phase;
+                definitions.Add(new FarmJobDefinition(id, id, 1, rows.Select(row => new FarmInstruction(FarmLifecyclePhase.Job,
+                    row.ReceiverSlot, row.Method, row.TargetId, row.CropId, row.Order, id))));
+                triggers.Add(new FarmInstruction(phase, 0, FarmMethod.TryStartJob, calledDefinitionId: id));
+            }
+            return runner.Run(receivers, triggers, definitions);
+        }
 
         internal string Fingerprint() => Fingerprint(World.CaptureSnapshot());
 

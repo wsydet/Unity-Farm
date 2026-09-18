@@ -39,28 +39,41 @@ namespace Game.UI
 
         private void FillCandidates(FarmId selectedTarget, FarmId selectedCrop)
         {
-            _targets = _workspace.GetTargetCandidates(Receiver, _draft.Method);
+            // 显式空选项防止引用失效后悄悄选中另一块田。
+            var candidates = new List<FarmId>();
+            if (_draft.NeedsTarget) candidates.Add(default);
+            candidates.AddRange(_workspace.GetTargetCandidates(Receiver, _draft.Method));
+            _targets = candidates.AsReadOnly();
             _crops = _workspace.GetCropCandidates(Receiver, _draft.Method);
             var targets = new List<string>();
             int targetIndex = 0;
             for (int i = 0; i < _targets.Count; i++)
             {
-                targets.Add(_objectName(_targets[i]));
+                targets.Add(_targets[i].IsValid ? _objectName(_targets[i]) : "请选择田地");
                 if (_targets[i].Equals(selectedTarget)) targetIndex = i;
             }
             var crops = new List<string>();
             int cropIndex = 0;
             for (int i = 0; i < _crops.Count; i++)
             {
-                crops.Add(_crops[i].DisplayName + " (" + _crops[i].Id.Value + ")");
+                crops.Add(_crops[i].DisplayName);
                 if (_crops[i].Id.Equals(selectedCrop)) cropIndex = i;
             }
             SetOptions(Dropdown_Target, targets, targetIndex);
             SetOptions(Dropdown_Crop, crops, cropIndex);
-            bool valid = Receiver >= 0 && (!_draft.NeedsTarget || _targets.Count > 0) && (!_draft.NeedsCrop || _crops.Count > 0);
-            Btn_Confirm.interactable = _workspace.CanEdit && valid;
-            Txt_Error.text = valid ? string.Empty : "没有有效的接收者、田地或已解锁作物。请取消后检查引用。";
+            RefreshConfirmation();
         }
+
+        private void RefreshConfirmation()
+        {
+            bool valid = _draft != null && Receiver >= 0
+                && (!_draft.NeedsTarget || _workspace.IsFieldReferenceAvailable(Target))
+                && (!_draft.NeedsCrop || Crop.IsValid);
+            Btn_Confirm.interactable = _workspace.CanEdit && valid;
+            Txt_Error.text = valid ? string.Empty : "请选择可用田地或已解锁作物；取消保留原值。";
+        }
+
+        private void TargetChanged(int value) { RefreshConfirmation(); }
 
         private void ReceiverChanged(int value)
         {
@@ -91,12 +104,14 @@ namespace Game.UI
             Btn_Cancel.onClick.AddListener(Cancel);
             Btn_Confirm.onClick.AddListener(Confirm);
             Dropdown_Receiver.onValueChanged.AddListener(ReceiverChanged);
+            Dropdown_Target.onValueChanged.AddListener(TargetChanged);
+            Dropdown_Crop.onValueChanged.AddListener(TargetChanged);
         }
 
         internal void Refresh()
         {
             var pending = _workspace.Pending;
-            if (pending == null)
+            if (pending == null || !pending.SelectorOpen)
             {
                 _draft = null; CloseDropdowns(); Item.Hide(); return;
             }
@@ -113,10 +128,12 @@ namespace Game.UI
             for (int i = 0; i < _receivers.Count; i++)
             {
                 int slot = _receivers[i];
-                receivers.Add("drones[" + slot + "] · " + _objectName(_workspace.Receivers[slot]));
+                receivers.Add("无人机[" + slot + "] · " + _objectName(_workspace.Receivers[slot]));
                 if (slot == _draft.ReceiverSlot) receiverIndex = i;
             }
             SetOptions(Dropdown_Receiver, receivers, receiverIndex);
+            // 接收者来自已有引用，作为调用上下文显示；不是方法参数。
+            Dropdown_Receiver.interactable = false;
             FillCandidates(target, crop);
             Item.Show();
             Item.RectTransform.SetAsLastSibling();
@@ -130,6 +147,8 @@ namespace Game.UI
             if (Btn_Cancel) Btn_Cancel.onClick.RemoveListener(Cancel);
             if (Btn_Confirm) Btn_Confirm.onClick.RemoveListener(Confirm);
             if (Dropdown_Receiver) Dropdown_Receiver.onValueChanged.RemoveListener(ReceiverChanged);
+            if (Dropdown_Target) Dropdown_Target.onValueChanged.RemoveListener(TargetChanged);
+            if (Dropdown_Crop) Dropdown_Crop.onValueChanged.RemoveListener(TargetChanged);
             _workspace = null; _draft = null; _objectName = null;
             _receivers = Array.Empty<int>(); _targets = Array.Empty<FarmId>(); _crops = Array.Empty<CropConfig>();
             base.OnDispose();

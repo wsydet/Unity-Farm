@@ -35,8 +35,8 @@ namespace Game.FarmM1.Editor
             referenceLayout.childForceExpandHeight = false; referenceLayout.childForceExpandWidth = false;
             ui.Bind(references, "ReferenceContent");
 
-            CodeSection(ui, bench, "Start", "02  /  Start()", "一次性准备", 208, 264);
-            CodeSection(ui, bench, "Update", "03  /  Update()", "教学慢速：1 秒/遍；真实 Unity Update 每帧执行", 488, 320);
+            CodeSection(ui, bench, "Start", "02  /  开始时（Start）", "一次性准备", 208, 264);
+            CodeSection(ui, bench, "Update", "03  /  重复执行（Update）", "教学慢速：1 秒/遍；真实 Unity Update 每帧执行", 488, 320);
 
             ui.Text(bench, "ContextTitle", "04  /  对象与方法", 20, 826, 480, 30, 19, UiWriter.Gold);
             ui.Button(bench, "m_Btn_CloseContext", "关闭详情", 652, 826, 128, 30);
@@ -59,10 +59,10 @@ namespace Game.FarmM1.Editor
             ui.Text(plot.transform, "m_Txt_PlotPrice", "售价", 384, 126, 376, 46, 23);
             ui.Text(plot.transform, "PlotReadonly", "只读详情 · 从无人机面板拖入方法来编排操作", 0, 222, 760, 48, 21, UiWriter.Muted);
             var well = ui.Group(bench, "m_Cg_Well", 20, 866, 760, 292, false);
-            ui.Text(well.transform, "m_Txt_WellInfo", "水井\nM1 不消耗水，Water 为可选方法。", 0, 0, 760, 220, 25);
+            ui.Text(well.transform, "m_Txt_WellInfo", "水井\nM1 不消耗水，浇水为可选方法。", 0, 0, 760, 220, 25);
             var locked = ui.Group(bench, "m_Cg_LockedPlot", 20, 866, 760, 292, false);
             ui.Text(locked.transform, "m_Txt_LockedPlotInfo", "第三块田\n15g · M2 解锁", 0, 0, 760, 220, 25);
-            ui.Text(bench, "m_Txt_EditHint", "点击无人机查看方法，再拖入 drones[0] 建立引用。", 20, 1166, 760, 26, 19, UiWriter.Muted);
+            ui.Text(bench, "m_Txt_EditHint", "点击无人机查看方法，再拖入 无人机[0] 建立引用。", 20, 1166, 760, 26, 19, UiWriter.Muted);
 
             var log = ui.Panel(ui.Rect, "LogPanel", 24, 0, 1664, 64, UiWriter.Ink);
             log.anchorMin = log.anchorMax = Vector2.zero; log.pivot = Vector2.zero; log.anchoredPosition = new Vector2(24, 24);

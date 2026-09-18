@@ -27,7 +27,7 @@ namespace Game.FarmM1.Editor
             if (_record == null) return;
             _record.AppendLine("- " + (EditorApplication.timeSinceStartup - _started).ToString("F3") + "s · "
                 + outcome.Instruction.Phase + " #" + (outcome.Instruction.Order + 1) + " "
-                + outcome.Instruction.Method + " " + outcome.Instruction.TargetId + " " + outcome.Instruction.CropId
+                + outcome.Instruction.Method + " Run=" + outcome.RunId + " Job=" + outcome.JobId + " Definition=" + outcome.DefinitionId + " 实际田地=" + outcome.Result.TargetId + " 实际作物=" + outcome.Result.CropId
                 + " → " + outcome.Result.Code + "；产量增量=" + outcome.Result.Quantity + "；金币增量=" + outcome.Result.Coins);
         }
 
@@ -36,6 +36,13 @@ namespace Game.FarmM1.Editor
             _record.Append("- 状态 " + (EditorApplication.timeSinceStartup - _started).ToString("F3") + "s"
                 + "；TimeScale=" + Time.timeScale + "；运行=" + _module.IsExecuting
                 + "；等待=" + _module.HasPendingAction + "；Start=" + _module.StartCount + "；Update=" + _module.UpdateCount);
+            var runner = _module.ExecutionRunner;
+            _record.Append("；世界倍率=" + _module.ExecutionSpeed + "；暂停=" + _module.IsExecutionPaused
+                + "；世界时间=" + _module.WorldSeconds + "；主控时间=" + _module.ControlSeconds
+                + "；Job=" + runner?.CurrentJobId + "；定义=" + runner?.CurrentDefinition?.Id
+                + "；定义版本=" + runner?.CurrentDefinition?.Version + "；当前行=" + runner?.CurrentInstruction?.Order
+                + "；等待原因=" + runner?.WaitReason + "；启动/完成/忙碌/终止/取消=" + runner?.JobsStartedCount + "/"
+                + runner?.JobsCompletedCount + "/" + runner?.BusySkippedCount + "/" + runner?.JobsAbortedCount + "/" + runner?.JobsCancelledCount);
             var progress = _module.Workspace?.Progress;
             if (progress != null)
                 _record.Append("；金币=" + progress.Coins + "；wheat=" + progress.GetYield(new FarmId("wheat"))
@@ -80,6 +87,12 @@ namespace Game.FarmM1.Editor
         [MenuItem("Ember/UnityFarm/MVP1/P7/Start 240s Runtime Recording")]
         private static void StartP7() { Begin(240, "P7"); }
 
+        [MenuItem("Ember/UnityFarm/MVP1.2/Start 240s Runtime Recording")]
+        private static void StartMvp12() { Begin(240, "MVP1.2"); }
+
+        [MenuItem("Ember/UnityFarm/MVP1.3/Start 240s Runtime Recording")]
+        private static void StartMvp13() { Begin(240, "MVP1.3"); }
+
         private static void Begin(double duration, string phase)
         {
             if (_record != null) throw new InvalidOperationException("已有采样；请先结束。");
@@ -103,6 +116,8 @@ namespace Game.FarmM1.Editor
 
         [MenuItem("Ember/UnityFarm/MVP1/P5/Stop And Save Runtime Recording")]
         [MenuItem("Ember/UnityFarm/MVP1/P7/Stop And Save Runtime Recording")]
+        [MenuItem("Ember/UnityFarm/MVP1.2/Stop And Save Runtime Recording")]
+        [MenuItem("Ember/UnityFarm/MVP1.3/Stop And Save Runtime Recording")]
         private static void Stop()
         {
             if (_record == null) return;

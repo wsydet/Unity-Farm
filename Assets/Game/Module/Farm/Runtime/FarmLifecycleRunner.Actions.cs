@@ -3,14 +3,18 @@ using System.Collections.Generic;
 
 namespace Game.Farm
 {
-    /// <summary>单线程、显式缩放秒的等待句柄。取消必须同步清理，完成后不保留后台回调。</summary>
     public interface IFarmActionWait
     {
         bool Advance(decimal seconds);
         void Cancel();
     }
 
-    /// <summary>表现只读取指令/结果，不结算世界。null 表示该阶段无需等待。</summary>
+    /// <summary>实际动作剩余时长，由场景等待句柄提供，协调器不估算移动距离。</summary>
+    public interface IFarmTimedActionWait : IFarmActionWait
+    {
+        decimal RemainingSeconds { get; }
+    }
+
     public interface IFarmActionDriver
     {
         IFarmActionWait BeforeExecute(FarmInstruction instruction, FarmId receiver);
@@ -23,102 +27,130 @@ namespace Game.Farm
         #region 内部参数
         private readonly IFarmActionDriver _actions;
         private IFarmActionWait _wait;
-        private FarmLifecyclePhase _actionPhase;
+        private FarmJobDefinition _job;
         private bool _presenting;
         private int _actionIndex;
-        private List<FarmInstructionOutcome> _actionOutcomes = new List<FarmInstructionOutcome>();
+        private long _nextJobId;
+        private FarmLifecyclePhase _jobOrigin;
+        private readonly Dictionary<string, long> _completedByDefinition = new Dictionary<string, long>();
+        private readonly Dictionary<string, long> _completedFromStart = new Dictionary<string, long>();
+        private readonly Dictionary<string, long> _completedFromUpdate = new Dictionary<string, long>();
+        public long CompletedJobs(string definitionId, FarmLifecyclePhase? origin = null)
+        {
+            if (definitionId == null) return 0;
+            var counts = origin == FarmLifecyclePhase.Start ? _completedFromStart
+                : origin == FarmLifecyclePhase.Update ? _completedFromUpdate : _completedByDefinition;
+            return counts.TryGetValue(definitionId, out var count) ? count : 0;
+        }
+        private void ClearJobCounts()
+        { _completedByDefinition.Clear(); _completedFromStart.Clear(); _completedFromUpdate.Clear(); }
+        private void CountCompletedJob()
+        {
+            var origin = _jobOrigin == FarmLifecyclePhase.Start ? _completedFromStart : _completedFromUpdate;
+            origin[_job.Id] = CompletedJobs(_job.Id, _jobOrigin) + 1;
+            _completedByDefinition[_job.Id] = CompletedJobs(_job.Id) + 1;
+        }
+        public long CurrentJobId { get; private set; }
+        public long JobsStartedCount { get; private set; }
+        public long JobsCompletedCount { get; private set; }
+        public long JobsAbortedCount { get; private set; }
+        public long JobsCancelledCount { get; private set; }
+        public long BusySkippedCount { get; private set; }
+        public FarmJobDefinition CurrentDefinition => _job;
         public FarmInstruction CurrentInstruction { get; private set; }
-        public bool HasPendingAction => CurrentInstruction != null;
+        public bool HasPendingAction => _job != null;
+        public string WaitReason => _job == null ? "待命" : IsPaused ? "主控已暂停；世界继续"
+            : _wait == null ? "依次执行" : _presenting ? "等待动作反馈结束" : "等待实际到达";
         public event Action<FarmInstructionOutcome> InstructionCompleted;
         #endregion
         // --------------------------------------------------------
         #region 内部方法
-        private IReadOnlyList<FarmInstruction> ActionList
-            => _actionPhase == FarmLifecyclePhase.Start ? Program.Start : Program.Update;
-
-        private void BeginActionList(FarmLifecyclePhase phase)
+        private void Emit(FarmInstruction row, FarmOperationResult result)
         {
-            _actionPhase = phase;
-            _actionIndex = 0;
-            _cycleElapsed = 0;
-            _actionOutcomes = new List<FarmInstructionOutcome>();
-            LastOutcomes = _actionOutcomes.AsReadOnly();
-            BeginNextAction();
+            var outcome = new FarmInstructionOutcome(row, result, RunId, CurrentJobId);
+            _outcomes.Add(outcome); InstructionCompleted?.Invoke(outcome);
         }
 
-        private void BeginNextAction()
+        private void AbortJob(string reason, FarmOperationResult? failure = null)
         {
-            _presenting = false;
-            _wait = null;
-            if (_actionIndex == ActionList.Count)
+            var row = CurrentInstruction;
+            if (row != null) Emit(row, failure ?? new FarmOperationResult(FarmResultCode.TargetNotFound,
+                "本次执行卡终止：" + reason, Program.Receivers[row.ReceiverSlot], row.TargetId));
+            JobsAbortedCount++;
+            CancelActions(false);
+        }
+
+        private void PumpJob()
+        {
+            while (_job != null && _wait == null)
             {
-                CurrentInstruction = null;
-                if (_actionPhase == FarmLifecyclePhase.Update) UpdateCount++;
-                // Start 的耗时不算进首轮 Update 的周期。
-                else _cycleElapsed = 0;
-                return;
+                if (_presenting) { _actionIndex++; _presenting = false; CurrentInstruction = null; }
+                if (_actionIndex >= _job.Body.Count)
+                {
+                    CountCompletedJob(); JobsCompletedCount++; _job = null; CurrentInstruction = null; CurrentJobId = 0; return;
+                }
+                CurrentInstruction = _job.Body[_actionIndex];
+                var valid = _executor.Validate(CurrentInstruction, Program.Receivers);
+                if (!valid.Succeeded) { AbortJob(valid.Detail ?? valid.Code.ToString(), valid); return; }
+                try
+                {
+                    _wait = _actions?.BeforeExecute(CurrentInstruction, Program.Receivers[CurrentInstruction.ReceiverSlot]);
+                    if (_wait != null && CurrentInstruction.Method == FarmMethod.MoveTo)
+                        _world.BeginMove(Program.Receivers[CurrentInstruction.ReceiverSlot], CurrentInstruction.TargetId);
+                }
+                catch (InvalidOperationException error) { AbortJob(error.Message); return; }
+                if (_wait != null) return;
+                CommitAction();
             }
-            CurrentInstruction = ActionList[_actionIndex];
-            var validation = _executor.Validate(CurrentInstruction, Program.Receivers);
-            if (validation.Succeeded)
-            {
-                _wait = _actions.BeforeExecute(CurrentInstruction, Program.Receivers[CurrentInstruction.ReceiverSlot]);
-                if (_wait != null && CurrentInstruction.Method == FarmMethod.MoveTo)
-                    _world.BeginMove(Program.Receivers[CurrentInstruction.ReceiverSlot], CurrentInstruction.TargetId);
-            }
-            if (_wait == null) CommitAction();
         }
 
         private void CommitAction()
         {
-            // 移动完成后才提交到达；普通方法先取得真实结果，再播放反馈。
-            var result = _executor.Execute(CurrentInstruction, Program.Receivers);
-            var outcome = new FarmInstructionOutcome(CurrentInstruction, result);
-            _actionOutcomes.Add(outcome);
+            var row = CurrentInstruction;
+            var result = _executor.Execute(row, Program.Receivers);
+            // AlreadyThere 是成功的无须移动控制结果，不能刷红或取消作业。
+            if (result.Code == FarmResultCode.AlreadyThere)
+                result = new FarmOperationResult(FarmResultCode.Success, "已在目标上方；无需移动", Program.Receivers[row.ReceiverSlot], row.TargetId);
+            if (result.Code == FarmResultCode.ReceiverMissing || result.Code == FarmResultCode.TargetNotFound
+                || (row.Method == FarmMethod.MoveTo && !result.Succeeded))
+            { AbortJob(result.Detail ?? result.Code.ToString(), result); return; }
+            var outcome = new FarmInstructionOutcome(row, result, RunId, CurrentJobId);
             _presenting = true;
-            _wait = _actions.Present(outcome);
-            InstructionCompleted?.Invoke(outcome);
+            _wait = _actions?.Present(outcome);
+            _outcomes.Add(outcome); InstructionCompleted?.Invoke(outcome);
         }
 
-        private FarmOperationResult AdvanceActions(decimal seconds)
+        private void AdvanceSegment(decimal seconds)
         {
-            decimal elapsed;
-            try { elapsed = checked(_cycleElapsed + seconds); }
-            catch (OverflowException) { return new FarmOperationResult(FarmResultCode.NumericOverflow); }
-            if (CurrentInstruction == null && elapsed >= _world.Configuration.Rules.UpdateIntervalSeconds
-                && UpdateCount == long.MaxValue)
-                return new FarmOperationResult(FarmResultCode.NumericOverflow);
-            _executing = true;
-            try
+            while (seconds > 0)
             {
-                var time = _world.Advance(seconds);
-                if (!time.Succeeded) return time;
-                _cycleElapsed = elapsed;
-                if (CurrentInstruction == null)
+                PumpJob();
+                var wait = _wait;
+                decimal slice = wait is IFarmTimedActionWait timed ? Math.Min(seconds, timed.RemainingSeconds) : seconds;
+                if (slice < 0) throw new InvalidOperationException("动作等待剩余时间无效。");
+                var time = _world.Advance(slice);
+                if (!time.Succeeded) throw new InvalidOperationException(time.Code.ToString());
+                seconds -= slice;
+                if (wait == null) break;
+                bool done;
+                try { done = wait.Advance(slice); }
+                catch (InvalidOperationException error) { AbortJob(error.Message); continue; }
+                if (!done)
                 {
-                    if (_cycleElapsed >= _world.Configuration.Rules.UpdateIntervalSeconds)
-                        BeginActionList(FarmLifecyclePhase.Update);
+                    if (slice == 0) throw new InvalidOperationException("动作等待未消费时间。");
+                    continue;
                 }
-                else if (_wait == null || _wait.Advance(seconds))
-                {
-                    _wait = null;
-                    if (!_presenting) CommitAction();
-                    else { _actionIndex++; BeginNextAction(); }
-                }
-                // 一次 Advance 最多推进当前动作或启动一轮；长帧不会补跑多轮。
-                return time;
+                _wait = null;
+                if (!_presenting) CommitAction();
+                PumpJob();
             }
-            catch { CancelActions(); throw; }
-            finally { _executing = false; }
         }
 
-        private void CancelActions()
+        private void CancelActions(bool countCancellation = true)
         {
-            // 无论表现清理是否抛错，都不能让旧等待继续完成或让 Runner 留在运行态。
-            var wait = _wait;
-            _wait = null;
-            CurrentInstruction = null;
-            IsRunning = false;
+            if (countCancellation && _job != null) JobsCancelledCount++;
+            var wait = _wait; _wait = null; _job = null; CurrentInstruction = null;
+            CurrentJobId = 0; _presenting = false;
             try { wait?.Cancel(); }
             finally { _actions?.Cancel(); }
         }

@@ -33,11 +33,7 @@ namespace Game.FarmM1
                 int step = GuideStep;
                 if (step < 0) return null;
                 if (_workspace != null && !_workspace.IsDroneAvailable(_workspace.Receivers[0]) && step > 1)
-                    return "继续前先重新建立 drones[0] 引用；已观察过的知识步骤保留。";
-                if (step == 4 && _guideFacts.SawSingleFailure)
-                    return "观察：到达同一田后，哪些动作只需准备一次？停止、修改，再运行验证。";
-                if (step == 5 && _guideFacts.ResetForTwoFields)
-                    return "双田目标：每轮都能回到两块田，收获后补种；观察下一遍的位置是否正确。";
+                    return "继续前先重新建立 无人机[0] 引用；已观察过的知识步骤保留。";
                 string goal = _guideAsset.goals[step];
                 return "引导 " + step + "/6 · " + goal;
             }
@@ -186,6 +182,7 @@ namespace Game.FarmM1
         {
             SuspendM1Guide();
             StopExecution();
+            _speed = 1; Time.timeScale = 1;
         }
         #endregion
     }

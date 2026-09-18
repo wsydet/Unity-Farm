@@ -219,7 +219,7 @@ namespace Game.FarmM1.Editor
         {
             ui.Size(236, 96); ui.Surface(ui.Rect, UiWriter.Card);
             ui.Bind(ui.Root.AddComponent<FarmM1DropTarget>(), "DropTarget");
-            ui.Text(ui.Rect, "m_Txt_Slot", "drones[0]", 12, 7, 212, 22, 18, UiWriter.Gold);
+            ui.Text(ui.Rect, "m_Txt_Slot", "无人机[0]", 12, 7, 212, 22, 18, UiWriter.Gold);
             ui.Text(ui.Rect, "m_Txt_Value", "拖入无人机", 12, 31, 212, 25, 21);
             ui.Button(ui.Rect, "m_Btn_Inspect", "查看", 12, 61, 100, 28);
             ui.Button(ui.Rect, "m_Btn_Clear", "清空", 124, 61, 100, 28);
@@ -231,8 +231,8 @@ namespace Game.FarmM1.Editor
             ui.Size(360, 72); ui.Surface(ui.Rect, UiWriter.Card);
             ui.Bind(ui.Root.AddComponent<FarmM1MethodDragSource>(), "DragSource");
             ui.Text(ui.Rect, "m_Txt_Name", "方法名称", 12, 0, 240, 29, 23, UiWriter.Cream, true);
-            ui.Text(ui.Rect, "m_Txt_Signature", "Method()", 12, 29, 336, 22, 17, UiWriter.Gold);
-            ui.Text(ui.Rect, "m_Txt_Hint", "拖入 Start 或 Update", 12, 51, 336, 21, 16, UiWriter.Muted);
+            ui.Text(ui.Rect, "m_Txt_Signature", "方法()", 12, 29, 336, 22, 17, UiWriter.Gold);
+            ui.Text(ui.Rect, "m_Txt_Hint", "拖入代码槽", 12, 51, 336, 21, 16, UiWriter.Muted);
             ui.Text(ui.Rect, "Grip", "::", 322, 4, 26, 24, 20, UiWriter.Muted);
             var locked = ui.Group(ui.Rect, "m_Cg_Locked", 0, 0, 360, 72, false);
             locked.blocksRaycasts = false; ui.Surface((RectTransform)locked.transform, new Color(0, 0, 0, .35f), false);
@@ -245,7 +245,7 @@ namespace Game.FarmM1.Editor
             ui.Bind(handle.gameObject.AddComponent<FarmM1MethodDragSource>(), "DragSource");
             ui.Text(handle, "Grip", "::", 8, 38, 22, 28, 22, UiWriter.Gold);
             ui.Text(ui.Rect, "m_Txt_Order", "01", 48, 8, 38, 36, 21, UiWriter.Muted);
-            ui.Text(ui.Rect, "m_Txt_Code", "drones[0].ReportStatus();", 88, 6, 650, 46, 23);
+            ui.Text(ui.Rect, "m_Txt_Code", "无人机[0].报告状态();", 88, 6, 650, 46, 23);
             ui.Button(ui.Rect, "m_Btn_EditParameters", "参数", 48, 64, 120, 30);
             ui.Button(ui.Rect, "m_Btn_Up", "上移", 180, 64, 104, 30);
             ui.Button(ui.Rect, "m_Btn_Down", "下移", 296, 64, 104, 30);
@@ -261,7 +261,7 @@ namespace Game.FarmM1.Editor
             var window = ui.Panel(ui.Rect, "Window", 0, 0, 720, 420, UiWriter.PanelColor);
             UiWriter.TopRight(window, 864, 84, 720, 420);
             ui.Text(window, "m_Txt_Title", "配置方法参数", 24, 18, 672, 36, 28, UiWriter.Cream, true);
-            ui.Text(window, "ReceiverLabel", "执行者", 24, 72, 108, 44, 20, UiWriter.Muted);
+            ui.Text(window, "ReceiverLabel", "调用对象", 24, 72, 108, 44, 20, UiWriter.Muted);
             ui.Dropdown(window, "Dropdown_Receiver", 144, 72, 552);
             var target = ui.Group(window, "m_Cg_Target", 24, 132, 672, 48);
             ui.Text(target.transform, "TargetLabel", "目标田地", 0, 0, 108, 44, 20, UiWriter.Muted);

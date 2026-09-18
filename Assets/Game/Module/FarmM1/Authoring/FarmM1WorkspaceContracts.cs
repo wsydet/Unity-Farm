@@ -67,17 +67,20 @@ namespace Game.FarmM1
         public int ReceiverSlot { get; }
         public FarmId ReceiverId { get; }
         public FarmInstruction Original { get; }
-        public bool NeedsTarget => Method != FarmMethod.ReportStatus;
-        public bool NeedsCrop => Method == FarmMethod.Harvest || Method == FarmMethod.Plant;
+        public string DefinitionId { get; }
+        public bool NeedsTarget => Method == FarmMethod.MoveTo || Method == FarmMethod.Water;
+        public bool NeedsCrop => Method == FarmMethod.Plant;
+        public bool SelectorOpen { get; internal set; }
         internal long Revision { get; }
         #endregion
         // --------------------------------------------------------
         #region 外部方法
         internal FarmM1ParameterDraft(FarmLifecyclePhase phase, FarmMethod method, int index,
-            int slot, FarmId receiverId, long revision, FarmInstruction original = null)
+            int slot, FarmId receiverId, long revision, FarmInstruction original = null, string definitionId = null)
         {
             Phase = phase; Method = method; Index = index; ReceiverSlot = slot;
-            ReceiverId = receiverId; Revision = revision; Original = original;
+            ReceiverId = receiverId; Revision = revision; Original = original; DefinitionId = definitionId ?? original?.DefinitionId;
+            SelectorOpen = method != FarmMethod.MoveTo || original != null;
         }
         #endregion
     }

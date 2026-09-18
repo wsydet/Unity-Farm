@@ -3,8 +3,8 @@ using System.Collections.Generic;
 
 namespace Game.Farm
 {
-    public enum FarmLifecyclePhase { Start, Update }
-    public enum FarmMethod { ReportStatus, MoveTo, Harvest, Plant, Water }
+    public enum FarmLifecyclePhase { Start, Update, Job }
+    public enum FarmMethod { ReportStatus, MoveTo, Harvest, Plant, Water, TryStartJob }
 
     /// <summary>编辑器替换整条指令，不能修改运行中的指令实例。文本不是执行输入。</summary>
     public sealed class FarmInstruction
@@ -16,6 +16,10 @@ namespace Game.Farm
         public FarmId TargetId { get; }
         public FarmId CropId { get; }
         public int Order { get; }
+        public string DefinitionId { get; }
+        public string CalledDefinitionId { get; }
+        public bool NeedsTarget => Method == FarmMethod.MoveTo || Method == FarmMethod.Water;
+        public bool NeedsCrop => Method == FarmMethod.Plant;
         public string MethodId
         {
             get
@@ -27,6 +31,7 @@ namespace Game.Farm
                     case FarmMethod.Harvest: return "harvest";
                     case FarmMethod.Plant: return "plant";
                     case FarmMethod.Water: return "water";
+                    case FarmMethod.TryStartJob: return "try_start_job";
                     default: return null;
                 }
             }
@@ -35,13 +40,15 @@ namespace Game.Farm
         // --------------------------------------------------------
         #region 外部方法
         public FarmInstruction(FarmLifecyclePhase phase, int receiverSlot, FarmMethod method,
-            FarmId targetId = default, FarmId cropId = default, int order = 0)
+            FarmId targetId = default, FarmId cropId = default, int order = 0,
+            string definitionId = null, string calledDefinitionId = null)
         {
             Phase = phase; ReceiverSlot = receiverSlot; Method = method;
             TargetId = targetId; CropId = cropId; Order = order;
+            DefinitionId = definitionId; CalledDefinitionId = calledDefinitionId;
         }
 
-        internal FarmInstruction Copy() => new FarmInstruction(Phase, ReceiverSlot, Method, TargetId, CropId, Order);
+        internal FarmInstruction Copy() => new FarmInstruction(Phase, ReceiverSlot, Method, TargetId, CropId, Order, DefinitionId, CalledDefinitionId);
         #endregion
     }
 
@@ -51,10 +58,12 @@ namespace Game.Farm
         public IReadOnlyList<FarmId> Receivers { get; }
         public IReadOnlyList<FarmInstruction> Start { get; }
         public IReadOnlyList<FarmInstruction> Update { get; }
+        public IReadOnlyList<FarmJobDefinition> Definitions { get; }
         #endregion
         // --------------------------------------------------------
         #region 内部方法
-        internal FarmProgramSnapshot(IList<FarmId> receivers, IList<FarmInstruction> instructions)
+        internal FarmProgramSnapshot(IList<FarmId> receivers, IList<FarmInstruction> instructions,
+            IList<FarmJobDefinition> definitions)
         {
             Receivers = new List<FarmId>(receivers).AsReadOnly();
             var start = new List<FarmInstruction>();
@@ -65,6 +74,15 @@ namespace Game.Farm
             start.Sort((a, b) => a.Order.CompareTo(b.Order));
             update.Sort((a, b) => a.Order.CompareTo(b.Order));
             Start = start.AsReadOnly(); Update = update.AsReadOnly();
+            var copies = new List<FarmJobDefinition>();
+            foreach (var definition in definitions) copies.Add(definition.Copy());
+            Definitions = copies.AsReadOnly();
+        }
+
+        internal FarmJobDefinition FindDefinition(string id)
+        {
+            foreach (var definition in Definitions) if (definition.Id == id) return definition;
+            return null;
         }
         #endregion
     }
@@ -73,28 +91,36 @@ namespace Game.Farm
     {
         #region 内部参数
         private readonly FarmSessionState _world;
+        private readonly Func<FarmId, bool> _plotAvailable;
         #endregion
         // --------------------------------------------------------
         #region 外部方法
-        public FarmInstructionExecutor(FarmSessionState world)
-        { _world = world ?? throw new ArgumentNullException(nameof(world)); }
+        public FarmInstructionExecutor(FarmSessionState world, Func<FarmId, bool> plotAvailable = null)
+        { _world = world ?? throw new ArgumentNullException(nameof(world)); _plotAvailable = plotAvailable; }
 
         public FarmOperationResult Validate(FarmInstruction instruction, IReadOnlyList<FarmId> receivers)
         {
             if (instruction == null || instruction.MethodId == null || instruction.Order < 0
-                || (instruction.Phase != FarmLifecyclePhase.Start && instruction.Phase != FarmLifecyclePhase.Update))
+                || !Enum.IsDefined(typeof(FarmLifecyclePhase), instruction.Phase))
                 return new FarmOperationResult(FarmResultCode.InvalidInstruction);
             if (receivers == null || instruction.ReceiverSlot < 0 || instruction.ReceiverSlot >= receivers.Count)
                 return new FarmOperationResult(FarmResultCode.InvalidReceiverSlot);
             FarmId receiver = receivers[instruction.ReceiverSlot];
             if (!receiver.IsValid || !_world.TryGetDrone(receiver, out _))
                 return new FarmOperationResult(FarmResultCode.ReceiverMissing);
-            bool needsTarget = instruction.Method != FarmMethod.ReportStatus;
-            bool needsCrop = instruction.Method == FarmMethod.Harvest || instruction.Method == FarmMethod.Plant;
+            if (instruction.Method == FarmMethod.TryStartJob
+                && (instruction.Phase == FarmLifecyclePhase.Job || string.IsNullOrEmpty(instruction.CalledDefinitionId)))
+                return new FarmOperationResult(FarmResultCode.InvalidInstruction, "执行卡不可嵌套调用。");
+            if (instruction.Method != FarmMethod.TryStartJob && instruction.CalledDefinitionId != null)
+                return new FarmOperationResult(FarmResultCode.InvalidInstruction);
+            bool needsTarget = instruction.NeedsTarget;
+            bool needsCrop = instruction.NeedsCrop;
             if ((needsTarget && !instruction.TargetId.IsValid) || (!needsTarget && instruction.TargetId.Value != null)
                 || (needsCrop && !instruction.CropId.IsValid) || (!needsCrop && instruction.CropId.Value != null))
                 return new FarmOperationResult(FarmResultCode.InvalidInstruction);
             if (needsTarget && !_world.TryGetPlot(instruction.TargetId, out _))
+                return new FarmOperationResult(FarmResultCode.TargetNotFound);
+            if (needsTarget && _plotAvailable != null && !_plotAvailable(instruction.TargetId))
                 return new FarmOperationResult(FarmResultCode.TargetNotFound);
             if (needsCrop)
             {
@@ -113,12 +139,35 @@ namespace Game.Farm
                     && instruction.ReceiverSlot < receivers.Count ? receivers[instruction.ReceiverSlot] : default,
                 targetId: instruction?.TargetId ?? default, cropId: instruction?.CropId ?? default);
             FarmId drone = receivers[instruction.ReceiverSlot];
+            // 收获快照仅保存当前位置作业意图，每次提交时读取真实位置与作物。
+            FarmId target = instruction.TargetId;
+            if (instruction.Method == FarmMethod.Harvest || instruction.Method == FarmMethod.Plant)
+            {
+                _world.TryGetDrone(drone, out var state);
+                target = state.LocationId;
+                if (!target.IsValid)
+                    return new FarmOperationResult(FarmResultCode.DroneNotInPosition,
+                        receiverId: drone, cropId: instruction.CropId);
+                if (!_world.TryGetPlot(target, out _) || (_plotAvailable != null && !_plotAvailable(target)))
+                    return new FarmOperationResult(FarmResultCode.TargetNotFound,
+                        receiverId: drone, targetId: target, cropId: instruction.CropId);
+            }
             switch (instruction.Method)
             {
                 case FarmMethod.ReportStatus: return _world.ReportStatus(drone);
                 case FarmMethod.MoveTo: return _world.MoveTo(drone, instruction.TargetId);
-                case FarmMethod.Harvest: return _world.Harvest(drone, instruction.TargetId, instruction.CropId);
-                case FarmMethod.Plant: return _world.Plant(drone, instruction.TargetId, instruction.CropId);
+                case FarmMethod.Harvest:
+                    _world.TryGetPlot(target, out var plot);
+                    if (plot.Phase == FarmPlotPhase.Empty)
+                        return new FarmOperationResult(FarmResultCode.Empty, receiverId: drone, targetId: target);
+                    if (!_world.Configuration.TryGetCrop(plot.CropId, out var actualCrop))
+                        return new FarmOperationResult(FarmResultCode.InvalidConfiguration,
+                            receiverId: drone, targetId: target, cropId: plot.CropId);
+                    if (!actualCrop.Unlocked)
+                        return new FarmOperationResult(FarmResultCode.CropLocked,
+                            receiverId: drone, targetId: target, cropId: plot.CropId);
+                    return _world.Harvest(drone, target, plot.CropId);
+                case FarmMethod.Plant: return _world.Plant(drone, target, instruction.CropId);
                 case FarmMethod.Water: return _world.Water(drone, instruction.TargetId);
                 default: return new FarmOperationResult(FarmResultCode.InvalidInstruction);
             }

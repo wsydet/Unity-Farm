@@ -33,6 +33,7 @@ namespace Game.FarmM1
         public bool IsActive => _active;
         public bool IsBound => _attached;
         public FarmM1SceneBinding Binding => _binding;
+        public event Action ControlCenterOpened;
         public FarmId SelectedId => _selected ? _selected.Id : default;
         public int RegisteredMarkerCount => _markers.Count;
         #endregion
@@ -164,19 +165,22 @@ namespace Game.FarmM1
                         ? _sceneActions.FeedbackText : null;
                     if (!string.IsNullOrEmpty(feedback)) return feedback;
                     string wet = plot.IsWet ? " · 湿润" : "";
-                    if (plot.Phase == FarmPlotPhase.Empty) return view.Id + " · 空地" + wet;
+                    if (plot.Phase == FarmPlotPhase.Empty) return FarmInstructionFormatter.ObjectName(view.Id) + " · 空地" + wet;
                     if (!_session.Configuration.TryGetCrop(plot.CropId, out var crop))
                         throw new InvalidOperationException("标记对应作物配置缺失：" + plot.CropId);
-                    return view.Id + " " + crop.DisplayName + "\n" + (plot.Phase == FarmPlotPhase.Ready
+                    return FarmInstructionFormatter.ObjectName(view.Id) + " " + crop.DisplayName + "\n" + (plot.Phase == FarmPlotPhase.Ready
                         ? "成熟" : plot.GrowthRemaining.ToString("0.0") + "s") + wet;
                 case FarmSceneObjectKind.Drone:
                     if (!_session.TryGetDrone(view.Id, out var drone))
                         throw new InvalidOperationException("标记对应无人机未注册：" + view.Id);
                     if (_sceneActions != null && _sceneActions.FeedbackTarget.Equals(view.Id))
                         return _sceneActions.FeedbackText;
-                    return view.DisplayName + "\n" + DroneStatus;
-                case FarmSceneObjectKind.ControlCenter:
+                    return FarmInstructionFormatter.ObjectName(view.Id) + "\n" + DroneStatus
+                        + "\n当前位置：" + (drone.LocationId.IsValid
+                            ? FarmInstructionFormatter.ObjectName(drone.LocationId) : "尚未到达田地");
                 case FarmSceneObjectKind.LockedPlot:
+                    return FarmInstructionFormatter.ObjectName(view.Id) + "\n" + view.DisplayName;
+                case FarmSceneObjectKind.ControlCenter:
                 case FarmSceneObjectKind.Well:
                     // 只读名称与冻结预告已显式保存在场景中，不在 UI 中复制规则数值。
                     return view.DisplayName;
@@ -214,6 +218,7 @@ namespace Game.FarmM1
             if (!_active || !_attached) return;
             // 模态 Settings 与转场期间拒绝世界选择，即使错误配置了 UI 射线遮挡。
             if (!GameLauncher.IsValid || !(GameLauncher.Instance.Fsm.Current is GameplayState)) return;
+            if (view.Kind == FarmSceneObjectKind.ControlCenter) ControlCenterOpened?.Invoke();
             var next = view.Kind == FarmSceneObjectKind.Ground || view == _selected ? null : view;
             if (_selected) _selected.SetSelected(false);
             _selected = next;

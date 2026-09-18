@@ -34,8 +34,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 12, y: -7}
-  m_SizeDelta: {x: 212, y: 22}
+  m_AnchoredPosition: {x: 8, y: -2}
+  m_SizeDelta: {x: 188, y: 26}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &1583933777405378706
 CanvasRenderer:
@@ -65,7 +65,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'drones[0]'
+  m_text: "\u65E0\u4EBA\u673A[0]"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: a32ba8ab7d4aa814e8b5f0a267b29b42, type: 2}
   m_sharedMaterial: {fileID: 5312024000564916581, guid: a32ba8ab7d4aa814e8b5f0a267b29b42, type: 2}
@@ -75,7 +75,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.9254902, g: 0.7490196, b: 0.35686275, a: 1}
+  m_fontColor: {r: 0.14, g: 0.2, b: 0.17, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -261,8 +261,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 12, y: -61}
-  m_SizeDelta: {x: 100, y: 28}
+  m_AnchoredPosition: {x: 8, y: -58}
+  m_SizeDelta: {x: 90, y: 28}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &3291849385160800644
 CanvasRenderer:
@@ -411,7 +411,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u67E5\u770B"
+  m_text: "\u5B9A\u4F4D"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: a32ba8ab7d4aa814e8b5f0a267b29b42, type: 2}
   m_sharedMaterial: {fileID: 5312024000564916581, guid: a32ba8ab7d4aa814e8b5f0a267b29b42, type: 2}
@@ -421,7 +421,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.95686275, g: 0.93333334, b: 0.8352941, a: 1}
+  m_fontColor: {r: 0.14, g: 0.2, b: 0.17, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -585,6 +585,8 @@ GameObject:
   - component: {fileID: 5394097677102746601}
   - component: {fileID: 804549786377181617}
   - component: {fileID: 727002486487298304}
+  - component: {fileID: 5277883687131557123}
+  - component: {fileID: 6983602099052694543}
   m_Layer: 5
   m_Name: EUIFarmReferenceItem
   m_TagString: Untagged
@@ -615,7 +617,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 236, y: 96}
+  m_SizeDelta: {x: 204, y: 88}
   m_Pivot: {x: 0, y: 1}
 --- !u!225 &856562015556389016
 CanvasGroup:
@@ -641,6 +643,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 611d9d61619885f46bd4797707cc8c69, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Ember.UIExtension.Runtime::Ember.UIExtension.EUIBinding
+  uiDescription: 
+  deletionProtected: 0
   baseBindingUUID: 
   codePathMode: 1
   classPath: Module/FarmM1
@@ -731,7 +735,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.19215687, g: 0.28235295, b: 0.23137255, a: 1}
+  m_Color: {r: 0.86, g: 0.91, b: 0.85, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -760,6 +764,30 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0969f596ea1743f7a028c6bc3d04b43e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.FarmM1.FarmM1DropTarget
+--- !u!114 &5277883687131557123
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4328374874277071595}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f409a7b216ca471dadd387f00baf0a9d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.FarmM1.FarmM1MethodDragSource
+--- !u!114 &6983602099052694543
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4328374874277071595}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 42531322708549f2b06724713390bf4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.FarmM1.FarmM1ReferenceHover
 --- !u!1 &4897487342658309724
 GameObject:
   m_ObjectHideFlags: 0
@@ -796,8 +824,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 124, y: -61}
-  m_SizeDelta: {x: 100, y: 28}
+  m_AnchoredPosition: {x: 106, y: -58}
+  m_SizeDelta: {x: 90, y: 28}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &4933971845077903293
 CanvasRenderer:
@@ -956,7 +984,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.95686275, g: 0.93333334, b: 0.8352941, a: 1}
+  m_fontColor: {r: 0.14, g: 0.2, b: 0.17, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -1052,8 +1080,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 12, y: -31}
-  m_SizeDelta: {x: 212, y: 25}
+  m_AnchoredPosition: {x: 8, y: -28}
+  m_SizeDelta: {x: 188, y: 26}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &3469096594215592905
 CanvasRenderer:
@@ -1093,7 +1121,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.95686275, g: 0.93333334, b: 0.8352941, a: 1}
+  m_fontColor: {r: 0.14, g: 0.2, b: 0.17, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -1113,9 +1141,9 @@ MonoBehaviour:
   m_fontSize: 21
   m_fontSizeBase: 21
   m_fontWeight: 400
-  m_enableAutoSizing: 0
+  m_enableAutoSizing: 1
   m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_fontSizeMax: 20
   m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 4096

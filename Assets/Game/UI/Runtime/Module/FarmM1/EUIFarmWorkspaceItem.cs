@@ -33,6 +33,7 @@ namespace Game.UI
         private FarmInteractable[] _objects;
         private Camera _eventCamera;
         private long _renderedRevision = -1;
+        private FarmM1ParameterDraft _renderedDraft;
         private long _lastLogSequence = -1;
         private bool _released;
         private bool _logExpanded;
@@ -43,7 +44,7 @@ namespace Game.UI
         // --------------------------------------------------------
         #region 内部方法
         private void ClearStart() { Report(_workspace.Clear(FarmLifecyclePhase.Start)); }
-        private void ClearUpdate() { Report(_workspace.Clear(FarmLifecyclePhase.Update)); }
+        private void ClearUpdate() { Report(_workspace.Clear(_workspace.SelectedDefinitionId == null ? FarmLifecyclePhase.Update : FarmLifecyclePhase.Job)); }
         private void CloseContext() { _module.ClearWorkspaceSelection(); }
         private void ToggleLog()
         {
@@ -71,11 +72,12 @@ namespace Game.UI
         private string InteractionHint()
         {
             if (_workspace.IsRunning) return _module.CurrentInstruction == null
-                ? (_workspace.Update.Count == 0 ? "Update 为空；计数按整遍增加，无持续动作。停止后编辑。" : "等待下一遍 Update；停止后编辑。")
-                : _module.CurrentInstruction.Phase + " 第 " + (_module.CurrentInstruction.Order + 1) + " 行 · "
-                    + _module.CurrentInstruction.Method + " · 停止后编辑。";
-            if (_workspace.Pending != null) return "选择参数后确认；取消不会添加指令。";
-            return _workspace.Receivers[0].IsValid ? "点击无人机查看方法；拖入方法编排，拖行手柄排序。" : "先把场景无人机拖入 drones[0]。";
+                ? "生命周期独立调用，执行卡等待触发。暂停仍锁编辑；停止后可修改。"
+                : FarmInstructionFormatter.PhaseName(_module.CurrentInstruction.Phase) + " 第 " + (_module.CurrentInstruction.Order + 1) + " 行 · "
+                    + FarmInstructionFormatter.MethodName(_module.CurrentInstruction.Method) + " · 停止后编辑。";
+            if (_workspace.Pending != null) return _workspace.Pending.Method == FarmMethod.MoveTo
+                ? "把田地引用拖入卡片参数槽，或点击槽位选择；删除草稿可取消。" : "选择参数后确认；取消不会添加指令。";
+            return _workspace.Receivers[0].IsValid ? "点击无人机查看方法；拖入方法编排，拖行手柄排序。" : "先把场景无人机拖入 无人机[0]。";
         }
 
         private void Refresh()
@@ -83,15 +85,18 @@ namespace Game.UI
             if (_released || _workspace == null || _workspace.IsDisposed) return;
             bool editable = _workspace.CanEdit && _workspace.Pending == null;
             Btn_ClearStart.interactable = editable && _workspace.Start.Count > 0;
-            Btn_ClearUpdate.interactable = editable && _workspace.Update.Count > 0;
+            Btn_ClearUpdate.interactable = editable && (_workspace.SelectedDefinitionId == null ? _workspace.Update.Count : _workspace.DefinitionBody.Count) > 0;
             Txt_EditHint.text = DefaultHint();
             foreach (var item in _references) ((EUIFarmReferenceItem)item.Logic).Refresh();
             foreach (var item in _methods) ((EUIFarmMethodItem)item.Logic).Refresh();
-            if (_renderedRevision != _workspace.Revision)
+            if (_renderedRevision != _workspace.Revision || _documentRevision != _workspace.DocumentRevision || !ReferenceEquals(_renderedDraft, _workspace.Pending))
             {
-                RebuildRows(_startRows, StartContent, _workspace.Start);
-                RebuildRows(_updateRows, UpdateContent, _workspace.Update);
+                RebuildRows(_startRows, StartContent, _workspace.Start, FarmLifecyclePhase.Start);
+                RebuildRows(_updateRows, UpdateContent, _workspace.SelectedDefinitionId == null ? _workspace.Update : _workspace.DefinitionBody,
+                    _workspace.SelectedDefinitionId == null ? FarmLifecyclePhase.Update : FarmLifecyclePhase.Job);
+                _documentRevision = _workspace.DocumentRevision;
                 _renderedRevision = _workspace.Revision;
+                _renderedDraft = _workspace.Pending;
             }
             foreach (var item in _startRows) ((EUIFarmInstructionItem)item.Logic).Refresh();
             foreach (var item in _updateRows) ((EUIFarmInstructionItem)item.Logic).Refresh();
@@ -101,17 +106,32 @@ namespace Game.UI
             RefreshExecutionRows();
         }
 
-        private void RebuildRows(List<EUIItem> items, RectTransform content, IReadOnlyList<FarmInstruction> rows)
+        private void RebuildRows(List<EUIItem> items, RectTransform content, IReadOnlyList<FarmInstruction> rows, FarmLifecyclePhase phase)
         {
             ReleaseClones(items);
-            foreach (var row in rows)
+            var draft = _workspace.Pending;
+            bool showDraft = draft != null && draft.Original == null && draft.Method == FarmMethod.MoveTo && draft.Phase == phase;
+            for (int i = 0; i <= rows.Count; i++)
             {
-                var item = FarmM1ViewItems.Clone<EUIFarmInstructionItem>(InstructionTemplate, content);
-                items.Add(item);
-                ((EUIFarmInstructionItem)item.Logic).Configure(_workspace, _drag, row, Report);
-                item.Show();
+                if (showDraft && i == draft.Index)
+                    AddRow(items, content, new FarmInstruction(phase, draft.ReceiverSlot, draft.Method, order: i, definitionId: draft.DefinitionId), draft);
+                if (i < rows.Count) AddRow(items, content, rows[i]);
             }
             LayoutRebuilder.ForceRebuildLayoutImmediate(content);
+            if (showDraft)
+            {
+                var scroll = phase == FarmLifecyclePhase.Start ? Scroll_Start : Scroll_Update;
+                scroll.StopMovement();
+                scroll.verticalNormalizedPosition = items.Count <= 1 ? 1 : 1f - (float)draft.Index / (items.Count - 1);
+            }
+        }
+
+        private void AddRow(List<EUIItem> items, RectTransform content, FarmInstruction row, FarmM1ParameterDraft draft = null)
+        {
+            var item = FarmM1ViewItems.Clone<EUIFarmInstructionItem>(InstructionTemplate, content);
+            items.Add(item);
+            ((EUIFarmInstructionItem)item.Logic).Configure(_workspace, _drag, row, Report, _module, draft);
+            item.Show();
         }
 
         private FarmM1DropPolicy LifecycleDrop(PointerEventData data, FarmLifecyclePhase phase)
@@ -129,7 +149,7 @@ namespace Game.UI
                 }
             }
             // DropPolicy 统一处理同槽源行移除后的下标修正。
-            return new FarmM1DropPolicy(phase, boundary);
+            return new FarmM1DropPolicy(phase, boundary, phase == FarmLifecyclePhase.Job ? _workspace.SelectedDefinitionId : null);
         }
 
         private void RefreshLogs()
@@ -172,6 +192,7 @@ namespace Game.UI
             if (_released) return;
             _released = true;
             if (_workspace != null) _workspace.Changed -= Refresh;
+            ReleaseDesktop();
             ReleaseExecutionControls();
             if (_drag != null) { _drag.DropCompleted -= Report; _drag.Dispose(); }
             if (StartDrop) StartDrop.Release();
@@ -204,22 +225,33 @@ namespace Game.UI
             _ghostItem = FarmM1ViewItems.Bind<EUIFarmDragGhostItem>(GhostRoot);
             _drag = new FarmM1DragController(workspace, ((EUIFarmDragGhostItem)_ghostItem.Logic).CreateVisual(_eventCamera), canInteract);
             _drag.DropCompleted += Report;
+            BindDesktop();
             for (int i = 0; i < 3; i++)
             {
                 var item = FarmM1ViewItems.Clone<EUIFarmReferenceItem>(ReferenceTemplate, ReferenceContent);
                 _references.Add(item);
-                ((EUIFarmReferenceItem)item.Logic).Configure(workspace, module, _drag, i, Report);
+                ((EUIFarmReferenceItem)item.Logic).Configure(workspace, module, _drag, i, Report, selectHeld: SelectHeld);
+                item.Show();
+            }
+            for (int i = 0; i < _workspace.FieldReferences.Count; i++)
+            {
+                var item = FarmM1ViewItems.Clone<EUIFarmReferenceItem>(ReferenceTemplate, ReferenceContent);
+                _references.Add(item);
+                ((EUIFarmReferenceItem)item.Logic).Configure(workspace, module, _drag, i, Report, _workspace.FieldReferences[i], selectHeld: SelectHeld);
                 item.Show();
             }
             foreach (var method in new[] { FarmMethod.ReportStatus, FarmMethod.MoveTo, FarmMethod.Harvest, FarmMethod.Plant, FarmMethod.Water })
             {
                 var item = FarmM1ViewItems.Clone<EUIFarmMethodItem>(MethodTemplate, MethodContent);
                 _methods.Add(item);
-                ((EUIFarmMethodItem)item.Logic).Configure(workspace, _drag, method);
+                ((EUIFarmMethodItem)item.Logic).Configure(workspace, _drag, method, Report);
                 item.Show();
+                var inspectorItem = FarmM1ViewItems.Clone<EUIFarmMethodItem>(MethodTemplate, _desktop.InspectorMethods);
+                _inspectorMethods.Add(inspectorItem);
+                ((EUIFarmMethodItem)inspectorItem.Logic).Configure(workspace, _drag, method, Report); inspectorItem.Show();
             }
             StartDrop.Configure(_drag, data => LifecycleDrop(data, FarmLifecyclePhase.Start), Cg_StartAccept, Cg_StartReject);
-            UpdateDrop.Configure(_drag, data => LifecycleDrop(data, FarmLifecyclePhase.Update), Cg_UpdateAccept, Cg_UpdateReject);
+            UpdateDrop.Configure(_drag, data => LifecycleDrop(data, _workspace.SelectedDefinitionId == null ? FarmLifecyclePhase.Update : FarmLifecyclePhase.Job), Cg_UpdateAccept, Cg_UpdateReject);
             Btn_ClearStart.onClick.AddListener(ClearStart); Btn_ClearUpdate.onClick.AddListener(ClearUpdate);
             Btn_CloseContext.onClick.AddListener(CloseContext); Btn_ToggleLog.onClick.AddListener(ToggleLog);
             BindExecutionControls();
@@ -230,9 +262,9 @@ namespace Game.UI
             Refresh();
         }
 
-        internal void RefreshSelection() { if (!_released && _workspace != null) RefreshStatus(); }
+        internal void RefreshSelection() { if (!_released && _workspace != null) { RefreshStatus(); RefreshDesktop(); } }
         internal void Suspend() { _drag?.CancelAll(); Item.Hide(); }
-        public override void OnHide() { _drag?.CancelAll(); _module?.StopExecution(); base.OnHide(); }
+        public override void OnHide() { _drag?.CancelAll(); base.OnHide(); }
         public override void OnDispose() { ReleaseView(); base.OnDispose(); }
         #endregion
     }

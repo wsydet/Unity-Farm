@@ -19,11 +19,15 @@ namespace Game.FarmM1
         private FarmInstruction _lastCurrent;
         private long _lastUpdateCount;
         public float ExecutionSpeed => _speed;
+        public bool IsExecutionPaused => _execution?.Runner.IsPaused ?? false;
+        public decimal WorldSeconds => _session?.ElapsedSeconds ?? 0;
+        public decimal ControlSeconds => _execution?.Runner.ActiveSeconds ?? 0;
+        public FarmLifecycleRunner ExecutionRunner => _execution?.Runner;
         public long StartCount => _execution?.Runner.StartCount ?? 0;
         public long UpdateCount => _execution?.Runner.UpdateCount ?? 0;
         public FarmInstruction CurrentInstruction => _execution?.Runner.CurrentInstruction;
-        public string DroneStatus => !IsExecuting ? "待命 · 已停止"
-            : CurrentInstruction == null ? "等待 Update" : _sceneActions?.DroneStatus ?? "待命";
+        public string DroneStatus => IsExecutionPaused ? "已暂停 · 世界继续" : !IsExecuting ? "待命 · 已停止"
+            : CurrentInstruction == null ? "等待 重复执行（Update）" : _sceneActions?.DroneStatus ?? "待命";
         public bool IsExecuting => _execution != null && _execution.IsRunning;
         public bool HasPendingAction => _execution != null && _execution.Runner.HasPendingAction;
         public event Action ExecutionViewChanged;
@@ -32,8 +36,7 @@ namespace Game.FarmM1
         // --------------------------------------------------------
         #region 内部方法
         private bool CanUseExecutionControls()
-            => _active && _attached && _workspace != null && _workspaceHost != null
-                && _workspaceHost.IsWorkspaceInteractive && GameLauncher.IsValid
+            => _active && _attached && _workspace != null && GameLauncher.IsValid
                 && GameLauncher.Instance.Fsm.Current is GameplayState;
 
         private void CreateExecution()
@@ -55,6 +58,7 @@ namespace Game.FarmM1
                 _workspace?.SetViewAvailable(false);
                 _dragController?.CancelAll();
                 StopExecution("离开运行页面；保留当前农场与指令。");
+                _speed = 1; Time.timeScale = 1;
             }
         }
 
@@ -96,20 +100,14 @@ namespace Game.FarmM1
                 if (IsExecuting) StopExecution("页面不可交互，已停止执行。");
                 return;
             }
-            if (!IsExecuting) return;
             try
             {
                 var scene = _workspaceScene;
-                foreach (var receiver in _execution.Runner.Program.Receivers)
+                foreach (var receiver in IsExecuting ? _execution.Runner.Program.Receivers : Array.Empty<FarmId>())
                     if (receiver.IsValid && !scene.IsDroneAvailable(receiver))
                         throw new InvalidOperationException("运行快照中的无人机已失效。");
-                foreach (var row in _execution.Runner.Program.Start)
-                    if (row.TargetId.IsValid && !scene.IsPlotAvailable(row.TargetId))
-                        throw new InvalidOperationException("运行快照中的目标田已失效：" + row.TargetId);
-                foreach (var row in _execution.Runner.Program.Update)
-                    if (row.TargetId.IsValid && !scene.IsPlotAvailable(row.TargetId))
-                        throw new InvalidOperationException("运行快照中的目标田已失效：" + row.TargetId);
-                var result = _execution.Advance((decimal)Time.deltaTime);
+                // 作业田失效由该行执行时产生业务失败；显式移动/浇水目标仍由动作端安全检查。
+                var result = _execution.Advance((decimal)Time.unscaledDeltaTime * (decimal)_speed);
                 if (!result.Succeeded) throw new InvalidOperationException(FarmM1ResultText.Reason(result));
                 _sceneActions.PresentWorld();
                 _statusElapsed += Time.unscaledDeltaTime;
@@ -167,14 +165,18 @@ namespace Game.FarmM1
             if (IsExecuting) return new FarmOperationResult(FarmResultCode.AlreadyRunning);
             try
             {
-                Time.timeScale = _speed;
-                _workspace.RecordControl("运行当前指令；Start 一次，Update 按整遍计数。");
+                _workspace.RecordControl("启动主控：Start一次，Update每逻辑秒调用；执行卡独立等待。");
                 _guideFacts?.BeginRun();
                 var result = _execution.Run();
-                if (result.Succeeded) NotifyM1Guide(FarmM1Events.RunAccepted);
+                if (result.Succeeded)
+                {
+                    _speed = 1; Time.timeScale = 1;
+                    _dragController?.CancelAll();
+                    ClearReferenceHighlight();
+                    NotifyM1Guide(FarmM1Events.RunAccepted);
+                }
                 if (!result.Succeeded)
                 {
-                    Time.timeScale = 1;
                     _workspace.RecordControl("无法运行：" + FarmM1ResultText.Reason(result), FarmM1LogLevel.Warning);
                 }
                 RefreshExecutionView(); // Run 的调用栈内更新高亮与锁定，不等下一次计时刷新。
@@ -187,16 +189,22 @@ namespace Game.FarmM1
             }
         }
 
+        public FarmOperationResult PauseOrResumeExecution()
+        {
+            if (!CanUseExecutionControls() || _execution == null) return new FarmOperationResult(FarmResultCode.Busy);
+            var result = IsExecutionPaused ? _execution.Resume() : _execution.Pause();
+            RefreshExecutionView(); return result;
+        }
+
         public FarmOperationResult StopExecution(string reason = null)
         {
+            _dragController?.CancelAll();
+            ClearReferenceHighlight();
             bool wasRunning = IsExecuting;
             FarmOperationResult result = new FarmOperationResult(FarmResultCode.NotRunning);
             try { if (_execution != null) result = _execution.Stop(); }
             catch (Exception error) { EmberDebug.LogError(TAG, error.ToString()); }
-            finally
-            {
-                _speed = 1; Time.timeScale = 1;
-            }
+            finally { Time.timeScale = 1; }
             SaveM1Progress();
             if (wasRunning && !string.IsNullOrEmpty(reason)) _workspace?.RecordControl(reason);
             RefreshExecutionView();
@@ -209,6 +217,8 @@ namespace Game.FarmM1
                 return new FarmOperationResult(FarmResultCode.Busy);
             try
             {
+                _dragController?.CancelAll();
+                ClearReferenceHighlight();
                 var result = _execution.Reset(_sceneActions.ResetPosition);
                 if (result.Succeeded)
                 {
@@ -228,10 +238,10 @@ namespace Game.FarmM1
 
         public FarmOperationResult SetExecutionSpeed(float speed)
         {
-            if (!CanUseExecutionControls() || (speed != 0.5f && speed != 1 && speed != 2))
+            if (!CanUseExecutionControls() || (speed != 0.25f && speed != 1 && speed != 2 && speed != 5))
                 return new FarmOperationResult(FarmResultCode.InvalidArgument);
             _speed = speed;
-            Time.timeScale = IsExecuting ? speed : 1;
+            Time.timeScale = 1;
             RefreshExecutionView();
             return new FarmOperationResult(FarmResultCode.Success);
         }
