@@ -5,13 +5,15 @@
             "templateId": "base",
             "version": "0.5.5",
             "frameworkVersion": "0.11.1",
-            "deployedAt": "2026-09-08 15:53:43"
+            "deployedAt": "2026-09-08 15:53:43",
+            "contentHash": ""
         },
         {
             "templateId": "source3d-2p5d",
-            "version": "0.3.5",
-            "frameworkVersion": "0.12.0",
-            "deployedAt": "2026-09-12 17:42:47"
+            "version": "0.4.0",
+            "frameworkVersion": "0.17.0",
+            "deployedAt": "2026-10-02T18:55:36.2018116Z",
+            "contentHash": "0ad733aaf3f71e7f77625ba7f814ddb9"
         }
     ]
 }
