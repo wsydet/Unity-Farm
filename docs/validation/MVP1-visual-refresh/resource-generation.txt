@@ -1,0 +1,80 @@
+Saved at 2026-10-03T04:17:44.4594843+08:00
+Backup: docs/backups/MVP1-visual-refresh/20261003-041741-154
+Formal EUI prefabs saved; business bindings regenerated through EUI center. Compilation and runtime require separate verification.
+Framework skins: 4, 5; Noto Sans CJK body slot: 1
+Skin wiring: EUIFarmDragGhostItem / 2 graphics
+UI: Assets/GameResource/Resources/UI/Module/FarmM1/Prefabs/EUIFarmDragGhostItem.prefab
+Skin wiring: EUIFarmInstructionItem / 19 graphics
+UI: Assets/GameResource/Resources/UI/Module/FarmM1/Prefabs/EUIFarmInstructionItem.prefab
+Skin wiring: EUIFarmLogItem / 1 graphics
+UI: Assets/GameResource/Resources/UI/Module/FarmM1/Prefabs/EUIFarmLogItem.prefab
+Skin wiring: EUIFarmMarkerItem / 2 graphics
+UI: Assets/GameResource/Resources/UI/Module/FarmM1/Prefabs/EUIFarmMarkerItem.prefab
+Skin wiring: EUIFarmMethodItem / 6 graphics
+UI: Assets/GameResource/Resources/UI/Module/FarmM1/Prefabs/EUIFarmMethodItem.prefab
+Skin wiring: Template / 7 graphics
+Skin wiring: Template / 7 graphics
+Skin wiring: Template / 7 graphics
+Skin wiring: EUIFarmParameterItem / 23 graphics
+UI: Assets/GameResource/Resources/UI/Module/FarmM1/Prefabs/EUIFarmParameterItem.prefab
+Skin wiring: EUIFarmReferenceItem / 9 graphics
+UI: Assets/GameResource/Resources/UI/Module/FarmM1/Prefabs/EUIFarmReferenceItem.prefab
+Skin wiring: ReferenceTemplate / 9 graphics
+Skin wiring: MethodTemplate / 6 graphics
+Skin wiring: InstructionTemplate / 19 graphics
+Skin wiring: LogTemplate / 1 graphics
+Skin wiring: FunctionCallTemplate / 8 graphics
+Skin wiring: Template / 7 graphics
+Skin wiring: Template / 7 graphics
+Skin wiring: Template / 7 graphics
+Skin wiring: ParameterRoot / 25 graphics
+Skin wiring: GhostRoot / 2 graphics
+Skin wiring: Template / 7 graphics
+Skin wiring: Template / 7 graphics
+Skin wiring: Template / 7 graphics
+Skin wiring: Template / 7 graphics
+Skin wiring: Template / 7 graphics
+Skin wiring: EUIFarmWorkspaceItem / 189 graphics
+UI: Assets/GameResource/Resources/UI/Module/FarmM1/Prefabs/EUIFarmWorkspaceItem.prefab
+Skin wiring: ReferenceTemplate / 9 graphics
+Skin wiring: MethodTemplate / 6 graphics
+Skin wiring: InstructionTemplate / 19 graphics
+Skin wiring: LogTemplate / 1 graphics
+Skin wiring: FunctionCallTemplate / 8 graphics
+Skin wiring: Template / 7 graphics
+Skin wiring: Template / 7 graphics
+Skin wiring: Template / 7 graphics
+Skin wiring: ParameterRoot / 25 graphics
+Skin wiring: GhostRoot / 2 graphics
+Skin wiring: Template / 7 graphics
+Skin wiring: Template / 7 graphics
+Skin wiring: Template / 7 graphics
+Skin wiring: Template / 7 graphics
+Skin wiring: Template / 7 graphics
+Skin wiring: FarmWorkspace / 193 graphics
+Skin wiring: Template / 7 graphics
+Skin wiring: Template / 7 graphics
+Skin wiring: Template / 7 graphics
+Skin wiring: Template / 7 graphics
+Skin wiring: Template / 7 graphics
+Skin wiring: EUIGamePlayPanel / 2 graphics
+UI: Assets/GameResource/Resources/UI/Common/Prefabs/EUIGamePlayPanel.prefab
+Skin wiring: EUIMainPanel / 17 graphics
+UI: Assets/GameResource/Resources/UI/Common/Prefabs/EUIMainPanel.prefab
+Skin wiring: EUISettingPanel / 27 graphics
+UI: Assets/GameResource/Resources/UI/Common/Prefabs/EUISettingPanel.prefab
+Material: Assets/GameResource/FarmM1/Materials/Ground.mat
+Material: Assets/GameResource/FarmM1/Materials/Grass.mat
+Material: Assets/GameResource/FarmM1/Materials/Timber.mat
+Material: Assets/GameResource/FarmM1/Materials/Selection.mat
+Material: Assets/GameResource/FarmM1/Materials/Control.mat
+Material: Assets/GameResource/FarmM1/Materials/DroneBlue.mat
+Material: Assets/GameResource/FarmM1/Materials/Dark.mat
+Material: Assets/GameResource/FarmM1/Materials/WheatGold.mat
+Material: Assets/GameResource/FarmM1/Materials/Leaf.mat
+Material: Assets/GameResource/FarmM1/Materials/Soil.mat
+Material: Assets/GameResource/FarmM1/Materials/CarrotOrange.mat
+Material: Assets/GameResource/FarmM1/Materials/Stone.mat
+Material: Assets/GameResource/FarmM1/Materials/Water.mat
+Scene: Assets/Game/Scenes/GameplayScene.unity
+Volume: Assets/GameResource/FarmM1/Rendering/FarmPastelProfile.asset

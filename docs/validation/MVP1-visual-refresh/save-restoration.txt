@@ -1,0 +1,4 @@
+Original progress restored: True
+Pending backup pointer: False
+Run in background restored: False
+Backup: C:\Users\wuyu\My\Unity Farm\docs/backups/P6/save-20261003-034318-920.json
