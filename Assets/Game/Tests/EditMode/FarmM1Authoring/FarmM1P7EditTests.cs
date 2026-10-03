@@ -68,6 +68,7 @@ namespace Game.FarmM1.Tests
             Assert.That(_world.MoveTo(_drone, _b).Succeeded, Is.True);
             Assert.That(_world.Harvest(_drone, _b, _carrot).Succeeded, Is.True);
             Assert.That(_world.Plant(_drone, _b, _carrot).Succeeded, Is.True);
+            _world.SellCrops();
         }
         #endregion
 
@@ -110,6 +111,7 @@ namespace Game.FarmM1.Tests
                 Assert.That(_execution.Run().Succeeded, Is.True, "round=" + round);
                 Assert.That(_workspace.CanEdit, Is.False);
                 if (round % 2 == 0) FinishPass(); // 交替覆盖移动等待取消和奖励已提交。
+                _world.SellCrops(); // 本轮关键操作：玩家出售库存。
                 long coins = _world.Progress.Coins;
                 long count = _execution.Runner.UpdateCount;
                 Assert.That(coins, Is.EqualTo(round % 2 == 0 ? 6 : 0));
@@ -183,7 +185,7 @@ namespace Game.FarmM1.Tests
             next.TryGetPlot(_a, out var a); next.TryGetPlot(_b, out var b);
             Assert.That(a.GrowthRemaining, Is.EqualTo(30m));
             Assert.That(b.GrowthRemaining, Is.EqualTo(20m));
-            next.Advance(30m); next.MoveTo(_drone, _a); next.Harvest(_drone, _a, _wheat);
+            next.Advance(30m); next.MoveTo(_drone, _a); next.Harvest(_drone, _a, _wheat); next.SellCrops();
             Assert.That(saved.WithPractice(next.Progress, false).coins, Is.EqualTo(30));
             runner.Reset();
             var reset = saved.WithPractice(next.Progress, false);

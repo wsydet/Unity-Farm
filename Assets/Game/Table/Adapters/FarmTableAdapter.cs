@@ -48,7 +48,7 @@ namespace Game.Farm.Table
                 {
                     if (crop == null) return new FarmOperationResult(FarmResultCode.InvalidConfiguration, "Null crop row.");
                     normalized.Add(new CropConfig(new FarmId(crop.Id), crop.DisplayName, crop.GrowthSeconds,
-                        crop.YieldAmount, crop.UnitPrice, crop.Unlocked));
+                        crop.YieldAmount, crop.UnitPrice, crop.Unlocked, crop.RequiresWater));
                 }
                 FarmRulesRow selected = null;
                 foreach (FarmRulesRow row in rules)

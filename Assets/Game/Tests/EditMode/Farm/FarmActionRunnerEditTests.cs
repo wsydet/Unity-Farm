@@ -152,9 +152,9 @@ namespace Game.Farm.Tests
             string checkpoint = f.Fingerprint();
             var rows = new[] { f.Instruction(FarmMethod.Harvest, default, default, phase: FarmLifecyclePhase.Start) };
             f.RunProgram(runner, f.Receivers, rows);
-            Assert.That(f.World.Progress.Coins, Is.EqualTo(14));
+            Assert.That(f.World.Progress.Coins, Is.Zero);
             runner.Stop();
-            Assert.That(f.World.Progress.Coins, Is.EqualTo(14));
+            Assert.That(f.World.Progress.Coins, Is.Zero);
             Assert.That(driver.Feedback, Is.False);
             runner.Reset();
             Assert.That(f.Fingerprint(), Is.EqualTo(checkpoint));
@@ -204,7 +204,7 @@ namespace Game.Farm.Tests
             rows.Clear(); f.Receivers.Clear();
             AdvanceUntil(runner, () => runner.JobsCompletedCount == 1);
             Assert.That(completed.Count, Is.EqualTo(6));
-            Assert.That(f.World.Progress.Coins, Is.EqualTo(26));
+            Assert.That(f.World.Progress.Coins, Is.Zero);
         }
 
         [TestCase(false)]
@@ -277,12 +277,12 @@ namespace Game.Farm.Tests
             var runner = new FarmLifecycleRunner(f.World, driver);
             var rows = new[] { f.Instruction(FarmMethod.Harvest, default, default, phase: FarmLifecyclePhase.Start) };
             Assert.Throws<InvalidOperationException>(() => f.RunProgram(runner, f.Receivers, rows));
-            Assert.That(f.World.Progress.Coins, Is.EqualTo(14));
+            Assert.That(f.World.Progress.Coins, Is.Zero);
             Assert.That(runner.IsRunning, Is.False);
             driver.ThrowPresent = false;
             f.RunProgram(runner, f.Receivers, rows);
             Assert.That(runner.LastOutcomes.Single().Result.Code, Is.EqualTo(FarmResultCode.Empty));
-            Assert.That(f.World.Progress.Coins, Is.EqualTo(14));
+            Assert.That(f.World.Progress.Coins, Is.Zero);
         }
         #endregion
     }

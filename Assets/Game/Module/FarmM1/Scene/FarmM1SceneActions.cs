@@ -89,7 +89,7 @@ namespace Game.FarmM1
             {
                 case FarmMethod.Harvest:
                     string crop = _world.Configuration.TryGetCrop(result.CropId, out var config) ? config.DisplayName : result.CropId.Value;
-                    return "收获成功\n" + crop + " +" + result.Quantity + " · +" + result.Coins + "g";
+                    return "收获成功\n" + crop + " +" + result.Quantity + " · 已入仓储";
                 case FarmMethod.Plant: return "播种成功\n开始生长";
                 case FarmMethod.Water: return (result.Refreshed ? "刷新湿润" : "浇水成功") + "\n生长 +"
                     + ((_world.Configuration.Rules.WetGrowthMultiplier - 1) * 100).ToString("0.#") + "%";
@@ -136,10 +136,14 @@ namespace Game.FarmM1
         internal FarmM1SceneActions(FarmM1SceneBinding scene, FarmSessionState world)
         {
             _scene = scene; _world = world;
+            if (world.TryGetDrone(scene.Drone.Id, out var savedDrone) && savedDrone.LocationId.IsValid)
+                foreach (var view in scene.GetObjects()) if (view.Id.Equals(savedDrone.LocationId))
+                    scene.Drone.transform.position = new Vector3(view.transform.position.x, scene.Drone.transform.position.y, view.transform.position.z);
             _checkpointPosition = scene.Drone.transform.position;
-            _views = new[] { scene.Drone, scene.Field1, scene.Field2 };
+            _views = new[] { scene.Drone, scene.Field1, scene.Field2, scene.LockedField };
             var colors = new Dictionary<FarmId, Color>
             { [scene.Field1.InitialCropId] = scene.Field1.ReadCropColor(), [scene.Field2.InitialCropId] = scene.Field2.ReadCropColor() };
+            colors[new FarmId("potato")] = new Color(.74f,.56f,.27f);
             foreach (var view in _views) view.InitializePresentation(colors);
         }
 

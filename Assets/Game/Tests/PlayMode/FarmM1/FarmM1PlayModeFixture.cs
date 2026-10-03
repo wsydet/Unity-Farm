@@ -186,7 +186,7 @@ namespace Game.FarmM1.Tests.PlayMode
                     && Page.Logic?.GetType().FullName == "Game.UI.EUIMainPage" && LoadingPageReleased,
                     "FrameworkScene 正常启动且 Loading 已释放", 45);
             }
-            Type type = Type.GetType("Game.FarmM1.FarmM1Module, Assembly-CSharp", true);
+            Type type = Type.GetType("Game.FarmGameplay.FarmGameplayModule, Assembly-CSharp", true);
             Assert.That(EmberModuleCollector.TryGetInstance(out var collector), Is.True);
             var getter = typeof(EmberModuleCollector).GetMethods().Single(m => m.Name == "TryGetModule" && m.IsGenericMethodDefinition);
             object[] values = { null };

@@ -1,4 +1,5 @@
-﻿/*=============================================================
+﻿using Game.FarmGameplay;
+/*=============================================================
  * author       : Bingo
  * prefab name  : EUIFarmReferenceItem
  * ui role      : Item
@@ -14,7 +15,7 @@ namespace Game.UI
     {
         #region 内部参数
         private FarmM1Workspace _workspace;
-        private FarmM1Module _module;
+        private FarmGameplayModule _module;
         private Action<FarmOperationResult> _report;
         private int _slot;
         private FarmId _field;
@@ -35,7 +36,7 @@ namespace Game.UI
         #endregion
         // --------------------------------------------------------
         #region 外部方法
-        internal void Configure(FarmM1Workspace workspace, FarmM1Module module, FarmM1DragController drag,
+        internal void Configure(FarmM1Workspace workspace, FarmGameplayModule module, FarmM1DragController drag,
             int slot, Action<FarmOperationResult> report, FarmId field = default, bool inspectorDrone = false, Action<FarmId> selectHeld = null)
         {
             _workspace = workspace; _module = module; _slot = slot; _report = report; _field = field; _inspectorDrone = inspectorDrone; _selectHeld = selectHeld;
@@ -71,7 +72,7 @@ namespace Game.UI
                 var view = !scene ? null : _slot == 0 ? scene.Field1 : _slot == 1 ? scene.Field2 : scene.LockedField;
                 bool present = view && view.isActiveAndEnabled && view.Id.Equals(_field);
                 Txt_Value.text = (_slot == 0 ? "一号田" : _slot == 1 ? "二号田" : "第三块田")
-                    + (_slot == 2 ? present ? "（锁定）" : "（锁定·不可用）" : usable ? "" : "（不可用）");
+                    + (usable ? "" : _slot == 2 && !_module.ExpansionUnlocked ? present ? "（锁定）" : "（锁定·不可用）" : "（不可用）");
                 Btn_Inspect.interactable = _slot == 2 ? present : usable;
                 _fieldDrag.enabled = usable && _workspace.CanEdit && (_workspace.Pending == null
                     || (_workspace.Pending.Method == FarmMethod.MoveTo && !_workspace.Pending.SelectorOpen));

@@ -4,7 +4,7 @@ using System.Collections.Generic;
 namespace Game.Farm
 {
     public enum FarmLifecyclePhase { Start, Update, Job }
-    public enum FarmMethod { ReportStatus, MoveTo, Harvest, Plant, Water, TryStartJob }
+    public enum FarmMethod { ReportStatus, MoveTo, Harvest, Plant, Water, TryStartJob, IfReady, IfEmpty, IfDry, Else, EndIf, ForEachField, EndForEach }
 
     /// <summary>编辑器替换整条指令，不能修改运行中的指令实例。文本不是执行输入。</summary>
     public sealed class FarmInstruction
@@ -18,8 +18,10 @@ namespace Game.Farm
         public int Order { get; }
         public string DefinitionId { get; }
         public string CalledDefinitionId { get; }
-        public bool NeedsTarget => Method == FarmMethod.MoveTo || Method == FarmMethod.Water;
-        public bool NeedsCrop => Method == FarmMethod.Plant;
+        public bool NeedsTarget => Method == FarmMethod.MoveTo || Method == FarmMethod.Water || IsCondition || Method == FarmMethod.TryStartJob;
+        public bool NeedsCrop => Method == FarmMethod.Plant || Method == FarmMethod.TryStartJob;
+        public bool IsCondition => Method == FarmMethod.IfReady || Method == FarmMethod.IfEmpty || Method == FarmMethod.IfDry;
+        public bool IsControl => IsCondition || Method == FarmMethod.Else || Method == FarmMethod.EndIf || Method == FarmMethod.ForEachField || Method == FarmMethod.EndForEach;
         public string MethodId
         {
             get
@@ -32,7 +34,7 @@ namespace Game.Farm
                     case FarmMethod.Plant: return "plant";
                     case FarmMethod.Water: return "water";
                     case FarmMethod.TryStartJob: return "try_start_job";
-                    default: return null;
+                    default: return Enum.IsDefined(typeof(FarmMethod), Method) ? Method.ToString() : null;
                 }
             }
         }
@@ -115,18 +117,28 @@ namespace Game.Farm
                 return new FarmOperationResult(FarmResultCode.InvalidInstruction);
             bool needsTarget = instruction.NeedsTarget;
             bool needsCrop = instruction.NeedsCrop;
+            // 未指定的调用参数保持旧无参卡兼容；新卡可通过参数窗口绑定。
+            if (instruction.Method == FarmMethod.TryStartJob)
+            {
+                if (instruction.TargetId.Value != null && (!_world.TryGetPlot(instruction.TargetId, out _)
+                    || (_plotAvailable != null && !_plotAvailable(instruction.TargetId))))
+                    return new FarmOperationResult(FarmResultCode.TargetNotFound);
+                if (instruction.CropId.Value != null && !_world.IsCropUnlocked(instruction.CropId))
+                    return new FarmOperationResult(FarmResultCode.CropLocked);
+                return new FarmOperationResult(FarmResultCode.Success);
+            }
             if ((needsTarget && !instruction.TargetId.IsValid) || (!needsTarget && instruction.TargetId.Value != null)
                 || (needsCrop && !instruction.CropId.IsValid) || (!needsCrop && instruction.CropId.Value != null))
                 return new FarmOperationResult(FarmResultCode.InvalidInstruction);
-            if (needsTarget && !_world.TryGetPlot(instruction.TargetId, out _))
+            if (needsTarget && instruction.TargetId.Value != "parameter.field" && !_world.TryGetPlot(instruction.TargetId, out _))
                 return new FarmOperationResult(FarmResultCode.TargetNotFound);
-            if (needsTarget && _plotAvailable != null && !_plotAvailable(instruction.TargetId))
+            if (needsTarget && instruction.TargetId.Value != "parameter.field" && _plotAvailable != null && !_plotAvailable(instruction.TargetId))
                 return new FarmOperationResult(FarmResultCode.TargetNotFound);
-            if (needsCrop)
+            if (needsCrop && instruction.CropId.Value != "parameter.crop")
             {
                 if (!_world.Configuration.TryGetCrop(instruction.CropId, out CropConfig crop))
                     return new FarmOperationResult(FarmResultCode.InvalidConfiguration);
-                if (!crop.Unlocked) return new FarmOperationResult(FarmResultCode.CropLocked);
+                if (!_world.IsCropUnlocked(crop.Id)) return new FarmOperationResult(FarmResultCode.CropLocked);
             }
             return new FarmOperationResult(FarmResultCode.Success);
         }
@@ -163,7 +175,7 @@ namespace Game.Farm
                     if (!_world.Configuration.TryGetCrop(plot.CropId, out var actualCrop))
                         return new FarmOperationResult(FarmResultCode.InvalidConfiguration,
                             receiverId: drone, targetId: target, cropId: plot.CropId);
-                    if (!actualCrop.Unlocked)
+                    if (!_world.IsCropUnlocked(actualCrop.Id))
                         return new FarmOperationResult(FarmResultCode.CropLocked,
                             receiverId: drone, targetId: target, cropId: plot.CropId);
                     return _world.Harvest(drone, target, plot.CropId);

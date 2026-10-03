@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Game.FarmGameplay;
+using System;
 using System.Collections.Generic;
 using Ember.UI;
 using Game.Farm;
@@ -181,7 +182,7 @@ namespace Game.FarmM1
             CancelRequested?.Invoke();
         }
 
-        /// <summary>由现有 FarmM1Module.Update 驱动；Esc 属于现有 Input System，不另建输入模块。</summary>
+        /// <summary>由现有 FarmGameplayModule.Update 驱动；Esc 属于现有 Input System，不另建输入模块。</summary>
         public void Tick()
         {
             if (_disposed) return;

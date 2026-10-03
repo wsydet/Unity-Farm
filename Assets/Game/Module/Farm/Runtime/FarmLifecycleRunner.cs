@@ -50,6 +50,8 @@ namespace Game.Farm
                 if (definition == null || string.IsNullOrWhiteSpace(definition.Id) || string.IsNullOrWhiteSpace(definition.Name)
                     || !ids.Add(definition.Id) || definition.Version < 0)
                     return new FarmOperationResult(FarmResultCode.InvalidInstruction, "执行卡定义身份无效或重复。");
+                var structure = FarmProgramStructure.Validate(definition.Body);
+                if (!structure.Succeeded) return structure;
                 var orders = new HashSet<int>();
                 foreach (var row in definition.Body)
                 {
@@ -89,6 +91,10 @@ namespace Game.Farm
                     // 一个回调内先取得占用，再开始作业；空体也不会让后续调用抢占。
                     _job = definition; _jobOrigin = row.Phase; CurrentJobId = ++_nextJobId; JobsStartedCount++;
                     _actionIndex = 0; _presenting = false; _wait = null;
+                    _parameterField = row.TargetId.IsValid ? row.TargetId : new FarmId("field_1");
+                    _parameterCrop = row.CropId.IsValid ? row.CropId : new FarmId("wheat");
+                    _loops.Clear();
+                    _jobSteps = 0;
                     continue;
                 }
                 var outcome = new FarmInstructionOutcome(row, _executor.Execute(row, Program.Receivers), RunId);

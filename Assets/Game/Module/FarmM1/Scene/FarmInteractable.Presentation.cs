@@ -73,7 +73,7 @@ namespace Game.FarmM1
                 var block = new MaterialPropertyBlock(); renderer.GetPropertyBlock(block);
                 Color color = renderer.sharedMaterial.GetColor("_BaseColor");
                 _surfaces.Add(new Surface { Renderer = renderer, Original = original, Block = block,
-                    Color = color, DisplayColor = color, Soil = _kind == FarmSceneObjectKind.Plot && !inCrop,
+                    Color = color, DisplayColor = color, Soil = (_kind == FarmSceneObjectKind.Plot || _kind == FarmSceneObjectKind.LockedPlot) && !inCrop,
                     Crop = inCrop && renderer.name == "Crop" });
             }
         }

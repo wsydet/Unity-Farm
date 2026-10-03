@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Game.FarmGameplay;
+using System;
 using Ember.Basic;
 using Ember.UI;
 using Game.Farm;
@@ -25,7 +26,7 @@ namespace Game.UI
                 _farmItem = FarmM1ViewItems.Bind<EUIFarmWorkspaceItem>(root);
                 _farmView = (EUIFarmWorkspaceItem)_farmItem.Logic;
                 _farmView.Configure(workspace, _farmModule,
-                    () => ((IFarmM1WorkspaceHost)this).IsWorkspaceInteractive);
+                    () => ((IFarmWorkspaceHost)this).IsWorkspaceInteractive);
                 _farmModule.SetWorkspaceDragController(this, _farmView.DragController);
                 if (_farmViewVisible) _farmItem.Show();
             }

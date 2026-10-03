@@ -115,7 +115,7 @@ namespace Game.FarmM1.Tests
             Add(FarmMethod.MoveTo, FarmLifecyclePhase.Update, _a);
             Add(FarmMethod.Harvest, FarmLifecyclePhase.Update);
             _execution.Run(); Cycle(); Cycle();
-            Assert.That(_world.Progress.Coins, Is.EqualTo(14));
+            Assert.That(_world.Progress.GetStock(_crop), Is.EqualTo(2));
             Assert.That(_execution.Runner.LastOutcomes.Last().Result.Code, Is.EqualTo(FarmResultCode.Empty));
             _execution.Stop();
             string id = _workspace.Definitions.Single().Id;
@@ -124,7 +124,7 @@ namespace Game.FarmM1.Tests
             Assert.That(_workspace.FindDefinition(id).Body.Count, Is.EqualTo(3));
             Assert.That(_workspace.Update.Single().CalledDefinitionId, Is.EqualTo(id));
             _execution.Run(); Cycle(); Cycle();
-            Assert.That(_execution.Runner.UpdateCount, Is.EqualTo(2)); Assert.That(_world.Progress.Coins, Is.EqualTo(14));
+            Assert.That(_execution.Runner.UpdateCount, Is.EqualTo(2)); Assert.That(_world.Progress.GetStock(_crop), Is.EqualTo(2));
         }
 
         [Test]
@@ -204,7 +204,7 @@ namespace Game.FarmM1.Tests
             for (int i = 0; i < 3; i++)
             {
                 _execution.Run(); Cycle();
-                Assert.That(_world.Progress.Coins, Is.EqualTo(14));
+                Assert.That(_world.Progress.GetStock(_crop), Is.EqualTo(2));
                 bool restored = false;
                 _execution.Reset(() =>
                 {

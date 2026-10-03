@@ -22,7 +22,18 @@ namespace Game.UI
         private void RefreshStatus()
         {
             var progress = _module.CumulativeProgress;
+            if (progress == null) return; // Gameplay 模块释放期间不读取已解除的会话。
             Txt_Coins.text = "金币 " + progress.coins;
+            var expansion = Item.GameObject.GetComponent<FarmExpansionView>();
+            if (expansion)
+            {
+                var stocks = _workspace.Progress;
+                expansion.Stock.text = "主控中心.仓储（只读）\n小麦 " + stocks.GetStock(new FarmId("wheat"))
+                    + " · 胡萝卜 " + stocks.GetStock(new FarmId("carrot")) + " · 土豆 " + stocks.GetStock(new FarmId("potato"));
+                expansion.Sell.interactable = stocks.GetStock(new FarmId("wheat")) > 0 || stocks.GetStock(new FarmId("carrot")) > 0 || stocks.GetStock(new FarmId("potato")) > 0;
+                expansion.Expand.interactable = !_module.IsExecuting && !_module.ExpansionUnlocked && progress.coins >= 15;
+                expansion.Expand.GetComponentInChildren<TMPro.TMP_Text>().text = _module.ExpansionUnlocked ? "第三块田 · 已解锁" : "扩建第三块田 · 15g";
+            }
             Txt_WheatTotal.text = "小麦累计 " + progress.wheatYield;
             Txt_CarrotTotal.text = "胡萝卜累计 " + progress.carrotYield;
             Txt_RunState.text = (_module.IsExecutionPaused ? "已暂停" : _workspace.IsRunning ? "运行中" : "已停止") + " · " + _module.ExecutionSpeed.ToString("0.##") + "x"
@@ -54,7 +65,7 @@ namespace Game.UI
                 Txt_PlotPrice.text = "单价：" + (hasCrop ? crop.UnitPrice + "g" : "—");
             }
             else if (selected.Kind == FarmSceneObjectKind.Well) Txt_WellInfo.text = "水井\nM1 浇水不消耗水量。";
-            else if (selected.Kind == FarmSceneObjectKind.LockedPlot) Txt_LockedPlotInfo.text = (progress.coins >= 15 ? "第三块田 · 仍锁定\n已达到 15g 预告门槛；M2 开放购买。" : "第三块田 · 锁定\n15g · M2 开放购买。");
+            else if (selected.Kind == FarmSceneObjectKind.LockedPlot) Txt_LockedPlotInfo.text = (progress.coins >= 15 ? "第三块田 · 可扩建\n在主控中心花费 15g 购买。" : "第三块田 · 锁定\n先出售仓储作物，积攒 15g。");
             RefreshDesktop();
         }
         #endregion

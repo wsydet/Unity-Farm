@@ -110,7 +110,7 @@ namespace Game.Farm.Table.Tests
                 Assert.That(result.Succeeded, Is.True, string.Join("\n", result.Diagnostics));
                 var adapter = new FarmTableAdapter();
                 Assert.That(adapter.TryPublish(engine.Database).Succeeded);
-                Assert.That(adapter.Current.Crops.Count, Is.EqualTo(2));
+                Assert.That(adapter.Current.Crops.Count, Is.EqualTo(3));
                 Assert.That(adapter.Current.Rules.WetDurationSeconds, Is.GreaterThan(0));
             }
         }
@@ -285,7 +285,8 @@ namespace Game.Farm.Table.Tests
                 var harvest = world.Harvest(drone, plot, crop.Id);
                 Assert.That(harvest.Succeeded);
                 Assert.That(harvest.Quantity, Is.EqualTo(crop.YieldAmount));
-                Assert.That(harvest.Coins, Is.EqualTo(crop.YieldAmount * crop.UnitPrice));
+                Assert.That(harvest.Coins, Is.Zero);
+                Assert.That(world.SellCrops().Coins, Is.EqualTo(crop.YieldAmount * crop.UnitPrice));
             }
         }
     }

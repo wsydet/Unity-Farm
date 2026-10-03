@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 6374778839864576098}
   - component: {fileID: 2603133804049219429}
   - component: {fileID: 7879870220508285614}
+  - component: {fileID: 8529138955938112650}
   m_Layer: 5
   m_Name: EUIFarmDragGhostItem
   m_TagString: Untagged
@@ -131,15 +132,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.9254902, g: 0.7490196, b: 0.35686275, a: 1}
+  m_Color: {r: 0.997, g: 0.998, b: 1, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
-  m_Type: 0
+  m_Sprite: {fileID: 21300000, guid: 11c6f56c6868e214b80f3bb211ea0599, type: 3}
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -148,6 +149,25 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &8529138955938112650
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4754580146162938927}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93025e4157deee04db9d3095c0f71961, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.FarmUiSkinBinding
+  Entries:
+  - Target: {fileID: 7879870220508285614}
+    Light: {r: 0.997, g: 0.998, b: 1, a: 1}
+    Dark: {r: 0.2, g: 0.21, b: 0.235, a: 1}
+  - Target: {fileID: 3163254423778164988}
+    Light: {r: 0.16, g: 0.19, b: 0.25, a: 1}
+    Dark: {r: 0.93, g: 0.94, b: 0.96, a: 1}
 --- !u!1 &8977339764584231699
 GameObject:
   m_ObjectHideFlags: 0
@@ -202,7 +222,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 8977339764584231699}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Script: {fileID: 11500000, guid: 54679fcd251ee6b4eb0752e1e279265f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
   m_Material: {fileID: 0}
@@ -215,15 +235,15 @@ MonoBehaviour:
       m_Calls: []
   m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: a32ba8ab7d4aa814e8b5f0a267b29b42, type: 2}
-  m_sharedMaterial: {fileID: 5312024000564916581, guid: a32ba8ab7d4aa814e8b5f0a267b29b42, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 1d852e3987a9fd3439a714c1fde3354e, type: 2}
+  m_sharedMaterial: {fileID: 4737817129227129463, guid: 1d852e3987a9fd3439a714c1fde3354e, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.08235294, g: 0.15294118, b: 0.13725491, a: 0.9647059}
+  m_fontColor: {r: 0.16, g: 0.19, b: 0.25, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -246,7 +266,7 @@ MonoBehaviour:
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 1
+  m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 4096
   m_textAlignment: 65535
@@ -285,3 +305,17 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+  _key: 
+  _fontSkinId: 0
+  _fontSlotId: 1
+  _skinFonts:
+  - SkinId: 1
+    SlotId: 1
+  - SkinId: 2
+    SlotId: 1
+  - SkinId: 3
+    SlotId: 1
+  - SkinId: 4
+    SlotId: 1
+  - SkinId: 5
+    SlotId: 1

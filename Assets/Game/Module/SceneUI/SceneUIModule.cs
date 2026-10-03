@@ -167,7 +167,7 @@ namespace Game.Module
 
             RegisterCinemachineChannel(
                 WorldChannel,
-                GamePages.EUISceneUIPage,
+                FarmUiPages.WorldAnnotations,
                 ResolveSceneCamera(),
                 ResolveViewCatalog(),
                 options);

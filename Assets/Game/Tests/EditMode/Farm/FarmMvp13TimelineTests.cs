@@ -68,7 +68,7 @@ namespace Game.Farm.Tests
             Assert.That(runner.UpdateCount, Is.EqualTo(4)); Assert.That(runner.BusySkippedCount, Is.EqualTo(3));
             Assert.That(runner.CurrentJobId, Is.EqualTo(jobId)); Assert.That(f.World.Progress.Coins, Is.Zero);
             Steps(runner, .4m); Assert.That(runner.JobsCompletedCount, Is.EqualTo(1)); Assert.That(driver.Arrivals, Is.EqualTo(1));
-            Assert.That(f.World.Progress.Coins, Is.EqualTo(12));
+            Assert.That(f.World.Progress.Coins, Is.Zero);
             Steps(runner, .6m); Assert.That(runner.JobsStartedCount, Is.EqualTo(2)); Assert.That(runner.StartCount, Is.EqualTo(1));
         }
 
@@ -95,9 +95,9 @@ namespace Game.Farm.Tests
             var f = new FarmTestWorld(); var driver = new Driver { FeedbackDuration = 2m }; var runner = new FarmLifecycleRunner(f.World, driver);
             string checkpoint = f.Fingerprint();
             runner.Run(f.Receivers, new[] { Call(FarmLifecyclePhase.Start) }, new[] { Job(f, FarmMethod.Harvest, FarmMethod.Plant) });
-            Assert.That(f.World.Progress.Coins, Is.EqualTo(14));
+            Assert.That(f.World.Progress.Coins, Is.Zero);
             runner.Pause(); runner.Advance(10m); Assert.That(driver.Feedback.RemainingSeconds, Is.EqualTo(2m));
-            runner.Resume(); runner.Advance(.5m); Assert.That(f.World.Progress.Coins, Is.EqualTo(14));
+            runner.Resume(); runner.Advance(.5m); Assert.That(f.World.Progress.Coins, Is.Zero);
             var old = driver.Feedback; runner.Stop(); old.Advance(20m);
             Assert.That(runner.JobsCancelledCount, Is.EqualTo(1));
             Assert.That(f.Plot(f.PlotA).Phase, Is.EqualTo(FarmPlotPhase.Empty));

@@ -33,16 +33,16 @@ namespace Game.FarmM1.Tests
         }
 
         [Test]
-        public void FieldReferencesAreAutomaticFixedReadOnlyAndExcludeLockedEvenIfSceneMisreports()
+        public void FieldReferencesKeepIndicesAndExposeRegisteredExpansion()
         {
             var locked = new FarmId("field_3"); _world.RegisterPlot(locked);
             Assert.That(_workspace.FieldReferences, Is.EqualTo(new[] { _field1, _field2, locked }));
             Assert.That(_workspace.IsFieldReferenceAvailable(_field1), Is.True, "田地引用不依赖逐田注册或无人机注册。");
-            Assert.That(_workspace.IsFieldReferenceAvailable(locked), Is.False);
+            Assert.That(_workspace.IsFieldReferenceAvailable(locked), Is.True);
             Assert.Throws<NotSupportedException>(() => ((IList<FarmId>)_workspace.FieldReferences)[0] = _field2);
             Assign(); CreateJob(); _scene.Plots.Remove(_field1);
             Assert.That(_workspace.FieldReferences[0], Is.EqualTo(_field1));
-            Assert.That(_workspace.GetTargetCandidates(0, FarmMethod.MoveTo), Is.EqualTo(new[] { _field2 }));
+            Assert.That(_workspace.GetTargetCandidates(0, FarmMethod.MoveTo), Is.EqualTo(new[] { new FarmId("parameter.field"), _field2, locked }));
         }
 
         [Test]

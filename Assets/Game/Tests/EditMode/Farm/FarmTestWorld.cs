@@ -80,7 +80,7 @@ namespace Game.Farm.Tests
             foreach (FarmDroneState drone in snapshot.Drones) text.Append('|').Append(drone.Id).Append(':').Append(drone.LocationId);
             foreach (CropConfig crop in World.Configuration.Crops)
                 text.Append('|').Append(crop.Id).Append(':').Append(snapshot.Progress.GetYield(crop.Id))
-                    .Append(':').Append(snapshot.Progress.GetHarvestCount(crop.Id));
+                    .Append(':').Append(snapshot.Progress.GetHarvestCount(crop.Id)).Append(':').Append(snapshot.Progress.GetStock(crop.Id));
             return text.ToString();
         }
 

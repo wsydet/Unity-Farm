@@ -1,26 +1,26 @@
-﻿using System;
+﻿using Game.FarmM1;
+using System;
 using Ember.Basic;
 using Game.Module;
 using Game.Module.Guide;
 using UnityEngine;
 
-namespace Game.FarmM1
+namespace Game.FarmGameplay
 {
-    public sealed partial class FarmM1Module
+    public sealed partial class FarmGameplayModule
     {
         #region 内部参数
-        internal const string SaveKey = "UnityFarm.MVP1.Progress.v1";
-        private FarmM1ProgressRecord _entryProgress;
-        private FarmM1ProgressRecord _savedProgress;
+        internal const string SaveKey = FarmProgressModule.SaveKey;
+        private FarmProgressModule _progressModule;
+        private FarmM1ProgressRecord _entryProgress => _progressModule?.Entry;
+        private FarmM1ProgressRecord _savedProgress => _progressModule?.Current;
         private FarmM1GuideFacts _guideFacts;
         private FarmM1GuideConfig _guideAsset;
         private GuideConfig _guideSessionConfig;
         private GuideModule _guide;
         private bool _guideListening;
-        private bool _completionPresented;
         private long _guideCycle;
-        private string _lastSavedJson;
-        public FarmM1ProgressRecord CumulativeProgress => _savedProgress?.Copy();
+        public FarmM1ProgressRecord CumulativeProgress => _progressModule?.Snapshot;
         public bool GuideSubscriptionActive => _guideListening;
         public int GuideStep => _guideListening && _guide != null && _guide.CurGuide != null ? _guide.CurGuide.CurStepIndex : -1;
         public string GuideHint
@@ -28,7 +28,7 @@ namespace Game.FarmM1
             get
             {
                 if (_savedProgress == null) return null;
-                if (_savedProgress.completed) return "M1 已完成 · 第三块田 15g / 水井 / 自驱将在 M2 开放。";
+                if (_savedProgress.completed) return "入门已完成 · 出售库存、购买第三块田，尝试条件卡与遍历。";
                 if (!_guideAsset) return "引导暂不可用；可以自由练习。";
                 int step = GuideStep;
                 if (step < 0) return null;
@@ -41,32 +41,15 @@ namespace Game.FarmM1
         #endregion
 
         #region 内部方法
-        private void LoadM1Progress()
+        private void LoadProgress()
         {
-            var prefs = PlayerPrefsModule.Instance;
-            string json = prefs.GetString(SaveKey);
-            FarmM1ProgressRecord candidate = null;
-            try { if (!string.IsNullOrEmpty(json)) candidate = JsonUtility.FromJson<FarmM1ProgressRecord>(json); }
-            catch (Exception error) { EmberDebug.LogWarning(TAG, "M1 存档无法读取：" + error.Message); }
-            if (candidate == null || !candidate.IsValid(_session.Configuration))
-            {
-                if (!string.IsNullOrEmpty(json))
-                {
-                    prefs.SetString(SaveKey + ".invalid." + DateTime.UtcNow.Ticks, json);
-                    prefs.Save();
-                    EmberDebug.LogWarning(TAG, "不一致的 M1 存档已隔离备份；重新开始练习。");
-                }
-                candidate = new FarmM1ProgressRecord();
-            }
-            _entryProgress = candidate.Copy();
-            _savedProgress = candidate.Copy();
-            _completionPresented = candidate.completionPresented || candidate.completed;
-            _lastSavedJson = null;
+            _progressModule.Attach(_session);
         }
 
-        private void CreateM1Guide()
+        private void CreateGuide()
         {
             _guideFacts = new FarmM1GuideFacts();
+            _progressModule.BindGuide(_guideFacts);
             _guideAsset = Resources.Load<FarmM1GuideConfig>(FarmM1GuideConfig.ResourcePath);
             _guide = GuideModule.Instance;
             if (!_guideAsset || _guideAsset.entries.Count != 1 || _guideAsset.goals.Length != 7
@@ -77,7 +60,7 @@ namespace Game.FarmM1
             }
         }
 
-        private void ResumeM1Guide()
+        private void ResumeGuide()
         {
             if (_guideListening || !_guideAsset || _guideFacts == null || !CanUseExecutionControls()) return;
             if (_savedProgress.completed) return;
@@ -93,11 +76,11 @@ namespace Game.FarmM1
             _workspace.Changed += OnGuideWorkspaceChanged;
             _guideFacts.ObserveEdit(_workspace);
             _guide.Start();
-            NotifyM1Guide(FarmM1Events.Entered);
+            NotifyGuide(FarmM1Events.Entered);
             RefreshExecutionView();
         }
 
-        private void SuspendM1Guide()
+        private void SuspendGuide()
         {
             if (_guideListening)
             {
@@ -113,76 +96,64 @@ namespace Game.FarmM1
         {
             int hadReference = _guideFacts.CompletedFacts[1];
             if (!_guideListening || !_guideFacts.ObserveEdit(_workspace)) return;
-            NotifyM1Guide(hadReference == 0 && _guideFacts.CompletedFacts[1] == 1
+            NotifyGuide(hadReference == 0 && _guideFacts.CompletedFacts[1] == 1
                 ? FarmM1Events.ReferenceEstablished : FarmM1Events.InstructionsChanged);
+            SaveProgress();
             RefreshExecutionView();
         }
 
-        private void NotifyM1Guide(int eventId)
+        private void NotifyGuide(int eventId)
         {
             if (_guideListening) _guide.NotifyCustom(eventId);
         }
 
-        private void ObserveM1Outcome(Game.Farm.FarmInstructionOutcome outcome)
+        private void ObserveOutcome(Game.Farm.FarmInstructionOutcome outcome)
         {
             // 使用真实核心总值；重复通知仅覆写相同值，绝不把 Outcome 奖励再加一遍。
-            SaveM1Progress();
+            if (outcome.Result.Succeeded && (outcome.Instruction.Method == Game.Farm.FarmMethod.Harvest || outcome.Instruction.Method == Game.Farm.FarmMethod.Plant || outcome.Instruction.Method == Game.Farm.FarmMethod.Water)) SaveProgress();
             _guideFacts?.ObserveOutcome(outcome, _execution.Runner.Program, _workspace.Revision);
-            NotifyM1Guide(FarmM1Events.OutcomeObserved);
+            NotifyGuide(FarmM1Events.OutcomeObserved);
         }
 
-        private void UpdateM1Guide()
+        private void UpdateGuide()
         {
             if (_guideFacts == null || _execution == null) return;
-            if (!CanUseExecutionControls()) { SuspendM1Guide(); return; }
-            if (_savedProgress.completed) { SuspendM1Guide(); return; }
-            ResumeM1Guide();
+            if (!CanUseExecutionControls()) { SuspendGuide(); return; }
+            if (_savedProgress.completed) { SuspendGuide(); return; }
+            ResumeGuide();
             int correction = _guideFacts.CompletedFacts[4];
             _session.TryGetDrone(_binding.Drone.Id, out var drone);
             _guideFacts.ObserveCycles(_execution.Runner, _session.Progress, _savedProgress, drone);
             if (_guideCycle != UpdateCount || correction != _guideFacts.CompletedFacts[4])
             {
                 _guideCycle = UpdateCount;
-                NotifyM1Guide(correction != _guideFacts.CompletedFacts[4]
+                NotifyGuide(correction != _guideFacts.CompletedFacts[4]
                     ? FarmM1Events.CorrectionVerified : FarmM1Events.CycleCompleted);
                 RefreshExecutionView();
             }
         }
 
-        private void SaveM1Progress()
+        private void SaveProgress()
         {
-            if (_entryProgress == null || _session == null) return;
-            var next = _entryProgress.WithPractice(_session.Progress, _completionPresented);
-            bool firstCompletion = next.completed && !_completionPresented;
-            if (firstCompletion) _completionPresented = true;
-            next.completionPresented = _completionPresented;
-            _savedProgress = next;
-            string json = JsonUtility.ToJson(next);
-            if (json != _lastSavedJson)
-            {
-                PlayerPrefsModule.Instance.SetString(SaveKey, json);
-                PlayerPrefsModule.Instance.Save();
-                _lastSavedJson = json;
-            }
-            if (firstCompletion)
-                _workspace?.RecordControl("M1 完成！两种作物各成功收获至少两次，金币达到 15g。第三块田仍锁定，M2 开放。", FarmM1LogLevel.Success);
+            if (_progressModule != null && _progressModule.Save())
+                _workspace?.RecordControl("M1 完成！两种作物各成功收获至少两次，金币达到 15g。可以花费 15 金币解锁第三块田与土豆。", FarmM1LogLevel.Success);
         }
 
-        private void ReleaseM1Guide()
+        private void ReleaseGuide()
         {
-            SuspendM1Guide();
-            SaveM1Progress();
+            SuspendGuide();
+            SaveProgress();
             _guideFacts = null; _guide = null; _guideAsset = null;
-            _entryProgress = null; _savedProgress = null; _lastSavedJson = null; _guideCycle = 0;
+            _progressModule?.Detach(); _progressModule = null; _guideCycle = 0;
         }
         #endregion
 
         #region 外部方法
         internal void ExitApplicationPractice()
         {
-            SuspendM1Guide();
+            SuspendGuide();
             StopExecution();
-            _speed = 1; Time.timeScale = 1;
+            _simulation?.ResetSpeed(); Time.timeScale = 1;
         }
         #endregion
     }

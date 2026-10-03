@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Game.FarmM1;
+using System;
 using System.Collections.Generic;
 using Ember.Basic;
 using Ember.Camera;
@@ -11,17 +12,18 @@ using Game.UI;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-namespace Game.FarmM1
+namespace Game.FarmGameplay
 {
-    /// <summary>Gameplay 编排；持有唯一核心会话、正式场景、工作台与 P5 执行接线。</summary>
-    [EmberModule(ModulePhase.Gameplay)]
-    public sealed partial class FarmM1Module : EmberSingleton<FarmM1Module>, IEmberModule, IEmberUpdate
+    /// <summary>Gameplay 编排；协调核心会话、场景表现、工作台和执行模块。</summary>
+    [EmberModule(ModulePhase.Gameplay, Enabled = true)]
+    public sealed partial class FarmGameplayModule : EmberSingleton<FarmGameplayModule>, IEmberModule, IEmberUpdate
     {
         #region 内部参数
-        private const string TAG = "Game.FarmM1";
+        private const string TAG = "Game.Farm.Gameplay";
         private const int MARKER_VIEW_KEY = 1002;
         private readonly Dictionary<FarmId, SceneUIModuleHandle> _markers = new Dictionary<FarmId, SceneUIModuleHandle>();
         private FarmM1SceneBinding _binding;
+        private FarmM1SceneLook _sceneLook;
         private FarmSessionState _session;
         private FarmInteractable[] _views;
         private FarmInteractable _selected;
@@ -46,7 +48,14 @@ namespace Game.FarmM1
             if (!_binding.ValidateReferences(out string error)) throw new InvalidOperationException(error);
             if (!EmberModuleCollector.TryGetInstance(out var collector)
                 || collector.IsModuleEnabled<PlayerControlModule>())
-                throw new InvalidOperationException("P3 要求 PlayerControlModule 保持关闭。");
+                throw new InvalidOperationException("农场玩法要求 PlayerControlModule 保持关闭。");
+            if (!collector.TryGetModule(out FarmSimulationModule simulation)
+                || !collector.TryGetModule(out FarmProgressModule progress))
+                throw new InvalidOperationException("农场模拟和进度模块必须启用。");
+            // Collector 不承诺模块间顺序；等待依赖激活，不手动初始化其它模块。
+            if (!simulation.IsActive || !progress.IsActive) return;
+            _simulation = simulation;
+            _progressModule = progress;
             if (!collector.TryGetModule(out GameTableModule table)
                 || !table.TryGetFarmConfiguration(out FarmConfiguration configuration))
                 throw new InvalidOperationException("GameTableModule 未提供有效 Farm 配置；不能使用默认数值。 ");
@@ -59,10 +68,11 @@ namespace Game.FarmM1
 
             var candidate = new FarmSessionState(configuration);
             _session = candidate;
-            LoadM1Progress();
-            RequireSuccess(candidate.RegisterPlot(_binding.Field1.Id, _entryProgress.RecoveryPhase(_binding.Field1.InitialCropId), _binding.Field1.InitialCropId));
-            RequireSuccess(candidate.RegisterPlot(_binding.Field2.Id, _entryProgress.RecoveryPhase(_binding.Field2.InitialCropId), _binding.Field2.InitialCropId));
-            RequireSuccess(candidate.RegisterDrone(_binding.Drone.Id));
+            LoadProgress();
+            if (!candidate.TryGetPlot(_binding.Field1.Id, out _)) RequireSuccess(candidate.RegisterPlot(_binding.Field1.Id, _entryProgress.RecoveryPhase(_binding.Field1.InitialCropId), _binding.Field1.InitialCropId));
+            if (!candidate.TryGetPlot(_binding.Field2.Id, out _)) RequireSuccess(candidate.RegisterPlot(_binding.Field2.Id, _entryProgress.RecoveryPhase(_binding.Field2.InitialCropId), _binding.Field2.InitialCropId));
+            if (!candidate.TryGetDrone(_binding.Drone.Id, out _)) RequireSuccess(candidate.RegisterDrone(_binding.Drone.Id));
+            _binding.LockedField.SetExpanded(candidate.Expanded);
             // 锁定田、主控与水井只有场景身份，不登记为核心的可操作 Plot。
             _sceneUI = sceneUI;
             _views = _binding.GetObjects();
@@ -75,9 +85,11 @@ namespace Game.FarmM1
             }
             _binding.Ground.Clicked += OnClicked;
             _attached = true;
+            _sceneLook = _binding.GetComponent<FarmM1SceneLook>();
+            _sceneLook?.Apply(EmberCameraManager.Instance.MainCamera);
             CreateWorkspace();
             ConnectSceneUI();
-            EmberDebug.LogInit(TAG, "M1 场景已绑定：6 个对象、2 块田、1 架待命无人机；累计进度已加载。 ");
+            EmberDebug.LogInit(TAG, "农场场景已绑定：6 个对象、2 块田、1 架待命无人机；累计进度已加载。 ");
         }
 
         private void RequireSuccess(FarmOperationResult result)
@@ -117,12 +129,13 @@ namespace Game.FarmM1
             {
                 if (_markers.TryGetValue(view.Id, out var old) && _sceneUI.IsSceneUIValid(old)) continue;
                 _markers.Remove(view.Id);
+                _markerVisibility.Remove(view.Id);
                 if (TryRegisterMarker(view, out var handle))
                     _markers.Add(view.Id, handle);
                 else if (!_markerFailureReported)
                 {
                     _markerFailureReported = true;
-                    EmberDebug.LogError(TAG, "P3 文字标记注册失败；检查 World Channel / Catalog 1002 / EUIFarmMarkerItem Binding。 ");
+                    EmberDebug.LogError(TAG, "世界标注注册失败；检查 World Channel / Catalog 1002 / EUIFarmMarkerItem Binding。 ");
                 }
             }
         }
@@ -140,7 +153,7 @@ namespace Game.FarmM1
                     Anchor = new TransformSceneUIAnchor(view.MarkerAnchor),
                     Binder = CreateMarkerBinder(view),
                     WorldOffset = Vector3.zero,
-                    UiOffset = Vector2.zero,
+                    UiOffset = MarkerOffset(view),
                     UpdatePolicy = view.Kind == FarmSceneObjectKind.Drone
                         ? SceneUIUpdatePolicy.PollPosition : SceneUIUpdatePolicy.Manual,
                     VisibilityPolicy = visibility,
@@ -150,7 +163,7 @@ namespace Game.FarmM1
                     SortingPriority = 0,
                     ViewMetrics = default,
                     OcclusionPolicy = SceneUIOcclusionPolicy.Disabled,
-                    BusinessVisible = true,
+                    BusinessVisible = ShouldShowMarker(view),
                 }, out handle);
         }
 
@@ -175,18 +188,26 @@ namespace Game.FarmM1
                         throw new InvalidOperationException("标记对应无人机未注册：" + view.Id);
                     if (_sceneActions != null && _sceneActions.FeedbackTarget.Equals(view.Id))
                         return _sceneActions.FeedbackText;
-                    return FarmInstructionFormatter.ObjectName(view.Id) + "\n" + DroneStatus
-                        + "\n当前位置：" + (drone.LocationId.IsValid
-                            ? FarmInstructionFormatter.ObjectName(drone.LocationId) : "尚未到达田地");
+                    return FarmInstructionFormatter.ObjectName(view.Id) + "\n" + DroneStatus;
                 case FarmSceneObjectKind.LockedPlot:
-                    return FarmInstructionFormatter.ObjectName(view.Id) + "\n" + view.DisplayName;
+                    return FarmInstructionFormatter.ObjectName(view.Id) + " · 待解锁";
                 case FarmSceneObjectKind.ControlCenter:
                 case FarmSceneObjectKind.Well:
                     // 只读名称与冻结预告已显式保存在场景中，不在 UI 中复制规则数值。
-                    return view.DisplayName;
+                    return FarmInstructionFormatter.ObjectName(view.Id);
                 default:
                     throw new InvalidOperationException("该场景对象不支持状态标记：" + view.Kind);
             }
+        }
+
+        private Vector2 MarkerOffset(FarmInteractable view)
+        {
+            if (view == _binding.Field1) return new Vector2(-72, 12);
+            if (view == _binding.Field2) return new Vector2(0, 38);
+            if (view.Kind == FarmSceneObjectKind.LockedPlot) return new Vector2(0, 24);
+            if (view.Kind == FarmSceneObjectKind.Drone) return new Vector2(80, 70);
+            if (view.Kind == FarmSceneObjectKind.Well) return new Vector2(78, 0);
+            return new Vector2(0, -14);
         }
 
         /// <summary>每个 Entry 持有自己的文字快照；回收时清空，不缓存会话到池中。</summary>
@@ -225,7 +246,7 @@ namespace Game.FarmM1
             if (_selected) _selected.SetSelected(true);
             _workspaceHost?.SetSelection(SelectedId);
             if (_selected && _selected.Kind == FarmSceneObjectKind.ControlCenter)
-            { _guideFacts?.EnteredControlCenter(); NotifyM1Guide(FarmM1Events.Entered); RefreshExecutionView(); }
+            { _guideFacts?.EnteredControlCenter(); NotifyGuide(FarmM1Events.Entered); RefreshExecutionView(); }
         }
 
         private void ClearMarkers()
@@ -233,15 +254,18 @@ namespace Game.FarmM1
             if (_sceneUI != null)
                 foreach (var handle in _markers.Values) _sceneUI.UnregisterSceneUI(handle);
             _markers.Clear();
+            _markerVisibility.Clear();
             _markerBinders.Clear();
         }
 
         private void Detach()
         {
-            SuspendM1Guide();
+            ClearWorldHover();
+            _sceneLook?.Release(); _sceneLook = null;
+            SuspendGuide();
             ReleaseExecution();
             ReleaseWorkspace();
-            ReleaseM1Guide();
+            ReleaseGuide();
             ExecutionViewChanged = null;
             InstructionFeedback = null;
             if (_sceneUISubscribed && _sceneUI != null)
@@ -293,10 +317,16 @@ namespace Game.FarmM1
 
         void IEmberUpdate.Update()
         {
+            if (_active && !_attached)
+            {
+                try { AttachIfReady(); }
+                catch (Exception error) { _active = false; Detach(); EmberDebug.LogError(TAG, error.ToString()); }
+            }
             if (_active && _attached && !_sceneUISubscribed) ConnectSceneUI();
             UpdateWorkspace();
             UpdateExecution();
-            UpdateM1Guide();
+            UpdateGuide();
+            RefreshMarkerVisibility();
         }
 
         internal bool Bind(FarmM1SceneBinding binding)

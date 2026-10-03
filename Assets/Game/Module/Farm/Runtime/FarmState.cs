@@ -29,7 +29,7 @@ namespace Game.Farm
 
         internal FarmPlotState Copy() => new FarmPlotState(Id, CropId, Phase, GrowthRemaining, WetRemaining);
 
-        internal FarmPlotState Advance(decimal seconds, FarmRulesConfig rules)
+        internal FarmPlotState Advance(decimal seconds, FarmRulesConfig rules, bool requiresWater = false)
         {
             decimal wetSeconds = Math.Min(seconds, WetRemaining);
             decimal remaining = GrowthRemaining;
@@ -41,7 +41,7 @@ namespace Game.Farm
                     if (wetSeconds > decimal.MaxValue / rules.WetGrowthMultiplier) remaining = 0;
                     else remaining = Math.Max(0, remaining - wetSeconds * rules.WetGrowthMultiplier);
                 }
-                remaining = Math.Max(0, remaining - (seconds - wetSeconds));
+                if (!requiresWater) remaining = Math.Max(0, remaining - (seconds - wetSeconds));
             }
             return new FarmPlotState(Id, CropId,
                 Phase == FarmPlotPhase.Growing && remaining == 0 ? FarmPlotPhase.Ready : Phase,
@@ -68,24 +68,28 @@ namespace Game.Farm
     {
         #region 内部参数
         public long Coins { get; }
+        public IReadOnlyDictionary<FarmId, long> Inventory { get; }
         public IReadOnlyDictionary<FarmId, long> TotalYield { get; }
         public IReadOnlyDictionary<FarmId, long> HarvestCounts { get; }
         #endregion
         // --------------------------------------------------------
         #region 内部方法
-        internal FarmProgressState(long coins, IDictionary<FarmId, long> yields, IDictionary<FarmId, long> counts)
+        internal FarmProgressState(long coins, IDictionary<FarmId, long> yields, IDictionary<FarmId, long> counts,
+            IDictionary<FarmId, long> inventory = null)
         {
             Coins = coins;
+            Inventory = new ReadOnlyDictionary<FarmId, long>(new Dictionary<FarmId, long>(inventory ?? new Dictionary<FarmId, long>()));
             TotalYield = new ReadOnlyDictionary<FarmId, long>(new Dictionary<FarmId, long>(yields));
             HarvestCounts = new ReadOnlyDictionary<FarmId, long>(new Dictionary<FarmId, long>(counts));
         }
 
         internal FarmProgressState Copy() => new FarmProgressState(Coins,
-            new Dictionary<FarmId, long>(TotalYield), new Dictionary<FarmId, long>(HarvestCounts));
+            new Dictionary<FarmId, long>(TotalYield), new Dictionary<FarmId, long>(HarvestCounts), new Dictionary<FarmId, long>(Inventory));
         #endregion
         // --------------------------------------------------------
         #region 外部方法
         public long GetYield(FarmId cropId) => TotalYield.TryGetValue(cropId, out long value) ? value : 0;
+        public long GetStock(FarmId cropId) => Inventory.TryGetValue(cropId, out long value) ? value : 0;
         public long GetHarvestCount(FarmId cropId) => HarvestCounts.TryGetValue(cropId, out long value) ? value : 0;
         #endregion
     }

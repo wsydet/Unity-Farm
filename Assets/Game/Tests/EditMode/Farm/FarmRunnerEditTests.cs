@@ -99,7 +99,7 @@ namespace Game.Farm.Tests
             Assert.That(runner.ExecuteUpdate().Succeeded);
             Assert.That(runner.UpdateCount, Is.EqualTo(1));
             Assert.That(runner.LastOutcomes.Select(x => x.Instruction.Order), Is.EqualTo(new[] { 0, 1, 2, 3, 4, 5 }));
-            Assert.That(f.World.Progress.Coins, Is.EqualTo(26));
+            Assert.That(f.World.Progress.Coins, Is.Zero);
             Assert.That(runner.StartCount, Is.EqualTo(1));
             Assert.That(runner.ExecuteUpdate().Succeeded);
             Assert.That(runner.LastOutcomes.Count, Is.EqualTo(6));
@@ -155,7 +155,7 @@ namespace Game.Farm.Tests
             Assert.That(runner.Program.Definitions[0].Body[0], Is.Not.SameAs(original));
             f.Receivers[0] = new FarmId("edited"); instructions.Clear();
             Assert.That(runner.ExecuteUpdate().Succeeded);
-            Assert.That(f.World.Progress.Coins, Is.EqualTo(26));
+            Assert.That(f.World.Progress.Coins, Is.Zero);
             Assert.That(runner.Program.Receivers[0], Is.EqualTo(f.Drone));
             Assert.Throws<NotSupportedException>(() => ((IList<FarmInstruction>)runner.Program.Update).Clear());
         }
@@ -189,7 +189,7 @@ namespace Game.Farm.Tests
             Assert.That(runner.LastOutcomes[0].Result.Coins, Is.Zero);
             Assert.That(runner.LastOutcomes[1].Result.Succeeded);
             Assert.That(runner.LastOutcomes[2].Result.Succeeded);
-            Assert.That(f.World.Progress.Coins, Is.EqualTo(14));
+            Assert.That(f.World.Progress.Coins, Is.Zero);
             Assert.That(f.World.Progress.GetYield(f.CropB), Is.Zero);
         }
 
@@ -237,7 +237,7 @@ namespace Game.Farm.Tests
             {
                 f.RunProgram(runner, f.Receivers, instructions);
                 runner.ExecuteUpdate(); runner.Advance(10m);
-                Assert.That(f.World.Progress.Coins, Is.GreaterThan(0));
+                Assert.That(f.World.Progress.GetYield(f.CropA), Is.GreaterThan(0));
                 Assert.That(runner.Reset().Succeeded);
                 Assert.That(f.Fingerprint(), Is.EqualTo(checkpoint));
                 Assert.That(runner.StartCount, Is.Zero); Assert.That(runner.UpdateCount, Is.Zero);
@@ -258,7 +258,7 @@ namespace Game.Farm.Tests
             Assert.That(runner.CaptureCheckpoint().Code, Is.EqualTo(FarmResultCode.Busy));
             runner.Reset();
             Assert.That(f.Fingerprint(), Is.EqualTo(checkpoint));
-            Assert.That(f.World.Progress.Coins, Is.EqualTo(14));
+            Assert.That(f.World.Progress.Coins, Is.Zero);
         }
 
         [Test]
@@ -317,7 +317,7 @@ namespace Game.Farm.Tests
             Assert.That(runner.ExecuteUpdate().Succeeded);
             Assert.That(runner.LastOutcomes.Select(o => o.Result.TargetId),
                 Is.EqualTo(new[] { f.PlotA, f.PlotA, f.PlotA, f.PlotB, f.PlotB, f.PlotB }));
-            Assert.That(f.World.Progress.Coins, Is.EqualTo(26));
+            Assert.That(f.World.Progress.Coins, Is.Zero);
         }
 
         [TestCase(FarmMethod.Harvest)]
@@ -416,14 +416,14 @@ namespace Game.Farm.Tests
             var first = executor.Execute(instruction, f.Receivers);
             Assert.That(first.TargetId, Is.EqualTo(f.PlotA));
             Assert.That(first.CropId, Is.EqualTo(f.CropA));
-            Assert.That(first.Quantity, Is.EqualTo(2)); Assert.That(first.Coins, Is.EqualTo(14));
+            Assert.That(first.Quantity, Is.EqualTo(2)); Assert.That(first.Coins, Is.Zero);
             f.RejectUnchanged(() => executor.Execute(instruction, f.Receivers), FarmResultCode.Empty);
             f.World.MoveTo(f.Drone, f.PlotB);
             var second = executor.Execute(instruction, f.Receivers);
             Assert.That(second.TargetId, Is.EqualTo(f.PlotB)); Assert.That(second.CropId, Is.EqualTo(f.CropB));
-            Assert.That(second.Quantity, Is.EqualTo(4)); Assert.That(second.Coins, Is.EqualTo(12));
+            Assert.That(second.Quantity, Is.EqualTo(4)); Assert.That(second.Coins, Is.Zero);
             f.RejectUnchanged(() => executor.Execute(instruction, f.Receivers), FarmResultCode.Empty);
-            Assert.That(f.World.Progress.Coins, Is.EqualTo(26));
+            Assert.That(f.World.Progress.Coins, Is.Zero);
             Assert.That(f.World.Progress.GetHarvestCount(f.CropA), Is.EqualTo(1));
             Assert.That(f.World.Progress.GetHarvestCount(f.CropB), Is.EqualTo(1));
             Assert.That(instruction.CropId.IsValid || instruction.TargetId.IsValid, Is.False);

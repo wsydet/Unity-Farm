@@ -7,7 +7,8 @@ namespace Game.FarmM1
         #region 外部方法
         public bool IsFieldReferenceAvailable(FarmId id)
         {
-            if (_disposed || (id.Value != "field_1" && id.Value != "field_2")
+            if (!_disposed && id.Value == "parameter.field") return true;
+            if (_disposed || (id.Value != "field_1" && id.Value != "field_2" && id.Value != "field_3")
                 || !_scene.IsPlotAvailable(id) || !_world.TryGetPlot(id, out _)) return false;
             foreach (var bound in _scene.PlotIds) if (bound.Equals(id)) return true;
             return false;

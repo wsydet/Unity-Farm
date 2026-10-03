@@ -12,12 +12,13 @@ namespace Game.Farm
         public long YieldAmount { get; }
         public long UnitPrice { get; }
         public bool Unlocked { get; }
+        public bool RequiresWater { get; }
         #endregion
 
         // --------------------------------------------------------
         #region 外部方法
         public CropConfig(FarmId id, string displayName, decimal growthSeconds,
-            long yieldAmount, long unitPrice, bool unlocked)
+            long yieldAmount, long unitPrice, bool unlocked, bool requiresWater = false)
         {
             if (!id.IsValid || string.IsNullOrWhiteSpace(displayName))
                 throw new ArgumentException("Crop ID and display name must be valid.");
@@ -30,6 +31,7 @@ namespace Game.Farm
             YieldAmount = yieldAmount;
             UnitPrice = unitPrice;
             Unlocked = unlocked;
+            RequiresWater = requiresWater;
         }
         #endregion
     }

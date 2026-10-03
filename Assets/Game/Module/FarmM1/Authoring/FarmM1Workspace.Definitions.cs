@@ -84,6 +84,7 @@ namespace Game.FarmM1
         public FarmOperationResult CreateDefinition(string name, out string id)
         {
             id = null; var check = CheckEdit(); if (!check.Succeeded) return check;
+            if (_definitions.Count >= 64) return new FarmOperationResult(FarmResultCode.InvalidArgument, "最多保存 64 个函数。");
             if (!ValidName(name)) return new FarmOperationResult(FarmResultCode.InvalidArgument, "名称需要1～24字，不含换行或富文本标记。");
             id = Guid.NewGuid().ToString("N");
             _definitions.Add(new EditableDefinition { Id = id, Name = name.Trim() });
@@ -121,6 +122,7 @@ namespace Game.FarmM1
             var check = CheckEdit(); if (!check.Succeeded) return check;
             if (!ReceiverValid(0)) return new FarmOperationResult(FarmResultCode.ReceiverMissing);
             if (FindDefinition(id) == null || phase == FarmLifecyclePhase.Job || ListFor(phase) == null
+                || ListFor(phase).Count >= 256
                 || index < 0 || index > ListFor(phase).Count) return new FarmOperationResult(FarmResultCode.InvalidInstruction);
             return check;
         }

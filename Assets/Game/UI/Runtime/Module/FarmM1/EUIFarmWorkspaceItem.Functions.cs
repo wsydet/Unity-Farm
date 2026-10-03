@@ -59,15 +59,13 @@ namespace Game.UI
         {
             if (!_desktop.CallPicker.activeSelf) return;
             int index = _desktop.CallChoices.value - 1;
-            if (_pickRevision != _workspace.Revision) { CloseCallPicker(); _desktop.NavigationNotice.text = "函数列表已变化，请重新添加。"; return; }
             if (index < 0 || index >= _callIds.Count) { _desktop.NavigationNotice.text = "请先选择一个函数。"; return; }
-            AddFunctionCall(_callIds[index], _pickPhase);
+            AddFunctionCall(_callIds[index], _pickPhase, _pickRevision);
         }
 
-        private void AddFunctionCall(string id, FarmLifecyclePhase phase)
+        private void AddFunctionCall(string id, FarmLifecyclePhase phase, long? expectedRevision = null)
         {
-            int count = phase == FarmLifecyclePhase.Start ? _workspace.Start.Count : _workspace.Update.Count;
-            var result = _workspace.AddCall(id, phase, count);
+            var result = _workspace.Commands.AppendCall(id, phase, out int count, expectedRevision);
             Report(result);
             if (!result.Succeeded) { _desktop.NavigationNotice.text = FarmM1ViewItems.Error(result); return; }
             string name = _workspace.FindDefinition(id).Name;
@@ -111,7 +109,8 @@ namespace Game.UI
             foreach (var tab in new[] { _desktop.ReferencesTab, _desktop.LifecycleTab, _desktop.ProgramTab })
             {
                 bool selected = tab == _desktop.ReferencesTab ? !_programPage : tab == _desktop.LifecycleTab ? lifecycle : functions;
-                tab.GetComponent<Image>().color = selected ? new Color(.56f, .78f, .62f, 1) : new Color(.83f, .88f, .82f, 1);
+                tab.GetComponent<Image>().color = selected ? FarmM1UiPalette.Selection : FarmM1UiPalette.Inset;
+                tab.GetComponentInChildren<TMPro.TMP_Text>(true).color = selected ? FarmM1UiPalette.Accent : FarmM1UiPalette.Muted;
             }
             if (_callRevision != _workspace.Revision)
             {

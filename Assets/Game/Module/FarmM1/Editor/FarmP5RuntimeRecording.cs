@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Game.FarmGameplay;
+using System;
 using System.IO;
 using System.Text;
 using Ember.Basic;
@@ -13,7 +14,7 @@ namespace Game.FarmM1.Editor
     internal static class FarmP5RuntimeRecording
     {
         #region 内部参数
-        private static FarmM1Module _module;
+        private static FarmGameplayModule _module;
         private static StringBuilder _record;
         private static double _started;
         private static double _nextSample;
@@ -97,7 +98,7 @@ namespace Game.FarmM1.Editor
         {
             if (_record != null) throw new InvalidOperationException("已有采样；请先结束。");
             if (!EditorApplication.isPlaying || !EmberModuleCollector.TryGetInstance(out var collector)
-                || !collector.TryGetModule(out FarmM1Module module) || !module.IsActive || !module.IsBound)
+                || !collector.TryGetModule(out FarmGameplayModule module) || !module.IsActive || !module.IsBound)
                 throw new InvalidOperationException("请先从 FrameworkScene 进入 Gameplay 的 Play Mode。");
             _duration = duration; _phase = phase;
             _module = module; _started = EditorApplication.timeSinceStartup; _nextSample = _started;

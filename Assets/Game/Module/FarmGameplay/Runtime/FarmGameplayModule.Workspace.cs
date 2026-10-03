@@ -1,25 +1,26 @@
-﻿using System;
+﻿using Game.FarmM1;
+using System;
 using System.Collections.Generic;
 using Ember.Core;
 using Game.Farm;
 using UnityEngine;
 
-namespace Game.FarmM1
+namespace Game.FarmGameplay
 {
     /// <summary>由 EUI 页面显式注册；不查找场景，不包含生成字段。</summary>
-    public interface IFarmM1WorkspaceHost
+    public interface IFarmWorkspaceHost
     {
         bool IsWorkspaceInteractive { get; }
         void SetWorkspace(FarmM1Workspace workspace);
         void SetSelection(FarmId selectedId);
     }
 
-    public sealed partial class FarmM1Module
+    public sealed partial class FarmGameplayModule
     {
         #region 内部参数
         private FarmM1Workspace _workspace;
         private FarmM1ExecutionGate _executionGate;
-        private IFarmM1WorkspaceHost _workspaceHost;
+        private IFarmWorkspaceHost _workspaceHost;
         private FarmM1DragController _dragController;
         private SceneObjects _workspaceScene;
         private object _referenceHoverOwner;
@@ -42,7 +43,7 @@ namespace Game.FarmM1
             {
                 _scene = scene;
                 _drone = scene.Drone; _field1 = scene.Field1; _field2 = scene.Field2;
-                PlotIds = Array.AsReadOnly(new[] { scene.Field1.Id, scene.Field2.Id });
+                PlotIds = Array.AsReadOnly(new[] { scene.Field1.Id, scene.Field2.Id, scene.LockedField.Id });
             }
 
             private bool Available(FarmInteractable view, FarmId id)
@@ -52,7 +53,7 @@ namespace Game.FarmM1
 
             public bool IsDroneAvailable(FarmId id) => _scene && _scene.Drone == _drone && Available(_drone, id);
             public bool IsPlotAvailable(FarmId id) => _scene
-                && ((_scene.Field1 == _field1 && Available(_field1, id)) || (_scene.Field2 == _field2 && Available(_field2, id)));
+                && ((_scene.Field1 == _field1 && Available(_field1, id)) || (_scene.Field2 == _field2 && Available(_field2, id)) || (_scene.LockedField.Kind == FarmSceneObjectKind.Plot && Available(_scene.LockedField, id)));
         }
 
         private void CreateWorkspace()
@@ -60,8 +61,9 @@ namespace Game.FarmM1
             _executionGate = new FarmM1ExecutionGate();
             _workspaceScene = new SceneObjects(_binding);
             _workspace = new FarmM1Workspace(_session, _workspaceScene, _executionGate);
+            _progressModule.BindWorkspace(_workspace);
             CreateExecution();
-            CreateM1Guide();
+            CreateGuide();
             _workspaceHost?.SetWorkspace(_workspace);
             _workspaceHost?.SetSelection(SelectedId);
         }
@@ -69,13 +71,14 @@ namespace Game.FarmM1
         private void ReleaseWorkspace()
         {
             // 先阻断所有晚到的指针/弹窗回调，再释放 Item 接线和业务状态。
-            SuspendM1Guide();
+            SuspendGuide();
             ClearReferenceHighlight();
             _workspace?.SetViewAvailable(false);
             BindReferenceDragSources(null);
             _dragController?.Dispose(); _dragController = null;
             _workspaceHost?.SetWorkspace(null);
             _workspaceHost?.SetSelection(default);
+            _progressModule?.UnbindWorkspace();
             _workspace?.Dispose(); _workspace = null;
             _executionGate?.Dispose(); _executionGate = null;
             _workspaceScene = null;
@@ -105,7 +108,7 @@ namespace Game.FarmM1
         #endregion
         // --------------------------------------------------------
         #region 外部方法
-        internal bool BindWorkspaceHost(IFarmM1WorkspaceHost host)
+        internal bool BindWorkspaceHost(IFarmWorkspaceHost host)
         {
             if (host == null || (_workspaceHost != null && !ReferenceEquals(_workspaceHost, host))) return false;
             if (ReferenceEquals(_workspaceHost, host)) return true;
@@ -115,7 +118,7 @@ namespace Game.FarmM1
             return true;
         }
 
-        internal void UnbindWorkspaceHost(IFarmM1WorkspaceHost host)
+        internal void UnbindWorkspaceHost(IFarmWorkspaceHost host)
         {
             if (!ReferenceEquals(_workspaceHost, host)) return;
             SuspendWorkspace(host);
@@ -125,17 +128,17 @@ namespace Game.FarmM1
             _workspaceHost = null;
         }
 
-        internal void SuspendWorkspace(IFarmM1WorkspaceHost host)
+        internal void SuspendWorkspace(IFarmWorkspaceHost host)
         {
             if (!ReferenceEquals(_workspaceHost, host)) return;
-            SuspendM1Guide();
+            SuspendGuide();
             _workspace?.SetViewAvailable(false);
             _dragController?.CancelAll();
             StopExecution("页面已暂停；保留农场与指令，返回后可重新运行。");
-            _speed = 1; Time.timeScale = 1;
+            _simulation?.ResetSpeed(); Time.timeScale = 1;
         }
 
-        internal void SetWorkspaceDragController(IFarmM1WorkspaceHost host, FarmM1DragController controller)
+        internal void SetWorkspaceDragController(IFarmWorkspaceHost host, FarmM1DragController controller)
         {
             if (!ReferenceEquals(_workspaceHost, host) || _workspace == null)
                 throw new InvalidOperationException("只能给当前已绑定的 EUI 工作台接入拖拽。");
@@ -148,7 +151,7 @@ namespace Game.FarmM1
         private void BindReferenceDragSources(FarmM1DragController controller)
         {
             if (!_binding) return;
-            foreach (var view in new[] { _binding.Drone, _binding.Field1, _binding.Field2 })
+            foreach (var view in new[] { _binding.Drone, _binding.Field1, _binding.Field2, _binding.LockedField })
                 if (view) view.BindDragController(controller);
         }
 

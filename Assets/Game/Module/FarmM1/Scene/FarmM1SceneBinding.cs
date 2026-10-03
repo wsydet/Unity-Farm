@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using Game.FarmGameplay;
+using System.Collections.Generic;
 using Ember.Basic;
 using Ember.Camera;
 using Ember.Core;
@@ -27,7 +28,7 @@ namespace Game.FarmM1
 
         // --------------------------------------------------------
         #region 内部参数
-        private FarmM1Module _module;
+        private FarmGameplayModule _module;
         private bool _reportedMissingBootstrap;
         public CinemachineCamera GameplayCamera => _gameplayCamera;
         public EmberCameraRegistration CameraRegistration => _cameraRegistration;
@@ -56,7 +57,7 @@ namespace Game.FarmM1
         {
             if (_module != null) return;
             if (!EmberModuleCollector.TryGetInstance(out var collector)
-                || !collector.IsDiscovered || !collector.TryGetModule(out FarmM1Module module))
+                || !collector.IsDiscovered || !collector.TryGetModule(out FarmGameplayModule module))
             {
                 if (!_reportedMissingBootstrap)
                     EmberDebug.LogError("Game.FarmM1", "FarmM1SceneBinding 需要从 FrameworkScene 启动。");
@@ -78,7 +79,7 @@ namespace Game.FarmM1
         internal FarmInteractable[] GetObjects()
             => new[] { _controlCenter, _drone, _field1, _field2, _lockedField, _well };
 
-        internal void ModuleReleased(FarmM1Module module)
+        internal void ModuleReleased(FarmGameplayModule module)
         {
             if (ReferenceEquals(_module, module)) _module = null;
         }

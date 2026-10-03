@@ -16,7 +16,7 @@ namespace Game.Farm.Tests
             Assert.That(f.Plot(f.PlotA).Phase, Is.EqualTo(FarmPlotPhase.Ready));
             FarmOperationResult result = f.World.Harvest(f.Drone, f.PlotA, f.CropA);
             Assert.That(result.Succeeded);
-            Assert.That(result.Quantity, Is.EqualTo(2)); Assert.That(result.Coins, Is.EqualTo(14));
+            Assert.That(result.Quantity, Is.EqualTo(2)); Assert.That(result.Coins, Is.Zero);
             Assert.That(f.Plot(f.PlotA).Phase, Is.EqualTo(FarmPlotPhase.Empty));
             Assert.That(f.World.Progress.GetYield(f.CropA), Is.EqualTo(result.Quantity));
             Assert.That(f.World.Progress.Coins, Is.EqualTo(result.Coins));
@@ -182,11 +182,10 @@ namespace Game.Farm.Tests
             }
             Assert.That(f.World.Progress.GetYield(f.CropA), Is.EqualTo(6));
             Assert.That(f.World.Progress.GetYield(f.CropB), Is.EqualTo(12));
-            Assert.That(f.World.Progress.Coins, Is.EqualTo(78));
+            Assert.That(f.World.Progress.Coins, Is.Zero);
         }
 
         [TestCase(long.MaxValue, 0)]
-        [TestCase(1, long.MaxValue)]
         public void SettlementOverflow_DoesNotClearReadyPlotOrPartiallySettle(long yield, long price)
         {
             var f = new FarmTestWorld(yield: yield, price: price);

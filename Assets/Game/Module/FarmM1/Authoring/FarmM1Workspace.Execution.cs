@@ -136,10 +136,11 @@ namespace Game.FarmM1
             if (!result.Succeeded) return who + "." + FarmInstructionFormatter.MethodName(row.Method)
                 + "执行失败，失败原因：" + (target == null ? "" : target + "：") + Reason(result)
                 + (row.CropId.IsValid ? "；作物参数：" + crop : result.CropId.IsValid ? "；实际作物：" + crop : "") + "。";
+            if (row.IsCondition) return prefix + " · " + result.Detail;
             switch (row.Method)
             {
                 case FarmMethod.ReportStatus: return who + " 状态报告 · " + (result.TargetId.IsValid ? "已到达 " + target : "尚未到达农田");
-                case FarmMethod.Harvest: return prefix + " · " + crop + " +" + result.Quantity + "，金币 +" + result.Coins;
+                case FarmMethod.Harvest: return prefix + " · " + crop + " +" + result.Quantity + "，已入仓储";
                 case FarmMethod.Plant: return prefix + " · 已播种 " + crop;
                 case FarmMethod.Water: return prefix + (result.Refreshed ? " · 已刷新湿润时间" : " · 土壤已湿润");
                 default: return prefix + " · 已到达";

@@ -2,7 +2,7 @@
  * author       : Bingo
  * prefab name  : EUIFarmWorkspaceItem
  * page name    : 
- * update time  : 2026/9/17 16:38:56
+ * update time  : 2026/10/3 6:57:46
  * ============================================================
  * 本文件为自动生成，请勿修改
 */
@@ -155,7 +155,7 @@ namespace Game.UI
         private TMP_Text Txt_DronePosition;
 
         /// <summary>
-        /// Workbench/ReferencesPage/m_MethodContent
+        /// Workbench/ReferencesPage/MethodViewport/m_MethodContent
         /// </summary>
         private UnityEngine.RectTransform MethodContent;
 
@@ -274,6 +274,11 @@ namespace Game.UI
         /// </summary>
         private Game.FarmM1.FarmM1WorkbenchView DesktopView;
 
+        /// <summary>
+        /// Workbench/ReferencesPage/Storage
+        /// </summary>
+        private UnityEngine.RectTransform ExpansionRoot;
+
 
 
     public override void OnBind()
@@ -331,6 +336,7 @@ namespace Game.UI
             ParameterRoot = ControlMap["ParameterRoot"] as UnityEngine.RectTransform;
             GhostRoot = ControlMap["GhostRoot"] as UnityEngine.RectTransform;
             DesktopView = ControlMap["DesktopView"] as Game.FarmM1.FarmM1WorkbenchView;
+            ExpansionRoot = ControlMap["ExpansionRoot"] as UnityEngine.RectTransform;
 
     }
 }

@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Game.FarmGameplay;
+using System;
 using System.IO;
 using Ember.Basic;
 using Ember.Core;
@@ -33,7 +34,7 @@ namespace Game.FarmM1.Editor
                 width = Screen.width, height = Screen.height,
                 state = GameLauncher.Instance.Fsm.Current.Name,
                 savedJson = PlayerPrefs.GetString("UnityFarm.MVP1.Progress.v1") };
-            if (collector.TryGetModule(out FarmM1Module module))
+            if (collector.TryGetModule(out FarmGameplayModule module))
             {
                 record.active = module.IsActive; record.bound = module.IsBound;
                 record.running = module.IsExecuting; record.pendingAction = module.HasPendingAction;

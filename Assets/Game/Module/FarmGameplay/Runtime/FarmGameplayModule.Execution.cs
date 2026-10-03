@@ -1,24 +1,25 @@
-﻿using System;
+﻿using Game.FarmM1;
+using System;
 using System.Collections.Generic;
 using Ember.Basic;
 using Ember.Core;
 using Game.Farm;
 using UnityEngine;
 
-namespace Game.FarmM1
+namespace Game.FarmGameplay
 {
-    public sealed partial class FarmM1Module
+    public sealed partial class FarmGameplayModule
     {
         #region 内部参数
-        private FarmM1Execution _execution;
-        private FarmM1SceneActions _sceneActions;
+        private FarmSimulationModule _simulation;
+        private FarmM1Execution _execution => _simulation?.Execution;
+        private FarmM1SceneActions _sceneActions => _simulation?.SceneActions;
         private IDisposable _stateSubscription;
         private readonly Dictionary<FarmId, MarkerBinder> _markerBinders = new Dictionary<FarmId, MarkerBinder>();
-        private float _speed = 1;
         private float _statusElapsed;
         private FarmInstruction _lastCurrent;
         private long _lastUpdateCount;
-        public float ExecutionSpeed => _speed;
+        public float ExecutionSpeed => _simulation?.Speed ?? 1;
         public bool IsExecutionPaused => _execution?.Runner.IsPaused ?? false;
         public decimal WorldSeconds => _session?.ElapsedSeconds ?? 0;
         public decimal ControlSeconds => _execution?.Runner.ActiveSeconds ?? 0;
@@ -41,31 +42,32 @@ namespace Game.FarmM1
 
         private void CreateExecution()
         {
-            _sceneActions = new FarmM1SceneActions(_binding, _session);
-            _execution = new FarmM1Execution(_session, _workspace, _sceneActions);
+            _simulation.Attach(_binding, _session, _workspace, _workspaceScene);
             ConnectExecutionState(_execution);
             _execution.Runner.InstructionCompleted += OnInstructionCompleted;
             _stateSubscription = EmberEventBus.Subscribe(EmberBroadcastEvent.GameStateChanged, OnFarmGameStateChanged);
             _sceneActions.PresentWorld();
-            _speed = 1; Time.timeScale = 1;
+            _simulation.ResetSpeed(); Time.timeScale = 1;
         }
 
         private void OnFarmGameStateChanged()
         {
             if (!GameLauncher.IsValid || !(GameLauncher.Instance.Fsm.Current is GameplayState))
             {
-                SuspendM1Guide();
+                ClearWorldHover();
+                RefreshMarkerVisibility();
+                SuspendGuide();
                 _workspace?.SetViewAvailable(false);
                 _dragController?.CancelAll();
                 StopExecution("离开运行页面；保留当前农场与指令。");
-                _speed = 1; Time.timeScale = 1;
+                _simulation?.ResetSpeed(); Time.timeScale = 1;
             }
         }
 
         private void OnInstructionCompleted(FarmInstructionOutcome outcome)
         {
             _sceneActions.PresentWorld();
-            ObserveM1Outcome(outcome);
+            ObserveOutcome(outcome);
             InstructionFeedback?.Invoke(outcome);
             RefreshExecutionView();
         }
@@ -102,14 +104,8 @@ namespace Game.FarmM1
             }
             try
             {
-                var scene = _workspaceScene;
-                foreach (var receiver in IsExecuting ? _execution.Runner.Program.Receivers : Array.Empty<FarmId>())
-                    if (receiver.IsValid && !scene.IsDroneAvailable(receiver))
-                        throw new InvalidOperationException("运行快照中的无人机已失效。");
-                // 作业田失效由该行执行时产生业务失败；显式移动/浇水目标仍由动作端安全检查。
-                var result = _execution.Advance((decimal)Time.unscaledDeltaTime * (decimal)_speed);
+                var result = _simulation.Advance((decimal)Time.unscaledDeltaTime);
                 if (!result.Succeeded) throw new InvalidOperationException(FarmM1ResultText.Reason(result));
-                _sceneActions.PresentWorld();
                 _statusElapsed += Time.unscaledDeltaTime;
                 if (_statusElapsed >= 0.1f || !ReferenceEquals(_lastCurrent, CurrentInstruction) || _lastUpdateCount != UpdateCount)
                 {
@@ -125,7 +121,7 @@ namespace Game.FarmM1
             try { StopExecution(); }
             finally
             {
-                _speed = 1; Time.timeScale = 1;
+                _simulation?.ResetSpeed(); Time.timeScale = 1;
                 _workspace?.RecordControl("执行已停止：" + error.Message, FarmM1LogLevel.Error);
                 EmberDebug.LogError(TAG, error.ToString());
             }
@@ -139,18 +135,17 @@ namespace Game.FarmM1
                 if (_execution != null)
                 {
                     _execution.Runner.InstructionCompleted -= OnInstructionCompleted;
-                    _execution.Dispose();
                 }
             }
             catch (Exception error) { EmberDebug.LogError(TAG, error.ToString()); }
             finally
             {
-                try { _sceneActions?.Dispose(); }
+                try { _simulation?.Detach(); }
                 catch (Exception error) { EmberDebug.LogError(TAG, error.ToString()); }
                 finally
                 {
-                    _execution = null; _sceneActions = null;
-                    _speed = 1; Time.timeScale = 1;
+                    _simulation = null;
+                    Time.timeScale = 1;
                     _lastCurrent = null; _lastUpdateCount = 0; _statusElapsed = 0;
                 }
             }
@@ -167,13 +162,13 @@ namespace Game.FarmM1
             {
                 _workspace.RecordControl("启动主控：Start一次，Update每逻辑秒调用；执行卡独立等待。");
                 _guideFacts?.BeginRun();
-                var result = _execution.Run();
+                var result = _simulation.Run();
                 if (result.Succeeded)
                 {
-                    _speed = 1; Time.timeScale = 1;
+                    Time.timeScale = 1;
                     _dragController?.CancelAll();
                     ClearReferenceHighlight();
-                    NotifyM1Guide(FarmM1Events.RunAccepted);
+                    NotifyGuide(FarmM1Events.RunAccepted);
                 }
                 if (!result.Succeeded)
                 {
@@ -192,7 +187,7 @@ namespace Game.FarmM1
         public FarmOperationResult PauseOrResumeExecution()
         {
             if (!CanUseExecutionControls() || _execution == null) return new FarmOperationResult(FarmResultCode.Busy);
-            var result = IsExecutionPaused ? _execution.Resume() : _execution.Pause();
+            var result = _simulation.PauseOrResume();
             RefreshExecutionView(); return result;
         }
 
@@ -202,10 +197,10 @@ namespace Game.FarmM1
             ClearReferenceHighlight();
             bool wasRunning = IsExecuting;
             FarmOperationResult result = new FarmOperationResult(FarmResultCode.NotRunning);
-            try { if (_execution != null) result = _execution.Stop(); }
+            try { if (_execution != null) result = _simulation.Stop(); }
             catch (Exception error) { EmberDebug.LogError(TAG, error.ToString()); }
             finally { Time.timeScale = 1; }
-            SaveM1Progress();
+            SaveProgress();
             if (wasRunning && !string.IsNullOrEmpty(reason)) _workspace?.RecordControl(reason);
             RefreshExecutionView();
             return result;
@@ -219,31 +214,33 @@ namespace Game.FarmM1
             {
                 _dragController?.CancelAll();
                 ClearReferenceHighlight();
-                var result = _execution.Reset(_sceneActions.ResetPosition);
+                var result = _simulation.Reset();
                 if (result.Succeeded)
                 {
-                    SaveM1Progress();
+                    _binding.LockedField.SetExpanded(_session.Expanded);
+                    _workspace.RefreshAvailability();
+                    SaveProgress();
                     _guideFacts?.ResetPractice();
-                    SuspendM1Guide();
-                    ResumeM1Guide();
-                    NotifyM1Guide(FarmM1Events.PracticeReset);
+                    SuspendGuide();
+                    ResumeGuide();
+                    NotifyGuide(FarmM1Events.PracticeReset);
                     _workspace.RecordControl("已恢复本次进入时的检查点及奖励；保留当前指令和引用。",
                         FarmM1LogLevel.Info);
                 }
                 return result;
             }
             catch (Exception error) { FailExecution(error); return new FarmOperationResult(FarmResultCode.Busy, error.Message); }
-            finally { _speed = 1; Time.timeScale = 1; RefreshExecutionView(); }
+            finally { _simulation?.ResetSpeed(); Time.timeScale = 1; RefreshExecutionView(); }
         }
 
         public FarmOperationResult SetExecutionSpeed(float speed)
         {
             if (!CanUseExecutionControls() || (speed != 0.25f && speed != 1 && speed != 2 && speed != 5))
                 return new FarmOperationResult(FarmResultCode.InvalidArgument);
-            _speed = speed;
+            var result = _simulation.SetSpeed(speed);
             Time.timeScale = 1;
             RefreshExecutionView();
-            return new FarmOperationResult(FarmResultCode.Success);
+            return result;
         }
         #endregion
     }

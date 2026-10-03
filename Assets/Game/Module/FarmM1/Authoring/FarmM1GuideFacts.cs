@@ -4,6 +4,12 @@ using Game.Farm;
 
 namespace Game.FarmM1
 {
+    [Serializable] public sealed class FarmGuideSave
+    {
+        public int[] completed = new int[7];
+        public string definition;
+        public string[] created = Array.Empty<string>();
+    }
     /// <summary>只观察玩家编辑和实际执行事实；不创建定义或填入答案。</summary>
     public sealed class FarmM1GuideFacts
     {
@@ -49,6 +55,16 @@ namespace Game.FarmM1
         #endregion
         // --------------------------------------------------------
         #region 外部方法
+        public FarmGuideSave ExportSave() => new FarmGuideSave { completed = (int[])CompletedFacts.Clone(),
+            definition = _tutorialDefinitionId, created = new List<string>(_createdBlank).ToArray() };
+        public void ImportSave(FarmGuideSave save)
+        {
+            if (save == null) return;
+            if (save.completed != null && save.completed.Length == 7)
+                for (int i=0;i<7;i++) CompletedFacts[i] = save.completed[i] == 1 ? 1 : 0;
+            _tutorialDefinitionId = save.definition;
+            if (save.created != null) foreach (var id in save.created) if (!string.IsNullOrWhiteSpace(id)) _createdBlank.Add(id);
+        }
         public void EnteredControlCenter() { }
         public bool ObserveEdit(FarmM1Workspace workspace)
         {

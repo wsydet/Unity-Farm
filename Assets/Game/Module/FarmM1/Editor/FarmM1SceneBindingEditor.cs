@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Game.FarmGameplay;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
@@ -25,7 +26,7 @@ namespace Game.FarmM1.Editor
             EditorGUILayout.Space();
             EditorGUILayout.HelpBox("P3：点击对象切换描边；点击地面取消。SceneUI 使用正式文字标记；请检查成熟、待命与锁定预告，并验证回收后不串字。", MessageType.Info);
             if (Application.isPlaying && EmberModuleCollector.TryGetInstance(out var collector)
-                && collector.TryGetModule(out FarmM1Module module))
+                && collector.TryGetModule(out FarmGameplayModule module))
             {
                 EditorGUILayout.LabelField("Module Active / Bound", module.IsActive + " / " + module.IsBound);
                 EditorGUILayout.LabelField("Selected ID", module.SelectedId.Value ?? "(none)");
@@ -91,9 +92,9 @@ namespace Game.FarmM1.Editor
             if (Application.isPlaying)
             {
                 bool hasModule = EmberModuleCollector.TryGetInstance(out var collector)
-                    && collector.TryGetModule(out FarmM1Module _);
-                Check(hasModule, "Collector 中存在 FarmM1Module", report, ref failures);
-                if (hasModule && collector.TryGetModule(out FarmM1Module module))
+                    && collector.TryGetModule(out FarmGameplayModule _);
+                Check(hasModule, "Collector 中存在 FarmGameplayModule", report, ref failures);
+                if (hasModule && collector.TryGetModule(out FarmGameplayModule module))
                 {
                     Check(module.IsActive && module.IsBound && module.Binding == binding, "Gameplay 模块激活且绑定当前场景", report, ref failures);
                     Check(module.RegisteredMarkerCount == 6, "本模块登记 6 个位置标记", report, ref failures);

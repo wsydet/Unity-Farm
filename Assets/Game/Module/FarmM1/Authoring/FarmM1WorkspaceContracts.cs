@@ -68,8 +68,8 @@ namespace Game.FarmM1
         public FarmId ReceiverId { get; }
         public FarmInstruction Original { get; }
         public string DefinitionId { get; }
-        public bool NeedsTarget => Method == FarmMethod.MoveTo || Method == FarmMethod.Water;
-        public bool NeedsCrop => Method == FarmMethod.Plant;
+        public bool NeedsTarget => Method == FarmMethod.MoveTo || Method == FarmMethod.Water || Method == FarmMethod.TryStartJob || Method == FarmMethod.IfReady || Method == FarmMethod.IfEmpty || Method == FarmMethod.IfDry;
+        public bool NeedsCrop => Method == FarmMethod.Plant || Method == FarmMethod.TryStartJob;
         public bool SelectorOpen { get; internal set; }
         internal long Revision { get; }
         #endregion

@@ -26,7 +26,8 @@ namespace Game.UI
             _workspace = workspace; _method = method; _report = report;
             Txt_Name.text = FarmM1ViewItems.MethodName(method);
             Txt_Signature.text = FarmInstructionFormatter.MethodName(method)
-                + (method == FarmMethod.ReportStatus || method == FarmMethod.Harvest ? "()"
+                + (new FarmInstruction(FarmLifecyclePhase.Job, 0, method).IsControl && !new FarmInstruction(FarmLifecyclePhase.Job, 0, method).IsCondition ? ""
+                    : method == FarmMethod.ReportStatus || method == FarmMethod.Harvest ? "()"
                     : method == FarmMethod.Plant ? "(作物)" : "(目标田地)");
             DragSource.Configure(drag, () => new FarmM1DragPayload(_method), QuickAdd);
             Refresh();
@@ -47,10 +48,7 @@ namespace Game.UI
 
         private void QuickAdd()
         {
-            var phase = _workspace.SelectedDefinitionId == null ? _workspace.QuickAddPhase : FarmLifecyclePhase.Job;
-            int count = phase == FarmLifecyclePhase.Job ? _workspace.DefinitionBody.Count
-                : phase == FarmLifecyclePhase.Start ? _workspace.Start.Count : _workspace.Update.Count;
-            _report?.Invoke(_workspace.Add(_method, phase, count));
+            _report?.Invoke(_workspace.Commands.AppendMethod(_method));
         }
 
         internal void Refresh()
@@ -62,7 +60,7 @@ namespace Game.UI
                     && _workspace.GetReceiverCandidates().Count > 0;
                 DragSource.enabled = allowed;
                 _functionView.Edit.interactable = definition != null && _workspace.Pending == null;
-                Txt_Name.text = (definition?.Name ?? "函数已删除") + "()";
+                Txt_Name.text = (definition?.Name ?? "函数已删除") + "(田地, 作物)";
                 Txt_Signature.text = (definition?.Body.Count ?? 0) + " 个步骤";
                 Txt_Hint.text = allowed ? "拖到 Start / Update" : "先持有无人机；停止后添加";
                 Cg_Locked.gameObject.SetActive(!allowed); Cg_Locked.alpha = allowed ? 0 : 1;

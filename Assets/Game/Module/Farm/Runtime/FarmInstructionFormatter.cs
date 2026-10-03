@@ -29,6 +29,13 @@ namespace Game.Farm
                 case FarmMethod.Plant: return "播种";
                 case FarmMethod.Water: return "浇水";
                 case FarmMethod.TryStartJob: return "尝试启动";
+                case FarmMethod.IfReady: return "如果 成熟 == true";
+                case FarmMethod.IfEmpty: return "如果 空田 == true";
+                case FarmMethod.IfDry: return "如果 湿润 == false";
+                case FarmMethod.Else: return "否则（else）";
+                case FarmMethod.EndIf: return "结束判断";
+                case FarmMethod.ForEachField: return "遍历 已解锁田地（当前田地 → 田地参数）";
+                case FarmMethod.EndForEach: return "结束遍历";
                 default: return "未知方法";
             }
         }
@@ -37,6 +44,7 @@ namespace Game.Farm
         {
             switch (id.Value)
             {
+                case "parameter.field": return "参数：田地 / 当前遍历田地";
                 case "drone_a": return "无人机[0]";
                 case "field_1": return "田地[0]";
                 case "field_2": return "田地[1]";
@@ -60,7 +68,7 @@ namespace Game.Farm
             else if (instruction.CropId.IsValid)
             {
                 _world.Configuration.TryGetCrop(instruction.CropId, out var crop);
-                argument = crop.DisplayName.Replace("\r", " ").Replace("\n", " ")
+                argument = (instruction.CropId.Value == "parameter.crop" ? "参数：作物" : crop.DisplayName).Replace("\r", " ").Replace("\n", " ")
                     .Replace("\u2028", " ").Replace("\u2029", " ");
             }
             text = "无人机[" + instruction.ReceiverSlot.ToString(CultureInfo.InvariantCulture) + "]."

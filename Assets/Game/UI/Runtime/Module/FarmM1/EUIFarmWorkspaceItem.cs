@@ -1,4 +1,5 @@
-﻿/*=============================================================
+﻿using Game.FarmGameplay;
+/*=============================================================
  * author       : Bingo
  * prefab name  : EUIFarmWorkspaceItem
  * ui role      : Item
@@ -20,7 +21,7 @@ namespace Game.UI
     {
         #region 内部参数
         private FarmM1Workspace _workspace;
-        private FarmM1Module _module;
+        private FarmGameplayModule _module;
         private FarmM1DragController _drag;
         private EUIItem _parameterItem;
         private EUIItem _ghostItem;
@@ -44,7 +45,7 @@ namespace Game.UI
         // --------------------------------------------------------
         #region 内部方法
         private void ClearStart() { Report(_workspace.Clear(FarmLifecyclePhase.Start)); }
-        private void ClearUpdate() { Report(_workspace.Clear(_workspace.SelectedDefinitionId == null ? FarmLifecyclePhase.Update : FarmLifecyclePhase.Job)); }
+        private void ClearUpdate() { Report(_workspace.Commands.ClearCurrentDocument()); }
         private void CloseContext() { _module.ClearWorkspaceSelection(); }
         private void ToggleLog()
         {
@@ -211,7 +212,7 @@ namespace Game.UI
         #endregion
         // --------------------------------------------------------
         #region 外部方法
-        internal void Configure(FarmM1Workspace workspace, FarmM1Module module, Func<bool> canInteract)
+        internal void Configure(FarmM1Workspace workspace, FarmGameplayModule module, Func<bool> canInteract)
         {
             if (_workspace != null || _released) throw new InvalidOperationException("工作台 Item 只能绑定一次会话。");
             _workspace = workspace; _module = module;
@@ -240,12 +241,13 @@ namespace Game.UI
                 ((EUIFarmReferenceItem)item.Logic).Configure(workspace, module, _drag, i, Report, _workspace.FieldReferences[i], selectHeld: SelectHeld);
                 item.Show();
             }
-            foreach (var method in new[] { FarmMethod.ReportStatus, FarmMethod.MoveTo, FarmMethod.Harvest, FarmMethod.Plant, FarmMethod.Water })
+            foreach (var method in new[] { FarmMethod.ReportStatus, FarmMethod.MoveTo, FarmMethod.Harvest, FarmMethod.Plant, FarmMethod.Water, FarmMethod.IfReady, FarmMethod.IfEmpty, FarmMethod.IfDry, FarmMethod.Else, FarmMethod.EndIf, FarmMethod.ForEachField, FarmMethod.EndForEach })
             {
                 var item = FarmM1ViewItems.Clone<EUIFarmMethodItem>(MethodTemplate, MethodContent);
                 _methods.Add(item);
                 ((EUIFarmMethodItem)item.Logic).Configure(workspace, _drag, method, Report);
                 item.Show();
+                if (new FarmInstruction(FarmLifecyclePhase.Job, 0, method).IsControl) continue;
                 var inspectorItem = FarmM1ViewItems.Clone<EUIFarmMethodItem>(MethodTemplate, _desktop.InspectorMethods);
                 _inspectorMethods.Add(inspectorItem);
                 ((EUIFarmMethodItem)inspectorItem.Logic).Configure(workspace, _drag, method, Report); inspectorItem.Show();

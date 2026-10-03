@@ -30,6 +30,7 @@ namespace Game.Farm
         private FarmJobDefinition _job;
         private bool _presenting;
         private int _actionIndex;
+        private int _jobSteps;
         private long _nextJobId;
         private FarmLifecyclePhase _jobOrigin;
         private readonly Dictionary<string, long> _completedByDefinition = new Dictionary<string, long>();
@@ -84,12 +85,15 @@ namespace Game.Farm
         {
             while (_job != null && _wait == null)
             {
+                if (++_jobSteps > 4096) { AbortJob("单次执行超过 4096 步，请减少嵌套遍历。"); return; }
                 if (_presenting) { _actionIndex++; _presenting = false; CurrentInstruction = null; }
                 if (_actionIndex >= _job.Body.Count)
                 {
                     CountCompletedJob(); JobsCompletedCount++; _job = null; CurrentInstruction = null; CurrentJobId = 0; return;
                 }
-                CurrentInstruction = _job.Body[_actionIndex];
+                var source = _job.Body[_actionIndex];
+                if (source.IsControl) { ExecuteControl(source); continue; }
+                CurrentInstruction = ResolveParameters(source);
                 var valid = _executor.Validate(CurrentInstruction, Program.Receivers);
                 if (!valid.Succeeded) { AbortJob(valid.Detail ?? valid.Code.ToString(), valid); return; }
                 try
@@ -150,7 +154,7 @@ namespace Game.Farm
         {
             if (countCancellation && _job != null) JobsCancelledCount++;
             var wait = _wait; _wait = null; _job = null; CurrentInstruction = null;
-            CurrentJobId = 0; _presenting = false;
+            CurrentJobId = 0; _presenting = false; _loops.Clear();
             try { wait?.Cancel(); }
             finally { _actions?.Cancel(); }
         }

@@ -59,6 +59,7 @@ namespace Game.FarmM1.Tests
             for (int i = 0; i < count * 150 && _execution.Runner.UpdateCount < target; i++)
             {
                 Assert.That(_execution.Advance(.1m).Succeeded);
+                _world.SellCrops(); // 测试玩家主动出售，不由执行卡自动结算。
                 _world.TryGetDrone(new FarmId("drone_a"), out var drone);
                 _facts.ObserveCycles(_execution.Runner, _world.Progress, _baseline.WithPractice(_world.Progress, false), drone);
             }
@@ -224,6 +225,7 @@ namespace Game.FarmM1.Tests
         {
             _world.MoveTo(new FarmId("drone_a"), A);
             _world.Harvest(new FarmId("drone_a"), A, Wheat);
+            _world.SellCrops();
             var first = _baseline.WithPractice(_world.Progress, false);
             var second = _baseline.WithPractice(_world.Progress, false);
             Assert.That(second.coins, Is.EqualTo(first.coins).And.EqualTo(6));
@@ -254,6 +256,7 @@ namespace Game.FarmM1.Tests
             Assert.That(untouched.Phase, Is.EqualTo(FarmPlotPhase.Ready));
             reentered.Advance(30m);
             Assert.That(reentered.Harvest(new FarmId("drone_a"), A, Wheat).Succeeded);
+            reentered.SellCrops();
             Assert.That(saved.WithPractice(reentered.Progress, false).coins, Is.EqualTo(12));
         }
 

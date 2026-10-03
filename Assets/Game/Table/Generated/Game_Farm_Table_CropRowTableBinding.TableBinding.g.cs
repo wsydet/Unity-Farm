@@ -5,7 +5,7 @@ namespace Game.Table.Generated
     public sealed class Game_Farm_Table_CropRowTableBinding : global::Ember.Table.EmberTableBinding<global::Game.Farm.Table.CropRow>
     {
         public Game_Farm_Table_CropRowTableBinding()
-            : base("farm_crops", "Game.Farm.Table.Runtime:Game.Farm.Table.CropRow", "Config/Tables/farm_crops", "75b1085557e4a616f1bab32156b0657ef44522c3523878298350aa9f6d5ee706")
+            : base("farm_crops", "Game.Farm.Table.Runtime:Game.Farm.Table.CropRow", "Config/Tables/farm_crops", "3c249ce88fe046e9c7bdfc9f555fe3be6b3b820c83d261dee7b44b727b4bc4ab")
         {
         }
 
@@ -14,10 +14,11 @@ namespace Game.Table.Generated
             string value0 = reader.ReadString();
             string value1 = reader.ReadString();
             decimal value2 = reader.ReadDecimal();
-            long value3 = reader.ReadInt64();
-            bool value4 = reader.ReadBoolean();
-            long value5 = reader.ReadInt64();
-            return new global::Game.Farm.Table.CropRow(value0, value1, value2, value5, value3, value4);
+            bool value3 = reader.ReadBoolean();
+            long value4 = reader.ReadInt64();
+            bool value5 = reader.ReadBoolean();
+            long value6 = reader.ReadInt64();
+            return new global::Game.Farm.Table.CropRow(value0, value1, value2, value6, value4, value5, value3);
         }
 
         protected override string GetPrimaryKey(global::Game.Farm.Table.CropRow row)

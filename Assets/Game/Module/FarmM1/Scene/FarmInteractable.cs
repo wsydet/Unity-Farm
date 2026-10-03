@@ -11,7 +11,7 @@ namespace Game.FarmM1
 
     /// <summary>显式场景身份和纯表现；点击只请求选择，不执行农场操作。</summary>
     [DisallowMultipleComponent]
-    public sealed partial class FarmInteractable : MonoBehaviour, IPointerClickHandler, IBeginDragHandler, IDragHandler, IEndDragHandler, ICancelHandler
+    public sealed partial class FarmInteractable : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler, IPointerExitHandler, IBeginDragHandler, IDragHandler, IEndDragHandler, ICancelHandler
     {
         #region 编辑器面板参数
         [SerializeField] private FarmSceneObjectKind _kind;
@@ -21,6 +21,7 @@ namespace Game.FarmM1
         [SerializeField] private Transform _markerAnchor;
         [SerializeField] private GameObject _selectionFeedback;
         [SerializeField] private GameObject _cropVisual;
+        [SerializeField] private GameObject[] _lockedVisuals = Array.Empty<GameObject>();
         #endregion
 
         // --------------------------------------------------------
@@ -31,19 +32,28 @@ namespace Game.FarmM1
         private bool _referenceHighlighted;
         internal event Action<FarmInteractable> Clicked;
         internal event Action<FarmInteractable> AvailabilityChanged;
-        public FarmSceneObjectKind Kind => _kind;
+        private bool _expanded;
+        public FarmSceneObjectKind Kind => _kind == FarmSceneObjectKind.LockedPlot && _expanded ? FarmSceneObjectKind.Plot : _kind;
+        internal void SetExpanded(bool value)
+        {
+            _expanded = value;
+            foreach (var visual in _lockedVisuals) if (visual) visual.SetActive(!value);
+            if (!value && _cropVisual) _cropVisual.SetActive(false);
+            AvailabilityChanged?.Invoke(this);
+        }
         public FarmId Id => new FarmId(_stableId);
         public FarmId InitialCropId => new FarmId(_initialCropId);
         public string DisplayName => _displayName;
         public Transform MarkerAnchor => _markerAnchor;
         public bool IsSelected => _selectedState;
         public bool IsReferenceHighlighted => _referenceHighlighted;
+        public bool IsPointerHovered { get; private set; }
         #endregion
 
         // --------------------------------------------------------
         #region 生命周期
         private void OnEnable() { AvailabilityChanged?.Invoke(this); }
-        private void OnDisable() { _dragController?.CancelFrom(this); AvailabilityChanged?.Invoke(this); }
+        private void OnDisable() { IsPointerHovered = false; _dragController?.CancelFrom(this); AvailabilityChanged?.Invoke(this); }
         private void OnDestroy() { BindDragController(null); }
         #endregion
 
@@ -56,9 +66,18 @@ namespace Game.FarmM1
             _dragController = controller;
         }
 
+        public void OnPointerEnter(PointerEventData eventData)
+        {
+            IsPointerHovered = isActiveAndEnabled && eventData != null
+                && eventData.pointerCurrentRaycast.module is PhysicsRaycaster;
+        }
+
+        public void OnPointerExit(PointerEventData eventData) { IsPointerHovered = false; }
+        internal void ClearPointerHover() { IsPointerHovered = false; }
+
         public void OnBeginDrag(PointerEventData eventData)
         {
-            if ((_kind != FarmSceneObjectKind.Drone && _kind != FarmSceneObjectKind.Plot)
+            if ((Kind != FarmSceneObjectKind.Drone && Kind != FarmSceneObjectKind.Plot)
                 || !isActiveAndEnabled || _dragController == null
                 || eventData == null || !(eventData.pointerPressRaycast.module is PhysicsRaycaster)) return;
             // EventSystem 先跨过 dragThreshold 才调用此处；即使拒绝拖拽，也不再当作场景点击。

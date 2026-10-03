@@ -4,7 +4,7 @@ using System.Collections.Generic;
 namespace Game.Farm
 {
     /// <summary>世界操作的唯一写入口。实例状态、显式时间、单次收获原子结算。</summary>
-    public sealed class FarmSessionState
+    public sealed partial class FarmSessionState
     {
         #region 内部参数
         private readonly object _snapshotOwner = new object();
@@ -58,7 +58,7 @@ namespace Game.Farm
             {
                 if (!cropId.IsValid || !Configuration.TryGetCrop(cropId, out CropConfig crop))
                     return new FarmOperationResult(FarmResultCode.InvalidConfiguration);
-                if (!crop.Unlocked) return new FarmOperationResult(FarmResultCode.CropLocked);
+                if (!IsCropUnlocked(crop.Id)) return new FarmOperationResult(FarmResultCode.CropLocked);
                 remaining = phase == FarmPlotPhase.Growing ? crop.GrowthSeconds : 0;
             }
             return _plots.Register(id, new FarmPlotState(id, cropId, phase, remaining, 0));
@@ -121,7 +121,7 @@ namespace Game.Farm
             if (!cropId.IsValid) return Result(FarmResultCode.InvalidId, droneId, plotId, cropId);
             if (!Configuration.TryGetCrop(cropId, out CropConfig crop))
                 return Result(FarmResultCode.InvalidConfiguration, droneId, plotId, cropId);
-            if (!crop.Unlocked) return Result(FarmResultCode.CropLocked, droneId, plotId, cropId);
+            if (!IsCropUnlocked(crop.Id)) return Result(FarmResultCode.CropLocked, droneId, plotId, cropId);
             if (plot.Phase != FarmPlotPhase.Empty) return Result(FarmResultCode.Occupied, droneId, plotId, cropId);
             _plots.Replace(plotId, new FarmPlotState(plotId, cropId, FarmPlotPhase.Growing,
                 crop.GrowthSeconds, plot.WetRemaining));
@@ -151,19 +151,18 @@ namespace Game.Farm
                 return Result(FarmResultCode.InvalidConfiguration, droneId, plotId, cropId);
             try
             {
-                long reward = checked(crop.YieldAmount * crop.UnitPrice);
-                long coins = checked(Progress.Coins + reward);
                 long quantity = checked(Progress.GetYield(cropId) + crop.YieldAmount);
                 long count = checked(Progress.GetHarvestCount(cropId) + 1);
                 var yields = new Dictionary<FarmId, long>(Progress.TotalYield) { [cropId] = quantity };
                 var counts = new Dictionary<FarmId, long>(Progress.HarvestCounts) { [cropId] = count };
-                var progress = new FarmProgressState(coins, yields, counts);
+                var inventory = new Dictionary<FarmId, long>(Progress.Inventory) { [cropId] = checked(Progress.GetStock(cropId) + crop.YieldAmount) };
+                var progress = new FarmProgressState(Progress.Coins, yields, counts, inventory);
                 var empty = new FarmPlotState(plotId, default, FarmPlotPhase.Empty, 0, plot.WetRemaining);
                 // 一切可能失败的数值计算在此之前；成功后才同时提交田地和经济状态。
                 _plots.Replace(plotId, empty);
                 Progress = progress;
                 return new FarmOperationResult(FarmResultCode.Success, receiverId: droneId,
-                    targetId: plotId, cropId: cropId, quantity: crop.YieldAmount, coins: reward);
+                    targetId: plotId, cropId: cropId, quantity: crop.YieldAmount);
             }
             catch (OverflowException) { return Result(FarmResultCode.NumericOverflow, droneId, plotId, cropId); }
         }
@@ -180,7 +179,8 @@ namespace Game.Farm
                 foreach (FarmId id in _plots.GetIds())
                 {
                     _plots.TryGet(id, out FarmPlotState before);
-                    FarmPlotState after = before.Advance(seconds, Configuration.Rules);
+                    FarmPlotState after = before.Advance(seconds, Configuration.Rules,
+                        Configuration.TryGetCrop(before.CropId, out var crop) && crop.RequiresWater);
                     next.Register(id, after);
                     if (before.Phase == FarmPlotPhase.Growing && after.Phase == FarmPlotPhase.Ready) matured.Add(id);
                 }

@@ -36,6 +36,8 @@ namespace Game.UI
         {
             _desktop = Item.GameObject.GetComponent<FarmM1WorkbenchView>();
             if (!_desktop) throw new InvalidOperationException("MVP1.3 正式工作台尚未制作，请执行 Ember/UnityFarm/MVP1.3/Apply UI And Guide。");
+            var expansion = Item.GameObject.GetComponent<FarmExpansionView>();
+            if (expansion) { Listen(expansion.Sell, () => Report(_module.SellCrops())); Listen(expansion.Expand, () => Report(_module.BuyExpansion())); }
             Listen(_desktop.Pause, Pause);
             Listen(_desktop.SpeedFive, () => Report(_module.SetExecutionSpeed(5)));
             Listen(_desktop.HideControl, FoldDesktop); Listen(_desktop.FoldControl, FoldDesktop);
@@ -62,8 +64,8 @@ namespace Game.UI
             Listen(_desktop.CancelMigration, () => { _desktop.ConfirmMigration.gameObject.SetActive(false); _desktop.CancelMigration.gameObject.SetActive(false); _desktop.MigrationPreview.text = "已取消；原编排保留。"; });
             _desktop.Definitions.onValueChanged.AddListener(ChooseDefinition);
             _desktop.CallDefinition.GetComponent<FarmM1MethodDragSource>().Configure(_drag,
-                () => new FarmM1DragPayload(_chosenDefinitionId), () => Report(_workspace.AddCall(_chosenDefinitionId,
-                    _workspace.QuickAddPhase, _workspace.QuickAddPhase == FarmLifecyclePhase.Start ? _workspace.Start.Count : _workspace.Update.Count)));
+                () => new FarmM1DragPayload(_chosenDefinitionId), () => Report(_workspace.Commands.AppendCall(_chosenDefinitionId,
+                    _workspace.QuickAddPhase, out _)));
             _desktop.ProgramTab.GetComponent<FarmM1DocumentHover>().Configure(() => _drag.IsDragging, () => ShowProgram(true));
             _desktop.LifecycleTab.GetComponent<FarmM1DocumentHover>().Configure(() => _drag.IsDragging, ShowLifecycle);
             _desktop.QuickBar.SetActive(false); _desktop.InspectorRoot.SetActive(false); _desktop.TutorialBody.SetActive(false);
@@ -141,8 +143,7 @@ namespace Game.UI
                 + "\n作业启动 " + (runner?.JobsStartedCount ?? 0) + " · 完成 " + (runner?.JobsCompletedCount ?? 0) + " · 忙碌跳过 " + (runner?.BusySkippedCount ?? 0)
                 + "\n" + (runner?.CurrentDefinition?.Name ?? "待命") + (runner?.CurrentInstruction == null ? "" : " / 第 " + (runner.CurrentInstruction.Order + 1) + " 行") + " · " + (runner?.WaitReason ?? "待命");
             _desktop.LocateJob.interactable = runner?.CurrentDefinition != null;
-            long failures = 0; foreach (var entry in _workspace.Log) if (entry.IsExecution && (entry.Level == FarmM1LogLevel.Warning || entry.Level == FarmM1LogLevel.Error)) failures += entry.Count;
-            _desktop.LogFailures.text = "保留记录中的失败 " + failures;
+            _desktop.LogFailures.text = "Problems  ·  " + _workspace.RetainedFailureCount;
             _desktop.TutorialText.text = _module.GuideHint + "\n\n" + "Start只调用一次；教学Update每主控逻辑秒尝试一次。执行卡中的等待由游戏协作执行提供。真实Unity Update按帧调用，普通C#函数不会自动等待动画。\n\n暂停冻结主控和无人机，世界生长继续；停止取消当前作业；重置回本次进入检查点。";
             bool heldDrone = _heldId.Value == "drone_a";
             MethodContent.gameObject.SetActive(heldDrone);

@@ -1,2 +1,2 @@
-id,display_name,yield_amount,unit_price,unlocked
-test_crop,测试,1,1,true
+id,display_name,yield_amount,unit_price,unlocked,requires_water
+test_crop,测试,1,1,true,false

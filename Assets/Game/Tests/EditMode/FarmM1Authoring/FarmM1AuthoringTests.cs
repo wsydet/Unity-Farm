@@ -197,11 +197,11 @@ namespace Game.FarmM1.Tests
         public void CandidateSetsIntersectSceneAndCoreAndExcludeLockedCrops()
         {
             Assign();
-            CollectionAssert.AreEqual(new[] { _field1, _field2 }, _workspace.GetTargetCandidates(0, FarmMethod.MoveTo));
+            CollectionAssert.AreEqual(new[] { new FarmId("parameter.field"), _field1, _field2 }, _workspace.GetTargetCandidates(0, FarmMethod.MoveTo));
             Assert.That(_workspace.GetTargetCandidates(0, FarmMethod.Harvest), Is.Empty);
             Assert.That(_workspace.GetTargetCandidates(0, FarmMethod.Plant), Is.Empty);
             Assert.That(_workspace.GetCropCandidates(0, FarmMethod.Harvest), Is.Empty);
-            Assert.That(_workspace.GetCropCandidates(0, FarmMethod.Plant).Count, Is.EqualTo(1));
+            Assert.That(_workspace.GetCropCandidates(0, FarmMethod.Plant).Count, Is.EqualTo(2));
             Assert.That(_workspace.GetCropCandidates(0, FarmMethod.Plant)[0].Id, Is.EqualTo(_crop));
             _scene.Plots.Remove(_field1);
             _world.Unregister(_field2);
@@ -219,7 +219,7 @@ namespace Game.FarmM1.Tests
             Assert.That(_workspace.Confirm(_workspace.Pending, 0, _field2).Succeeded);
             Assert.That(_workspace.Format(_workspace.DefinitionBody[0], out var text).Succeeded);
             Assert.That(text, Is.EqualTo("无人机[0].移动到(田地[1]);"));
-            Assert.That(_workspace.GetTargetCandidates(0, FarmMethod.MoveTo), Is.EqualTo(new[] { _field2 }));
+            Assert.That(_workspace.GetTargetCandidates(0, FarmMethod.MoveTo), Is.EqualTo(new[] { new FarmId("parameter.field"), _field2 }));
             Assert.That(FarmInstructionFormatter.ObjectName(new FarmId("field_3")), Is.EqualTo("田地[2]"));
         }
 

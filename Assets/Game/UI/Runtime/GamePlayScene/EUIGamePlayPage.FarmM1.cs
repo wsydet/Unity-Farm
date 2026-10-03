@@ -1,4 +1,5 @@
-﻿using Ember.Basic;
+﻿using Game.FarmGameplay;
+using Ember.Basic;
 using Ember.Core;
 using Game.Farm;
 using Game.FarmM1;
@@ -6,22 +7,22 @@ using Game.FarmM1;
 namespace Game.UI
 {
     /// <summary>页面生命周期握手。资源生成后才实现视图 partial 钩子，不读取虚构的 Binding 字段。</summary>
-    public partial class EUIGamePlayPage : IFarmM1WorkspaceHost
+    public partial class EUIGamePlayPage : IFarmWorkspaceHost
     {
         #region 内部参数
-        private FarmM1Module _farmModule;
+        private FarmGameplayModule _farmModule;
         private FarmM1Workspace _farmWorkspace;
         private bool _farmViewVisible;
-        bool IFarmM1WorkspaceHost.IsWorkspaceInteractive => _farmViewVisible && Page != null && Page.IsOpened;
+        bool IFarmWorkspaceHost.IsWorkspaceInteractive => _farmViewVisible && Page != null && Page.IsOpened;
         #endregion
         // --------------------------------------------------------
         #region 内部方法
         private void AttachFarmWorkspace()
         {
             if (_farmModule != null) return;
-            if (!EmberModuleCollector.TryGetInstance(out var collector) || !collector.TryGetModule(out FarmM1Module module))
+            if (!EmberModuleCollector.TryGetInstance(out var collector) || !collector.TryGetModule(out FarmGameplayModule module))
             {
-                EmberDebug.LogError("Game.FarmM1", "Gameplay Page 无法绑定已发现的 FarmM1Module。");
+                EmberDebug.LogError("Game.FarmM1", "Gameplay Page 无法绑定已发现的 FarmGameplayModule。");
                 return;
             }
             _farmModule = module;
@@ -45,7 +46,7 @@ namespace Game.UI
             SuspendFarmWorkspace();
             _farmModule?.UnbindWorkspaceHost(this);
             _farmModule = null;
-            if (_farmWorkspace != null) ((IFarmM1WorkspaceHost)this).SetWorkspace(null);
+            if (_farmWorkspace != null) ((IFarmWorkspaceHost)this).SetWorkspace(null);
         }
 
         // P4-16 在真实生成资源落盘之后实现这些独立用户钩子。
@@ -57,7 +58,7 @@ namespace Game.UI
         #endregion
         // --------------------------------------------------------
         #region 外部方法
-        void IFarmM1WorkspaceHost.SetWorkspace(FarmM1Workspace workspace)
+        void IFarmWorkspaceHost.SetWorkspace(FarmM1Workspace workspace)
         {
             if (ReferenceEquals(_farmWorkspace, workspace)) return;
             ReleaseFarmView();
@@ -65,7 +66,7 @@ namespace Game.UI
             if (workspace != null) ConnectFarmView(workspace);
         }
 
-        void IFarmM1WorkspaceHost.SetSelection(FarmId selectedId) { RefreshFarmSelection(selectedId); }
+        void IFarmWorkspaceHost.SetSelection(FarmId selectedId) { RefreshFarmSelection(selectedId); }
 
         public override void OnPause()
         {
