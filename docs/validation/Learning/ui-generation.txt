@@ -1,0 +1,41 @@
+Backup: .utmp/farm-learning-backups/20261004-181015
+Skin wiring: ReferenceTemplate / 9 graphics
+Skin wiring: MethodTemplate / 6 graphics
+Skin wiring: InstructionTemplate / 19 graphics
+Skin wiring: LogTemplate / 1 graphics
+Skin wiring: FunctionCallTemplate / 8 graphics
+Skin wiring: Template / 7 graphics
+Skin wiring: Template / 7 graphics
+Skin wiring: Template / 7 graphics
+Skin wiring: ParameterRoot / 25 graphics
+Skin wiring: GhostRoot / 2 graphics
+Skin wiring: Template / 7 graphics
+Skin wiring: Template / 7 graphics
+Skin wiring: Template / 7 graphics
+Skin wiring: Template / 7 graphics
+Skin wiring: Template / 7 graphics
+Skin wiring: EUIFarmWorkspaceItem / 201 graphics
+Saved Assets/GameResource/Resources/UI/Module/FarmM1/Prefabs/EUIFarmWorkspaceItem.prefab
+Skin wiring: ReferenceTemplate / 9 graphics
+Skin wiring: MethodTemplate / 6 graphics
+Skin wiring: InstructionTemplate / 19 graphics
+Skin wiring: LogTemplate / 1 graphics
+Skin wiring: FunctionCallTemplate / 8 graphics
+Skin wiring: Template / 7 graphics
+Skin wiring: Template / 7 graphics
+Skin wiring: Template / 7 graphics
+Skin wiring: ParameterRoot / 25 graphics
+Skin wiring: GhostRoot / 2 graphics
+Skin wiring: Template / 7 graphics
+Skin wiring: Template / 7 graphics
+Skin wiring: Template / 7 graphics
+Skin wiring: Template / 7 graphics
+Skin wiring: Template / 7 graphics
+Skin wiring: FarmWorkspace / 205 graphics
+Skin wiring: Template / 7 graphics
+Skin wiring: Template / 7 graphics
+Skin wiring: Template / 7 graphics
+Skin wiring: Template / 7 graphics
+Skin wiring: Template / 7 graphics
+Skin wiring: EUIGamePlayPanel / 2 graphics
+Saved Assets/GameResource/Resources/UI/Common/Prefabs/EUIGamePlayPanel.prefab

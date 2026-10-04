@@ -1,0 +1,12 @@
+2026-10-03 / Feedback validation
+Unity 6000.5.4f1; Unity Farm@9b9a07276ac82114
+EditMode: 192 passed / 0 failed / 0 skipped. Full XML: EditMode-results.xml.
+Runtime smoke used isolated .utmp/feedback-runtime-saves-final, never player slots.
+Program: SellCrops -> BuyExpansion -> foreach fields -> MoveTo -> if ready Harvest -> if empty Plant.
+Advanced the real gameplay runner for 360 logical seconds with actual scene action driver and gameplay callbacks.
+Observed: running=True, expanded=True, third scene Kind=Plot, third crop=wheat, level=4, jobs aborted=0.
+WorldSeconds=396.639230378; unscaled PlaySeconds=36.6392303872854 at the same observation.
+Explicit save/read: success=True, playSeconds=125.213472801726, level=4, plots=3.
+Visual checks: settings previews, centered speed controls and 1x/5x selected state, world markers, grouped references, level HUD, inspector and log.
+No standalone player build or extended real-time overnight test performed.
+Final runtime: saved game reloaded at Lv.4 with 3 fields and preserved play time; program remained stopped as designed. List collapse/expand passed. Both themes visually checked, theme preference preserved. Final runtime console: 0 errors. Background execution enabled. Source/asset edits remain local and uncommitted.

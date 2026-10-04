@@ -1,0 +1,1310 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="192" result="Passed" total="192" passed="192" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-03 14:25:22Z" end-time="2026-10-03 14:25:28Z" duration="5.7303174">
+  <test-suite type="TestSuite" id="1000" name="Unity Farm" fullname="Unity Farm" runstate="Runnable" testcasecount="208" result="Passed" start-time="2026-10-03 14:25:22Z" end-time="2026-10-03 14:25:28Z" duration="5.730317" total="192" passed="192" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1150" name="Game.Farm.Tests.EditMode.dll" fullname="C:/Users/wuyu/My/Unity Farm/Library/ScriptAssemblies/Game.Farm.Tests.EditMode.dll" runstate="Runnable" testcasecount="106" result="Passed" start-time="2026-10-03 14:25:22Z" end-time="2026-10-03 14:25:25Z" duration="2.480133" total="106" passed="106" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="255412" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1151" name="Game" fullname="Game" runstate="Runnable" testcasecount="106" result="Passed" start-time="2026-10-03 14:25:22Z" end-time="2026-10-03 14:25:25Z" duration="2.379800" total="106" passed="106" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1152" name="Farm" fullname="Game.Farm" runstate="Runnable" testcasecount="106" result="Passed" start-time="2026-10-03 14:25:22Z" end-time="2026-10-03 14:25:25Z" duration="2.270457" total="106" passed="106" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1153" name="Tests" fullname="Game.Farm.Tests" runstate="Runnable" testcasecount="106" result="Passed" start-time="2026-10-03 14:25:23Z" end-time="2026-10-03 14:25:25Z" duration="2.160915" total="106" passed="106" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1025" name="FarmActionRunnerEditTests" fullname="Game.Farm.Tests.FarmActionRunnerEditTests" classname="Game.Farm.Tests.FarmActionRunnerEditTests" runstate="Runnable" testcasecount="15" result="Passed" start-time="2026-10-03 14:25:23Z" end-time="2026-10-03 14:25:23Z" duration="0.315388" total="15" passed="15" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1030" name="CountsCallbacksImmediately_AnchorsGrid_AndNeverCatchesUp" fullname="Game.Farm.Tests.FarmActionRunnerEditTests.CountsCallbacksImmediately_AnchorsGrid_AndNeverCatchesUp" methodname="CountsCallbacksImmediately_AnchorsGrid_AndNeverCatchesUp" classname="Game.Farm.Tests.FarmActionRunnerEditTests" runstate="Runnable" seed="1959295489" result="Passed" start-time="2026-10-03 14:25:23Z" end-time="2026-10-03 14:25:23Z" duration="0.055239" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1042" name="FeedbackFailureAfterCommitCannotReplayHarvestRewards" fullname="Game.Farm.Tests.FarmActionRunnerEditTests.FeedbackFailureAfterCommitCannotReplayHarvestRewards" methodname="FeedbackFailureAfterCommitCannotReplayHarvestRewards" classname="Game.Farm.Tests.FarmActionRunnerEditTests" runstate="Runnable" seed="918719635" result="Passed" start-time="2026-10-03 14:25:23Z" end-time="2026-10-03 14:25:23Z" duration="0.018879" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1036" name="FinalTwoFieldProgramRunsThreeGrowthCyclesAndOnlySuccessSettles" fullname="Game.Farm.Tests.FarmActionRunnerEditTests.FinalTwoFieldProgramRunsThreeGrowthCyclesAndOnlySuccessSettles" methodname="FinalTwoFieldProgramRunsThreeGrowthCyclesAndOnlySuccessSettles" classname="Game.Farm.Tests.FarmActionRunnerEditTests" runstate="Runnable" seed="1251837701" result="Passed" start-time="2026-10-03 14:25:23Z" end-time="2026-10-03 14:25:23Z" duration="0.007496" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1031" name="LongActionsDoNotAddAnotherWholeSecondAfterCompletion" fullname="Game.Farm.Tests.FarmActionRunnerEditTests.LongActionsDoNotAddAnotherWholeSecondAfterCompletion" methodname="LongActionsDoNotAddAnotherWholeSecondAfterCompletion" classname="Game.Farm.Tests.FarmActionRunnerEditTests" runstate="Runnable" seed="1749327034" result="Passed" start-time="2026-10-03 14:25:23Z" end-time="2026-10-03 14:25:23Z" duration="0.000338" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1026" name="MovementWaitsBeforeArrivalAndHarvest_FeedbackWaitsBeforeNextLine" fullname="Game.Farm.Tests.FarmActionRunnerEditTests.MovementWaitsBeforeArrivalAndHarvest_FeedbackWaitsBeforeNextLine" methodname="MovementWaitsBeforeArrivalAndHarvest_FeedbackWaitsBeforeNextLine" classname="Game.Farm.Tests.FarmActionRunnerEditTests" runstate="Runnable" seed="551924876" result="Passed" start-time="2026-10-03 14:25:23Z" end-time="2026-10-03 14:25:23Z" duration="0.001480" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1028" name="PlantWaitsForArrivalAndCancelledMovementCannotLeaveAWorkLocation" fullname="Game.Farm.Tests.FarmActionRunnerEditTests.PlantWaitsForArrivalAndCancelledMovementCannotLeaveAWorkLocation" methodname="PlantWaitsForArrivalAndCancelledMovementCannotLeaveAWorkLocation" classname="Game.Farm.Tests.FarmActionRunnerEditTests" runstate="Runnable" seed="2092402999" result="Passed" start-time="2026-10-03 14:25:23Z" end-time="2026-10-03 14:25:23Z" duration="0.001451" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1035" name="PresentationExceptionClearsWaitAndRunningState" fullname="Game.Farm.Tests.FarmActionRunnerEditTests.PresentationExceptionClearsWaitAndRunningState" classname="Game.Farm.Tests.FarmActionRunnerEditTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-10-03 14:25:23Z" end-time="2026-10-03 14:25:23Z" duration="0.007682" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1033" name="PresentationExceptionClearsWaitAndRunningState(False)" fullname="Game.Farm.Tests.FarmActionRunnerEditTests.PresentationExceptionClearsWaitAndRunningState(False)" methodname="PresentationExceptionClearsWaitAndRunningState" classname="Game.Farm.Tests.FarmActionRunnerEditTests" runstate="Runnable" seed="560241207" result="Passed" start-time="2026-10-03 14:25:23Z" end-time="2026-10-03 14:25:23Z" duration="0.001566" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1034" name="PresentationExceptionClearsWaitAndRunningState(True)" fullname="Game.Farm.Tests.FarmActionRunnerEditTests.PresentationExceptionClearsWaitAndRunningState(True)" methodname="PresentationExceptionClearsWaitAndRunningState" classname="Game.Farm.Tests.FarmActionRunnerEditTests" runstate="Runnable" seed="1295937103" result="Passed" start-time="2026-10-03 14:25:23Z" end-time="2026-10-03 14:25:23Z" duration="0.001360" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="1041" name="SameScaledTimeAcceleratesGrowthAndActionsTogether" fullname="Game.Farm.Tests.FarmActionRunnerEditTests.SameScaledTimeAcceleratesGrowthAndActionsTogether" classname="Game.Farm.Tests.FarmActionRunnerEditTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-10-03 14:25:23Z" end-time="2026-10-03 14:25:23Z" duration="0.097584" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1037" name="SameScaledTimeAcceleratesGrowthAndActionsTogether(0.25d)" fullname="Game.Farm.Tests.FarmActionRunnerEditTests.SameScaledTimeAcceleratesGrowthAndActionsTogether(0.25d)" methodname="SameScaledTimeAcceleratesGrowthAndActionsTogether" classname="Game.Farm.Tests.FarmActionRunnerEditTests" runstate="Runnable" seed="1149031406" result="Passed" start-time="2026-10-03 14:25:23Z" end-time="2026-10-03 14:25:23Z" duration="0.003047" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1038" name="SameScaledTimeAcceleratesGrowthAndActionsTogether(5.0d)" fullname="Game.Farm.Tests.FarmActionRunnerEditTests.SameScaledTimeAcceleratesGrowthAndActionsTogether(5.0d)" methodname="SameScaledTimeAcceleratesGrowthAndActionsTogether" classname="Game.Farm.Tests.FarmActionRunnerEditTests" runstate="Runnable" seed="617615305" result="Passed" start-time="2026-10-03 14:25:23Z" end-time="2026-10-03 14:25:23Z" duration="0.000106" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1039" name="SameScaledTimeAcceleratesGrowthAndActionsTogether(1.0d)" fullname="Game.Farm.Tests.FarmActionRunnerEditTests.SameScaledTimeAcceleratesGrowthAndActionsTogether(1.0d)" methodname="SameScaledTimeAcceleratesGrowthAndActionsTogether" classname="Game.Farm.Tests.FarmActionRunnerEditTests" runstate="Runnable" seed="2001644609" result="Passed" start-time="2026-10-03 14:25:23Z" end-time="2026-10-03 14:25:23Z" duration="0.000079" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1040" name="SameScaledTimeAcceleratesGrowthAndActionsTogether(2.0d)" fullname="Game.Farm.Tests.FarmActionRunnerEditTests.SameScaledTimeAcceleratesGrowthAndActionsTogether(2.0d)" methodname="SameScaledTimeAcceleratesGrowthAndActionsTogether" classname="Game.Farm.Tests.FarmActionRunnerEditTests" runstate="Runnable" seed="1421733127" result="Passed" start-time="2026-10-03 14:25:23Z" end-time="2026-10-03 14:25:23Z" duration="0.000067" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1032" name="SnapshotCopiesInputsBeforeWait_AndInvalidTailExecutesNothing" fullname="Game.Farm.Tests.FarmActionRunnerEditTests.SnapshotCopiesInputsBeforeWait_AndInvalidTailExecutesNothing" methodname="SnapshotCopiesInputsBeforeWait_AndInvalidTailExecutesNothing" classname="Game.Farm.Tests.FarmActionRunnerEditTests" runstate="Runnable" seed="201052334" result="Passed" start-time="2026-10-03 14:25:23Z" end-time="2026-10-03 14:25:23Z" duration="0.001144" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1029" name="StopAfterSuccessfulHarvestRetainsReward_ResetRollsItBack" fullname="Game.Farm.Tests.FarmActionRunnerEditTests.StopAfterSuccessfulHarvestRetainsReward_ResetRollsItBack" methodname="StopAfterSuccessfulHarvestRetainsReward_ResetRollsItBack" classname="Game.Farm.Tests.FarmActionRunnerEditTests" runstate="Runnable" seed="1279335879" result="Passed" start-time="2026-10-03 14:25:23Z" end-time="2026-10-03 14:25:23Z" duration="0.002004" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1027" name="StopInFlightKeepsNoArrivalAndLateCompletionCannotCommit" fullname="Game.Farm.Tests.FarmActionRunnerEditTests.StopInFlightKeepsNoArrivalAndLateCompletionCannotCommit" methodname="StopInFlightKeepsNoArrivalAndLateCompletionCannotCommit" classname="Game.Farm.Tests.FarmActionRunnerEditTests" runstate="Runnable" seed="1563519542" result="Passed" start-time="2026-10-03 14:25:23Z" end-time="2026-10-03 14:25:23Z" duration="0.000636" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1043" name="FarmExpansionTests" fullname="Game.Farm.Tests.FarmExpansionTests" classname="Game.Farm.Tests.FarmExpansionTests" runstate="Runnable" testcasecount="10" result="Passed" start-time="2026-10-03 14:25:23Z" end-time="2026-10-03 14:25:23Z" duration="0.116227" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1053" name="ControllerCardsNeedNoDrone_AndClockDoesNotWrapAtOneDay" fullname="Game.Farm.Tests.FarmExpansionTests.ControllerCardsNeedNoDrone_AndClockDoesNotWrapAtOneDay" methodname="ControllerCardsNeedNoDrone_AndClockDoesNotWrapAtOneDay" classname="Game.Farm.Tests.FarmExpansionTests" runstate="Runnable" seed="1434462" result="Passed" start-time="2026-10-03 14:25:23Z" end-time="2026-10-03 14:25:23Z" duration="0.003494" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1045" name="ExpansionChargesOnce_UnlocksWaterDependentPotato" fullname="Game.Farm.Tests.FarmExpansionTests.ExpansionChargesOnce_UnlocksWaterDependentPotato" methodname="ExpansionChargesOnce_UnlocksWaterDependentPotato" classname="Game.Farm.Tests.FarmExpansionTests" runstate="Runnable" seed="1658650275" result="Passed" start-time="2026-10-03 14:25:23Z" end-time="2026-10-03 14:25:23Z" duration="0.001493" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1049" name="FalseBranchSkipsHarvest_ElseRuns_AndCallFieldIsResolved" fullname="Game.Farm.Tests.FarmExpansionTests.FalseBranchSkipsHarvest_ElseRuns_AndCallFieldIsResolved" methodname="FalseBranchSkipsHarvest_ElseRuns_AndCallFieldIsResolved" classname="Game.Farm.Tests.FarmExpansionTests" runstate="Runnable" seed="1698547780" result="Passed" start-time="2026-10-03 14:25:23Z" end-time="2026-10-03 14:25:23Z" duration="0.001585" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1048" name="ForEachReadsConditionsAndUsesParametersAcrossUnlockedFields" fullname="Game.Farm.Tests.FarmExpansionTests.ForEachReadsConditionsAndUsesParametersAcrossUnlockedFields" methodname="ForEachReadsConditionsAndUsesParametersAcrossUnlockedFields" classname="Game.Farm.Tests.FarmExpansionTests" runstate="Runnable" seed="2001002846" result="Passed" start-time="2026-10-03 14:25:23Z" end-time="2026-10-03 14:25:23Z" duration="0.000653" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1044" name="HarvestStoresGoods_SaleIsExplicit_AndCannotPayTwice" fullname="Game.Farm.Tests.FarmExpansionTests.HarvestStoresGoods_SaleIsExplicit_AndCannotPayTwice" methodname="HarvestStoresGoods_SaleIsExplicit_AndCannotPayTwice" classname="Game.Farm.Tests.FarmExpansionTests" runstate="Runnable" seed="139338822" result="Passed" start-time="2026-10-03 14:25:23Z" end-time="2026-10-03 14:25:23Z" duration="0.000388" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1047" name="InvalidSaveIsRejectedAtomically" fullname="Game.Farm.Tests.FarmExpansionTests.InvalidSaveIsRejectedAtomically" methodname="InvalidSaveIsRejectedAtomically" classname="Game.Farm.Tests.FarmExpansionTests" runstate="Runnable" seed="737491784" result="Passed" start-time="2026-10-03 14:25:23Z" end-time="2026-10-03 14:25:23Z" duration="0.003237" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1052" name="ProgramCanSellExpandAndMaintainNewFieldWithoutStopping" fullname="Game.Farm.Tests.FarmExpansionTests.ProgramCanSellExpandAndMaintainNewFieldWithoutStopping" methodname="ProgramCanSellExpandAndMaintainNewFieldWithoutStopping" classname="Game.Farm.Tests.FarmExpansionTests" runstate="Runnable" seed="785418491" result="Passed" start-time="2026-10-03 14:25:23Z" end-time="2026-10-03 14:25:23Z" duration="0.001802" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1051" name="ResetRestoresBothSoldCoinsAndInventoryWithoutDuplication" fullname="Game.Farm.Tests.FarmExpansionTests.ResetRestoresBothSoldCoinsAndInventoryWithoutDuplication" methodname="ResetRestoresBothSoldCoinsAndInventoryWithoutDuplication" classname="Game.Farm.Tests.FarmExpansionTests" runstate="Runnable" seed="2032424473" result="Passed" start-time="2026-10-03 14:25:23Z" end-time="2026-10-03 14:25:23Z" duration="0.000296" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1046" name="SaveRoundTripPreservesWorldInventoryExpansionAndTimers" fullname="Game.Farm.Tests.FarmExpansionTests.SaveRoundTripPreservesWorldInventoryExpansionAndTimers" methodname="SaveRoundTripPreservesWorldInventoryExpansionAndTimers" classname="Game.Farm.Tests.FarmExpansionTests" runstate="Runnable" seed="704884294" result="Passed" start-time="2026-10-03 14:25:23Z" end-time="2026-10-03 14:25:23Z" duration="0.000690" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1050" name="UnclosedAndCrossedBlocksFailBeforeExecution" fullname="Game.Farm.Tests.FarmExpansionTests.UnclosedAndCrossedBlocksFailBeforeExecution" methodname="UnclosedAndCrossedBlocksFailBeforeExecution" classname="Game.Farm.Tests.FarmExpansionTests" runstate="Runnable" seed="790449124" result="Passed" start-time="2026-10-03 14:25:23Z" end-time="2026-10-03 14:25:23Z" duration="0.000291" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1054" name="FarmMvp13TimelineTests" fullname="Game.Farm.Tests.FarmMvp13TimelineTests" classname="Game.Farm.Tests.FarmMvp13TimelineTests" runstate="Runnable" testcasecount="12" result="Passed" start-time="2026-10-03 14:25:23Z" end-time="2026-10-03 14:25:23Z" duration="0.217780" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1055" name="T01_T03_UpdateKeepsCallingDuringMovement_OneOccupant_NoQueuedStarts" fullname="Game.Farm.Tests.FarmMvp13TimelineTests.T01_T03_UpdateKeepsCallingDuringMovement_OneOccupant_NoQueuedStarts" methodname="T01_T03_UpdateKeepsCallingDuringMovement_OneOccupant_NoQueuedStarts" classname="Game.Farm.Tests.FarmMvp13TimelineTests" runstate="Runnable" seed="1158613059" result="Passed" start-time="2026-10-03 14:25:23Z" end-time="2026-10-03 14:25:23Z" duration="0.005623" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1063" name="T02_SameScaledInputMovesWorldAndActionExactlyOnce" fullname="Game.Farm.Tests.FarmMvp13TimelineTests.T02_SameScaledInputMovesWorldAndActionExactlyOnce" classname="Game.Farm.Tests.FarmMvp13TimelineTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-10-03 14:25:23Z" end-time="2026-10-03 14:25:23Z" duration="0.106165" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1059" name="T02_SameScaledInputMovesWorldAndActionExactlyOnce(0.25d)" fullname="Game.Farm.Tests.FarmMvp13TimelineTests.T02_SameScaledInputMovesWorldAndActionExactlyOnce(0.25d)" methodname="T02_SameScaledInputMovesWorldAndActionExactlyOnce" classname="Game.Farm.Tests.FarmMvp13TimelineTests" runstate="Runnable" seed="1657796693" result="Passed" start-time="2026-10-03 14:25:23Z" end-time="2026-10-03 14:25:23Z" duration="0.002184" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1060" name="T02_SameScaledInputMovesWorldAndActionExactlyOnce(1)" fullname="Game.Farm.Tests.FarmMvp13TimelineTests.T02_SameScaledInputMovesWorldAndActionExactlyOnce(1)" methodname="T02_SameScaledInputMovesWorldAndActionExactlyOnce" classname="Game.Farm.Tests.FarmMvp13TimelineTests" runstate="Runnable" seed="499489526" result="Passed" start-time="2026-10-03 14:25:23Z" end-time="2026-10-03 14:25:23Z" duration="0.000313" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1061" name="T02_SameScaledInputMovesWorldAndActionExactlyOnce(2)" fullname="Game.Farm.Tests.FarmMvp13TimelineTests.T02_SameScaledInputMovesWorldAndActionExactlyOnce(2)" methodname="T02_SameScaledInputMovesWorldAndActionExactlyOnce" classname="Game.Farm.Tests.FarmMvp13TimelineTests" runstate="Runnable" seed="670431851" result="Passed" start-time="2026-10-03 14:25:23Z" end-time="2026-10-03 14:25:23Z" duration="0.000219" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1062" name="T02_SameScaledInputMovesWorldAndActionExactlyOnce(5)" fullname="Game.Farm.Tests.FarmMvp13TimelineTests.T02_SameScaledInputMovesWorldAndActionExactlyOnce(5)" methodname="T02_SameScaledInputMovesWorldAndActionExactlyOnce" classname="Game.Farm.Tests.FarmMvp13TimelineTests" runstate="Runnable" seed="1355207306" result="Passed" start-time="2026-10-03 14:25:23Z" end-time="2026-10-03 14:25:23Z" duration="0.000213" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1066" name="T03_EmptyDefinitionStillReservesOccupancyForWholeCallback" fullname="Game.Farm.Tests.FarmMvp13TimelineTests.T03_EmptyDefinitionStillReservesOccupancyForWholeCallback" methodname="T03_EmptyDefinitionStillReservesOccupancyForWholeCallback" classname="Game.Farm.Tests.FarmMvp13TimelineTests" runstate="Runnable" seed="1216220831" result="Passed" start-time="2026-10-03 14:25:23Z" end-time="2026-10-03 14:25:23Z" duration="0.001128" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1067" name="T03_MultipleCallsShareDefinitionButOnlyFirstGetsOccupancy" fullname="Game.Farm.Tests.FarmMvp13TimelineTests.T03_MultipleCallsShareDefinitionButOnlyFirstGetsOccupancy" methodname="T03_MultipleCallsShareDefinitionButOnlyFirstGetsOccupancy" classname="Game.Farm.Tests.FarmMvp13TimelineTests" runstate="Runnable" seed="1224300498" result="Passed" start-time="2026-10-03 14:25:23Z" end-time="2026-10-03 14:25:23Z" duration="0.000906" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1064" name="T04_FailureContinues_ButInvalidMovementAbortsWithoutMisHarvest" fullname="Game.Farm.Tests.FarmMvp13TimelineTests.T04_FailureContinues_ButInvalidMovementAbortsWithoutMisHarvest" methodname="T04_FailureContinues_ButInvalidMovementAbortsWithoutMisHarvest" classname="Game.Farm.Tests.FarmMvp13TimelineTests" runstate="Runnable" seed="1739268710" result="Passed" start-time="2026-10-03 14:25:23Z" end-time="2026-10-03 14:25:23Z" duration="0.001528" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1065" name="T05_WholeSnapshotRejectsDanglingNestedAndLegacyActionsBeforeStart" fullname="Game.Farm.Tests.FarmMvp13TimelineTests.T05_WholeSnapshotRejectsDanglingNestedAndLegacyActionsBeforeStart" methodname="T05_WholeSnapshotRejectsDanglingNestedAndLegacyActionsBeforeStart" classname="Game.Farm.Tests.FarmMvp13TimelineTests" runstate="Runnable" seed="2041786895" result="Passed" start-time="2026-10-03 14:25:23Z" end-time="2026-10-03 14:25:23Z" duration="0.001167" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1057" name="T06_T10_PauseAfterAtomicRewardDoesNotReplay_StopCancelsFeedback_ResetUsesEntry" fullname="Game.Farm.Tests.FarmMvp13TimelineTests.T06_T10_PauseAfterAtomicRewardDoesNotReplay_StopCancelsFeedback_ResetUsesEntry" methodname="T06_T10_PauseAfterAtomicRewardDoesNotReplay_StopCancelsFeedback_ResetUsesEntry" classname="Game.Farm.Tests.FarmMvp13TimelineTests" runstate="Runnable" seed="305100905" result="Passed" start-time="2026-10-03 14:25:23Z" end-time="2026-10-03 14:25:23Z" duration="0.002280" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1056" name="T10_T12_PausePreservesIdentityPositionWaitAndPhase_OnlyWorldAdvances" fullname="Game.Farm.Tests.FarmMvp13TimelineTests.T10_T12_PausePreservesIdentityPositionWaitAndPhase_OnlyWorldAdvances" methodname="T10_T12_PausePreservesIdentityPositionWaitAndPhase_OnlyWorldAdvances" classname="Game.Farm.Tests.FarmMvp13TimelineTests" runstate="Runnable" seed="1632284175" result="Passed" start-time="2026-10-03 14:25:23Z" end-time="2026-10-03 14:25:23Z" duration="0.002097" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1058" name="T12_LongFrameDispatchesLatestGridBoundary_NewJobNeverConsumesEarlierTime" fullname="Game.Farm.Tests.FarmMvp13TimelineTests.T12_LongFrameDispatchesLatestGridBoundary_NewJobNeverConsumesEarlierTime" methodname="T12_LongFrameDispatchesLatestGridBoundary_NewJobNeverConsumesEarlierTime" classname="Game.Farm.Tests.FarmMvp13TimelineTests" runstate="Runnable" seed="1336443971" result="Passed" start-time="2026-10-03 14:25:23Z" end-time="2026-10-03 14:25:23Z" duration="0.000864" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1068" name="FarmRunnerEditTests" fullname="Game.Farm.Tests.FarmRunnerEditTests" classname="Game.Farm.Tests.FarmRunnerEditTests" runstate="Runnable" testcasecount="39" result="Passed" start-time="2026-10-03 14:25:23Z" end-time="2026-10-03 14:25:24Z" duration="0.960871" total="39" passed="39" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="ParameterizedMethod" id="1079" name="CropMethods_RejectMissingCrop" fullname="Game.Farm.Tests.FarmRunnerEditTests.CropMethods_RejectMissingCrop" classname="Game.Farm.Tests.FarmRunnerEditTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-10-03 14:25:23Z" end-time="2026-10-03 14:25:24Z" duration="0.110359" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1078" name="CropMethods_RejectMissingCrop(Plant)" fullname="Game.Farm.Tests.FarmRunnerEditTests.CropMethods_RejectMissingCrop(Plant)" methodname="CropMethods_RejectMissingCrop" classname="Game.Farm.Tests.FarmRunnerEditTests" runstate="Runnable" seed="2125756023" result="Passed" start-time="2026-10-03 14:25:24Z" end-time="2026-10-03 14:25:24Z" duration="0.001517" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="1109" name="CurrentFieldAvailabilityIsCheckedAtExecutionOnly" fullname="Game.Farm.Tests.FarmRunnerEditTests.CurrentFieldAvailabilityIsCheckedAtExecutionOnly" classname="Game.Farm.Tests.FarmRunnerEditTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-10-03 14:25:24Z" end-time="2026-10-03 14:25:24Z" duration="0.108480" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1107" name="CurrentFieldAvailabilityIsCheckedAtExecutionOnly(Harvest)" fullname="Game.Farm.Tests.FarmRunnerEditTests.CurrentFieldAvailabilityIsCheckedAtExecutionOnly(Harvest)" methodname="CurrentFieldAvailabilityIsCheckedAtExecutionOnly" classname="Game.Farm.Tests.FarmRunnerEditTests" runstate="Runnable" seed="955597514" result="Passed" start-time="2026-10-03 14:25:24Z" end-time="2026-10-03 14:25:24Z" duration="0.002091" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1108" name="CurrentFieldAvailabilityIsCheckedAtExecutionOnly(Plant)" fullname="Game.Farm.Tests.FarmRunnerEditTests.CurrentFieldAvailabilityIsCheckedAtExecutionOnly(Plant)" methodname="CurrentFieldAvailabilityIsCheckedAtExecutionOnly" classname="Game.Farm.Tests.FarmRunnerEditTests" runstate="Runnable" seed="444177511" result="Passed" start-time="2026-10-03 14:25:24Z" end-time="2026-10-03 14:25:24Z" duration="0.000144" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="1105" name="CurrentFieldBusinessFailuresLeaveWorldAndRewardsUnchanged" fullname="Game.Farm.Tests.FarmRunnerEditTests.CurrentFieldBusinessFailuresLeaveWorldAndRewardsUnchanged" classname="Game.Farm.Tests.FarmRunnerEditTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-10-03 14:25:24Z" end-time="2026-10-03 14:25:24Z" duration="0.108553" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1102" name="CurrentFieldBusinessFailuresLeaveWorldAndRewardsUnchanged(Harvest,Empty,Empty)" fullname="Game.Farm.Tests.FarmRunnerEditTests.CurrentFieldBusinessFailuresLeaveWorldAndRewardsUnchanged(Harvest,Empty,Empty)" methodname="CurrentFieldBusinessFailuresLeaveWorldAndRewardsUnchanged" classname="Game.Farm.Tests.FarmRunnerEditTests" runstate="Runnable" seed="786083960" result="Passed" start-time="2026-10-03 14:25:24Z" end-time="2026-10-03 14:25:24Z" duration="0.001844" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1103" name="CurrentFieldBusinessFailuresLeaveWorldAndRewardsUnchanged(Harvest,Growing,Growing)" fullname="Game.Farm.Tests.FarmRunnerEditTests.CurrentFieldBusinessFailuresLeaveWorldAndRewardsUnchanged(Harvest,Growing,Growing)" methodname="CurrentFieldBusinessFailuresLeaveWorldAndRewardsUnchanged" classname="Game.Farm.Tests.FarmRunnerEditTests" runstate="Runnable" seed="1438722483" result="Passed" start-time="2026-10-03 14:25:24Z" end-time="2026-10-03 14:25:24Z" duration="0.000486" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1104" name="CurrentFieldBusinessFailuresLeaveWorldAndRewardsUnchanged(Plant,Ready,Occupied)" fullname="Game.Farm.Tests.FarmRunnerEditTests.CurrentFieldBusinessFailuresLeaveWorldAndRewardsUnchanged(Plant,Ready,Occupied)" methodname="CurrentFieldBusinessFailuresLeaveWorldAndRewardsUnchanged" classname="Game.Farm.Tests.FarmRunnerEditTests" runstate="Runnable" seed="34618889" result="Passed" start-time="2026-10-03 14:25:24Z" end-time="2026-10-03 14:25:24Z" duration="0.000272" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1095" name="CurrentPositionSnapshotResolvesBothFieldsAndDoesNotRetainTargets" fullname="Game.Farm.Tests.FarmRunnerEditTests.CurrentPositionSnapshotResolvesBothFieldsAndDoesNotRetainTargets" methodname="CurrentPositionSnapshotResolvesBothFieldsAndDoesNotRetainTargets" classname="Game.Farm.Tests.FarmRunnerEditTests" runstate="Runnable" seed="259361597" result="Passed" start-time="2026-10-03 14:25:24Z" end-time="2026-10-03 14:25:24Z" duration="0.006764" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1084" name="DuplicateOrderOrDuplicateReceiver_RejectsBeforeRun" fullname="Game.Farm.Tests.FarmRunnerEditTests.DuplicateOrderOrDuplicateReceiver_RejectsBeforeRun" methodname="DuplicateOrderOrDuplicateReceiver_RejectsBeforeRun" classname="Game.Farm.Tests.FarmRunnerEditTests" runstate="Runnable" seed="852827337" result="Passed" start-time="2026-10-03 14:25:24Z" end-time="2026-10-03 14:25:24Z" duration="0.002008" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1074" name="EachMethod_ValidatesRequiredParametersAndExecutesSameData" fullname="Game.Farm.Tests.FarmRunnerEditTests.EachMethod_ValidatesRequiredParametersAndExecutesSameData" classname="Game.Farm.Tests.FarmRunnerEditTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-10-03 14:25:24Z" end-time="2026-10-03 14:25:24Z" duration="0.100799" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1069" name="EachMethod_ValidatesRequiredParametersAndExecutesSameData(ReportStatus)" fullname="Game.Farm.Tests.FarmRunnerEditTests.EachMethod_ValidatesRequiredParametersAndExecutesSameData(ReportStatus)" methodname="EachMethod_ValidatesRequiredParametersAndExecutesSameData" classname="Game.Farm.Tests.FarmRunnerEditTests" runstate="Runnable" seed="152495875" result="Passed" start-time="2026-10-03 14:25:24Z" end-time="2026-10-03 14:25:24Z" duration="0.003532" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1070" name="EachMethod_ValidatesRequiredParametersAndExecutesSameData(MoveTo)" fullname="Game.Farm.Tests.FarmRunnerEditTests.EachMethod_ValidatesRequiredParametersAndExecutesSameData(MoveTo)" methodname="EachMethod_ValidatesRequiredParametersAndExecutesSameData" classname="Game.Farm.Tests.FarmRunnerEditTests" runstate="Runnable" seed="308758370" result="Passed" start-time="2026-10-03 14:25:24Z" end-time="2026-10-03 14:25:24Z" duration="0.000475" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1071" name="EachMethod_ValidatesRequiredParametersAndExecutesSameData(Harvest)" fullname="Game.Farm.Tests.FarmRunnerEditTests.EachMethod_ValidatesRequiredParametersAndExecutesSameData(Harvest)" methodname="EachMethod_ValidatesRequiredParametersAndExecutesSameData" classname="Game.Farm.Tests.FarmRunnerEditTests" runstate="Runnable" seed="1324474510" result="Passed" start-time="2026-10-03 14:25:24Z" end-time="2026-10-03 14:25:24Z" duration="0.000097" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1072" name="EachMethod_ValidatesRequiredParametersAndExecutesSameData(Plant)" fullname="Game.Farm.Tests.FarmRunnerEditTests.EachMethod_ValidatesRequiredParametersAndExecutesSameData(Plant)" methodname="EachMethod_ValidatesRequiredParametersAndExecutesSameData" classname="Game.Farm.Tests.FarmRunnerEditTests" runstate="Runnable" seed="1451498893" result="Passed" start-time="2026-10-03 14:25:24Z" end-time="2026-10-03 14:25:24Z" duration="0.000098" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1073" name="EachMethod_ValidatesRequiredParametersAndExecutesSameData(Water)" fullname="Game.Farm.Tests.FarmRunnerEditTests.EachMethod_ValidatesRequiredParametersAndExecutesSameData(Water)" methodname="EachMethod_ValidatesRequiredParametersAndExecutesSameData" classname="Game.Farm.Tests.FarmRunnerEditTests" runstate="Runnable" seed="1097601146" result="Passed" start-time="2026-10-03 14:25:24Z" end-time="2026-10-03 14:25:24Z" duration="0.000068" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1115" name="EmptyProgram_IsValidAndCountsLifecyclePasses" fullname="Game.Farm.Tests.FarmRunnerEditTests.EmptyProgram_IsValidAndCountsLifecyclePasses" methodname="EmptyProgram_IsValidAndCountsLifecyclePasses" classname="Game.Farm.Tests.FarmRunnerEditTests" runstate="Runnable" seed="1662486620" result="Passed" start-time="2026-10-03 14:25:24Z" end-time="2026-10-03 14:25:24Z" duration="0.000658" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1088" name="ExpectedBusinessFailure_DoesNotStopLaterInstructionsOrSettleItsRewards" fullname="Game.Farm.Tests.FarmRunnerEditTests.ExpectedBusinessFailure_DoesNotStopLaterInstructionsOrSettleItsRewards" methodname="ExpectedBusinessFailure_DoesNotStopLaterInstructionsOrSettleItsRewards" classname="Game.Farm.Tests.FarmRunnerEditTests" runstate="Runnable" seed="1475626418" result="Passed" start-time="2026-10-03 14:25:24Z" end-time="2026-10-03 14:25:24Z" duration="0.000639" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1114" name="HarvestFailureCarriesActualContextAndContinuesToReport" fullname="Game.Farm.Tests.FarmRunnerEditTests.HarvestFailureCarriesActualContextAndContinuesToReport" classname="Game.Farm.Tests.FarmRunnerEditTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-10-03 14:25:24Z" end-time="2026-10-03 14:25:24Z" duration="0.104364" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1112" name="HarvestFailureCarriesActualContextAndContinuesToReport(Empty,Empty)" fullname="Game.Farm.Tests.FarmRunnerEditTests.HarvestFailureCarriesActualContextAndContinuesToReport(Empty,Empty)" methodname="HarvestFailureCarriesActualContextAndContinuesToReport" classname="Game.Farm.Tests.FarmRunnerEditTests" runstate="Runnable" seed="838647481" result="Passed" start-time="2026-10-03 14:25:24Z" end-time="2026-10-03 14:25:24Z" duration="0.001291" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1113" name="HarvestFailureCarriesActualContextAndContinuesToReport(Growing,Growing)" fullname="Game.Farm.Tests.FarmRunnerEditTests.HarvestFailureCarriesActualContextAndContinuesToReport(Growing,Growing)" methodname="HarvestFailureCarriesActualContextAndContinuesToReport" classname="Game.Farm.Tests.FarmRunnerEditTests" runstate="Runnable" seed="42831908" result="Passed" start-time="2026-10-03 14:25:24Z" end-time="2026-10-03 14:25:24Z" duration="0.000164" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1081" name="InvalidFormat_ReturnsFailureAndNoText" fullname="Game.Farm.Tests.FarmRunnerEditTests.InvalidFormat_ReturnsFailureAndNoText" methodname="InvalidFormat_ReturnsFailureAndNoText" classname="Game.Farm.Tests.FarmRunnerEditTests" runstate="Runnable" seed="661396673" result="Passed" start-time="2026-10-03 14:25:24Z" end-time="2026-10-03 14:25:24Z" duration="0.000304" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1083" name="InvalidProgramTail_DoesNotExecuteValidPrefixOrChangeRunner" fullname="Game.Farm.Tests.FarmRunnerEditTests.InvalidProgramTail_DoesNotExecuteValidPrefixOrChangeRunner" methodname="InvalidProgramTail_DoesNotExecuteValidPrefixOrChangeRunner" classname="Game.Farm.Tests.FarmRunnerEditTests" runstate="Runnable" seed="905799894" result="Passed" start-time="2026-10-03 14:25:24Z" end-time="2026-10-03 14:25:24Z" duration="0.000525" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1092" name="LaterCheckpointRetainsEarlierRewards" fullname="Game.Farm.Tests.FarmRunnerEditTests.LaterCheckpointRetainsEarlierRewards" methodname="LaterCheckpointRetainsEarlierRewards" classname="Game.Farm.Tests.FarmRunnerEditTests" runstate="Runnable" seed="491840670" result="Passed" start-time="2026-10-03 14:25:24Z" end-time="2026-10-03 14:25:24Z" duration="0.000488" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1101" name="LegacyWorkTargetIsRejectedBeforeAnyPrefixRuns" fullname="Game.Farm.Tests.FarmRunnerEditTests.LegacyWorkTargetIsRejectedBeforeAnyPrefixRuns" classname="Game.Farm.Tests.FarmRunnerEditTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-10-03 14:25:24Z" end-time="2026-10-03 14:25:24Z" duration="0.107133" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1099" name="LegacyWorkTargetIsRejectedBeforeAnyPrefixRuns(Harvest)" fullname="Game.Farm.Tests.FarmRunnerEditTests.LegacyWorkTargetIsRejectedBeforeAnyPrefixRuns(Harvest)" methodname="LegacyWorkTargetIsRejectedBeforeAnyPrefixRuns" classname="Game.Farm.Tests.FarmRunnerEditTests" runstate="Runnable" seed="387405295" result="Passed" start-time="2026-10-03 14:25:24Z" end-time="2026-10-03 14:25:24Z" duration="0.000953" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1100" name="LegacyWorkTargetIsRejectedBeforeAnyPrefixRuns(Plant)" fullname="Game.Farm.Tests.FarmRunnerEditTests.LegacyWorkTargetIsRejectedBeforeAnyPrefixRuns(Plant)" methodname="LegacyWorkTargetIsRejectedBeforeAnyPrefixRuns" classname="Game.Farm.Tests.FarmRunnerEditTests" runstate="Runnable" seed="180194459" result="Passed" start-time="2026-10-03 14:25:24Z" end-time="2026-10-03 14:25:24Z" duration="0.000136" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1106" name="MissingReturnMoveCanPlantWheatOnEmptySecondField" fullname="Game.Farm.Tests.FarmRunnerEditTests.MissingReturnMoveCanPlantWheatOnEmptySecondField" methodname="MissingReturnMoveCanPlantWheatOnEmptySecondField" classname="Game.Farm.Tests.FarmRunnerEditTests" runstate="Runnable" seed="660647272" result="Passed" start-time="2026-10-03 14:25:24Z" end-time="2026-10-03 14:25:24Z" duration="0.000472" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1086" name="ProgramSnapshot_CopiesInstructionObjectsReceiverArrayAndLists" fullname="Game.Farm.Tests.FarmRunnerEditTests.ProgramSnapshot_CopiesInstructionObjectsReceiverArrayAndLists" methodname="ProgramSnapshot_CopiesInstructionObjectsReceiverArrayAndLists" classname="Game.Farm.Tests.FarmRunnerEditTests" runstate="Runnable" seed="1750326702" result="Passed" start-time="2026-10-03 14:25:24Z" end-time="2026-10-03 14:25:24Z" duration="0.004013" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1089" name="ReceiverRemovedAfterRun_ReturnsFailuresWithoutWorldMutation" fullname="Game.Farm.Tests.FarmRunnerEditTests.ReceiverRemovedAfterRun_ReturnsFailuresWithoutWorldMutation" methodname="ReceiverRemovedAfterRun_ReturnsFailuresWithoutWorldMutation" classname="Game.Farm.Tests.FarmRunnerEditTests" runstate="Runnable" seed="1421987206" result="Passed" start-time="2026-10-03 14:25:24Z" end-time="2026-10-03 14:25:24Z" duration="0.000603" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1087" name="RejectedRunWhileRunning_PreservesProgramWorldAndCounters" fullname="Game.Farm.Tests.FarmRunnerEditTests.RejectedRunWhileRunning_PreservesProgramWorldAndCounters" methodname="RejectedRunWhileRunning_PreservesProgramWorldAndCounters" classname="Game.Farm.Tests.FarmRunnerEditTests" runstate="Runnable" seed="527123189" result="Passed" start-time="2026-10-03 14:25:24Z" end-time="2026-10-03 14:25:24Z" duration="0.000566" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1094" name="RepeatedRuns_AreDeterministicAcrossCultureAndRegistrationOrder" fullname="Game.Farm.Tests.FarmRunnerEditTests.RepeatedRuns_AreDeterministicAcrossCultureAndRegistrationOrder" methodname="RepeatedRuns_AreDeterministicAcrossCultureAndRegistrationOrder" classname="Game.Farm.Tests.FarmRunnerEditTests" runstate="Runnable" seed="2036344457" result="Passed" start-time="2026-10-03 14:25:24Z" end-time="2026-10-03 14:25:24Z" duration="0.002956" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1091" name="ResetRestoresCheckpointRollsBackRewardsAndRetainsExternalEditedProgram" fullname="Game.Farm.Tests.FarmRunnerEditTests.ResetRestoresCheckpointRollsBackRewardsAndRetainsExternalEditedProgram" methodname="ResetRestoresCheckpointRollsBackRewardsAndRetainsExternalEditedProgram" classname="Game.Farm.Tests.FarmRunnerEditTests" runstate="Runnable" seed="1521410749" result="Passed" start-time="2026-10-03 14:25:24Z" end-time="2026-10-03 14:25:24Z" duration="0.000726" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1093" name="RunnerTime_UsesConfiguredIntervalAndDoesNotCatchUpLongFrames" fullname="Game.Farm.Tests.FarmRunnerEditTests.RunnerTime_UsesConfiguredIntervalAndDoesNotCatchUpLongFrames" methodname="RunnerTime_UsesConfiguredIntervalAndDoesNotCatchUpLongFrames" classname="Game.Farm.Tests.FarmRunnerEditTests" runstate="Runnable" seed="1487942520" result="Passed" start-time="2026-10-03 14:25:24Z" end-time="2026-10-03 14:25:24Z" duration="0.001106" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1111" name="SameNoArgumentHarvestReadsActualCropEachTimeAndSettlesOnce" fullname="Game.Farm.Tests.FarmRunnerEditTests.SameNoArgumentHarvestReadsActualCropEachTimeAndSettlesOnce" methodname="SameNoArgumentHarvestReadsActualCropEachTimeAndSettlesOnce" classname="Game.Farm.Tests.FarmRunnerEditTests" runstate="Runnable" seed="616390424" result="Passed" start-time="2026-10-03 14:25:24Z" end-time="2026-10-03 14:25:24Z" duration="0.001140" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1085" name="SameOrderAcrossDistinctLifecycles_IsValid" fullname="Game.Farm.Tests.FarmRunnerEditTests.SameOrderAcrossDistinctLifecycles_IsValid" methodname="SameOrderAcrossDistinctLifecycles_IsValid" classname="Game.Farm.Tests.FarmRunnerEditTests" runstate="Runnable" seed="2134078088" result="Passed" start-time="2026-10-03 14:25:24Z" end-time="2026-10-03 14:25:24Z" duration="0.000233" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1082" name="StartRunsExactlyOncePerRun_UpdateRunsWholeOrderedList" fullname="Game.Farm.Tests.FarmRunnerEditTests.StartRunsExactlyOncePerRun_UpdateRunsWholeOrderedList" methodname="StartRunsExactlyOncePerRun_UpdateRunsWholeOrderedList" classname="Game.Farm.Tests.FarmRunnerEditTests" runstate="Runnable" seed="1777159654" result="Passed" start-time="2026-10-03 14:25:24Z" end-time="2026-10-03 14:25:24Z" duration="0.003118" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1090" name="StopPreservesResultsAndContinuesWorldWithoutCallbacks" fullname="Game.Farm.Tests.FarmRunnerEditTests.StopPreservesResultsAndContinuesWorldWithoutCallbacks" methodname="StopPreservesResultsAndContinuesWorldWithoutCallbacks" classname="Game.Farm.Tests.FarmRunnerEditTests" runstate="Runnable" seed="423203646" result="Passed" start-time="2026-10-03 14:25:24Z" end-time="2026-10-03 14:25:24Z" duration="0.001067" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1077" name="TargetMethods_RejectMissingTarget" fullname="Game.Farm.Tests.FarmRunnerEditTests.TargetMethods_RejectMissingTarget" classname="Game.Farm.Tests.FarmRunnerEditTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-10-03 14:25:24Z" end-time="2026-10-03 14:25:24Z" duration="0.088183" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1075" name="TargetMethods_RejectMissingTarget(MoveTo)" fullname="Game.Farm.Tests.FarmRunnerEditTests.TargetMethods_RejectMissingTarget(MoveTo)" methodname="TargetMethods_RejectMissingTarget" classname="Game.Farm.Tests.FarmRunnerEditTests" runstate="Runnable" seed="1675659245" result="Passed" start-time="2026-10-03 14:25:24Z" end-time="2026-10-03 14:25:24Z" duration="0.000985" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1076" name="TargetMethods_RejectMissingTarget(Water)" fullname="Game.Farm.Tests.FarmRunnerEditTests.TargetMethods_RejectMissingTarget(Water)" methodname="TargetMethods_RejectMissingTarget" classname="Game.Farm.Tests.FarmRunnerEditTests" runstate="Runnable" seed="130342331" result="Passed" start-time="2026-10-03 14:25:24Z" end-time="2026-10-03 14:25:24Z" duration="0.000128" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1080" name="UnexpectedArgumentsUnknownMethodPhaseOrderAndSlots_RejectUnchanged" fullname="Game.Farm.Tests.FarmRunnerEditTests.UnexpectedArgumentsUnknownMethodPhaseOrderAndSlots_RejectUnchanged" methodname="UnexpectedArgumentsUnknownMethodPhaseOrderAndSlots_RejectUnchanged" classname="Game.Farm.Tests.FarmRunnerEditTests" runstate="Runnable" seed="1663447764" result="Passed" start-time="2026-10-03 14:25:24Z" end-time="2026-10-03 14:25:24Z" duration="0.001159" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1110" name="WaterKeepsExplicitTargetWithoutArrivalRequirement" fullname="Game.Farm.Tests.FarmRunnerEditTests.WaterKeepsExplicitTargetWithoutArrivalRequirement" methodname="WaterKeepsExplicitTargetWithoutArrivalRequirement" classname="Game.Farm.Tests.FarmRunnerEditTests" runstate="Runnable" seed="2109285594" result="Passed" start-time="2026-10-03 14:25:24Z" end-time="2026-10-03 14:25:24Z" duration="0.000283" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1098" name="WorkWithoutArrivalFailsButNextMoveAndReportStillRun" fullname="Game.Farm.Tests.FarmRunnerEditTests.WorkWithoutArrivalFailsButNextMoveAndReportStillRun" classname="Game.Farm.Tests.FarmRunnerEditTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-10-03 14:25:24Z" end-time="2026-10-03 14:25:24Z" duration="0.108721" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1096" name="WorkWithoutArrivalFailsButNextMoveAndReportStillRun(Harvest)" fullname="Game.Farm.Tests.FarmRunnerEditTests.WorkWithoutArrivalFailsButNextMoveAndReportStillRun(Harvest)" methodname="WorkWithoutArrivalFailsButNextMoveAndReportStillRun" classname="Game.Farm.Tests.FarmRunnerEditTests" runstate="Runnable" seed="747284775" result="Passed" start-time="2026-10-03 14:25:24Z" end-time="2026-10-03 14:25:24Z" duration="0.002509" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1097" name="WorkWithoutArrivalFailsButNextMoveAndReportStillRun(Plant)" fullname="Game.Farm.Tests.FarmRunnerEditTests.WorkWithoutArrivalFailsButNextMoveAndReportStillRun(Plant)" methodname="WorkWithoutArrivalFailsButNextMoveAndReportStillRun" classname="Game.Farm.Tests.FarmRunnerEditTests" runstate="Runnable" seed="763144128" result="Passed" start-time="2026-10-03 14:25:24Z" end-time="2026-10-03 14:25:24Z" duration="0.000334" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+            </test-suite>
+            <test-suite type="TestFixture" id="1116" name="FarmStateEditTests" fullname="Game.Farm.Tests.FarmStateEditTests" classname="Game.Farm.Tests.FarmStateEditTests" runstate="Runnable" testcasecount="30" result="Passed" start-time="2026-10-03 14:25:24Z" end-time="2026-10-03 14:25:25Z" duration="0.434770" total="30" passed="30" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1117" name="CompleteCycle_EmptyGrowingReadyEmpty_SettlesExactlyOnce" fullname="Game.Farm.Tests.FarmStateEditTests.CompleteCycle_EmptyGrowingReadyEmpty_SettlesExactlyOnce" methodname="CompleteCycle_EmptyGrowingReadyEmpty_SettlesExactlyOnce" classname="Game.Farm.Tests.FarmStateEditTests" runstate="Runnable" seed="738399227" result="Passed" start-time="2026-10-03 14:25:24Z" end-time="2026-10-03 14:25:24Z" duration="0.002105" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1148" name="Configuration_RejectsInvalidAndDuplicateValuesAndCopiesInput" fullname="Game.Farm.Tests.FarmStateEditTests.Configuration_RejectsInvalidAndDuplicateValuesAndCopiesInput" methodname="Configuration_RejectsInvalidAndDuplicateValuesAndCopiesInput" classname="Game.Farm.Tests.FarmStateEditTests" runstate="Runnable" seed="68561445" result="Passed" start-time="2026-10-03 14:25:24Z" end-time="2026-10-03 14:25:24Z" duration="0.001342" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1149" name="CoreAssembly_HasNoEngineOrTableOrSpikeReferences" fullname="Game.Farm.Tests.FarmStateEditTests.CoreAssembly_HasNoEngineOrTableOrSpikeReferences" methodname="CoreAssembly_HasNoEngineOrTableOrSpikeReferences" classname="Game.Farm.Tests.FarmStateEditTests" runstate="Runnable" seed="2131477315" result="Passed" start-time="2026-10-03 14:25:24Z" end-time="2026-10-03 14:25:24Z" duration="0.000684" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1138" name="ForeignAndNullSnapshots_AreRejected" fullname="Game.Farm.Tests.FarmStateEditTests.ForeignAndNullSnapshots_AreRejected" methodname="ForeignAndNullSnapshots_AreRejected" classname="Game.Farm.Tests.FarmStateEditTests" runstate="Runnable" seed="933785864" result="Passed" start-time="2026-10-03 14:25:24Z" end-time="2026-10-03 14:25:24Z" duration="0.000228" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1122" name="HarvestBeforeReady_RejectsWithoutRewards" fullname="Game.Farm.Tests.FarmStateEditTests.HarvestBeforeReady_RejectsWithoutRewards" methodname="HarvestBeforeReady_RejectsWithoutRewards" classname="Game.Farm.Tests.FarmStateEditTests" runstate="Runnable" seed="1331800968" result="Passed" start-time="2026-10-03 14:25:24Z" end-time="2026-10-03 14:25:24Z" duration="0.000154" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1133" name="InvalidAndZeroTime_DoNotMutate" fullname="Game.Farm.Tests.FarmStateEditTests.InvalidAndZeroTime_DoNotMutate" methodname="InvalidAndZeroTime_DoNotMutate" classname="Game.Farm.Tests.FarmStateEditTests" runstate="Runnable" seed="1425812011" result="Passed" start-time="2026-10-03 14:25:24Z" end-time="2026-10-03 14:25:24Z" duration="0.000221" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1126" name="InvalidCropAndLockedCrop_RejectBeforeMutation" fullname="Game.Farm.Tests.FarmStateEditTests.InvalidCropAndLockedCrop_RejectBeforeMutation" methodname="InvalidCropAndLockedCrop_RejectBeforeMutation" classname="Game.Farm.Tests.FarmStateEditTests" runstate="Runnable" seed="901142524" result="Passed" start-time="2026-10-03 14:25:24Z" end-time="2026-10-03 14:25:24Z" duration="0.000275" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1146" name="InvalidIds_AreRejectedWithoutNormalization" fullname="Game.Farm.Tests.FarmStateEditTests.InvalidIds_AreRejectedWithoutNormalization" classname="Game.Farm.Tests.FarmStateEditTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-10-03 14:25:24Z" end-time="2026-10-03 14:25:25Z" duration="0.106106" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1141" name="InvalidIds_AreRejectedWithoutNormalization(null)" fullname="Game.Farm.Tests.FarmStateEditTests.InvalidIds_AreRejectedWithoutNormalization(null)" methodname="InvalidIds_AreRejectedWithoutNormalization" classname="Game.Farm.Tests.FarmStateEditTests" runstate="Runnable" seed="1929884258" result="Passed" start-time="2026-10-03 14:25:25Z" end-time="2026-10-03 14:25:25Z" duration="0.001217" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1142" name="InvalidIds_AreRejectedWithoutNormalization(&quot;&quot;)" fullname="Game.Farm.Tests.FarmStateEditTests.InvalidIds_AreRejectedWithoutNormalization(&quot;&quot;)" methodname="InvalidIds_AreRejectedWithoutNormalization" classname="Game.Farm.Tests.FarmStateEditTests" runstate="Runnable" seed="1869462886" result="Passed" start-time="2026-10-03 14:25:25Z" end-time="2026-10-03 14:25:25Z" duration="0.000076" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1143" name="InvalidIds_AreRejectedWithoutNormalization(&quot; field_1&quot;)" fullname="Game.Farm.Tests.FarmStateEditTests.InvalidIds_AreRejectedWithoutNormalization(&quot; field_1&quot;)" methodname="InvalidIds_AreRejectedWithoutNormalization" classname="Game.Farm.Tests.FarmStateEditTests" runstate="Runnable" seed="665029075" result="Passed" start-time="2026-10-03 14:25:25Z" end-time="2026-10-03 14:25:25Z" duration="0.000061" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1144" name="InvalidIds_AreRejectedWithoutNormalization(&quot;field 1&quot;)" fullname="Game.Farm.Tests.FarmStateEditTests.InvalidIds_AreRejectedWithoutNormalization(&quot;field 1&quot;)" methodname="InvalidIds_AreRejectedWithoutNormalization" classname="Game.Farm.Tests.FarmStateEditTests" runstate="Runnable" seed="827064387" result="Passed" start-time="2026-10-03 14:25:25Z" end-time="2026-10-03 14:25:25Z" duration="0.000060" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1145" name="InvalidIds_AreRejectedWithoutNormalization(&quot;field\n1&quot;)" fullname="Game.Farm.Tests.FarmStateEditTests.InvalidIds_AreRejectedWithoutNormalization(&quot;field\n1&quot;)" methodname="InvalidIds_AreRejectedWithoutNormalization" classname="Game.Farm.Tests.FarmStateEditTests" runstate="Runnable" seed="1659572150" result="Passed" start-time="2026-10-03 14:25:25Z" end-time="2026-10-03 14:25:25Z" duration="0.000056" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1132" name="LargeStep_ReportsMaturityInOrdinalPlotOrder" fullname="Game.Farm.Tests.FarmStateEditTests.LargeStep_ReportsMaturityInOrdinalPlotOrder" methodname="LargeStep_ReportsMaturityInOrdinalPlotOrder" classname="Game.Farm.Tests.FarmStateEditTests" runstate="Runnable" seed="1235854805" result="Passed" start-time="2026-10-03 14:25:25Z" end-time="2026-10-03 14:25:25Z" duration="0.001343" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1131" name="MaturityBoundary_IsExactAndEmitsTransitionOnlyOnce" fullname="Game.Farm.Tests.FarmStateEditTests.MaturityBoundary_IsExactAndEmitsTransitionOnlyOnce" methodname="MaturityBoundary_IsExactAndEmitsTransitionOnlyOnce" classname="Game.Farm.Tests.FarmStateEditTests" runstate="Runnable" seed="673098756" result="Passed" start-time="2026-10-03 14:25:25Z" end-time="2026-10-03 14:25:25Z" duration="0.000508" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1127" name="MoveToAndReportStatus_ReturnExplicitLocation" fullname="Game.Farm.Tests.FarmStateEditTests.MoveToAndReportStatus_ReturnExplicitLocation" methodname="MoveToAndReportStatus_ReturnExplicitLocation" classname="Game.Farm.Tests.FarmStateEditTests" runstate="Runnable" seed="958461228" result="Passed" start-time="2026-10-03 14:25:25Z" end-time="2026-10-03 14:25:25Z" duration="0.000292" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1120" name="OccupiedPlots_RejectPlantWithoutOverwriting" fullname="Game.Farm.Tests.FarmStateEditTests.OccupiedPlots_RejectPlantWithoutOverwriting" classname="Game.Farm.Tests.FarmStateEditTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-10-03 14:25:25Z" end-time="2026-10-03 14:25:25Z" duration="0.104782" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1118" name="OccupiedPlots_RejectPlantWithoutOverwriting(Growing)" fullname="Game.Farm.Tests.FarmStateEditTests.OccupiedPlots_RejectPlantWithoutOverwriting(Growing)" methodname="OccupiedPlots_RejectPlantWithoutOverwriting" classname="Game.Farm.Tests.FarmStateEditTests" runstate="Runnable" seed="1043794682" result="Passed" start-time="2026-10-03 14:25:25Z" end-time="2026-10-03 14:25:25Z" duration="0.000850" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1119" name="OccupiedPlots_RejectPlantWithoutOverwriting(Ready)" fullname="Game.Farm.Tests.FarmStateEditTests.OccupiedPlots_RejectPlantWithoutOverwriting(Ready)" methodname="OccupiedPlots_RejectPlantWithoutOverwriting" classname="Game.Farm.Tests.FarmStateEditTests" runstate="Runnable" seed="1002976766" result="Passed" start-time="2026-10-03 14:25:25Z" end-time="2026-10-03 14:25:25Z" duration="0.000072" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1139" name="Registration_RejectsCrossKindDuplicatesAndInvalidInitialStates" fullname="Game.Farm.Tests.FarmStateEditTests.Registration_RejectsCrossKindDuplicatesAndInvalidInitialStates" methodname="Registration_RejectsCrossKindDuplicatesAndInvalidInitialStates" classname="Game.Farm.Tests.FarmStateEditTests" runstate="Runnable" seed="756771455" result="Passed" start-time="2026-10-03 14:25:25Z" end-time="2026-10-03 14:25:25Z" duration="0.000691" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1147" name="Registry_RegisterQueryUnregisterDuplicateAndOrderedIds" fullname="Game.Farm.Tests.FarmStateEditTests.Registry_RegisterQueryUnregisterDuplicateAndOrderedIds" methodname="Registry_RegisterQueryUnregisterDuplicateAndOrderedIds" classname="Game.Farm.Tests.FarmStateEditTests" runstate="Runnable" seed="2025659103" result="Passed" start-time="2026-10-03 14:25:25Z" end-time="2026-10-03 14:25:25Z" duration="0.002270" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1121" name="RepeatedPlant_FailsAndPreservesWetness" fullname="Game.Farm.Tests.FarmStateEditTests.RepeatedPlant_FailsAndPreservesWetness" methodname="RepeatedPlant_FailsAndPreservesWetness" classname="Game.Farm.Tests.FarmStateEditTests" runstate="Runnable" seed="993549114" result="Passed" start-time="2026-10-03 14:25:25Z" end-time="2026-10-03 14:25:25Z" duration="0.000329" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1129" name="RepeatedWater_AlwaysUsesSingleFixedMultiplier" fullname="Game.Farm.Tests.FarmStateEditTests.RepeatedWater_AlwaysUsesSingleFixedMultiplier" methodname="RepeatedWater_AlwaysUsesSingleFixedMultiplier" classname="Game.Farm.Tests.FarmStateEditTests" runstate="Runnable" seed="1043497051" result="Passed" start-time="2026-10-03 14:25:25Z" end-time="2026-10-03 14:25:25Z" duration="0.000289" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1134" name="Rewards_AccumulateAcrossCropTypesAndCycles" fullname="Game.Farm.Tests.FarmStateEditTests.Rewards_AccumulateAcrossCropTypesAndCycles" methodname="Rewards_AccumulateAcrossCropTypesAndCycles" classname="Game.Farm.Tests.FarmStateEditTests" runstate="Runnable" seed="831342142" result="Passed" start-time="2026-10-03 14:25:25Z" end-time="2026-10-03 14:25:25Z" duration="0.000311" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1136" name="SettlementOverflow_DoesNotClearReadyPlotOrPartiallySettle" fullname="Game.Farm.Tests.FarmStateEditTests.SettlementOverflow_DoesNotClearReadyPlotOrPartiallySettle" classname="Game.Farm.Tests.FarmStateEditTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-10-03 14:25:25Z" end-time="2026-10-03 14:25:25Z" duration="0.104247" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1135" name="SettlementOverflow_DoesNotClearReadyPlotOrPartiallySettle(long.MaxValue,0)" fullname="Game.Farm.Tests.FarmStateEditTests.SettlementOverflow_DoesNotClearReadyPlotOrPartiallySettle(long.MaxValue,0)" methodname="SettlementOverflow_DoesNotClearReadyPlotOrPartiallySettle" classname="Game.Farm.Tests.FarmStateEditTests" runstate="Runnable" seed="360892077" result="Passed" start-time="2026-10-03 14:25:25Z" end-time="2026-10-03 14:25:25Z" duration="0.001143" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1140" name="StableId_UsesOrdinalCaseSensitiveSemantics" fullname="Game.Farm.Tests.FarmStateEditTests.StableId_UsesOrdinalCaseSensitiveSemantics" methodname="StableId_UsesOrdinalCaseSensitiveSemantics" classname="Game.Farm.Tests.FarmStateEditTests" runstate="Runnable" seed="1564934460" result="Passed" start-time="2026-10-03 14:25:25Z" end-time="2026-10-03 14:25:25Z" duration="0.000568" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1125" name="UnknownReceiverOrTarget_RejectsAllOperations" fullname="Game.Farm.Tests.FarmStateEditTests.UnknownReceiverOrTarget_RejectsAllOperations" methodname="UnknownReceiverOrTarget_RejectsAllOperations" classname="Game.Farm.Tests.FarmStateEditTests" runstate="Runnable" seed="1690489897" result="Passed" start-time="2026-10-03 14:25:25Z" end-time="2026-10-03 14:25:25Z" duration="0.000497" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1128" name="WaterOnEmptyPlot_RefreshesButNeverCreatesCropOrRewards" fullname="Game.Farm.Tests.FarmStateEditTests.WaterOnEmptyPlot_RefreshesButNeverCreatesCropOrRewards" methodname="WaterOnEmptyPlot_RefreshesButNeverCreatesCropOrRewards" classname="Game.Farm.Tests.FarmStateEditTests" runstate="Runnable" seed="285293878" result="Passed" start-time="2026-10-03 14:25:25Z" end-time="2026-10-03 14:25:25Z" duration="0.000411" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1130" name="WetExpiryInsideTimeStep_IntegratesWetAndDrySegments" fullname="Game.Farm.Tests.FarmStateEditTests.WetExpiryInsideTimeStep_IntegratesWetAndDrySegments" methodname="WetExpiryInsideTimeStep_IntegratesWetAndDrySegments" classname="Game.Farm.Tests.FarmStateEditTests" runstate="Runnable" seed="11095445" result="Passed" start-time="2026-10-03 14:25:25Z" end-time="2026-10-03 14:25:25Z" duration="0.000298" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1137" name="WorldSnapshot_IsDeepAndRestorationIsRepeatable" fullname="Game.Farm.Tests.FarmStateEditTests.WorldSnapshot_IsDeepAndRestorationIsRepeatable" methodname="WorldSnapshot_IsDeepAndRestorationIsRepeatable" classname="Game.Farm.Tests.FarmStateEditTests" runstate="Runnable" seed="654461222" result="Passed" start-time="2026-10-03 14:25:25Z" end-time="2026-10-03 14:25:25Z" duration="0.000447" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1123" name="WrongCrop_RejectsWithoutAnyMutation" fullname="Game.Farm.Tests.FarmStateEditTests.WrongCrop_RejectsWithoutAnyMutation" methodname="WrongCrop_RejectsWithoutAnyMutation" classname="Game.Farm.Tests.FarmStateEditTests" runstate="Runnable" seed="280693890" result="Passed" start-time="2026-10-03 14:25:25Z" end-time="2026-10-03 14:25:25Z" duration="0.000205" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1124" name="WrongPosition_RejectsWithoutAnyMutation" fullname="Game.Farm.Tests.FarmStateEditTests.WrongPosition_RejectsWithoutAnyMutation" methodname="WrongPosition_RejectsWithoutAnyMutation" classname="Game.Farm.Tests.FarmStateEditTests" runstate="Runnable" seed="1857155196" result="Passed" start-time="2026-10-03 14:25:25Z" end-time="2026-10-03 14:25:25Z" duration="0.000171" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+    <test-suite type="Assembly" id="1180" name="Game.FarmM1.Assets.Tests.EditMode.dll" fullname="C:/Users/wuyu/My/Unity Farm/Library/ScriptAssemblies/Game.FarmM1.Assets.Tests.EditMode.dll" runstate="Runnable" testcasecount="21" result="Passed" start-time="2026-10-03 14:25:25Z" end-time="2026-10-03 14:25:27Z" duration="1.902622" total="21" passed="21" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="255412" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1181" name="Game" fullname="Game" runstate="Runnable" testcasecount="21" result="Passed" start-time="2026-10-03 14:25:25Z" end-time="2026-10-03 14:25:27Z" duration="1.800088" total="21" passed="21" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1182" name="FarmM1" fullname="Game.FarmM1" runstate="Runnable" testcasecount="21" result="Passed" start-time="2026-10-03 14:25:25Z" end-time="2026-10-03 14:25:27Z" duration="1.688364" total="21" passed="21" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1183" name="Tests" fullname="Game.FarmM1.Tests" runstate="Runnable" testcasecount="21" result="Passed" start-time="2026-10-03 14:25:25Z" end-time="2026-10-03 14:25:27Z" duration="1.579800" total="21" passed="21" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1154" name="FarmM1AssetEditTests" fullname="Game.FarmM1.Tests.FarmM1AssetEditTests" classname="Game.FarmM1.Tests.FarmM1AssetEditTests" runstate="Runnable" testcasecount="16" result="Passed" start-time="2026-10-03 14:25:25Z" end-time="2026-10-03 14:25:26Z" duration="1.312701" total="16" passed="16" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="ParameterizedMethod" id="1169" name="DuplicateIdentityOrWrongInitialCropIsRejected" fullname="Game.FarmM1.Tests.FarmM1AssetEditTests.DuplicateIdentityOrWrongInitialCropIsRejected" classname="Game.FarmM1.Tests.FarmM1AssetEditTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-10-03 14:25:25Z" end-time="2026-10-03 14:25:25Z" duration="0.144293" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1167" name="DuplicateIdentityOrWrongInitialCropIsRejected(&quot;_stableId&quot;,&quot;field_1&quot;)" fullname="Game.FarmM1.Tests.FarmM1AssetEditTests.DuplicateIdentityOrWrongInitialCropIsRejected(&quot;_stableId&quot;,&quot;field_1&quot;)" methodname="DuplicateIdentityOrWrongInitialCropIsRejected" classname="Game.FarmM1.Tests.FarmM1AssetEditTests" runstate="Runnable" seed="875421839" result="Passed" start-time="2026-10-03 14:25:25Z" end-time="2026-10-03 14:25:25Z" duration="0.024862" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1168" name="DuplicateIdentityOrWrongInitialCropIsRejected(&quot;_initialCropId&quot;,&quot;wheat&quot;)" fullname="Game.FarmM1.Tests.FarmM1AssetEditTests.DuplicateIdentityOrWrongInitialCropIsRejected(&quot;_initialCropId&quot;,&quot;wheat&quot;)" methodname="DuplicateIdentityOrWrongInitialCropIsRejected" classname="Game.FarmM1.Tests.FarmM1AssetEditTests" runstate="Runnable" seed="1148896132" result="Passed" start-time="2026-10-03 14:25:25Z" end-time="2026-10-03 14:25:25Z" duration="0.010248" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="1166" name="EachMissingRequiredBindingIsRejectedWithReason" fullname="Game.FarmM1.Tests.FarmM1AssetEditTests.EachMissingRequiredBindingIsRejectedWithReason" classname="Game.FarmM1.Tests.FarmM1AssetEditTests" runstate="Runnable" testcasecount="10" result="Passed" start-time="2026-10-03 14:25:25Z" end-time="2026-10-03 14:25:26Z" duration="0.183759" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1156" name="EachMissingRequiredBindingIsRejectedWithReason(&quot;_gameplayCamera&quot;)" fullname="Game.FarmM1.Tests.FarmM1AssetEditTests.EachMissingRequiredBindingIsRejectedWithReason(&quot;_gameplayCamera&quot;)" methodname="EachMissingRequiredBindingIsRejectedWithReason" classname="Game.FarmM1.Tests.FarmM1AssetEditTests" runstate="Runnable" seed="1217084866" result="Passed" start-time="2026-10-03 14:25:25Z" end-time="2026-10-03 14:25:25Z" duration="0.010626" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1157" name="EachMissingRequiredBindingIsRejectedWithReason(&quot;_cameraRegistration&quot;)" fullname="Game.FarmM1.Tests.FarmM1AssetEditTests.EachMissingRequiredBindingIsRejectedWithReason(&quot;_cameraRegistration&quot;)" methodname="EachMissingRequiredBindingIsRejectedWithReason" classname="Game.FarmM1.Tests.FarmM1AssetEditTests" runstate="Runnable" seed="1593754454" result="Passed" start-time="2026-10-03 14:25:25Z" end-time="2026-10-03 14:25:26Z" duration="0.007712" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1158" name="EachMissingRequiredBindingIsRejectedWithReason(&quot;_mainLight&quot;)" fullname="Game.FarmM1.Tests.FarmM1AssetEditTests.EachMissingRequiredBindingIsRejectedWithReason(&quot;_mainLight&quot;)" methodname="EachMissingRequiredBindingIsRejectedWithReason" classname="Game.FarmM1.Tests.FarmM1AssetEditTests" runstate="Runnable" seed="1837444421" result="Passed" start-time="2026-10-03 14:25:26Z" end-time="2026-10-03 14:25:26Z" duration="0.015122" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1159" name="EachMissingRequiredBindingIsRejectedWithReason(&quot;_ground&quot;)" fullname="Game.FarmM1.Tests.FarmM1AssetEditTests.EachMissingRequiredBindingIsRejectedWithReason(&quot;_ground&quot;)" methodname="EachMissingRequiredBindingIsRejectedWithReason" classname="Game.FarmM1.Tests.FarmM1AssetEditTests" runstate="Runnable" seed="209605819" result="Passed" start-time="2026-10-03 14:25:26Z" end-time="2026-10-03 14:25:26Z" duration="0.008532" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1160" name="EachMissingRequiredBindingIsRejectedWithReason(&quot;_controlCenter&quot;)" fullname="Game.FarmM1.Tests.FarmM1AssetEditTests.EachMissingRequiredBindingIsRejectedWithReason(&quot;_controlCenter&quot;)" methodname="EachMissingRequiredBindingIsRejectedWithReason" classname="Game.FarmM1.Tests.FarmM1AssetEditTests" runstate="Runnable" seed="610016237" result="Passed" start-time="2026-10-03 14:25:26Z" end-time="2026-10-03 14:25:26Z" duration="0.007652" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1161" name="EachMissingRequiredBindingIsRejectedWithReason(&quot;_drone&quot;)" fullname="Game.FarmM1.Tests.FarmM1AssetEditTests.EachMissingRequiredBindingIsRejectedWithReason(&quot;_drone&quot;)" methodname="EachMissingRequiredBindingIsRejectedWithReason" classname="Game.FarmM1.Tests.FarmM1AssetEditTests" runstate="Runnable" seed="1848307488" result="Passed" start-time="2026-10-03 14:25:26Z" end-time="2026-10-03 14:25:26Z" duration="0.006963" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1162" name="EachMissingRequiredBindingIsRejectedWithReason(&quot;_field1&quot;)" fullname="Game.FarmM1.Tests.FarmM1AssetEditTests.EachMissingRequiredBindingIsRejectedWithReason(&quot;_field1&quot;)" methodname="EachMissingRequiredBindingIsRejectedWithReason" classname="Game.FarmM1.Tests.FarmM1AssetEditTests" runstate="Runnable" seed="38141045" result="Passed" start-time="2026-10-03 14:25:26Z" end-time="2026-10-03 14:25:26Z" duration="0.027654" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1163" name="EachMissingRequiredBindingIsRejectedWithReason(&quot;_field2&quot;)" fullname="Game.FarmM1.Tests.FarmM1AssetEditTests.EachMissingRequiredBindingIsRejectedWithReason(&quot;_field2&quot;)" methodname="EachMissingRequiredBindingIsRejectedWithReason" classname="Game.FarmM1.Tests.FarmM1AssetEditTests" runstate="Runnable" seed="355677252" result="Passed" start-time="2026-10-03 14:25:26Z" end-time="2026-10-03 14:25:26Z" duration="0.008941" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1164" name="EachMissingRequiredBindingIsRejectedWithReason(&quot;_lockedField&quot;)" fullname="Game.FarmM1.Tests.FarmM1AssetEditTests.EachMissingRequiredBindingIsRejectedWithReason(&quot;_lockedField&quot;)" methodname="EachMissingRequiredBindingIsRejectedWithReason" classname="Game.FarmM1.Tests.FarmM1AssetEditTests" runstate="Runnable" seed="320130383" result="Passed" start-time="2026-10-03 14:25:26Z" end-time="2026-10-03 14:25:26Z" duration="0.007294" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1165" name="EachMissingRequiredBindingIsRejectedWithReason(&quot;_well&quot;)" fullname="Game.FarmM1.Tests.FarmM1AssetEditTests.EachMissingRequiredBindingIsRejectedWithReason(&quot;_well&quot;)" methodname="EachMissingRequiredBindingIsRejectedWithReason" classname="Game.FarmM1.Tests.FarmM1AssetEditTests" runstate="Runnable" seed="328434403" result="Passed" start-time="2026-10-03 14:25:26Z" end-time="2026-10-03 14:25:26Z" duration="0.009266" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1170" name="FormalGuideHasSevenGoalsAndNoAutomaticEditingExecutors" fullname="Game.FarmM1.Tests.FarmM1AssetEditTests.FormalGuideHasSevenGoalsAndNoAutomaticEditingExecutors" methodname="FormalGuideHasSevenGoalsAndNoAutomaticEditingExecutors" classname="Game.FarmM1.Tests.FarmM1AssetEditTests" runstate="Runnable" seed="873060391" result="Passed" start-time="2026-10-03 14:25:26Z" end-time="2026-10-03 14:25:26Z" duration="0.006178" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1155" name="FormalScenesAndPrefabsHaveNoMissingScriptsOrBrokenSerializedReferences" fullname="Game.FarmM1.Tests.FarmM1AssetEditTests.FormalScenesAndPrefabsHaveNoMissingScriptsOrBrokenSerializedReferences" methodname="FormalScenesAndPrefabsHaveNoMissingScriptsOrBrokenSerializedReferences" classname="Game.FarmM1.Tests.FarmM1AssetEditTests" runstate="Runnable" seed="880309743" result="Passed" start-time="2026-10-03 14:25:26Z" end-time="2026-10-03 14:25:26Z" duration="0.644862" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1172" name="Mvp12InlineSlotAndReferenceSourcesHaveRealSerializedControls" fullname="Game.FarmM1.Tests.FarmM1AssetEditTests.Mvp12InlineSlotAndReferenceSourcesHaveRealSerializedControls" methodname="Mvp12InlineSlotAndReferenceSourcesHaveRealSerializedControls" classname="Game.FarmM1.Tests.FarmM1AssetEditTests" runstate="Runnable" seed="631125110" result="Passed" start-time="2026-10-03 14:25:26Z" end-time="2026-10-03 14:25:26Z" duration="0.220437" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1171" name="Mvp13DesktopHasSerializedControlsAndIndependentRoots" fullname="Game.FarmM1.Tests.FarmM1AssetEditTests.Mvp13DesktopHasSerializedControlsAndIndependentRoots" methodname="Mvp13DesktopHasSerializedControlsAndIndependentRoots" classname="Game.FarmM1.Tests.FarmM1AssetEditTests" runstate="Runnable" seed="1777156505" result="Passed" start-time="2026-10-03 14:25:26Z" end-time="2026-10-03 14:25:26Z" duration="0.002405" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1173" name="FarmSaveMenuAssetTests" fullname="Game.FarmM1.Tests.FarmSaveMenuAssetTests" classname="Game.FarmM1.Tests.FarmSaveMenuAssetTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-10-03 14:25:26Z" end-time="2026-10-03 14:25:27Z" duration="0.074251" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1174" name="FormalMenuCreatesActualLogicAndOpensFiveSlotModal" fullname="Game.FarmM1.Tests.FarmSaveMenuAssetTests.FormalMenuCreatesActualLogicAndOpensFiveSlotModal" methodname="FormalMenuCreatesActualLogicAndOpensFiveSlotModal" classname="Game.FarmM1.Tests.FarmSaveMenuAssetTests" runstate="Runnable" seed="1469002831" result="Passed" start-time="2026-10-03 14:25:26Z" end-time="2026-10-03 14:25:27Z" duration="0.070564" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1175" name="FarmSaveStoreTests" fullname="Game.FarmM1.Tests.FarmSaveStoreTests" classname="Game.FarmM1.Tests.FarmSaveStoreTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-10-03 14:25:27Z" end-time="2026-10-03 14:25:27Z" duration="0.084272" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1177" name="CorruptNewestFileRecoversPreviousBackupWithoutTouchingOtherSlots" fullname="Game.FarmM1.Tests.FarmSaveStoreTests.CorruptNewestFileRecoversPreviousBackupWithoutTouchingOtherSlots" methodname="CorruptNewestFileRecoversPreviousBackupWithoutTouchingOtherSlots" classname="Game.FarmM1.Tests.FarmSaveStoreTests" runstate="Runnable" seed="64489919" result="Passed" start-time="2026-10-03 14:25:27Z" end-time="2026-10-03 14:25:27Z" duration="0.031905" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1176" name="FiveSlotsAreIndependent_AndOutOfRangeIsRejected" fullname="Game.FarmM1.Tests.FarmSaveStoreTests.FiveSlotsAreIndependent_AndOutOfRangeIsRejected" methodname="FiveSlotsAreIndependent_AndOutOfRangeIsRejected" classname="Game.FarmM1.Tests.FarmSaveStoreTests" runstate="Runnable" seed="1806712180" result="Passed" start-time="2026-10-03 14:25:27Z" end-time="2026-10-03 14:25:27Z" duration="0.019943" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1178" name="MissingAndCorruptSlotsAreNotValidSaves" fullname="Game.FarmM1.Tests.FarmSaveStoreTests.MissingAndCorruptSlotsAreNotValidSaves" methodname="MissingAndCorruptSlotsAreNotValidSaves" classname="Game.FarmM1.Tests.FarmSaveStoreTests" runstate="Runnable" seed="1512960290" result="Passed" start-time="2026-10-03 14:25:27Z" end-time="2026-10-03 14:25:27Z" duration="0.004112" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1179" name="PlayTimeAndLevelRoundTrip_OldSaveStartsAtZeroTime" fullname="Game.FarmM1.Tests.FarmSaveStoreTests.PlayTimeAndLevelRoundTrip_OldSaveStartsAtZeroTime" methodname="PlayTimeAndLevelRoundTrip_OldSaveStartsAtZeroTime" classname="Game.FarmM1.Tests.FarmSaveStoreTests" runstate="Runnable" seed="611401643" result="Passed" start-time="2026-10-03 14:25:27Z" end-time="2026-10-03 14:25:27Z" duration="0.018694" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+    <test-suite type="Assembly" id="1257" name="Game.FarmM1.Authoring.Tests.EditMode.dll" fullname="C:/Users/wuyu/My/Unity Farm/Library/ScriptAssemblies/Game.FarmM1.Authoring.Tests.EditMode.dll" runstate="Runnable" testcasecount="65" result="Passed" start-time="2026-10-03 14:25:27Z" end-time="2026-10-03 14:25:28Z" duration="1.237209" total="65" passed="65" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="255412" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1258" name="Game" fullname="Game" runstate="Runnable" testcasecount="65" result="Passed" start-time="2026-10-03 14:25:27Z" end-time="2026-10-03 14:25:28Z" duration="1.111213" total="65" passed="65" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1259" name="FarmM1" fullname="Game.FarmM1" runstate="Runnable" testcasecount="65" result="Passed" start-time="2026-10-03 14:25:27Z" end-time="2026-10-03 14:25:28Z" duration="1.093401" total="65" passed="65" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1260" name="Tests" fullname="Game.FarmM1.Tests" runstate="Runnable" testcasecount="65" result="Passed" start-time="2026-10-03 14:25:27Z" end-time="2026-10-03 14:25:28Z" duration="0.982681" total="65" passed="65" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1184" name="FarmM1AuthoringTests" fullname="Game.FarmM1.Tests.FarmM1AuthoringTests" classname="Game.FarmM1.Tests.FarmM1AuthoringTests" runstate="Runnable" testcasecount="39" result="Passed" start-time="2026-10-03 14:25:27Z" end-time="2026-10-03 14:25:27Z" duration="0.350942" total="39" passed="39" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1207" name="AuthoringAssemblyDependsOnCoreButNotUnityTableOrSpike" fullname="Game.FarmM1.Tests.FarmM1AuthoringTests.AuthoringAssemblyDependsOnCoreButNotUnityTableOrSpike" methodname="AuthoringAssemblyDependsOnCoreButNotUnityTableOrSpike" classname="Game.FarmM1.Tests.FarmM1AuthoringTests" runstate="Runnable" seed="1490878481" result="Passed" start-time="2026-10-03 14:25:27Z" end-time="2026-10-03 14:25:27Z" duration="0.008717" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1218" name="AvailabilityAndSilentRunLockAreCheckedAgainOnRelease" fullname="Game.FarmM1.Tests.FarmM1AuthoringTests.AvailabilityAndSilentRunLockAreCheckedAgainOnRelease" methodname="AvailabilityAndSilentRunLockAreCheckedAgainOnRelease" classname="Game.FarmM1.Tests.FarmM1AuthoringTests" runstate="Runnable" seed="599472390" result="Passed" start-time="2026-10-03 14:25:27Z" end-time="2026-10-03 14:25:27Z" duration="0.012158" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1192" name="CancelAndStalePopupCallbacksCannotLeaveHalfInstructions" fullname="Game.FarmM1.Tests.FarmM1AuthoringTests.CancelAndStalePopupCallbacksCannotLeaveHalfInstructions" methodname="CancelAndStalePopupCallbacksCannotLeaveHalfInstructions" classname="Game.FarmM1.Tests.FarmM1AuthoringTests" runstate="Runnable" seed="874182066" result="Passed" start-time="2026-10-03 14:25:27Z" end-time="2026-10-03 14:25:27Z" duration="0.000629" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1193" name="CancelEditingKeepsOriginalRowAndItsOrder" fullname="Game.FarmM1.Tests.FarmM1AuthoringTests.CancelEditingKeepsOriginalRowAndItsOrder" methodname="CancelEditingKeepsOriginalRowAndItsOrder" classname="Game.FarmM1.Tests.FarmM1AuthoringTests" runstate="Runnable" seed="795542216" result="Passed" start-time="2026-10-03 14:25:27Z" end-time="2026-10-03 14:25:27Z" duration="0.001677" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1194" name="CandidateSetsIntersectSceneAndCoreAndExcludeLockedCrops" fullname="Game.FarmM1.Tests.FarmM1AuthoringTests.CandidateSetsIntersectSceneAndCoreAndExcludeLockedCrops" methodname="CandidateSetsIntersectSceneAndCoreAndExcludeLockedCrops" classname="Game.FarmM1.Tests.FarmM1AuthoringTests" runstate="Runnable" seed="2103803270" result="Passed" start-time="2026-10-03 14:25:27Z" end-time="2026-10-03 14:25:27Z" duration="0.002138" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1212" name="Commands_AppendAndMoveUseCurrentDestinationAndSharedDefinition" fullname="Game.FarmM1.Tests.FarmM1AuthoringTests.Commands_AppendAndMoveUseCurrentDestinationAndSharedDefinition" methodname="Commands_AppendAndMoveUseCurrentDestinationAndSharedDefinition" classname="Game.FarmM1.Tests.FarmM1AuthoringTests" runstate="Runnable" seed="621472592" result="Passed" start-time="2026-10-03 14:25:27Z" end-time="2026-10-03 14:25:27Z" duration="0.002719" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1213" name="Commands_DocumentRoutingAndDisposedGateStayInBusinessLayer" fullname="Game.FarmM1.Tests.FarmM1AuthoringTests.Commands_DocumentRoutingAndDisposedGateStayInBusinessLayer" methodname="Commands_DocumentRoutingAndDisposedGateStayInBusinessLayer" classname="Game.FarmM1.Tests.FarmM1AuthoringTests" runstate="Runnable" seed="1372048666" result="Passed" start-time="2026-10-03 14:25:27Z" end-time="2026-10-03 14:25:27Z" duration="0.000862" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1210" name="Commands_FullDestinationRejectsMoveWithoutChangingSave" fullname="Game.FarmM1.Tests.FarmM1AuthoringTests.Commands_FullDestinationRejectsMoveWithoutChangingSave" classname="Game.FarmM1.Tests.FarmM1AuthoringTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-10-03 14:25:27Z" end-time="2026-10-03 14:25:27Z" duration="0.081855" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1208" name="Commands_FullDestinationRejectsMoveWithoutChangingSave(Start,Update)" fullname="Game.FarmM1.Tests.FarmM1AuthoringTests.Commands_FullDestinationRejectsMoveWithoutChangingSave(Start,Update)" methodname="Commands_FullDestinationRejectsMoveWithoutChangingSave" classname="Game.FarmM1.Tests.FarmM1AuthoringTests" runstate="Runnable" seed="1774520202" result="Passed" start-time="2026-10-03 14:25:27Z" end-time="2026-10-03 14:25:27Z" duration="0.004263" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1209" name="Commands_FullDestinationRejectsMoveWithoutChangingSave(Update,Start)" fullname="Game.FarmM1.Tests.FarmM1AuthoringTests.Commands_FullDestinationRejectsMoveWithoutChangingSave(Update,Start)" methodname="Commands_FullDestinationRejectsMoveWithoutChangingSave" classname="Game.FarmM1.Tests.FarmM1AuthoringTests" runstate="Runnable" seed="1121503288" result="Passed" start-time="2026-10-03 14:25:27Z" end-time="2026-10-03 14:25:27Z" duration="0.000777" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1211" name="Commands_StalePickerCannotWriteAfterRename" fullname="Game.FarmM1.Tests.FarmM1AuthoringTests.Commands_StalePickerCannotWriteAfterRename" methodname="Commands_StalePickerCannotWriteAfterRename" classname="Game.FarmM1.Tests.FarmM1AuthoringTests" runstate="Runnable" seed="1862491301" result="Passed" start-time="2026-10-03 14:25:27Z" end-time="2026-10-03 14:25:27Z" duration="0.000549" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1196" name="ConfirmationRevalidatesCurrentObjectsAndRejectsExtraArguments" fullname="Game.FarmM1.Tests.FarmM1AuthoringTests.ConfirmationRevalidatesCurrentObjectsAndRejectsExtraArguments" methodname="ConfirmationRevalidatesCurrentObjectsAndRejectsExtraArguments" classname="Game.FarmM1.Tests.FarmM1AuthoringTests" runstate="Runnable" seed="1281217366" result="Passed" start-time="2026-10-03 14:25:27Z" end-time="2026-10-03 14:25:27Z" duration="0.000489" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1220" name="DeletingTheEditedRowInvalidatesItsPendingTransaction" fullname="Game.FarmM1.Tests.FarmM1AuthoringTests.DeletingTheEditedRowInvalidatesItsPendingTransaction" methodname="DeletingTheEditedRowInvalidatesItsPendingTransaction" classname="Game.FarmM1.Tests.FarmM1AuthoringTests" runstate="Runnable" seed="1942695585" result="Passed" start-time="2026-10-03 14:25:27Z" end-time="2026-10-03 14:25:27Z" duration="0.000443" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1221" name="DraftBlocksReorderAndOpeningSelectorOrLeavingPageCancelsReferenceGesture" fullname="Game.FarmM1.Tests.FarmM1AuthoringTests.DraftBlocksReorderAndOpeningSelectorOrLeavingPageCancelsReferenceGesture" methodname="DraftBlocksReorderAndOpeningSelectorOrLeavingPageCancelsReferenceGesture" classname="Game.FarmM1.Tests.FarmM1AuthoringTests" runstate="Runnable" seed="1529401053" result="Passed" start-time="2026-10-03 14:25:27Z" end-time="2026-10-03 14:25:27Z" duration="0.000683" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1201" name="DragRejectsWrongTargetsForeignPointersAndDuplicateDrops" fullname="Game.FarmM1.Tests.FarmM1AuthoringTests.DragRejectsWrongTargetsForeignPointersAndDuplicateDrops" methodname="DragRejectsWrongTargetsForeignPointersAndDuplicateDrops" classname="Game.FarmM1.Tests.FarmM1AuthoringTests" runstate="Runnable" seed="630516718" result="Passed" start-time="2026-10-03 14:25:27Z" end-time="2026-10-03 14:25:27Z" duration="0.001008" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1203" name="DragSourceCancellationAndRunLockClearSession" fullname="Game.FarmM1.Tests.FarmM1AuthoringTests.DragSourceCancellationAndRunLockClearSession" methodname="DragSourceCancellationAndRunLockClearSession" classname="Game.FarmM1.Tests.FarmM1AuthoringTests" runstate="Runnable" seed="651514005" result="Passed" start-time="2026-10-03 14:25:27Z" end-time="2026-10-03 14:25:27Z" duration="0.000891" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1206" name="EditLogIsBoundedAndContainsNoInventedWorldProgress" fullname="Game.FarmM1.Tests.FarmM1AuthoringTests.EditLogIsBoundedAndContainsNoInventedWorldProgress" methodname="EditLogIsBoundedAndContainsNoInventedWorldProgress" classname="Game.FarmM1.Tests.FarmM1AuthoringTests" runstate="Runnable" seed="1831470659" result="Passed" start-time="2026-10-03 14:25:27Z" end-time="2026-10-03 14:25:27Z" duration="0.001060" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1216" name="EmptyMoveDraftBlocksRunAndBothFieldSourcesMatchPickerCommit" fullname="Game.FarmM1.Tests.FarmM1AuthoringTests.EmptyMoveDraftBlocksRunAndBothFieldSourcesMatchPickerCommit" methodname="EmptyMoveDraftBlocksRunAndBothFieldSourcesMatchPickerCommit" classname="Game.FarmM1.Tests.FarmM1AuthoringTests" runstate="Runnable" seed="1397868497" result="Passed" start-time="2026-10-03 14:25:27Z" end-time="2026-10-03 14:25:27Z" duration="0.001652" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1185" name="EmptyReferenceCannotCreateInstructionsOrParameterCandidates" fullname="Game.FarmM1.Tests.FarmM1AuthoringTests.EmptyReferenceCannotCreateInstructionsOrParameterCandidates" methodname="EmptyReferenceCannotCreateInstructionsOrParameterCandidates" classname="Game.FarmM1.Tests.FarmM1AuthoringTests" runstate="Runnable" seed="1494607167" result="Passed" start-time="2026-10-03 14:25:27Z" end-time="2026-10-03 14:25:27Z" duration="0.000406" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1205" name="ExecutionSourceCannotBeSwappedAndDisposalUnsubscribes" fullname="Game.FarmM1.Tests.FarmM1AuthoringTests.ExecutionSourceCannotBeSwappedAndDisposalUnsubscribes" methodname="ExecutionSourceCannotBeSwappedAndDisposalUnsubscribes" classname="Game.FarmM1.Tests.FarmM1AuthoringTests" runstate="Runnable" seed="1199300454" result="Passed" start-time="2026-10-03 14:25:27Z" end-time="2026-10-03 14:25:27Z" duration="0.000351" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1195" name="FieldDisplayIndexDoesNotShiftWhenEarlierFieldIsUnavailable" fullname="Game.FarmM1.Tests.FarmM1AuthoringTests.FieldDisplayIndexDoesNotShiftWhenEarlierFieldIsUnavailable" methodname="FieldDisplayIndexDoesNotShiftWhenEarlierFieldIsUnavailable" classname="Game.FarmM1.Tests.FarmM1AuthoringTests" runstate="Runnable" seed="1970875187" result="Passed" start-time="2026-10-03 14:25:27Z" end-time="2026-10-03 14:25:27Z" duration="0.000361" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1215" name="FieldReferencesKeepIndicesAndExposeRegisteredExpansion" fullname="Game.FarmM1.Tests.FarmM1AuthoringTests.FieldReferencesKeepIndicesAndExposeRegisteredExpansion" methodname="FieldReferencesKeepIndicesAndExposeRegisteredExpansion" classname="Game.FarmM1.Tests.FarmM1AuthoringTests" runstate="Runnable" seed="184497648" result="Passed" start-time="2026-10-03 14:25:27Z" end-time="2026-10-03 14:25:27Z" duration="0.000673" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1214" name="HarvestAddsWithoutDraftAndRejectsParameterEditing" fullname="Game.FarmM1.Tests.FarmM1AuthoringTests.HarvestAddsWithoutDraftAndRejectsParameterEditing" methodname="HarvestAddsWithoutDraftAndRejectsParameterEditing" classname="Game.FarmM1.Tests.FarmM1AuthoringTests" runstate="Runnable" seed="587255482" result="Passed" start-time="2026-10-03 14:25:27Z" end-time="2026-10-03 14:25:27Z" duration="0.000282" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1204" name="InstructionDropConvertsInsertionBoundaryAfterRemovingSource" fullname="Game.FarmM1.Tests.FarmM1AuthoringTests.InstructionDropConvertsInsertionBoundaryAfterRemovingSource" methodname="InstructionDropConvertsInsertionBoundaryAfterRemovingSource" classname="Game.FarmM1.Tests.FarmM1AuthoringTests" runstate="Runnable" seed="1440159489" result="Passed" start-time="2026-10-03 14:25:27Z" end-time="2026-10-03 14:25:27Z" duration="0.000411" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1202" name="MethodDragEndsBeforeOpeningParameterDraft" fullname="Game.FarmM1.Tests.FarmM1AuthoringTests.MethodDragEndsBeforeOpeningParameterDraft" methodname="MethodDragEndsBeforeOpeningParameterDraft" classname="Game.FarmM1.Tests.FarmM1AuthoringTests" runstate="Runnable" seed="619845067" result="Passed" start-time="2026-10-03 14:25:27Z" end-time="2026-10-03 14:25:27Z" duration="0.000281" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1199" name="MissingStateNotificationCannotBypassCommitGuard" fullname="Game.FarmM1.Tests.FarmM1AuthoringTests.MissingStateNotificationCannotBypassCommitGuard" methodname="MissingStateNotificationCannotBypassCommitGuard" classname="Game.FarmM1.Tests.FarmM1AuthoringTests" runstate="Runnable" seed="1815724470" result="Passed" start-time="2026-10-03 14:25:27Z" end-time="2026-10-03 14:25:27Z" duration="0.000141" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1197" name="MoveDeleteAndCrossPhaseKeepContiguousDataOrderAndRejectStaleRow" fullname="Game.FarmM1.Tests.FarmM1AuthoringTests.MoveDeleteAndCrossPhaseKeepContiguousDataOrderAndRejectStaleRow" methodname="MoveDeleteAndCrossPhaseKeepContiguousDataOrderAndRejectStaleRow" classname="Game.FarmM1.Tests.FarmM1AuthoringTests" runstate="Runnable" seed="802395994" result="Passed" start-time="2026-10-03 14:25:27Z" end-time="2026-10-03 14:25:27Z" duration="0.000269" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1186" name="OnlySlotZeroAcceptsActiveDroneAndDuplicateAssignmentIsIdempotent" fullname="Game.FarmM1.Tests.FarmM1AuthoringTests.OnlySlotZeroAcceptsActiveDroneAndDuplicateAssignmentIsIdempotent" methodname="OnlySlotZeroAcceptsActiveDroneAndDuplicateAssignmentIsIdempotent" classname="Game.FarmM1.Tests.FarmM1AuthoringTests" runstate="Runnable" seed="2071101127" result="Passed" start-time="2026-10-03 14:25:27Z" end-time="2026-10-03 14:25:27Z" duration="0.000290" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1200" name="PageSuspensionCancelsDraftAndRejectsLateConfirmation" fullname="Game.FarmM1.Tests.FarmM1AuthoringTests.PageSuspensionCancelsDraftAndRejectsLateConfirmation" methodname="PageSuspensionCancelsDraftAndRejectsLateConfirmation" classname="Game.FarmM1.Tests.FarmM1AuthoringTests" runstate="Runnable" seed="1357642504" result="Passed" start-time="2026-10-03 14:25:27Z" end-time="2026-10-03 14:25:27Z" duration="0.000181" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1191" name="ParameterizedDropIsAtomicAndUsesStructuredIds" fullname="Game.FarmM1.Tests.FarmM1AuthoringTests.ParameterizedDropIsAtomicAndUsesStructuredIds" classname="Game.FarmM1.Tests.FarmM1AuthoringTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-10-03 14:25:27Z" end-time="2026-10-03 14:25:27Z" duration="0.097538" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1188" name="ParameterizedDropIsAtomicAndUsesStructuredIds(MoveTo)" fullname="Game.FarmM1.Tests.FarmM1AuthoringTests.ParameterizedDropIsAtomicAndUsesStructuredIds(MoveTo)" methodname="ParameterizedDropIsAtomicAndUsesStructuredIds" classname="Game.FarmM1.Tests.FarmM1AuthoringTests" runstate="Runnable" seed="1459476713" result="Passed" start-time="2026-10-03 14:25:27Z" end-time="2026-10-03 14:25:27Z" duration="0.003554" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1189" name="ParameterizedDropIsAtomicAndUsesStructuredIds(Plant)" fullname="Game.FarmM1.Tests.FarmM1AuthoringTests.ParameterizedDropIsAtomicAndUsesStructuredIds(Plant)" methodname="ParameterizedDropIsAtomicAndUsesStructuredIds" classname="Game.FarmM1.Tests.FarmM1AuthoringTests" runstate="Runnable" seed="937152535" result="Passed" start-time="2026-10-03 14:25:27Z" end-time="2026-10-03 14:25:27Z" duration="0.000457" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1190" name="ParameterizedDropIsAtomicAndUsesStructuredIds(Water)" fullname="Game.FarmM1.Tests.FarmM1AuthoringTests.ParameterizedDropIsAtomicAndUsesStructuredIds(Water)" methodname="ParameterizedDropIsAtomicAndUsesStructuredIds" classname="Game.FarmM1.Tests.FarmM1AuthoringTests" runstate="Runnable" seed="1938900203" result="Passed" start-time="2026-10-03 14:25:27Z" end-time="2026-10-03 14:25:27Z" duration="0.000429" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1217" name="ReplaceCommitsOnceAndWrongTypeLockedOrCancelledDropKeepsOriginal" fullname="Game.FarmM1.Tests.FarmM1AuthoringTests.ReplaceCommitsOnceAndWrongTypeLockedOrCancelledDropKeepsOriginal" methodname="ReplaceCommitsOnceAndWrongTypeLockedOrCancelledDropKeepsOriginal" classname="Game.FarmM1.Tests.FarmM1AuthoringTests" runstate="Runnable" seed="978793526" result="Passed" start-time="2026-10-03 14:25:27Z" end-time="2026-10-03 14:25:27Z" duration="0.005961" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1187" name="ReportStatusUsesCoreFormatterAndDoesNotExecute" fullname="Game.FarmM1.Tests.FarmM1AuthoringTests.ReportStatusUsesCoreFormatterAndDoesNotExecute" methodname="ReportStatusUsesCoreFormatterAndDoesNotExecute" classname="Game.FarmM1.Tests.FarmM1AuthoringTests" runstate="Runnable" seed="1346061185" result="Passed" start-time="2026-10-03 14:25:27Z" end-time="2026-10-03 14:25:27Z" duration="0.000856" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1198" name="RunningStateBlocksEveryMutationAndCancelsOpenDraft" fullname="Game.FarmM1.Tests.FarmM1AuthoringTests.RunningStateBlocksEveryMutationAndCancelsOpenDraft" methodname="RunningStateBlocksEveryMutationAndCancelsOpenDraft" classname="Game.FarmM1.Tests.FarmM1AuthoringTests" runstate="Runnable" seed="1520328458" result="Passed" start-time="2026-10-03 14:25:27Z" end-time="2026-10-03 14:25:27Z" duration="0.002231" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1219" name="StalePolicyCannotModifySurvivingRowAfterAnotherEdit" fullname="Game.FarmM1.Tests.FarmM1AuthoringTests.StalePolicyCannotModifySurvivingRowAfterAnotherEdit" methodname="StalePolicyCannotModifySurvivingRowAfterAnotherEdit" classname="Game.FarmM1.Tests.FarmM1AuthoringTests" runstate="Runnable" seed="1089606263" result="Passed" start-time="2026-10-03 14:25:27Z" end-time="2026-10-03 14:25:27Z" duration="0.000870" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1222" name="V13_BlankDefinitionDoesNotRun_StableCallsRenameAndDeleteProtection" fullname="Game.FarmM1.Tests.FarmM1AuthoringTests.V13_BlankDefinitionDoesNotRun_StableCallsRenameAndDeleteProtection" methodname="V13_BlankDefinitionDoesNotRun_StableCallsRenameAndDeleteProtection" classname="Game.FarmM1.Tests.FarmM1AuthoringTests" runstate="Runnable" seed="515647525" result="Passed" start-time="2026-10-03 14:25:27Z" end-time="2026-10-03 14:25:27Z" duration="0.002845" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1225" name="V13_DefinitionSnapshotIsIndependentOfLaterEditing_AndPausedGateLocksEveryWriter" fullname="Game.FarmM1.Tests.FarmM1AuthoringTests.V13_DefinitionSnapshotIsIndependentOfLaterEditing_AndPausedGateLocksEveryWriter" methodname="V13_DefinitionSnapshotIsIndependentOfLaterEditing_AndPausedGateLocksEveryWriter" classname="Game.FarmM1.Tests.FarmM1AuthoringTests" runstate="Runnable" seed="72423263" result="Passed" start-time="2026-10-03 14:25:27Z" end-time="2026-10-03 14:25:27Z" duration="0.000843" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1224" name="V13_DocumentSwitchPreservesCallDrag_ButStaleParameterAndJobDropAreRejected" fullname="Game.FarmM1.Tests.FarmM1AuthoringTests.V13_DocumentSwitchPreservesCallDrag_ButStaleParameterAndJobDropAreRejected" methodname="V13_DocumentSwitchPreservesCallDrag_ButStaleParameterAndJobDropAreRejected" classname="Game.FarmM1.Tests.FarmM1AuthoringTests" runstate="Runnable" seed="39513392" result="Passed" start-time="2026-10-03 14:25:27Z" end-time="2026-10-03 14:25:27Z" duration="0.001592" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1223" name="V13_LifecycleRejectsWaitingActions_JobRejectsCalls_ReferenceGateCannotBeBypassed" fullname="Game.FarmM1.Tests.FarmM1AuthoringTests.V13_LifecycleRejectsWaitingActions_JobRejectsCalls_ReferenceGateCannotBeBypassed" methodname="V13_LifecycleRejectsWaitingActions_JobRejectsCalls_ReferenceGateCannotBeBypassed" classname="Game.FarmM1.Tests.FarmM1AuthoringTests" runstate="Runnable" seed="1435263342" result="Passed" start-time="2026-10-03 14:25:27Z" end-time="2026-10-03 14:25:27Z" duration="0.001338" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1226" name="FarmM1ExecutionEditTests" fullname="Game.FarmM1.Tests.FarmM1ExecutionEditTests" classname="Game.FarmM1.Tests.FarmM1ExecutionEditTests" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-10-03 14:25:27Z" end-time="2026-10-03 14:25:27Z" duration="0.104305" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1230" name="AlternatingFailuresMergeByTargetAndTrackLatestEntry" fullname="Game.FarmM1.Tests.FarmM1ExecutionEditTests.AlternatingFailuresMergeByTargetAndTrackLatestEntry" methodname="AlternatingFailuresMergeByTargetAndTrackLatestEntry" classname="Game.FarmM1.Tests.FarmM1ExecutionEditTests" runstate="Runnable" seed="1939925541" result="Passed" start-time="2026-10-03 14:25:27Z" end-time="2026-10-03 14:25:27Z" duration="0.010710" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1233" name="ExceptionUnlocksOnlyAfterDriverCleanupAndAllowsRerun" fullname="Game.FarmM1.Tests.FarmM1ExecutionEditTests.ExceptionUnlocksOnlyAfterDriverCleanupAndAllowsRerun" methodname="ExceptionUnlocksOnlyAfterDriverCleanupAndAllowsRerun" classname="Game.FarmM1.Tests.FarmM1ExecutionEditTests" runstate="Runnable" seed="1790206023" result="Passed" start-time="2026-10-03 14:25:27Z" end-time="2026-10-03 14:25:27Z" duration="0.000951" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1232" name="MergeWindowExpiresAndTotalLogCapacityRemainsBounded" fullname="Game.FarmM1.Tests.FarmM1ExecutionEditTests.MergeWindowExpiresAndTotalLogCapacityRemainsBounded" methodname="MergeWindowExpiresAndTotalLogCapacityRemainsBounded" classname="Game.FarmM1.Tests.FarmM1ExecutionEditTests" runstate="Runnable" seed="883431054" result="Passed" start-time="2026-10-03 14:25:27Z" end-time="2026-10-03 14:25:27Z" duration="0.005220" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1228" name="PendingDraftOrInvalidSceneRejectsRunBeforeAnyAction" fullname="Game.FarmM1.Tests.FarmM1ExecutionEditTests.PendingDraftOrInvalidSceneRejectsRunBeforeAnyAction" methodname="PendingDraftOrInvalidSceneRejectsRunBeforeAnyAction" classname="Game.FarmM1.Tests.FarmM1ExecutionEditTests" runstate="Runnable" seed="1568590351" result="Passed" start-time="2026-10-03 14:25:27Z" end-time="2026-10-03 14:25:27Z" duration="0.000465" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1227" name="RealRunnerLocksBeforeFirstActionAndUnlocksAfterCancellation" fullname="Game.FarmM1.Tests.FarmM1ExecutionEditTests.RealRunnerLocksBeforeFirstActionAndUnlocksAfterCancellation" methodname="RealRunnerLocksBeforeFirstActionAndUnlocksAfterCancellation" classname="Game.FarmM1.Tests.FarmM1ExecutionEditTests" runstate="Runnable" seed="1734875814" result="Passed" start-time="2026-10-03 14:25:27Z" end-time="2026-10-03 14:25:27Z" duration="0.000501" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1231" name="ReportStatusCoalescesButSuccessfulWaterDoesNot" fullname="Game.FarmM1.Tests.FarmM1ExecutionEditTests.ReportStatusCoalescesButSuccessfulWaterDoesNot" methodname="ReportStatusCoalescesButSuccessfulWaterDoesNot" classname="Game.FarmM1.Tests.FarmM1ExecutionEditTests" runstate="Runnable" seed="839618450" result="Passed" start-time="2026-10-03 14:25:27Z" end-time="2026-10-03 14:25:27Z" duration="0.000622" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1234" name="ResetRestoresPresentationBeforeUnlockAndDoesNotAllowRewardFarming" fullname="Game.FarmM1.Tests.FarmM1ExecutionEditTests.ResetRestoresPresentationBeforeUnlockAndDoesNotAllowRewardFarming" methodname="ResetRestoresPresentationBeforeUnlockAndDoesNotAllowRewardFarming" classname="Game.FarmM1.Tests.FarmM1ExecutionEditTests" runstate="Runnable" seed="1846616701" result="Passed" start-time="2026-10-03 14:25:27Z" end-time="2026-10-03 14:25:27Z" duration="0.001383" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1229" name="SingleFieldFailureCanBeCorrectedAndResetKeepsEditedInstructions" fullname="Game.FarmM1.Tests.FarmM1ExecutionEditTests.SingleFieldFailureCanBeCorrectedAndResetKeepsEditedInstructions" methodname="SingleFieldFailureCanBeCorrectedAndResetKeepsEditedInstructions" classname="Game.FarmM1.Tests.FarmM1ExecutionEditTests" runstate="Runnable" seed="1237937597" result="Passed" start-time="2026-10-03 14:25:27Z" end-time="2026-10-03 14:25:27Z" duration="0.000889" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1235" name="StatusLogsKeepStartAndUpdateIdentitySeparate" fullname="Game.FarmM1.Tests.FarmM1ExecutionEditTests.StatusLogsKeepStartAndUpdateIdentitySeparate" methodname="StatusLogsKeepStartAndUpdateIdentitySeparate" classname="Game.FarmM1.Tests.FarmM1ExecutionEditTests" runstate="Runnable" seed="2089057648" result="Passed" start-time="2026-10-03 14:25:27Z" end-time="2026-10-03 14:25:27Z" duration="0.000420" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1236" name="FarmM1P6Tests" fullname="Game.FarmM1.Tests.FarmM1P6Tests" classname="Game.FarmM1.Tests.FarmM1P6Tests" runstate="Runnable" testcasecount="10" result="Passed" start-time="2026-10-03 14:25:27Z" end-time="2026-10-03 14:25:28Z" duration="0.219628" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1237" name="CancelledOrRepeatedTransactionsDoNotProduceNewFacts" fullname="Game.FarmM1.Tests.FarmM1P6Tests.CancelledOrRepeatedTransactionsDoNotProduceNewFacts" methodname="CancelledOrRepeatedTransactionsDoNotProduceNewFacts" classname="Game.FarmM1.Tests.FarmM1P6Tests" runstate="Runnable" seed="2135651433" result="Passed" start-time="2026-10-03 14:25:28Z" end-time="2026-10-03 14:25:28Z" duration="0.004086" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1247" name="CompletedRecordRejectsContradictoryFlagsCountsAndCurrency" fullname="Game.FarmM1.Tests.FarmM1P6Tests.CompletedRecordRejectsContradictoryFlagsCountsAndCurrency" methodname="CompletedRecordRejectsContradictoryFlagsCountsAndCurrency" classname="Game.FarmM1.Tests.FarmM1P6Tests" runstate="Runnable" seed="1700860159" result="Passed" start-time="2026-10-03 14:25:28Z" end-time="2026-10-03 14:25:28Z" duration="0.000571" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1244" name="DeletedTutorialDefinitionCanBeRecreatedAndCompleteRemainingGuide" fullname="Game.FarmM1.Tests.FarmM1P6Tests.DeletedTutorialDefinitionCanBeRecreatedAndCompleteRemainingGuide" classname="Game.FarmM1.Tests.FarmM1P6Tests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-10-03 14:25:28Z" end-time="2026-10-03 14:25:28Z" duration="0.119838" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1242" name="DeletedTutorialDefinitionCanBeRecreatedAndCompleteRemainingGuide(False)" fullname="Game.FarmM1.Tests.FarmM1P6Tests.DeletedTutorialDefinitionCanBeRecreatedAndCompleteRemainingGuide(False)" methodname="DeletedTutorialDefinitionCanBeRecreatedAndCompleteRemainingGuide" classname="Game.FarmM1.Tests.FarmM1P6Tests" runstate="Runnable" seed="831823253" result="Passed" start-time="2026-10-03 14:25:28Z" end-time="2026-10-03 14:25:28Z" duration="0.008855" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1243" name="DeletedTutorialDefinitionCanBeRecreatedAndCompleteRemainingGuide(True)" fullname="Game.FarmM1.Tests.FarmM1P6Tests.DeletedTutorialDefinitionCanBeRecreatedAndCompleteRemainingGuide(True)" methodname="DeletedTutorialDefinitionCanBeRecreatedAndCompleteRemainingGuide" classname="Game.FarmM1.Tests.FarmM1P6Tests" runstate="Runnable" seed="35837876" result="Passed" start-time="2026-10-03 14:25:28Z" end-time="2026-10-03 14:25:28Z" duration="0.006249" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1241" name="DifferentDefinitionCompletionCannotProveTutorialDefinitionRan" fullname="Game.FarmM1.Tests.FarmM1P6Tests.DifferentDefinitionCompletionCannotProveTutorialDefinitionRan" methodname="DifferentDefinitionCompletionCannotProveTutorialDefinitionRan" classname="Game.FarmM1.Tests.FarmM1P6Tests" runstate="Runnable" seed="974153830" result="Passed" start-time="2026-10-03 14:25:28Z" end-time="2026-10-03 14:25:28Z" duration="0.000866" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1246" name="RecoveryCannotImmediatelyHarvestPreviouslyClaimedInitialCrop" fullname="Game.FarmM1.Tests.FarmM1P6Tests.RecoveryCannotImmediatelyHarvestPreviouslyClaimedInitialCrop" methodname="RecoveryCannotImmediatelyHarvestPreviouslyClaimedInitialCrop" classname="Game.FarmM1.Tests.FarmM1P6Tests" runstate="Runnable" seed="526378612" result="Passed" start-time="2026-10-03 14:25:28Z" end-time="2026-10-03 14:25:28Z" duration="0.000925" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1238" name="ReportsRequireRealSuccessAndCompletedUpdatePasses" fullname="Game.FarmM1.Tests.FarmM1P6Tests.ReportsRequireRealSuccessAndCompletedUpdatePasses" methodname="ReportsRequireRealSuccessAndCompletedUpdatePasses" classname="Game.FarmM1.Tests.FarmM1P6Tests" runstate="Runnable" seed="1185168311" result="Passed" start-time="2026-10-03 14:25:28Z" end-time="2026-10-03 14:25:28Z" duration="0.000487" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1245" name="SavingAbsolutePracticeTwiceDoesNotDoubleRewardsAndResetRollsBack" fullname="Game.FarmM1.Tests.FarmM1P6Tests.SavingAbsolutePracticeTwiceDoesNotDoubleRewardsAndResetRollsBack" methodname="SavingAbsolutePracticeTwiceDoesNotDoubleRewardsAndResetRollsBack" classname="Game.FarmM1.Tests.FarmM1P6Tests" runstate="Runnable" seed="1324295347" result="Passed" start-time="2026-10-03 14:25:28Z" end-time="2026-10-03 14:25:28Z" duration="0.000554" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1239" name="SingleFieldFailureDoesNotAdvanceUntilPlayerEditsAndRunsCorrection" fullname="Game.FarmM1.Tests.FarmM1P6Tests.SingleFieldFailureDoesNotAdvanceUntilPlayerEditsAndRunsCorrection" methodname="SingleFieldFailureDoesNotAdvanceUntilPlayerEditsAndRunsCorrection" classname="Game.FarmM1.Tests.FarmM1P6Tests" runstate="Runnable" seed="905687274" result="Passed" start-time="2026-10-03 14:25:28Z" end-time="2026-10-03 14:25:28Z" duration="0.000874" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1240" name="TwoFieldCompletionUsesCoreHarvestCountsAndRewards" fullname="Game.FarmM1.Tests.FarmM1P6Tests.TwoFieldCompletionUsesCoreHarvestCountsAndRewards" methodname="TwoFieldCompletionUsesCoreHarvestCountsAndRewards" classname="Game.FarmM1.Tests.FarmM1P6Tests" runstate="Runnable" seed="1366586748" result="Passed" start-time="2026-10-03 14:25:28Z" end-time="2026-10-03 14:25:28Z" duration="0.003713" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1248" name="FarmM1P7EditTests" fullname="Game.FarmM1.Tests.FarmM1P7EditTests" classname="Game.FarmM1.Tests.FarmM1P7EditTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-10-03 14:25:28Z" end-time="2026-10-03 14:25:28Z" duration="0.114192" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1252" name="CompletedEntrySurvivesNewPracticeResetWithoutOfflineOrInitialRewards" fullname="Game.FarmM1.Tests.FarmM1P7EditTests.CompletedEntrySurvivesNewPracticeResetWithoutOfflineOrInitialRewards" methodname="CompletedEntrySurvivesNewPracticeResetWithoutOfflineOrInitialRewards" classname="Game.FarmM1.Tests.FarmM1P7EditTests" runstate="Runnable" seed="533023692" result="Passed" start-time="2026-10-03 14:25:28Z" end-time="2026-10-03 14:25:28Z" duration="0.003141" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1251" name="CompletionResetRollsBackGoalButKeepsPresentationDeduplication" fullname="Game.FarmM1.Tests.FarmM1P7EditTests.CompletionResetRollsBackGoalButKeepsPresentationDeduplication" methodname="CompletionResetRollsBackGoalButKeepsPresentationDeduplication" classname="Game.FarmM1.Tests.FarmM1P7EditTests" runstate="Runnable" seed="1978170749" result="Passed" start-time="2026-10-03 14:25:28Z" end-time="2026-10-03 14:25:28Z" duration="0.000538" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1253" name="ControlMessagesAndGuidePollingCannotCreateLearningFactsOrRewards" fullname="Game.FarmM1.Tests.FarmM1P7EditTests.ControlMessagesAndGuidePollingCannotCreateLearningFactsOrRewards" methodname="ControlMessagesAndGuidePollingCannotCreateLearningFactsOrRewards" classname="Game.FarmM1.Tests.FarmM1P7EditTests" runstate="Runnable" seed="793329638" result="Passed" start-time="2026-10-03 14:25:28Z" end-time="2026-10-03 14:25:28Z" duration="0.000825" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1249" name="HundredRunStopResetRoundsKeepProgramAndNeverAccumulateRolledBackRewards" fullname="Game.FarmM1.Tests.FarmM1P7EditTests.HundredRunStopResetRoundsKeepProgramAndNeverAccumulateRolledBackRewards" methodname="HundredRunStopResetRoundsKeepProgramAndNeverAccumulateRolledBackRewards" classname="Game.FarmM1.Tests.FarmM1P7EditTests" runstate="Runnable" seed="699831611" result="Passed" start-time="2026-10-03 14:25:28Z" end-time="2026-10-03 14:25:28Z" duration="0.023939" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1250" name="StaleSceneReferenceRejectsWholeProgramBeforeValidPrefixRuns" fullname="Game.FarmM1.Tests.FarmM1P7EditTests.StaleSceneReferenceRejectsWholeProgramBeforeValidPrefixRuns" methodname="StaleSceneReferenceRejectsWholeProgramBeforeValidPrefixRuns" classname="Game.FarmM1.Tests.FarmM1P7EditTests" runstate="Runnable" seed="213539382" result="Passed" start-time="2026-10-03 14:25:28Z" end-time="2026-10-03 14:25:28Z" duration="0.000866" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1254" name="FarmProgramSaveTests" fullname="Game.FarmM1.Tests.FarmProgramSaveTests" classname="Game.FarmM1.Tests.FarmProgramSaveTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-10-03 14:25:28Z" end-time="2026-10-03 14:25:28Z" duration="0.083721" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1255" name="ConditionFeedbackShowsObservedBoolean" fullname="Game.FarmM1.Tests.FarmProgramSaveTests.ConditionFeedbackShowsObservedBoolean" methodname="ConditionFeedbackShowsObservedBoolean" classname="Game.FarmM1.Tests.FarmProgramSaveTests" runstate="Runnable" seed="1511925456" result="Passed" start-time="2026-10-03 14:25:28Z" end-time="2026-10-03 14:25:28Z" duration="0.002023" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1256" name="RoundTripKeepsDefinitionIdentityCallArgumentsAndUnfinishedDraft" fullname="Game.FarmM1.Tests.FarmProgramSaveTests.RoundTripKeepsDefinitionIdentityCallArgumentsAndUnfinishedDraft" methodname="RoundTripKeepsDefinitionIdentityCallArgumentsAndUnfinishedDraft" classname="Game.FarmM1.Tests.FarmProgramSaveTests" runstate="Runnable" seed="1841304278" result="Passed" start-time="2026-10-03 14:25:28Z" end-time="2026-10-03 14:25:28Z" duration="0.003504" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+Saving results to: C:/Users/wuyu/AppData/LocalLow/DefaultCompany/Unity Farm\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
