@@ -23,19 +23,19 @@ namespace Game.UI
         {
             var progress = _module.CumulativeProgress;
             if (progress == null) return; // Gameplay 模块释放期间不读取已解除的会话。
-            Txt_Coins.text = "金币 " + progress.coins;
+            Txt_Coins.text = "Lv." + Game.FarmGameplay.FarmProgressModule.Instance.Level + " · " + Game.FarmGameplay.FarmProgressModule.Instance.LevelTitle;
             var expansion = Item.GameObject.GetComponent<FarmExpansionView>();
             if (expansion)
             {
                 var stocks = _workspace.Progress;
-                expansion.Stock.text = "主控中心.仓储（只读）\n小麦 " + stocks.GetStock(new FarmId("wheat"))
-                    + " · 胡萝卜 " + stocks.GetStock(new FarmId("carrot")) + " · 土豆 " + stocks.GetStock(new FarmId("potato"));
+                expansion.Stock.text = "金币 " + progress.coins + " · 仓储：小麦 " + stocks.GetStock(new FarmId("wheat"))
+                    + " · 胡萝卜 " + stocks.GetStock(new FarmId("carrot")) + (_module.ExpansionUnlocked ? " · 土豆 " + stocks.GetStock(new FarmId("potato")) : "");
                 expansion.Sell.interactable = stocks.GetStock(new FarmId("wheat")) > 0 || stocks.GetStock(new FarmId("carrot")) > 0 || stocks.GetStock(new FarmId("potato")) > 0;
                 expansion.Expand.interactable = !_module.IsExecuting && !_module.ExpansionUnlocked && progress.coins >= 15;
                 expansion.Expand.GetComponentInChildren<TMPro.TMP_Text>().text = _module.ExpansionUnlocked ? "第三块田 · 已解锁" : "扩建第三块田 · 15g";
             }
-            Txt_WheatTotal.text = "小麦累计 " + progress.wheatYield;
-            Txt_CarrotTotal.text = "胡萝卜累计 " + progress.carrotYield;
+            Txt_WheatTotal.gameObject.SetActive(false);
+            Txt_CarrotTotal.gameObject.SetActive(false);
             Txt_RunState.text = (_module.IsExecutionPaused ? "已暂停" : _workspace.IsRunning ? "运行中" : "已停止") + " · " + _module.ExecutionSpeed.ToString("0.##") + "x"
                 + "\n开始时（Start） " + _module.StartCount + "\n重复执行（Update） " + _module.UpdateCount;
             RefreshExecutionButtons();

@@ -61,7 +61,9 @@ namespace Game.FarmGameplay
             _executionGate = new FarmM1ExecutionGate();
             _workspaceScene = new SceneObjects(_binding);
             _workspace = new FarmM1Workspace(_session, _workspaceScene, _executionGate);
+            _workspace.LearningLevel = () => _progressModule.Level;
             _progressModule.BindWorkspace(_workspace);
+            ApplyLearningVisibility();
             CreateExecution();
             CreateGuide();
             _workspaceHost?.SetWorkspace(_workspace);

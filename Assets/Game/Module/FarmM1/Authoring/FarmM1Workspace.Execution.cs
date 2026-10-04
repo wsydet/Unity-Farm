@@ -128,7 +128,7 @@ namespace Game.FarmM1
         {
             var row = outcome.Instruction;
             var result = outcome.Result;
-            string who = "无人机[" + row.ReceiverSlot + "]";
+            string who = row.IsControllerMethod ? "主控中心" : "无人机[" + row.ReceiverSlot + "]";
             string crop = configuration != null && configuration.TryGetCrop(result.CropId, out var config)
                 ? config.DisplayName : CropName(result.CropId);
             string target = result.TargetId.IsValid ? FarmInstructionFormatter.ObjectName(result.TargetId) : null;
@@ -139,6 +139,8 @@ namespace Game.FarmM1
             if (row.IsCondition) return prefix + " · " + result.Detail;
             switch (row.Method)
             {
+                case FarmMethod.SellCrops: return prefix + (result.Quantity == 0 ? " · 仓储为空，无需出售" : " · 售出 " + result.Quantity + "，获得 " + result.Coins + " 金币");
+                case FarmMethod.BuyExpansion: return prefix + " · " + result.Detail;
                 case FarmMethod.ReportStatus: return who + " 状态报告 · " + (result.TargetId.IsValid ? "已到达 " + target : "尚未到达农田");
                 case FarmMethod.Harvest: return prefix + " · " + crop + " +" + result.Quantity + "，已入仓储";
                 case FarmMethod.Plant: return prefix + " · 已播种 " + crop;

@@ -4,7 +4,7 @@ using System.Collections.Generic;
 namespace Game.Farm
 {
     public enum FarmLifecyclePhase { Start, Update, Job }
-    public enum FarmMethod { ReportStatus, MoveTo, Harvest, Plant, Water, TryStartJob, IfReady, IfEmpty, IfDry, Else, EndIf, ForEachField, EndForEach }
+    public enum FarmMethod { ReportStatus, MoveTo, Harvest, Plant, Water, TryStartJob, IfReady, IfEmpty, IfDry, Else, EndIf, ForEachField, EndForEach, SellCrops, BuyExpansion }
 
     /// <summary>编辑器替换整条指令，不能修改运行中的指令实例。文本不是执行输入。</summary>
     public sealed class FarmInstruction
@@ -20,6 +20,7 @@ namespace Game.Farm
         public string CalledDefinitionId { get; }
         public bool NeedsTarget => Method == FarmMethod.MoveTo || Method == FarmMethod.Water || IsCondition || Method == FarmMethod.TryStartJob;
         public bool NeedsCrop => Method == FarmMethod.Plant || Method == FarmMethod.TryStartJob;
+        public bool IsControllerMethod => Method == FarmMethod.SellCrops || Method == FarmMethod.BuyExpansion;
         public bool IsCondition => Method == FarmMethod.IfReady || Method == FarmMethod.IfEmpty || Method == FarmMethod.IfDry;
         public bool IsControl => IsCondition || Method == FarmMethod.Else || Method == FarmMethod.EndIf || Method == FarmMethod.ForEachField || Method == FarmMethod.EndForEach;
         public string MethodId
@@ -105,6 +106,10 @@ namespace Game.Farm
             if (instruction == null || instruction.MethodId == null || instruction.Order < 0
                 || !Enum.IsDefined(typeof(FarmLifecyclePhase), instruction.Phase))
                 return new FarmOperationResult(FarmResultCode.InvalidInstruction);
+            if (instruction.IsControllerMethod)
+                return new FarmOperationResult(instruction.ReceiverSlot == 0 && instruction.TargetId.Value == null
+                    && instruction.CropId.Value == null && instruction.CalledDefinitionId == null
+                    ? FarmResultCode.Success : FarmResultCode.InvalidInstruction);
             if (receivers == null || instruction.ReceiverSlot < 0 || instruction.ReceiverSlot >= receivers.Count)
                 return new FarmOperationResult(FarmResultCode.InvalidReceiverSlot);
             FarmId receiver = receivers[instruction.ReceiverSlot];
@@ -150,7 +155,7 @@ namespace Game.Farm
                 receiverId: instruction != null && receivers != null && instruction.ReceiverSlot >= 0
                     && instruction.ReceiverSlot < receivers.Count ? receivers[instruction.ReceiverSlot] : default,
                 targetId: instruction?.TargetId ?? default, cropId: instruction?.CropId ?? default);
-            FarmId drone = receivers[instruction.ReceiverSlot];
+            FarmId drone = instruction.IsControllerMethod ? default : receivers[instruction.ReceiverSlot];
             // 收获快照仅保存当前位置作业意图，每次提交时读取真实位置与作物。
             FarmId target = instruction.TargetId;
             if (instruction.Method == FarmMethod.Harvest || instruction.Method == FarmMethod.Plant)
@@ -166,6 +171,13 @@ namespace Game.Farm
             }
             switch (instruction.Method)
             {
+                case FarmMethod.SellCrops: return _world.SellCrops();
+                case FarmMethod.BuyExpansion:
+                    // Update 可持续尝试扩建；已购买和暂时买不起都是安全跳过。
+                    if (_world.Expanded || _world.Progress.Coins < FarmSessionState.ExpansionPrice)
+                        return new FarmOperationResult(FarmResultCode.Success, _world.Expanded ? "已扩建，跳过" : "等待足够金币");
+                    var expansion = _world.BuyExpansion();
+                    return expansion.Succeeded ? new FarmOperationResult(FarmResultCode.Success, "第三块田已解锁", targetId: new FarmId("field_3")) : expansion;
                 case FarmMethod.ReportStatus: return _world.ReportStatus(drone);
                 case FarmMethod.MoveTo: return _world.MoveTo(drone, instruction.TargetId);
                 case FarmMethod.Harvest:

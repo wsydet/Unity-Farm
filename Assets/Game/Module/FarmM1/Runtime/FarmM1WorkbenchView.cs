@@ -21,6 +21,10 @@ namespace Game.FarmM1
         public GameObject TutorialBody;
         public RectTransform InspectorReference;
         public RectTransform InspectorMethods;
+        public RectTransform DroneList;
+        public RectTransform FieldList;
+        public Button DroneListToggle;
+        public Button FieldListToggle;
         public TMP_InputField DefinitionName;
         public TMP_Dropdown Definitions;
         public TMP_Text DocumentTitle;

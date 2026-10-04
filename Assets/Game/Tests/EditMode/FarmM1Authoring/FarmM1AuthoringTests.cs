@@ -110,6 +110,7 @@ namespace Game.FarmM1.Tests
             Assert.That(_workspace.GetReceiverCandidates(), Is.Empty);
             foreach (FarmMethod method in Enum.GetValues(typeof(FarmMethod)))
             {
+                if (new FarmInstruction(FarmLifecyclePhase.Start, 0, method).IsControllerMethod) continue;
                 Assert.That(_workspace.Add(method, FarmLifecyclePhase.Start, 0).Succeeded, Is.False);
                 Assert.That(_workspace.GetTargetCandidates(0, method), Is.Empty);
                 Assert.That(_workspace.GetCropCandidates(0, method), Is.Empty);

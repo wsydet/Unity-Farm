@@ -21,7 +21,7 @@ namespace Game.FarmM1
         public FarmLifecyclePhase QuickAddPhase { get; private set; } = FarmLifecyclePhase.Start;
         public void SelectQuickAddPhase(FarmLifecyclePhase phase)
         {
-            if (phase != FarmLifecyclePhase.Start && phase != FarmLifecyclePhase.Update) return;
+            if (!IsPhaseUnlocked(phase) || (phase != FarmLifecyclePhase.Start && phase != FarmLifecyclePhase.Update)) return;
             QuickAddPhase = phase; Changed?.Invoke();
         }
         public long DocumentRevision { get; private set; }
@@ -44,8 +44,8 @@ namespace Game.FarmM1
         {
             get
             {
-                foreach (var row in _start) if (row.Method != FarmMethod.ReportStatus && row.Method != FarmMethod.TryStartJob) return true;
-                foreach (var row in _update) if (row.Method != FarmMethod.ReportStatus && row.Method != FarmMethod.TryStartJob) return true;
+                foreach (var row in _start) if (row.Method != FarmMethod.ReportStatus && row.Method != FarmMethod.TryStartJob && !row.IsControllerMethod) return true;
+                foreach (var row in _update) if (row.Method != FarmMethod.ReportStatus && row.Method != FarmMethod.TryStartJob && !row.IsControllerMethod) return true;
                 return false;
             }
         }
@@ -83,7 +83,8 @@ namespace Game.FarmM1
 
         public FarmOperationResult CreateDefinition(string name, out string id)
         {
-            id = null; var check = CheckEdit(); if (!check.Succeeded) return check;
+            id = null; if (Level < 2) return Locked();
+            var check = CheckEdit(); if (!check.Succeeded) return check;
             if (_definitions.Count >= 64) return new FarmOperationResult(FarmResultCode.InvalidArgument, "最多保存 64 个函数。");
             if (!ValidName(name)) return new FarmOperationResult(FarmResultCode.InvalidArgument, "名称需要1～24字，不含换行或富文本标记。");
             id = Guid.NewGuid().ToString("N");
@@ -120,6 +121,7 @@ namespace Game.FarmM1
         public FarmOperationResult CanAddCall(string id, FarmLifecyclePhase phase, int index)
         {
             var check = CheckEdit(); if (!check.Succeeded) return check;
+            if (Level < 2 || !IsPhaseUnlocked(phase)) return Locked();
             if (!ReceiverValid(0)) return new FarmOperationResult(FarmResultCode.ReceiverMissing);
             if (FindDefinition(id) == null || phase == FarmLifecyclePhase.Job || ListFor(phase) == null
                 || ListFor(phase).Count >= 256
@@ -144,9 +146,9 @@ namespace Game.FarmM1
             foreach (var list in new[] { _start, _update })
                 for (int i = 0; i < list.Count; i++)
                 {
-                    if (list[i].Method == FarmMethod.ReportStatus || list[i].Method == FarmMethod.TryStartJob) continue;
+                    if (list[i].Method == FarmMethod.ReportStatus || list[i].Method == FarmMethod.TryStartJob || list[i].IsControllerMethod) continue;
                     int first = i;
-                    while (i + 1 < list.Count && list[i + 1].Method != FarmMethod.ReportStatus && list[i + 1].Method != FarmMethod.TryStartJob) i++;
+                    while (i + 1 < list.Count && list[i + 1].Method != FarmMethod.ReportStatus && list[i + 1].Method != FarmMethod.TryStartJob && !list[i + 1].IsControllerMethod) i++;
                     preview.Append(FarmInstructionFormatter.PhaseName(list[first].Phase)).Append(" #").Append(first + 1)
                         .Append("～").Append(i + 1).Append(" → 旧作业 ").Append(++next).Append("()\n");
                 }
@@ -161,10 +163,10 @@ namespace Game.FarmM1
             {
                 for (int i = 0; i < list.Count; i++)
                 {
-                    if (list[i].Method == FarmMethod.ReportStatus || list[i].Method == FarmMethod.TryStartJob) continue;
+                    if (list[i].Method == FarmMethod.ReportStatus || list[i].Method == FarmMethod.TryStartJob || list[i].IsControllerMethod) continue;
                     var phase = list[i].Phase;
                     var definition = new EditableDefinition { Id = Guid.NewGuid().ToString("N"), Name = "旧作业 " + (_definitions.Count + 1) };
-                    while (i < list.Count && list[i].Method != FarmMethod.ReportStatus && list[i].Method != FarmMethod.TryStartJob)
+                    while (i < list.Count && list[i].Method != FarmMethod.ReportStatus && list[i].Method != FarmMethod.TryStartJob && !list[i].IsControllerMethod)
                     {
                         var row = list[i]; list.RemoveAt(i);
                         definition.Rows.Add(new FarmInstruction(FarmLifecyclePhase.Job, row.ReceiverSlot, row.Method,

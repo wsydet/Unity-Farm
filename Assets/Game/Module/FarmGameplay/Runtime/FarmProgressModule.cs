@@ -16,10 +16,21 @@ namespace Game.FarmGameplay
         private FarmM1ProgressRecord _entry, _current;
         private bool _completed;
         private float _elapsed;
+        public double PlaySeconds { get; private set; }
+        public FarmLearningProgress Learning { get; private set; } = new FarmLearningProgress();
+        public int Level => Learning.Level;
+        public string LevelTitle => Learning.Title;
+        internal bool ObserveAutomation(FarmInstructionOutcome outcome, FarmJobDefinition definition, FarmLifecyclePhase origin)
+        {
+            int before = Learning.completed + Learning.firstHarvests + Learning.secondHarvests + Learning.plantedFields + Learning.wateredFields;
+            int level = Level;
+            bool moved = Learning.firstFunctionMoved;
+            Learning.Observe(outcome, definition, origin, _workspace != null && _workspace.GetReceiverCandidates().Count > 0);
+            return level != Level || moved != Learning.firstFunctionMoved || before != Learning.completed + Learning.firstHarvests + Learning.secondHarvests + Learning.plantedFields + Learning.wateredFields;
+        }
+        public void AcknowledgeTutorial() { Learning.seenLevel = Level; Save(); }
         private long _revision;
         private FarmGuideSave _savedGuide;
-        private FarmM1GuideFacts _guide;
-        internal void BindGuide(FarmM1GuideFacts guide) { _guide = guide; guide.ImportSave(_savedGuide); }
         public bool IsActive { get; private set; }
         public FarmM1ProgressRecord Snapshot => _current?.Copy();
         internal FarmM1ProgressRecord Entry => _entry;
@@ -31,6 +42,7 @@ namespace Game.FarmGameplay
         {
             if (_session == null || _workspace == null) return;
             _elapsed += Time.unscaledDeltaTime;
+            PlaySeconds += Time.unscaledDeltaTime;
             if (_elapsed >= 300f) { _elapsed %= 300f; Save(); }
         }
         internal void Attach(FarmSessionState session)
@@ -43,6 +55,8 @@ namespace Game.FarmGameplay
                 if (!result.Succeeded) throw new InvalidOperationException("存档世界无效：" + result.Detail);
             }
             _session = session; _completed = pending?.tutorialCompleted ?? false;
+            PlaySeconds = pending?.playSeconds ?? 0;
+            Learning = pending == null ? new FarmLearningProgress() : pending.learningVersion == 0 ? FarmLearningProgress.Legacy() : pending.learning;
             _savedGuide = pending?.guide;
             _entry = Describe(); _current = _entry.Copy(); _elapsed = 0;
         }
@@ -73,15 +87,15 @@ namespace Game.FarmGameplay
         internal bool Save()
         {
             if (_session == null) return false;
-            var next = Describe(); bool first = !_completed && next.MeetsGoal;
-            _completed |= next.MeetsGoal; next.completed = _completed; next.completionPresented = _completed; _current = next;
+            var next = Describe(); bool first = !_completed && Learning.Finished;
+            _completed = Learning.Finished; next.completed = _completed; next.completionPresented = _completed; _current = next;
             if (_workspace != null && !_workspace.IsDisposed)
-                FarmSaveManager.Save(new FarmPlayerSave { world = _session.ExportSave(), program = _workspace.ExportProgram(), tutorialCompleted = _completed, guide = _guide?.ExportSave() ?? _savedGuide });
+                FarmSaveManager.Save(new FarmPlayerSave { world = _session.ExportSave(), program = _workspace.ExportProgram(), tutorialCompleted = _completed, playSeconds = PlaySeconds, automationLevel = Level, learningVersion = 1, learning = Learning, guide = _savedGuide });
             return first;
         }
         internal void UnbindWorkspace()
         { Save(); if (_workspace != null) _workspace.Changed -= OnEdited; _workspace = null; }
         internal void Detach()
-        { UnbindWorkspace(); _session = null; _entry = null; _current = null; _completed = false; _guide = null; _savedGuide = null; }
+        { UnbindWorkspace(); _session = null; _entry = null; _current = null; _completed = false; _savedGuide = null; }
     }
 }

@@ -68,7 +68,7 @@ namespace Game.Farm
                 var valid = _executor.Validate(row, new List<FarmId>(receivers));
                 if (!valid.Succeeded) return valid;
                 if (row.Phase == FarmLifecyclePhase.Job || row.DefinitionId != null
-                    || (row.Method != FarmMethod.ReportStatus && row.Method != FarmMethod.TryStartJob))
+                    || (row.Method != FarmMethod.ReportStatus && row.Method != FarmMethod.TryStartJob && !row.IsControllerMethod))
                     return new FarmOperationResult(FarmResultCode.InvalidInstruction, "生命周期只接受报告状态或尝试启动；旧作业请先预览迁移。");
                 if (row.Method == FarmMethod.TryStartJob && !ids.Contains(row.CalledDefinitionId))
                     return new FarmOperationResult(FarmResultCode.InvalidInstruction, "调用的执行卡已丢失：" + row.CalledDefinitionId);

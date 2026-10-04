@@ -28,6 +28,8 @@ namespace Game.Farm
                 case FarmMethod.Harvest: return "收获";
                 case FarmMethod.Plant: return "播种";
                 case FarmMethod.Water: return "浇水";
+                case FarmMethod.SellCrops: return "出售作物";
+                case FarmMethod.BuyExpansion: return "尝试扩建田地";
                 case FarmMethod.TryStartJob: return "尝试启动";
                 case FarmMethod.IfReady: return "如果 成熟 == true";
                 case FarmMethod.IfEmpty: return "如果 空田 == true";
@@ -71,9 +73,17 @@ namespace Game.Farm
                 argument = (instruction.CropId.Value == "parameter.crop" ? "参数：作物" : crop.DisplayName).Replace("\r", " ").Replace("\n", " ")
                     .Replace("\u2028", " ").Replace("\u2029", " ");
             }
-            text = "无人机[" + instruction.ReceiverSlot.ToString(CultureInfo.InvariantCulture) + "]."
+            text = (instruction.IsControllerMethod ? "主控中心." : "无人机[" + instruction.ReceiverSlot.ToString(CultureInfo.InvariantCulture) + "].")
                 + MethodName(instruction.Method) + "(" + argument + ");";
             return result;
+        }
+
+        public static string FormatDuration(decimal seconds)
+        {
+            seconds = Math.Max(0, decimal.Floor(seconds));
+            return decimal.Floor(seconds / 3600).ToString("00", CultureInfo.InvariantCulture) + ":"
+                + decimal.Floor(seconds / 60 % 60).ToString("00", CultureInfo.InvariantCulture) + ":"
+                + (seconds % 60).ToString("00", CultureInfo.InvariantCulture);
         }
         #endregion
     }

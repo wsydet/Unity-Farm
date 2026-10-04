@@ -13,6 +13,10 @@ namespace Game.FarmGameplay
         public int version = 2;
         public long savedUtcTicks;
         public bool tutorialCompleted;
+        public double playSeconds;
+        public int automationLevel = 1;
+        public FarmLearningProgress learning;
+        public int learningVersion;
         public FarmWorldSave world;
         public FarmProgramSave program;
         public FarmGuideSave guide;
@@ -54,6 +58,10 @@ namespace Game.FarmGameplay
                 if (save == null || save.version != 2 || save.world == null || save.program == null
                     || save.world.plots == null || save.world.crops == null
                     || save.program.start == null || save.program.update == null || save.program.definitions == null
+                    || double.IsNaN(save.playSeconds) || double.IsInfinity(save.playSeconds) || save.playSeconds < 0 || save.playSeconds > 315576000000d
+                    || save.automationLevel < 0 || save.automationLevel > 6
+                    || save.learningVersion < 0 || save.learningVersion > 1
+                    || (save.learningVersion == 1 && (save.learning == null || !save.learning.IsValid))
                     || save.savedUtcTicks <= 0 || save.savedUtcTicks > DateTime.MaxValue.Ticks)
                     throw new InvalidDataException("不支持的存档格式。");
                 return true;

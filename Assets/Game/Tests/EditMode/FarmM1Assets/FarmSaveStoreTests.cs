@@ -43,5 +43,37 @@ namespace Game.FarmM1.Tests
             Assert.That(Read(0,out _),Is.False); Write(0,10);
             File.WriteAllText(Path.Combine(_directory,"slot-1.json"),"{}"); Assert.That(Read(0,out _),Is.False);
         }
+        [Test] public void PlayTimeAndLevelRoundTrip_OldSaveStartsAtZeroTime()
+        {
+            var record = Record(0);
+            _saveType.GetField("playSeconds").SetValue(record, 90061.5d);
+            _saveType.GetField("automationLevel").SetValue(record, 4);
+            _storeType.GetMethod("Write").Invoke(_store, new[] { (object)0, record });
+            Assert.That(Read(0, out var saved));
+            Assert.That(_saveType.GetField("playSeconds").GetValue(saved), Is.EqualTo(90061.5d));
+            Assert.That(_saveType.GetField("automationLevel").GetValue(saved), Is.EqualTo(4));
+            Write(1, 0);
+            Assert.That(Read(1, out var old));
+            Assert.That(_saveType.GetField("playSeconds").GetValue(old), Is.EqualTo(0d));
+        }
+        [Test] public void LearningFactsAndSeenTutorialSurviveReload_AndInvalidLevelsAreRejected()
+        {
+            var record = Record(0);
+            var field = _saveType.GetField("learning");
+            _saveType.GetField("learningVersion").SetValue(record, 1);
+            field.SetValue(record, JsonUtility.FromJson("{\"completed\":1,\"seenLevel\":2,\"firstHarvests\":1,\"firstFunctionMoved\":true}", field.FieldType));
+            _saveType.GetField("automationLevel").SetValue(record, 2);
+            _storeType.GetMethod("Write").Invoke(_store, new[] { (object)0, record });
+            Assert.That(Read(0, out var restored));
+            var facts = field.GetValue(restored);
+            Assert.That(field.FieldType.GetField("firstHarvests").GetValue(facts), Is.EqualTo(1));
+            Assert.That(field.FieldType.GetField("firstFunctionMoved").GetValue(facts), Is.True);
+            Assert.That(field.FieldType.GetProperty("NeedsTutorial").GetValue(facts), Is.False);
+            field.FieldType.GetField("completed").SetValue(facts, 7);
+            _storeType.GetMethod("Write").Invoke(_store, new[] { (object)1, restored });
+            Assert.That(Read(1, out _), Is.False);
+            Write(2, 0); Assert.That(Read(2, out var legacy));
+            Assert.That(_saveType.GetField("learningVersion").GetValue(legacy), Is.Zero);
+        }
     }
 }

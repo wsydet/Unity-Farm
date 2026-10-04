@@ -45,9 +45,21 @@ namespace Game.UI
             Btn_Run.interactable = ready && _workspace.CanEdit && _workspace.Pending == null;
             Btn_Stop.interactable = ready && _workspace.IsRunning;
             Btn_Reset.interactable = ready && (_workspace.IsRunning || _workspace.CanEdit);
-            Btn_SpeedHalf.interactable = ready && _module.ExecutionSpeed != 0.25f;
-            Btn_SpeedNormal.interactable = ready && _module.ExecutionSpeed != 1;
-            Btn_SpeedDouble.interactable = ready && _module.ExecutionSpeed != 2;
+            PresentSpeed(Btn_SpeedHalf, .25f, ready);
+            PresentSpeed(Btn_SpeedNormal, 1, ready);
+            PresentSpeed(Btn_SpeedDouble, 2, ready);
+            if (_desktop) PresentSpeed(_desktop.SpeedFive, 5, ready);
+        }
+
+        private void PresentSpeed(Button button, float speed, bool ready)
+        {
+            bool selected = _module.ExecutionSpeed == speed;
+            button.interactable = ready;
+            button.image.color = selected ? FarmM1UiPalette.Accent : FarmM1UiPalette.Surface;
+            var label = button.GetComponentInChildren<TMPro.TMP_Text>();
+            label.color = selected ? Color.white : FarmM1UiPalette.Ink;
+            label.fontStyle = selected ? TMPro.FontStyles.Bold : TMPro.FontStyles.Normal;
+            label.text = (selected ? "● " : "") + speed.ToString("0.##") + "×";
         }
 
         private void RefreshExecution()

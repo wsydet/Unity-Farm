@@ -43,7 +43,7 @@ namespace Game.UI
                 var label = _slots[i].GetComponentInChildren<TMP_Text>(true);
                 label.text = "存档 " + (i+1) + "   ·   " + (readable
                     ? new DateTime(save.savedUtcTicks,DateTimeKind.Utc).ToLocalTime().ToString("yyyy-MM-dd HH:mm")
-                        + "\n" + save.world.coins + " 金币 · " + save.world.plots.Count + " 块田 · " + (save.tutorialCompleted ? "入门完成" : "学习中")
+                        + "\n游玩 " + Game.Farm.FarmInstructionFormatter.FormatDuration((decimal)save.playSeconds) + " · Lv." + System.Math.Max(1, save.automationLevel) + " · " + save.world.plots.Count + " 块田"
                     : store.Occupied(i) ? "无法读取 · 新游戏可覆盖" : "空存档");
                 _slots[i].interactable = newGame || readable;
             }

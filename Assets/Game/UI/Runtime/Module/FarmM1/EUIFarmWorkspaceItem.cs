@@ -67,7 +67,7 @@ namespace Game.UI
         private string DefaultHint()
         {
             string goal = _module.GuideHint;
-            return string.IsNullOrEmpty(goal) ? InteractionHint() : goal + "\n" + InteractionHint();
+            return string.IsNullOrEmpty(goal) ? InteractionHint() : goal;
         }
 
         private string InteractionHint()
@@ -227,27 +227,32 @@ namespace Game.UI
             _drag = new FarmM1DragController(workspace, ((EUIFarmDragGhostItem)_ghostItem.Logic).CreateVisual(_eventCamera), canInteract);
             _drag.DropCompleted += Report;
             BindDesktop();
-            for (int i = 0; i < 3; i++)
+            for (int i = 0; i < 1; i++)
             {
-                var item = FarmM1ViewItems.Clone<EUIFarmReferenceItem>(ReferenceTemplate, ReferenceContent);
+                var item = FarmM1ViewItems.Clone<EUIFarmReferenceItem>(ReferenceTemplate, _desktop.DroneList);
                 _references.Add(item);
                 ((EUIFarmReferenceItem)item.Logic).Configure(workspace, module, _drag, i, Report, selectHeld: SelectHeld);
                 item.Show();
             }
             for (int i = 0; i < _workspace.FieldReferences.Count; i++)
             {
-                var item = FarmM1ViewItems.Clone<EUIFarmReferenceItem>(ReferenceTemplate, ReferenceContent);
+                var item = FarmM1ViewItems.Clone<EUIFarmReferenceItem>(ReferenceTemplate, _desktop.FieldList);
                 _references.Add(item);
                 ((EUIFarmReferenceItem)item.Logic).Configure(workspace, module, _drag, i, Report, _workspace.FieldReferences[i], selectHeld: SelectHeld);
                 item.Show();
             }
-            foreach (var method in new[] { FarmMethod.ReportStatus, FarmMethod.MoveTo, FarmMethod.Harvest, FarmMethod.Plant, FarmMethod.Water, FarmMethod.IfReady, FarmMethod.IfEmpty, FarmMethod.IfDry, FarmMethod.Else, FarmMethod.EndIf, FarmMethod.ForEachField, FarmMethod.EndForEach })
+            foreach (var method in new[] { FarmMethod.ReportStatus, FarmMethod.MoveTo, FarmMethod.Harvest, FarmMethod.Plant, FarmMethod.Water, FarmMethod.IfReady, FarmMethod.IfEmpty, FarmMethod.IfDry, FarmMethod.Else, FarmMethod.EndIf, FarmMethod.ForEachField, FarmMethod.EndForEach, FarmMethod.SellCrops, FarmMethod.BuyExpansion })
             {
+                bool controller = new FarmInstruction(FarmLifecyclePhase.Job, 0, method).IsControllerMethod;
+                bool control = new FarmInstruction(FarmLifecyclePhase.Job, 0, method).IsControl;
+                if (controller || (control && !new FarmInstruction(FarmLifecyclePhase.Job, 0, method).IsCondition))
+                {
                 var item = FarmM1ViewItems.Clone<EUIFarmMethodItem>(MethodTemplate, MethodContent);
                 _methods.Add(item);
                 ((EUIFarmMethodItem)item.Logic).Configure(workspace, _drag, method, Report);
                 item.Show();
-                if (new FarmInstruction(FarmLifecyclePhase.Job, 0, method).IsControl) continue;
+                }
+                if (controller || (control && method != FarmMethod.IfReady && method != FarmMethod.IfEmpty && method != FarmMethod.IfDry)) continue;
                 var inspectorItem = FarmM1ViewItems.Clone<EUIFarmMethodItem>(MethodTemplate, _desktop.InspectorMethods);
                 _inspectorMethods.Add(inspectorItem);
                 ((EUIFarmMethodItem)inspectorItem.Logic).Configure(workspace, _drag, method, Report); inspectorItem.Show();

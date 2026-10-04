@@ -66,8 +66,15 @@ namespace Game.FarmGameplay
 
         private void OnInstructionCompleted(FarmInstructionOutcome outcome)
         {
+            if (outcome.Instruction.Method == FarmMethod.BuyExpansion && _session.Expanded && _binding.LockedField.Kind == FarmSceneObjectKind.LockedPlot)
+            {
+                _binding.LockedField.SetExpanded(true);
+                _workspace.RefreshAvailability();
+            }
+            bool learningChanged = _progressModule != null && _progressModule.ObserveAutomation(outcome, ExecutionRunner.CurrentDefinition, ExecutionRunner.CurrentJobOrigin);
+            ApplyLearningVisibility();
             _sceneActions.PresentWorld();
-            ObserveOutcome(outcome);
+            ObserveOutcome(outcome, learningChanged);
             InstructionFeedback?.Invoke(outcome);
             RefreshExecutionView();
         }
@@ -160,8 +167,7 @@ namespace Game.FarmGameplay
             if (IsExecuting) return new FarmOperationResult(FarmResultCode.AlreadyRunning);
             try
             {
-                _workspace.RecordControl("启动主控：Start一次，Update每逻辑秒调用；执行卡独立等待。");
-                _guideFacts?.BeginRun();
+                _workspace.RecordControl(_workspace.Level < 3 ? "启动主控：Start 执行一次。" : "启动主控：Start一次，Update每逻辑秒调用；执行卡独立等待。");
                 var result = _simulation.Run();
                 if (result.Succeeded)
                 {
@@ -218,9 +224,9 @@ namespace Game.FarmGameplay
                 if (result.Succeeded)
                 {
                     _binding.LockedField.SetExpanded(_session.Expanded);
+                    ApplyLearningVisibility();
                     _workspace.RefreshAvailability();
                     SaveProgress();
-                    _guideFacts?.ResetPractice();
                     SuspendGuide();
                     ResumeGuide();
                     NotifyGuide(FarmM1Events.PracticeReset);

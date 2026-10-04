@@ -101,5 +101,44 @@ namespace Game.Farm.Tests
             Assert.That(world.Progress.Coins,Is.Zero); Assert.That(world.Progress.GetStock(Id("wheat")),Is.EqualTo(3));
             world.SellCrops(); Assert.That(world.Progress.Coins,Is.EqualTo(6));
         }
+
+        [Test] public void ProgramCanSellExpandAndMaintainNewFieldWithoutStopping()
+        {
+            var world = World();
+            var body = new[] { Row(FarmMethod.SellCrops, 0), Row(FarmMethod.BuyExpansion, 1),
+                Row(FarmMethod.ForEachField, 2), Row(FarmMethod.MoveTo, 3, "parameter.field"),
+                Row(FarmMethod.IfReady, 4, "parameter.field"), Row(FarmMethod.Harvest, 5), Row(FarmMethod.EndIf, 6),
+                Row(FarmMethod.IfEmpty, 7, "parameter.field"), Row(FarmMethod.Plant, 8, crop:"wheat"),
+                Row(FarmMethod.EndIf, 9), Row(FarmMethod.EndForEach, 10) };
+            var rows = new List<FarmInstruction>();
+            foreach (var row in body) rows.Add(new FarmInstruction(FarmLifecyclePhase.Job, 0, row.Method, row.TargetId, row.CropId, row.Order, "care"));
+            var definition = new FarmJobDefinition("care", "持续维护", 1, rows);
+            var runner = new FarmLifecycleRunner(world);
+            Assert.That(runner.Run(new[] { Id("drone_a") }, new[] {
+                new FarmInstruction(FarmLifecyclePhase.Update, 0, FarmMethod.TryStartJob, calledDefinitionId:"care") }, new[] { definition }).Succeeded);
+            for (int i = 0; i < 30; i++) Assert.That(runner.Advance(1).Succeeded);
+            Assert.That(world.Expanded);
+            Assert.That(world.TryGetPlot(Id("field_3"), out var third));
+            Assert.That(third.CropId, Is.EqualTo(Id("wheat")));
+            Assert.That(runner.IsRunning);
+            Assert.That(runner.JobsAbortedCount, Is.Zero);
+            var before = world.Progress.Coins;
+            var executor = new FarmInstructionExecutor(world);
+            Assert.That(executor.Execute(new FarmInstruction(FarmLifecyclePhase.Update, 0, FarmMethod.BuyExpansion), new FarmId[1]).Succeeded);
+            Assert.That(world.Progress.Coins, Is.EqualTo(before));
+        }
+
+        [Test] public void ControllerCardsNeedNoDrone_AndClockDoesNotWrapAtOneDay()
+        {
+            var world = World();
+            var runner = new FarmLifecycleRunner(world);
+            Assert.That(runner.Run(new FarmId[1], new[] {
+                new FarmInstruction(FarmLifecyclePhase.Update, 0, FarmMethod.SellCrops),
+                new FarmInstruction(FarmLifecyclePhase.Update, 0, FarmMethod.BuyExpansion, order:1) }).Succeeded);
+            runner.Advance(3);
+            Assert.That(world.Expanded, Is.False);
+            Assert.That(runner.IsRunning);
+            Assert.That(FarmInstructionFormatter.FormatDuration(90061.9m), Is.EqualTo("25:01:01"));
+        }
     }
 }

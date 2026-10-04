@@ -143,7 +143,6 @@ namespace Game.FarmGameplay
         private bool TryRegisterMarker(FarmInteractable view, out SceneUIModuleHandle handle)
         {
             var visibility = SceneUIVisibilityPolicy.DefaultHide;
-            visibility.OutOfBoundsMode = SceneUIOutOfBoundsMode.Clamp;
             visibility.ScreenPadding = 24f;
             visibility.BoundsMode = SceneUIBoundsMode.FullRect;
             return _sceneUI.TryRegisterSceneUI(SceneUIModule.WorldChannel,
@@ -202,12 +201,7 @@ namespace Game.FarmGameplay
 
         private Vector2 MarkerOffset(FarmInteractable view)
         {
-            if (view == _binding.Field1) return new Vector2(-72, 12);
-            if (view == _binding.Field2) return new Vector2(0, 38);
-            if (view.Kind == FarmSceneObjectKind.LockedPlot) return new Vector2(0, 24);
-            if (view.Kind == FarmSceneObjectKind.Drone) return new Vector2(80, 70);
-            if (view.Kind == FarmSceneObjectKind.Well) return new Vector2(78, 0);
-            return new Vector2(0, -14);
+            return Vector2.zero;
         }
 
         /// <summary>每个 Entry 持有自己的文字快照；回收时清空，不缓存会话到池中。</summary>
@@ -246,7 +240,7 @@ namespace Game.FarmGameplay
             if (_selected) _selected.SetSelected(true);
             _workspaceHost?.SetSelection(SelectedId);
             if (_selected && _selected.Kind == FarmSceneObjectKind.ControlCenter)
-            { _guideFacts?.EnteredControlCenter(); NotifyGuide(FarmM1Events.Entered); RefreshExecutionView(); }
+            { NotifyGuide(FarmM1Events.Entered); RefreshExecutionView(); }
         }
 
         private void ClearMarkers()

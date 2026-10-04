@@ -17,7 +17,6 @@ namespace Game.UI
         private bool _inspectorProgram;
         private bool _inspectorMinimized;
         private FarmId _inspectedId;
-        private FarmId _heldId;
         private readonly List<string> _definitionIds = new List<string>();
         private readonly List<EUIItem> _inspectorMethods = new List<EUIItem>();
         private EUIItem _inspectorReference;
@@ -37,6 +36,8 @@ namespace Game.UI
             _desktop = Item.GameObject.GetComponent<FarmM1WorkbenchView>();
             if (!_desktop) throw new InvalidOperationException("MVP1.3 正式工作台尚未制作，请执行 Ember/UnityFarm/MVP1.3/Apply UI And Guide。");
             var expansion = Item.GameObject.GetComponent<FarmExpansionView>();
+            Listen(_desktop.DroneListToggle, () => _desktop.DroneList.gameObject.SetActive(!_desktop.DroneList.gameObject.activeSelf));
+            Listen(_desktop.FieldListToggle, () => _desktop.FieldList.gameObject.SetActive(!_desktop.FieldList.gameObject.activeSelf));
             if (expansion) { Listen(expansion.Sell, () => Report(_module.SellCrops())); Listen(expansion.Expand, () => Report(_module.BuyExpansion())); }
             Listen(_desktop.Pause, Pause);
             Listen(_desktop.SpeedFive, () => Report(_module.SetExecutionSpeed(5)));
@@ -56,8 +57,8 @@ namespace Game.UI
             Listen(_desktop.InspectorMinimize, () => { _inspectorMinimized = true; RefreshDesktop(); });
             Listen(_desktop.InspectorExpand, () => { _inspectorMinimized = false; RefreshDesktop(); });
             Listen(_desktop.LogClose, () => { if (_logExpanded) ToggleLog(); });
-            Listen(_desktop.TutorialOpen, () => { _desktop.TutorialBody.SetActive(true); RefreshDesktop(); });
-            Listen(_desktop.TutorialClose, () => _desktop.TutorialBody.SetActive(false));
+            Listen(_desktop.TutorialOpen, () => { OpenLevelTutorial(); RefreshDesktop(); });
+            Listen(_desktop.TutorialClose, CloseLevelTutorial);
             BindFunctionNavigation();
             Listen(_desktop.Migrate, () => { _migrationRevision = _workspace.Revision; _desktop.MigrationPreview.text = _workspace.PreviewLegacyMigration(); _desktop.ConfirmMigration.gameObject.SetActive(true); _desktop.CancelMigration.gameObject.SetActive(true); });
             Listen(_desktop.ConfirmMigration, () => { Report(_workspace.ConfirmLegacyMigration(_migrationRevision)); _desktop.ConfirmMigration.gameObject.SetActive(false); _desktop.CancelMigration.gameObject.SetActive(false); });
@@ -101,7 +102,7 @@ namespace Game.UI
             if (id == null) return;
             RestoreDesktop(); EditFunction(id);
         }
-        private void SelectHeld(FarmId id) { _heldId = id; RefreshDesktop(); }
+        private void SelectHeld(FarmId id) { _module.Inspect(id); RefreshDesktop(); }
 
         private void RefreshDesktop()
         {
@@ -137,19 +138,26 @@ namespace Game.UI
             _desktop.Pause.GetComponentInChildren<TMPro.TMP_Text>().text = pause;
             _desktop.QuickPause.GetComponentInChildren<TMPro.TMP_Text>().text = pause;
             _desktop.QuickState.text = _module.IsExecutionPaused ? "已暂停" : _module.IsExecuting ? "运行中" : "已停止";
-            _desktop.WorldClock.text = "世界 " + _module.WorldSeconds.ToString("0.0") + "s · " + _module.ExecutionSpeed.ToString("0.##") + "×";
+            _desktop.WorldClock.text = "世界 " + FarmInstructionFormatter.FormatDuration(_module.WorldSeconds);
             var runner = _module.ExecutionRunner;
             _desktop.JobMonitor.text = "主控 " + _module.ControlSeconds.ToString("0.0") + "s · Start " + _module.StartCount + " · Update " + _module.UpdateCount
                 + "\n作业启动 " + (runner?.JobsStartedCount ?? 0) + " · 完成 " + (runner?.JobsCompletedCount ?? 0) + " · 忙碌跳过 " + (runner?.BusySkippedCount ?? 0)
                 + "\n" + (runner?.CurrentDefinition?.Name ?? "待命") + (runner?.CurrentInstruction == null ? "" : " / 第 " + (runner.CurrentInstruction.Order + 1) + " 行") + " · " + (runner?.WaitReason ?? "待命");
             _desktop.LocateJob.interactable = runner?.CurrentDefinition != null;
             _desktop.LogFailures.text = "Problems  ·  " + _workspace.RetainedFailureCount;
-            _desktop.TutorialText.text = _module.GuideHint + "\n\n" + "Start只调用一次；教学Update每主控逻辑秒尝试一次。执行卡中的等待由游戏协作执行提供。真实Unity Update按帧调用，普通C#函数不会自动等待动画。\n\n暂停冻结主控和无人机，世界生长继续；停止取消当前作业；重置回本次进入检查点。";
-            bool heldDrone = _heldId.Value == "drone_a";
-            MethodContent.gameObject.SetActive(heldDrone);
-            _desktop.ReferenceInfo.text = !_heldId.IsValid ? "选中一个持有引用查看方法或只读信息。"
-                : heldDrone ? (_workspace.GetReceiverCandidates().Count > 0 ? "拖动方法到自定义函数；双击目标：" + (_workspace.SelectedDefinitionId == null ? FarmInstructionFormatter.PhaseName(_workspace.QuickAddPhase) : _workspace.FindDefinition(_workspace.SelectedDefinitionId).Name) : "先把无人机拖入主控持有列表。")
-                : FarmInstructionFormatter.ObjectName(_heldId) + (_workspace.TryGetPlot(_heldId, out var plot) ? " · " + plot.Phase + " · 剩余 " + plot.GrowthRemaining.ToString("0.0") + " 秒" : " · 尚未开放");
+            _desktop.TutorialText.text = _module.Learning?.Tutorial ?? "";
+            MethodContent.gameObject.SetActive(_workspace.Level >= 4);
+            foreach (var item in _methods) item.GameObject.SetActive(((EUIFarmMethodItem)item.Logic).IsUnlocked);
+            bool lists = _workspace.Level >= 6;
+            _desktop.DroneListToggle.gameObject.SetActive(lists);
+            _desktop.FieldListToggle.gameObject.SetActive(lists);
+            if (!lists) { _desktop.DroneList.gameObject.SetActive(true); _desktop.FieldList.gameObject.SetActive(true); }
+            _desktop.DroneListToggle.GetComponentInChildren<TMPro.TMP_Text>().text = (_desktop.DroneList.gameObject.activeSelf ? "▾ " : "▸ ") + "无人机 List · " + _workspace.GetReceiverCandidates().Count;
+            int fields = 0;
+            foreach (var field in _workspace.FieldReferences) if (_workspace.IsFieldReferenceAvailable(field)) fields++;
+            _desktop.FieldListToggle.GetComponentInChildren<TMPro.TMP_Text>().text = (_desktop.FieldList.gameObject.activeSelf ? "▾ " : "▸ ") + "田地 List · " + fields;
+            _desktop.ReferenceInfo.text = "点击定位，在右侧查看对象与方法。";
+            RefreshLevelPresentation(job);
             RefreshInspector();
         }
 
@@ -176,7 +184,9 @@ namespace Game.UI
             _desktop.InspectorRoot.GetComponent<RectTransform>().SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, _inspectorMinimized ? 62 : 770);
             _desktop.InspectorBody.SetActive(!_inspectorMinimized);
             _desktop.InspectorPlaceholder.SetActive(_inspectorProgram);
-            _desktop.InspectorMethods.gameObject.SetActive(!_inspectorProgram && id.Value == "drone_a");
+            bool fieldSelected = id.Value.StartsWith("field_", StringComparison.Ordinal);
+            _desktop.InspectorMethods.gameObject.SetActive(!_inspectorProgram && (id.Value == "drone_a" || fieldSelected));
+            foreach (var methodItem in _inspectorMethods) methodItem.GameObject.SetActive(((EUIFarmMethodItem)methodItem.Logic).IsUnlocked && ((EUIFarmMethodItem)methodItem.Logic).IsCondition == fieldSelected);
             _desktop.InspectorReference.gameObject.SetActive(!_inspectorProgram);
             if (_inspectorProgram) { Cg_Drone.gameObject.SetActive(false); Cg_Plot.gameObject.SetActive(false); Cg_Well.gameObject.SetActive(false); Cg_LockedPlot.gameObject.SetActive(false); }
             foreach (var item in _inspectorMethods) ((EUIFarmMethodItem)item.Logic).Refresh();

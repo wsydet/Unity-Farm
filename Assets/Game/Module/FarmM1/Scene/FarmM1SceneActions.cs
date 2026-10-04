@@ -149,6 +149,7 @@ namespace Game.FarmM1
 
         public IFarmActionWait BeforeExecute(FarmInstruction instruction, FarmId receiver)
         {
+            if (instruction.IsControllerMethod) return null;
             if (_disposed || !_scene || !_scene.Drone || !_scene.Drone.isActiveAndEnabled)
                 throw new InvalidOperationException("无人机场景对象已失效。");
             DroneStatus = FarmInstructionFormatter.MethodName(instruction.Method) + " · 执行中";
@@ -174,6 +175,7 @@ namespace Game.FarmM1
 
         public IFarmActionWait Present(FarmInstructionOutcome outcome)
         {
+            if (outcome.Instruction.IsControllerMethod) return null;
             var result = outcome.Result;
             FeedbackText = ShortFeedback(outcome);
             DroneStatus = FarmInstructionFormatter.MethodName(outcome.Instruction.Method) + " · " + (result.Succeeded ? "成功" : ShortFailure(result.Code));

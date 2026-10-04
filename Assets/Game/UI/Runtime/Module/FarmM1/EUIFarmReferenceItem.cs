@@ -67,6 +67,9 @@ namespace Game.UI
         {
             if (_field.IsValid)
             {
+                Txt_Slot.text = _workspace.Level >= 6 ? FarmInstructionFormatter.ObjectName(_field) : (_slot == 0 ? "一号田引用" : _slot == 1 ? "二号田引用" : "三号田引用");
+                Item.GameObject.SetActive(_workspace.IsFieldUnlocked(_field));
+                if (!_workspace.IsFieldUnlocked(_field)) return;
                 bool usable = _workspace.IsFieldReferenceAvailable(_field);
                 var scene = _module.Binding;
                 var view = !scene ? null : _slot == 0 ? scene.Field1 : _slot == 1 ? scene.Field2 : scene.LockedField;
@@ -78,6 +81,7 @@ namespace Game.UI
                     || (_workspace.Pending.Method == FarmMethod.MoveTo && !_workspace.Pending.SelectorOpen));
                 return;
             }
+            Txt_Slot.text = _workspace.Level >= 6 ? "无人机[" + _slot + "]" : "无人机引用";
             var id = _inspectorDrone ? _module.Binding.Drone.Id : _workspace.Receivers[_slot];
             bool available = _workspace.IsDroneAvailable(id);
             if (_inspectorDrone) _fieldDrag.enabled = available && _workspace.CanEdit && _workspace.Pending == null;

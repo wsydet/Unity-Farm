@@ -109,7 +109,7 @@ namespace Game.UI
             var format = _workspace.Format(_row, out var code);
             Txt_Order.text = (_row.Order + 1).ToString();
             Txt_Code.text = format.Succeeded ? code : FarmM1ViewItems.Error(format);
-            bool hasParameters = _row.NeedsTarget || _row.NeedsCrop;
+            bool hasParameters = (_row.NeedsTarget || _row.NeedsCrop) && (_row.Method != FarmMethod.TryStartJob || _workspace.Level >= 6);
             if (_row.Phase == FarmLifecyclePhase.Job) Txt_Code.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, hasParameters ? 246 : 550);
             Txt_Code.enableAutoSizing = true; Txt_Code.fontSizeMin = 16; Txt_Code.fontSizeMax = 21;
             if (hasParameters && _row.Method != FarmMethod.TryStartJob)
@@ -121,7 +121,7 @@ namespace Game.UI
                     : FarmM1ResultText.CropName(_row.CropId);
                 _slotView.Present(argument, true);
             }
-            else _slotView.Present(_row.Method == FarmMethod.TryStartJob ? "设置田地 / 作物参数" : string.Empty, _row.Method == FarmMethod.TryStartJob);
+            else _slotView.Present(hasParameters ? "设置田地 / 作物参数" : string.Empty, hasParameters);
             bool editable = _workspace.CanEdit && _workspace.Pending == null;
             bool draftEditable = _draft != null && ReferenceEquals(_workspace.Pending, _draft) && _workspace.CanEdit;
             Btn_EditParameters.interactable = hasParameters && (editable || draftEditable)

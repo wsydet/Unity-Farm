@@ -51,6 +51,7 @@ namespace Game.Farm
             origin[_job.Id] = CompletedJobs(_job.Id, _jobOrigin) + 1;
             _completedByDefinition[_job.Id] = CompletedJobs(_job.Id) + 1;
         }
+        public FarmLifecyclePhase CurrentJobOrigin => _jobOrigin;
         public long CurrentJobId { get; private set; }
         public long JobsStartedCount { get; private set; }
         public long JobsCompletedCount { get; private set; }

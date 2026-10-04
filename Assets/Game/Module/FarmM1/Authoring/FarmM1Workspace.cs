@@ -35,6 +35,23 @@ namespace Game.FarmM1
         public FarmProgressState Progress => _world?.Progress;
         public FarmConfiguration Configuration => _world?.Configuration;
         public FarmProgramCommands Commands { get; }
+        public Func<int> LearningLevel { get; set; }
+        public int Level => LearningLevel?.Invoke() ?? 6;
+        public bool IsMethodUnlocked(FarmMethod method)
+        {
+            switch (method)
+            {
+                case FarmMethod.ReportStatus: return true;
+                case FarmMethod.MoveTo: case FarmMethod.Harvest: case FarmMethod.TryStartJob: return Level >= 2;
+                case FarmMethod.Plant: return Level >= 3;
+                case FarmMethod.Water: case FarmMethod.SellCrops: case FarmMethod.BuyExpansion: return Level >= 4;
+                case FarmMethod.ForEachField: case FarmMethod.EndForEach: return Level >= 6;
+                default: return Level >= 5;
+            }
+        }
+        public bool IsPhaseUnlocked(FarmLifecyclePhase phase) => phase == FarmLifecyclePhase.Start || Level >= (phase == FarmLifecyclePhase.Job ? 2 : 3);
+        public bool IsFieldUnlocked(FarmId id) => id.Value == "field_1" || (id.Value == "field_2" && Level >= 3) || (id.Value == "field_3" && Level >= 4 && _world.Expanded) || (id.Value == "parameter.field" && Level >= 6);
+        private FarmOperationResult Locked() => new FarmOperationResult(FarmResultCode.InvalidInstruction, "请先完成当前等级目标。");
         public long RetainedFailureCount
         {
             get
@@ -76,9 +93,12 @@ namespace Game.FarmM1
         private FarmOperationResult Validate(FarmInstruction row)
         {
             if (row == null) return new FarmOperationResult(FarmResultCode.InvalidInstruction);
+            if (!IsMethodUnlocked(row.Method) || !IsPhaseUnlocked(row.Phase)
+                || (row.CropId.Value == "parameter.crop" && Level < 6)
+                || (row.TargetId.IsValid && !IsFieldUnlocked(row.TargetId))) return Locked();
             if (row.Method == FarmMethod.TryStartJob && FindDefinition(row.CalledDefinitionId) == null)
                 return new FarmOperationResult(FarmResultCode.InvalidInstruction, "调用定义已丢失。 ");
-            if (!ReceiverValid(row.ReceiverSlot)) return new FarmOperationResult(FarmResultCode.ReceiverMissing, "先把场景无人机拖入 无人机[0]。");
+            if (!row.IsControllerMethod && !ReceiverValid(row.ReceiverSlot)) return new FarmOperationResult(FarmResultCode.ReceiverMissing, "先把场景无人机拖入 无人机[0]。");
             if (row.NeedsTarget && row.Method != FarmMethod.TryStartJob && !IsFieldReferenceAvailable(row.TargetId))
                 return new FarmOperationResult(FarmResultCode.TargetNotFound, "目标已失效或不是可操作田地。");
             // 复用 P2 的方法、参数、目标、作物校验，不能重新实现收获或生长规则。
@@ -135,7 +155,7 @@ namespace Game.FarmM1
             FieldReferences = Array.AsReadOnly(new[] { new FarmId("field_1"), new FarmId("field_2"), new FarmId("field_3") });
             Start = _start.AsReadOnly(); Update = _update.AsReadOnly(); Log = _log.AsReadOnly();
             _execution.Changed += OnExecutionChanged;
-            AppendLog("点击场景对象查看；把无人机拖入 无人机[0]，在程序页创建执行卡；生命周期只放报告状态或执行卡调用。");
+            AppendLog("点击场景无人机并建立引用；当前目标会指引下一步。");
         }
 
         public void SetViewAvailable(bool available)
@@ -155,9 +175,10 @@ namespace Game.FarmM1
         public IReadOnlyList<FarmId> GetTargetCandidates(int receiverSlot, FarmMethod method)
         {
             var ids = new List<FarmId>();
+            if (!IsMethodUnlocked(method)) return ids.AsReadOnly();
             if (_disposed || !ReceiverValid(receiverSlot) || (!new FarmInstruction(FarmLifecyclePhase.Job, 0, method).NeedsTarget)
                 || !Enum.IsDefined(typeof(FarmMethod), method)) return ids.AsReadOnly();
-            if (method != FarmMethod.TryStartJob) ids.Add(new FarmId("parameter.field"));
+            if (Level >= 6 && method != FarmMethod.TryStartJob) ids.Add(new FarmId("parameter.field"));
             foreach (var id in FieldReferences)
                 if (IsFieldReferenceAvailable(id)) ids.Add(id);
             return ids.AsReadOnly();
@@ -166,9 +187,10 @@ namespace Game.FarmM1
         public IReadOnlyList<CropConfig> GetCropCandidates(int receiverSlot, FarmMethod method)
         {
             var crops = new List<CropConfig>();
+            if (!IsMethodUnlocked(method)) return crops.AsReadOnly();
             if (!_disposed && ReceiverValid(receiverSlot) && (method == FarmMethod.Plant || method == FarmMethod.TryStartJob))
                 foreach (var crop in _world.Configuration.Crops) if (_world.IsCropUnlocked(crop.Id)) crops.Add(crop);
-            if (!_disposed && ReceiverValid(receiverSlot) && method == FarmMethod.Plant)
+            if (!_disposed && ReceiverValid(receiverSlot) && method == FarmMethod.Plant && Level >= 6)
                 crops.Add(new CropConfig(new FarmId("parameter.crop"), "参数：作物", 1, 1, 0, true));
             return crops.AsReadOnly();
         }
@@ -189,12 +211,14 @@ namespace Game.FarmM1
         public FarmOperationResult CanAdd(FarmMethod method, FarmLifecyclePhase phase, int index, int receiverSlot = 0)
         {
             var check = CheckEdit(); if (!check.Succeeded) return check;
+            if (!IsMethodUnlocked(method) || !IsPhaseUnlocked(phase)) return Locked();
             var list = ListFor(phase);
             if (list != null && list.Count >= 256) return new FarmOperationResult(FarmResultCode.InvalidArgument, "每个文档最多 256 行。");
             if (list == null || index < 0 || index > list.Count || !Enum.IsDefined(typeof(FarmMethod), method))
                 return new FarmOperationResult(FarmResultCode.InvalidInstruction);
-            if (!ReceiverValid(receiverSlot)) return new FarmOperationResult(FarmResultCode.ReceiverMissing, "先建立 无人机[0] 引用。");
-            if (method == FarmMethod.TryStartJob || (phase != FarmLifecyclePhase.Job && method != FarmMethod.ReportStatus))
+            bool controller = new FarmInstruction(phase, receiverSlot, method).IsControllerMethod;
+            if (!controller && !ReceiverValid(receiverSlot)) return new FarmOperationResult(FarmResultCode.ReceiverMissing, "先建立 无人机[0] 引用。");
+            if (method == FarmMethod.TryStartJob || (phase != FarmLifecyclePhase.Job && method != FarmMethod.ReportStatus && !controller))
                 return new FarmOperationResult(FarmResultCode.InvalidInstruction, "等待型动作请放入执行卡；生命周期使用报告或调用入口。");
             return new FarmOperationResult(FarmResultCode.Success);
         }
@@ -218,6 +242,7 @@ namespace Game.FarmM1
         public FarmOperationResult BeginEdit(FarmInstruction row)
         {
             var check = CheckEdit(); if (!check.Succeeded) return check;
+            if (row != null && row.Method == FarmMethod.TryStartJob && Level < 6) return Locked();
             if (!Locate(row, out _, out int index)) return new FarmOperationResult(FarmResultCode.InvalidInstruction, "指令行已变化，请重试。");
             if (!row.NeedsTarget && !row.NeedsCrop) return new FarmOperationResult(FarmResultCode.InvalidInstruction, "该方法没有参数。");
             if (!ReceiverValid(row.ReceiverSlot)) return new FarmOperationResult(FarmResultCode.ReceiverMissing);
@@ -273,10 +298,11 @@ namespace Game.FarmM1
         public FarmOperationResult CanMove(FarmInstruction row, FarmLifecyclePhase phase, int destinationIndex)
         {
             var check = CheckEdit(); if (!check.Succeeded) return check;
+            if (!IsPhaseUnlocked(phase)) return Locked();
             if (!Locate(row, out var source, out _)) return new FarmOperationResult(FarmResultCode.InvalidInstruction);
             var target = ListFor(phase);
             if ((phase == FarmLifecyclePhase.Job && row.Method == FarmMethod.TryStartJob)
-                || (phase != FarmLifecyclePhase.Job && row.Method != FarmMethod.ReportStatus && row.Method != FarmMethod.TryStartJob))
+                || (phase != FarmLifecyclePhase.Job && row.Method != FarmMethod.ReportStatus && row.Method != FarmMethod.TryStartJob && !row.IsControllerMethod))
                 return new FarmOperationResult(FarmResultCode.InvalidInstruction, "动作只能放执行卡，调用只能放生命周期。");
             if (target == null || destinationIndex < 0 || destinationIndex > target.Count - (source == target ? 1 : 0))
                 return new FarmOperationResult(FarmResultCode.InvalidArgument);
@@ -314,7 +340,7 @@ namespace Game.FarmM1
             if (_disposed || !Locate(row, out _, out _)) return new FarmOperationResult(FarmResultCode.InvalidInstruction);
             var check = Validate(row);
             if (check.Succeeded && row.Method == FarmMethod.TryStartJob)
-            { text = "尝试启动：" + FindDefinition(row.CalledDefinitionId).Name + "(" + FarmInstructionFormatter.ObjectName(row.TargetId) + ", " + (row.CropId.Value ?? "默认小麦") + ")"; return check; }
+            { text = "尝试启动：" + FindDefinition(row.CalledDefinitionId).Name + (Level < 6 ? "()" : "(" + FarmInstructionFormatter.ObjectName(row.TargetId) + ", " + (row.CropId.Value ?? "默认小麦") + ")"); return check; }
             return check.Succeeded ? _formatter.TryFormat(row, Receivers, out text) : check;
         }
 
