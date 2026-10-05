@@ -1,4 +1,4 @@
-﻿using Game.FarmM1;
+﻿using Game.FarmWorkbench;
 using System;
 using Ember.Basic;
 using Ember.Core;
@@ -12,9 +12,9 @@ namespace Game.FarmGameplay
     public sealed class FarmSimulationModule : EmberSingleton<FarmSimulationModule>, IEmberModule
     {
         #region 内部参数
-        private IFarmM1SceneObjects _objects;
-        internal FarmM1Execution Execution { get; private set; }
-        internal FarmM1SceneActions SceneActions { get; private set; }
+        private IFarmSceneObjects _objects;
+        internal FarmExecution Execution { get; private set; }
+        internal FarmSceneActions SceneActions { get; private set; }
         public bool IsActive { get; private set; }
         public float Speed { get; private set; } = 1;
         public FarmLifecycleRunner Runner => Execution?.Runner;
@@ -27,15 +27,15 @@ namespace Game.FarmGameplay
         void IEmberModule.OnDestroy() { IsActive = false; Detach(); }
         void IEmberModule.ResetModuleData() { IsActive = false; Detach(); }
 
-        internal void Attach(FarmM1SceneBinding scene, FarmSessionState world, FarmM1Workspace workspace,
-            IFarmM1SceneObjects objects)
+        internal void Attach(FarmSceneBinding scene, FarmSessionState world, FarmWorkspace workspace,
+            IFarmSceneObjects objects)
         {
             if (!IsActive || Execution != null) throw new InvalidOperationException("模拟模块尚未激活或已有会话。");
             _objects = objects ?? throw new ArgumentNullException(nameof(objects));
             try
             {
-                SceneActions = new FarmM1SceneActions(scene, world);
-                Execution = new FarmM1Execution(world, workspace, SceneActions);
+                SceneActions = new FarmSceneActions(scene, world);
+                Execution = new FarmExecution(world, workspace, SceneActions);
                 SceneActions.PresentWorld();
                 ResetSpeed();
             }

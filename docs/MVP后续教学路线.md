@@ -79,7 +79,7 @@
 
 | 触发阶段 | 必须明确的契约 | 当前依据与最小验证 |
 |---|---|---|
-| 购买／新作物之前 | 总收入、支出、余额、永久解锁、完成状态、进入检查点与版本迁移 | [v1 记录](../Assets/Game/Module/FarmM1/Authoring/FarmM1ProgressRecord.cs)要求金币等于两作物累计收益；覆盖重复购买、失败不半解锁、重置保留购买、重入不重复导入；见 M2 第 6 节 |
+| 购买／新作物之前 | 总收入、支出、余额、永久解锁、完成状态、进入检查点与版本迁移 | [v1 记录](../Assets/Game/Module/FarmWorkbench/Authoring/FarmProgressRecord.cs)要求金币等于两作物累计收益；覆盖重复购买、失败不半解锁、重置保留购买、重入不重复导入；见 M2 第 6 节 |
 | 条件／参数／循环之前 | 结构化程序节点、表达式求值、作用域、有界执行与诊断 | [当前指令](../Assets/Game/Module/Farm/Runtime/FarmInstruction.cs)和[函数定义](../Assets/Game/Module/Farm/Runtime/FarmJobDefinition.cs)是有限顺序模型；显示／校验／执行共用数据，不只加 UI 卡片；覆盖旧程序保持、失效参数和取消 |
 | 多阶段持续游玩之前 | 程序定义、调用和稳定引用的跨次保存与加载校验 | 当前 v1 不保存程序；优先考虑独立版本化程序文档，保留损坏原文与失效引用诊断，不序列化临时 Transform／活动回调，不恢复半完成奖励 |
 | 多机／自驱之前 | 每个执行者的占用、调度公平性、目标争用、所有权迁移和全局控制 | [当前 Runner](../Assets/Game/Module/Farm/Runtime/FarmLifecycleRunner.cs)只有一个活动作业；验证不重入、不重复结算、可停止／复位、单一世界时间入口；不等同于增加一个 Prefab |

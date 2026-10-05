@@ -1,4 +1,4 @@
-﻿using Game.FarmM1;
+﻿using Game.FarmWorkbench;
 using System;
 using System.Collections.Generic;
 using Ember.Core;
@@ -11,35 +11,35 @@ namespace Game.FarmGameplay
     public interface IFarmWorkspaceHost
     {
         bool IsWorkspaceInteractive { get; }
-        void SetWorkspace(FarmM1Workspace workspace);
+        void SetWorkspace(FarmWorkspace workspace);
         void SetSelection(FarmId selectedId);
     }
 
     public sealed partial class FarmGameplayModule
     {
         #region 内部参数
-        private FarmM1Workspace _workspace;
-        private FarmM1ExecutionGate _executionGate;
+        private FarmWorkspace _workspace;
+        private FarmExecutionGate _executionGate;
         private IFarmWorkspaceHost _workspaceHost;
-        private FarmM1DragController _dragController;
+        private FarmDragController _dragController;
         private SceneObjects _workspaceScene;
         private object _referenceHoverOwner;
         private FarmInteractable _referenceHoverView;
         private long _referenceHoverRevision;
-        public FarmM1Workspace Workspace => _workspace;
+        public FarmWorkspace Workspace => _workspace;
         public bool HasExecutionSource => _executionGate != null && _executionGate.IsConnected;
         #endregion
         // --------------------------------------------------------
         #region 内部方法
-        private sealed class SceneObjects : IFarmM1SceneObjects
+        private sealed class SceneObjects : IFarmSceneObjects
         {
-            private readonly FarmM1SceneBinding _scene;
+            private readonly FarmSceneBinding _scene;
             private readonly FarmInteractable _drone;
             private readonly FarmInteractable _field1;
             private readonly FarmInteractable _field2;
             public IReadOnlyList<FarmId> PlotIds { get; }
 
-            internal SceneObjects(FarmM1SceneBinding scene)
+            internal SceneObjects(FarmSceneBinding scene)
             {
                 _scene = scene;
                 _drone = scene.Drone; _field1 = scene.Field1; _field2 = scene.Field2;
@@ -58,9 +58,9 @@ namespace Game.FarmGameplay
 
         private void CreateWorkspace()
         {
-            _executionGate = new FarmM1ExecutionGate();
+            _executionGate = new FarmExecutionGate();
             _workspaceScene = new SceneObjects(_binding);
-            _workspace = new FarmM1Workspace(_session, _workspaceScene, _executionGate);
+            _workspace = new FarmWorkspace(_session, _workspaceScene, _executionGate);
             _workspace.LearningLevel = () => _progressModule.Level;
             _progressModule.BindWorkspace(_workspace);
             ApplyLearningVisibility();
@@ -140,7 +140,7 @@ namespace Game.FarmGameplay
             _simulation?.ResetSpeed(); Time.timeScale = 1;
         }
 
-        internal void SetWorkspaceDragController(IFarmWorkspaceHost host, FarmM1DragController controller)
+        internal void SetWorkspaceDragController(IFarmWorkspaceHost host, FarmDragController controller)
         {
             if (!ReferenceEquals(_workspaceHost, host) || _workspace == null)
                 throw new InvalidOperationException("只能给当前已绑定的 EUI 工作台接入拖拽。");
@@ -150,7 +150,7 @@ namespace Game.FarmGameplay
             BindReferenceDragSources(controller);
         }
 
-        private void BindReferenceDragSources(FarmM1DragController controller)
+        private void BindReferenceDragSources(FarmDragController controller)
         {
             if (!_binding) return;
             foreach (var view in new[] { _binding.Drone, _binding.Field1, _binding.Field2, _binding.LockedField })
@@ -184,7 +184,7 @@ namespace Game.FarmGameplay
         }
 
         /// <summary>本会话仅连接一个正式执行源，不能替换它绕过编辑锁。</summary>
-        internal void ConnectExecutionState(IFarmM1ExecutionState source)
+        internal void ConnectExecutionState(IFarmExecutionState source)
         {
             if (_executionGate == null) throw new InvalidOperationException("农场会话尚未就绪。");
             _executionGate.Connect(source);

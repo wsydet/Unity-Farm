@@ -166,10 +166,10 @@ M2游戏内完成拟要求第三田已购买、当前保留累计土豆成功收
 | [FarmConfiguration.cs](../Assets/Game/Module/Farm/Runtime/FarmConfiguration.cs)、[FarmState.cs](../Assets/Game/Module/Farm/Runtime/FarmState.cs) | CropConfig无“必需湿润”字段；Advance当前对所有作物干燥段正常生长 | 增加显式作物生长策略/字段，缺省保持两作物旧行为；不把湿润逻辑复制到UI |
 | [FarmSessionState.cs](../Assets/Game/Module/Farm/Runtime/FarmSessionState.cs) | 唯一世界写入口、原子收获结算、深快照；无购买/扣款操作 | 保留收获总收益语义；购买记到产品持久进度的独立支出，不能篡改Harvest奖励或让UI直接扣核心收益 |
 | [FarmLifecycleRunner.cs](../Assets/Game/Module/Farm/Runtime/FarmLifecycleRunner.cs)及Actions partial | 已有快照、等待/取消、检查点恢复、单时间入口 | 承接1.3单一协调器内的独立节拍与执行卡状态，不增加自驱循环；旧练习取消/结束后再创建新检查点 |
-| [FarmM1Workspace.cs](../Assets/Game/Module/FarmM1/Authoring/FarmM1Workspace.cs)、[References partial](../Assets/Game/Module/FarmM1/Authoring/FarmM1Workspace.References.cs) | 可枚举候选；接收者限制 slot0，田地引用可用性还硬限制 field_1／field_2 | field_3 解锁同步核心注册、引用可用性、参数候选与场景表现；保持 slot1／2 锁定，不复制编辑器 |
-| [FarmM1SceneBinding.cs](../Assets/Game/Module/FarmM1/Scene/FarmM1SceneBinding.cs)、SceneActions与Runtime适配 | 固定六对象，field_3类型LockedPlot；单Drone绑定 | 明确区分布局身份与解锁态；解除锁定后注册核心田/候选/表现一致，不只换颜色。新增M2编排策略，M1默认规则不变 |
+| [FarmM1Workspace.cs](../Assets/Game/Module/FarmWorkbench/Authoring/FarmWorkspace.cs)、[References partial](../Assets/Game/Module/FarmWorkbench/Authoring/FarmWorkspace.References.cs) | 可枚举候选；接收者限制 slot0，田地引用可用性还硬限制 field_1／field_2 | field_3 解锁同步核心注册、引用可用性、参数候选与场景表现；保持 slot1／2 锁定，不复制编辑器 |
+| [FarmM1SceneBinding.cs](../Assets/Game/Module/FarmWorkbench/Scene/FarmSceneBinding.cs)、SceneActions与Runtime适配 | 固定六对象，field_3类型LockedPlot；单Drone绑定 | 明确区分布局身份与解锁态；解除锁定后注册核心田/候选/表现一致，不只换颜色。新增M2编排策略，M1默认规则不变 |
 | [CropRow.cs](../Assets/Game/Table/Rows/CropRow.cs)、[FarmTableAdapter.cs](../Assets/Game/Table/Adapters/FarmTableAdapter.cs)、TableSources | CSV目前仅wheat/carrot；Row→配置快照 | 增加字段/作物、校验及正式表生成；不手改生成代码或bytes冒充完整生成流程 |
-| [FarmM1ProgressRecord.cs](../Assets/Game/Module/FarmM1/Authoring/FarmM1ProgressRecord.cs)、[FarmProgressModule.cs](../Assets/Game/Module/FarmGameplay/Runtime/FarmProgressModule.cs) | 固定两作物及收益等式；保存由进入基线＋核心绝对量形成 | v1 只读迁移，M2 版本化记录／适配；封住旧会话退出保存覆盖新余额的路径 |
+| [FarmM1ProgressRecord.cs](../Assets/Game/Module/FarmWorkbench/Authoring/FarmProgressRecord.cs)、[FarmProgressModule.cs](../Assets/Game/Module/FarmGameplay/Runtime/FarmProgressModule.cs) | 固定两作物及收益等式；保存由进入基线＋核心绝对量形成 | v1 只读迁移，M2 版本化记录／适配；封住旧会话退出保存覆盖新余额的路径 |
 | EUIFarmWorkspaceItem及状态partial、正式Prefab/Guide | 三页签、两作物 HUD、锁田／水井／自驱预告；已有浅深色皮肤 | 复用现有布局／皮肤加入购买、土豆累计和干燥反馈；核对每处预告，延后内容不承诺本版开放 |
 
 当前运行适配已拆为 [FarmGameplayModule](../Assets/Game/Module/FarmGameplay/Runtime/FarmGameplayModule.cs)、[FarmSimulationModule](../Assets/Game/Module/FarmGameplay/Runtime/FarmSimulationModule.cs) 与 FarmProgressModule；复用现有职责，不重复规划旧 FarmM1Module 拆分。程序跨次保存登记为高优先候选 M2-X05，但尚未加入本版 A 的四阶段；要纳入时先单独确定加载／兼容范围。

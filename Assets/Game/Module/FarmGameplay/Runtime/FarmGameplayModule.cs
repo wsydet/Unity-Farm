@@ -1,4 +1,4 @@
-﻿using Game.FarmM1;
+﻿using Game.FarmWorkbench;
 using System;
 using System.Collections.Generic;
 using Ember.Basic;
@@ -22,8 +22,8 @@ namespace Game.FarmGameplay
         private const string TAG = "Game.Farm.Gameplay";
         private const int MARKER_VIEW_KEY = 1002;
         private readonly Dictionary<FarmId, SceneUIModuleHandle> _markers = new Dictionary<FarmId, SceneUIModuleHandle>();
-        private FarmM1SceneBinding _binding;
-        private FarmM1SceneLook _sceneLook;
+        private FarmSceneBinding _binding;
+        private FarmSceneLook _sceneLook;
         private FarmSessionState _session;
         private FarmInteractable[] _views;
         private FarmInteractable _selected;
@@ -34,7 +34,7 @@ namespace Game.FarmGameplay
         private bool _markerFailureReported;
         public bool IsActive => _active;
         public bool IsBound => _attached;
-        public FarmM1SceneBinding Binding => _binding;
+        public FarmSceneBinding Binding => _binding;
         public event Action ControlCenterOpened;
         public FarmId SelectedId => _selected ? _selected.Id : default;
         public int RegisteredMarkerCount => _markers.Count;
@@ -85,7 +85,7 @@ namespace Game.FarmGameplay
             }
             _binding.Ground.Clicked += OnClicked;
             _attached = true;
-            _sceneLook = _binding.GetComponent<FarmM1SceneLook>();
+            _sceneLook = _binding.GetComponent<FarmSceneLook>();
             _sceneLook?.Apply(EmberCameraManager.Instance.MainCamera);
             CreateWorkspace();
             ConnectSceneUI();
@@ -240,7 +240,7 @@ namespace Game.FarmGameplay
             if (_selected) _selected.SetSelected(true);
             _workspaceHost?.SetSelection(SelectedId);
             if (_selected && _selected.Kind == FarmSceneObjectKind.ControlCenter)
-            { NotifyGuide(FarmM1Events.Entered); RefreshExecutionView(); }
+            { NotifyGuide(FarmEvents.Entered); RefreshExecutionView(); }
         }
 
         private void ClearMarkers()
@@ -323,13 +323,13 @@ namespace Game.FarmGameplay
             RefreshMarkerVisibility();
         }
 
-        internal bool Bind(FarmM1SceneBinding binding)
+        internal bool Bind(FarmSceneBinding binding)
         {
             if (!binding) return false;
             if (_binding == binding) return true;
             if (_binding)
             {
-                EmberDebug.LogError(TAG, "拒绝重复 FarmM1SceneBinding；先卸载原场景绑定。");
+                EmberDebug.LogError(TAG, "拒绝重复 FarmSceneBinding；先卸载原场景绑定。");
                 return false;
             }
             _binding = binding;
@@ -342,7 +342,7 @@ namespace Game.FarmGameplay
             }
         }
 
-        internal void Unbind(FarmM1SceneBinding binding)
+        internal void Unbind(FarmSceneBinding binding)
         {
             if (!ReferenceEquals(_binding, binding)) return;
             Detach();

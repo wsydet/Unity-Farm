@@ -1,0 +1,9 @@
+{
+  "name": "Game.FarmWorkbench.Authoring.Tests.EditMode",
+  "rootNamespace": "Game.FarmWorkbench.Tests",
+  "references": ["Game.Farm.Runtime", "Game.FarmWorkbench.Authoring"],
+  "includePlatforms": ["Editor"],
+  "optionalUnityReferences": ["TestAssemblies"],
+  "autoReferenced": false,
+  "noEngineReferences": true
+}

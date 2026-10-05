@@ -15,8 +15,8 @@
 | Gameplay、场景／UI／引导／气泡协调 | [FarmGameplayModule](../Assets/Game/Module/FarmGameplay/Runtime/FarmGameplayModule.cs)及 partial |
 | 模拟、唯一运行器、场景动作与倍率 | [FarmSimulationModule](../Assets/Game/Module/FarmGameplay/Runtime/FarmSimulationModule.cs) |
 | 进度、进入基线、保存与完成提示 | [FarmProgressModule](../Assets/Game/Module/FarmGameplay/Runtime/FarmProgressModule.cs) |
-| 工作台事务／函数定义 | [FarmM1Workspace](../Assets/Game/Module/FarmM1/Authoring/FarmM1Workspace.cs)及 partial |
-| 调用添加、程序文档路由与过期校验 | [FarmProgramCommands](../Assets/Game/Module/FarmM1/Authoring/FarmProgramCommands.cs)，命名空间 `Game.Farm.Programming`，宿主 `IFarmWorkspaceHost` |
+| 工作台事务／函数定义 | [FarmM1Workspace](../Assets/Game/Module/FarmWorkbench/Authoring/FarmWorkspace.cs)及 partial |
+| 调用添加、程序文档路由与过期校验 | [FarmProgramCommands](../Assets/Game/Module/FarmWorkbench/Authoring/FarmProgramCommands.cs)，命名空间 `Game.Farm.Programming`，宿主 `IFarmWorkspaceHost` |
 | 纯数据执行契约 | [FarmLifecycleRunner](../Assets/Game/Module/Farm/Runtime/FarmLifecycleRunner.cs)及 Actions partial |
 
 原 FarmM1Module 已拆分迁移。仍名为 FarmM1 的场景、作者模型、Guide 与测试不需要为本次规划全量重命名。Gameplay 三模块使用 Ember 模块生命周期；世界时间仍只有一个推进入口。

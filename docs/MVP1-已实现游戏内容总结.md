@@ -111,12 +111,12 @@ v1 还要求金币等于两种作物累计收益，因此未来购买、新作�
 | 位置 | 职责 |
 |---|---|
 | [Farm 核心](../Assets/Game/Module/Farm/Runtime/README.md) | 纯 BCL 世界状态、指令、定义、原子结算、快照、唯一时间推进与单活动作业 |
-| [FarmM1Workspace](../Assets/Game/Module/FarmM1/Authoring/FarmM1Workspace.cs)及 partial | 编排写入口、引用与参数校验、定义／调用和运行编辑锁 |
-| [FarmProgramCommands](../Assets/Game/Module/FarmM1/Authoring/FarmProgramCommands.cs) | 添加调用、文档路由、移动生命周期与过期编辑校验 |
+| [FarmM1Workspace](../Assets/Game/Module/FarmWorkbench/Authoring/FarmWorkspace.cs)及 partial | 编排写入口、引用与参数校验、定义／调用和运行编辑锁 |
+| [FarmProgramCommands](../Assets/Game/Module/FarmWorkbench/Authoring/FarmProgramCommands.cs) | 添加调用、文档路由、移动生命周期与过期编辑校验 |
 | [FarmGameplayModule](../Assets/Game/Module/FarmGameplay/Runtime/FarmGameplayModule.cs)及 partial | Gameplay 场景、UI、引导、标注与模块协调 |
 | [FarmSimulationModule](../Assets/Game/Module/FarmGameplay/Runtime/FarmSimulationModule.cs) | 唯一运行器、场景动作与倍率；不持有 UI 规则 |
 | [FarmProgressModule](../Assets/Game/Module/FarmGameplay/Runtime/FarmProgressModule.cs) | 进度加载、进入基线、累计保存与完成提示 |
-| [FarmAppearanceModule](../Assets/Game/Module/FarmM1/Runtime/FarmAppearanceModule.cs) | 外观选择、框架字体换肤与独立偏好保存 |
+| [FarmAppearanceModule](../Assets/Game/Module/FarmWorkbench/Runtime/FarmAppearanceModule.cs) | 外观选择、框架字体换肤与独立偏好保存 |
 
 原 `FarmM1Module` 的职责已拆分迁移；仍保留的 FarmM1 作者模型、场景类、引导资源和测试命名不代表未实现。现有核心／编排／模拟／存档分层可继续复用，后续按所选玩法扩展。
 

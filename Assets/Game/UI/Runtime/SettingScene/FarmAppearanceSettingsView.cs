@@ -28,8 +28,8 @@ namespace Game.UI
         private void Refresh()
         {
             bool dark = FarmAppearanceModule.Instance.IsDark;
-            Light.image.color = dark ? FarmM1UiPalette.Surface : FarmM1UiPalette.Selection;
-            Dark.image.color = dark ? FarmM1UiPalette.Selection : FarmM1UiPalette.Surface;
+            Light.image.color = dark ? FarmUiPalette.Surface : FarmUiPalette.Selection;
+            Dark.image.color = dark ? FarmUiPalette.Selection : FarmUiPalette.Surface;
             Selection.text = dark ? "深色外观已启用 · 自动保存" : "浅色外观已启用 · 自动保存";
         }
     }

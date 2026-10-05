@@ -1,4 +1,4 @@
-﻿using Game.FarmM1;
+﻿using Game.FarmWorkbench;
 using System;
 using System.Collections.Generic;
 using Ember.Basic;
@@ -12,8 +12,8 @@ namespace Game.FarmGameplay
     {
         #region 内部参数
         private FarmSimulationModule _simulation;
-        private FarmM1Execution _execution => _simulation?.Execution;
-        private FarmM1SceneActions _sceneActions => _simulation?.SceneActions;
+        private FarmExecution _execution => _simulation?.Execution;
+        private FarmSceneActions _sceneActions => _simulation?.SceneActions;
         private IDisposable _stateSubscription;
         private readonly Dictionary<FarmId, MarkerBinder> _markerBinders = new Dictionary<FarmId, MarkerBinder>();
         private float _statusElapsed;
@@ -112,7 +112,7 @@ namespace Game.FarmGameplay
             try
             {
                 var result = _simulation.Advance((decimal)Time.unscaledDeltaTime);
-                if (!result.Succeeded) throw new InvalidOperationException(FarmM1ResultText.Reason(result));
+                if (!result.Succeeded) throw new InvalidOperationException(FarmResultText.Reason(result));
                 _statusElapsed += Time.unscaledDeltaTime;
                 if (_statusElapsed >= 0.1f || !ReferenceEquals(_lastCurrent, CurrentInstruction) || _lastUpdateCount != UpdateCount)
                 {
@@ -129,7 +129,7 @@ namespace Game.FarmGameplay
             finally
             {
                 _simulation?.ResetSpeed(); Time.timeScale = 1;
-                _workspace?.RecordControl("执行已停止：" + error.Message, FarmM1LogLevel.Error);
+                _workspace?.RecordControl("执行已停止：" + error.Message, FarmLogLevel.Error);
                 EmberDebug.LogError(TAG, error.ToString());
             }
         }
@@ -174,11 +174,11 @@ namespace Game.FarmGameplay
                     Time.timeScale = 1;
                     _dragController?.CancelAll();
                     ClearReferenceHighlight();
-                    NotifyGuide(FarmM1Events.RunAccepted);
+                    NotifyGuide(FarmEvents.RunAccepted);
                 }
                 if (!result.Succeeded)
                 {
-                    _workspace.RecordControl("无法运行：" + FarmM1ResultText.Reason(result), FarmM1LogLevel.Warning);
+                    _workspace.RecordControl("无法运行：" + FarmResultText.Reason(result), FarmLogLevel.Warning);
                 }
                 RefreshExecutionView(); // Run 的调用栈内更新高亮与锁定，不等下一次计时刷新。
                 return result;
@@ -229,9 +229,9 @@ namespace Game.FarmGameplay
                     SaveProgress();
                     SuspendGuide();
                     ResumeGuide();
-                    NotifyGuide(FarmM1Events.PracticeReset);
+                    NotifyGuide(FarmEvents.PracticeReset);
                     _workspace.RecordControl("已恢复本次进入时的检查点及奖励；保留当前指令和引用。",
-                        FarmM1LogLevel.Info);
+                        FarmLogLevel.Info);
                 }
                 return result;
             }

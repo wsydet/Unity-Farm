@@ -1,4 +1,4 @@
-﻿using Game.FarmM1;
+﻿using Game.FarmWorkbench;
 using Game.Module.Guide;
 using UnityEngine;
 
@@ -33,7 +33,7 @@ namespace Game.FarmGameplay
                 var step = new GuideStepDefine { name = FarmLearningProgress.Titles[i],
                     startConditionsToSkip = LevelFact(i), endConditionsToSuccess = LevelFact(i) };
                 step.endEvents.Add(new GuideEvent { eventType = GuideEventType.OnCustom,
-                    eventParam = new GuideEventParamCustom { key = FarmM1Events.OutcomeObserved } });
+                    eventParam = new GuideEventParamCustom { key = FarmEvents.OutcomeObserved } });
                 _levelGuideDefine.guideSteps.Add(step);
             }
             SyncLevelFacts();

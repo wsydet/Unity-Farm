@@ -12,7 +12,7 @@ namespace Game.UI
         {
             if (!ControlMap.TryGetValue("FarmSaveMenuRoot", out var component) || !(component is RectTransform root))
                 throw new InvalidOperationException("主界面缺少存档菜单绑定，请生成正式 UI。");
-            _saveMenuItem = FarmM1ViewItems.Bind<EUIFarmSaveMenuItem>(root);
+            _saveMenuItem = FarmViewItems.Bind<EUIFarmSaveMenuItem>(root);
             _saveMenu = (EUIFarmSaveMenuItem)_saveMenuItem.Logic;
             Btn_Start.onClick.RemoveAllListeners(); Btn_Start.onClick.AddListener(_saveMenu.NewGame);
         }

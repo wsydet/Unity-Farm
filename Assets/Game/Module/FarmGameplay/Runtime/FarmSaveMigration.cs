@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using Game.Farm;
-using Game.FarmM1;
+using Game.FarmWorkbench;
 using Game.Module;
 using UnityEngine;
 
@@ -17,7 +17,7 @@ namespace Game.FarmGameplay
             if (string.IsNullOrEmpty(json)) return;
             try
             {
-                var old = JsonUtility.FromJson<FarmM1ProgressRecord>(json);
+                var old = JsonUtility.FromJson<FarmProgressRecord>(json);
                 if (old == null || !old.IsValid(config)) return;
                 var world = new FarmSessionState(config);
                 world.RegisterPlot(new FarmId("field_1"), old.RecoveryPhase(new FarmId("wheat")), new FarmId("wheat"));
@@ -41,11 +41,11 @@ namespace Game.FarmGameplay
             { error = "配置表尚未就绪，请稍后重试。"; return false; }
             var world = new FarmSessionState(config); var restored = world.ImportSave(save.world);
             if (!restored.Succeeded) { error = restored.Detail; return false; }
-            using (var gate = new FarmM1ExecutionGate())
-            using (var workspace = new FarmM1Workspace(world, new SavedObjects(world), gate))
+            using (var gate = new FarmExecutionGate())
+            using (var workspace = new FarmWorkspace(world, new SavedObjects(world), gate))
             { var program = workspace.ImportProgram(save.program); error = program.Detail; return program.Succeeded; }
         }
-        private sealed class SavedObjects : IFarmM1SceneObjects
+        private sealed class SavedObjects : IFarmSceneObjects
         {
             private readonly FarmSessionState _world;
             public IReadOnlyList<FarmId> PlotIds { get; }

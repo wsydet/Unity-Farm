@@ -1,4 +1,4 @@
-﻿using Game.FarmM1;
+﻿using Game.FarmWorkbench;
 using System;
 using Ember.Basic;
 using Game.Module;
@@ -12,12 +12,12 @@ namespace Game.FarmGameplay
         #region 内部参数
         internal const string SaveKey = FarmProgressModule.SaveKey;
         private FarmProgressModule _progressModule;
-        private FarmM1ProgressRecord _entryProgress => _progressModule?.Entry;
-        private FarmM1ProgressRecord _savedProgress => _progressModule?.Current;
+        private FarmProgressRecord _entryProgress => _progressModule?.Entry;
+        private FarmProgressRecord _savedProgress => _progressModule?.Current;
         private GuideConfig _guideSessionConfig;
         private GuideModule _guide;
         private bool _guideListening;
-        public FarmM1ProgressRecord CumulativeProgress => _progressModule?.Snapshot;
+        public FarmProgressRecord CumulativeProgress => _progressModule?.Snapshot;
         public bool GuideSubscriptionActive => _guideListening;
         public int GuideStep => _guideListening && _guide != null && _guide.CurGuide != null ? _guide.CurGuide.CurStepIndex : -1;
         public string GuideHint
@@ -54,7 +54,7 @@ namespace Game.FarmGameplay
             _guide.Initialize(_guideSessionConfig, false);
             _guideListening = true;
             _guide.Start();
-            NotifyGuide(FarmM1Events.OutcomeObserved);
+            NotifyGuide(FarmEvents.OutcomeObserved);
         }
 
         private void SuspendGuide()
@@ -80,7 +80,7 @@ namespace Game.FarmGameplay
                 || (outcome.Instruction.Method == Game.Farm.FarmMethod.SellCrops && outcome.Result.Quantity > 0)
                 || (outcome.Instruction.Method == Game.Farm.FarmMethod.BuyExpansion && outcome.Result.TargetId.IsValid))) SaveProgress();
             SyncLevelFacts();
-            NotifyGuide(FarmM1Events.OutcomeObserved);
+            NotifyGuide(FarmEvents.OutcomeObserved);
         }
 
         private void UpdateGuide()
@@ -89,13 +89,13 @@ namespace Game.FarmGameplay
             if (!CanUseExecutionControls() || Learning.Finished) { SuspendGuide(); return; }
             ResumeGuide();
             SyncLevelFacts();
-            NotifyGuide(FarmM1Events.OutcomeObserved);
+            NotifyGuide(FarmEvents.OutcomeObserved);
         }
 
         private void SaveProgress()
         {
             if (_progressModule != null && _progressModule.Save())
-                _workspace?.RecordControl("当前六级教学已完成！继续完善你的自动农场。", FarmM1LogLevel.Success);
+                _workspace?.RecordControl("当前六级教学已完成！继续完善你的自动农场。", FarmLogLevel.Success);
         }
 
         private void ReleaseGuide()

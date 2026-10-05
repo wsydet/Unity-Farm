@@ -1,0 +1,9 @@
+{
+  "name": "Game.FarmWorkbench.Assets.Tests.EditMode",
+  "rootNamespace": "Game.FarmWorkbench.Tests",
+  "references": [],
+  "includePlatforms": ["Editor"],
+  "optionalUnityReferences": ["TestAssemblies"],
+  "autoReferenced": false,
+  "noEngineReferences": false
+}

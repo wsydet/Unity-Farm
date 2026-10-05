@@ -2,7 +2,7 @@
 using Ember.Basic;
 using Ember.Core;
 using Game.Farm;
-using Game.FarmM1;
+using Game.FarmWorkbench;
 using UnityEngine;
 
 namespace Game.FarmGameplay
@@ -12,8 +12,8 @@ namespace Game.FarmGameplay
     {
         internal const string SaveKey = "UnityFarm.MVP1.Progress.v1";
         private FarmSessionState _session;
-        private FarmM1Workspace _workspace;
-        private FarmM1ProgressRecord _entry, _current;
+        private FarmWorkspace _workspace;
+        private FarmProgressRecord _entry, _current;
         private bool _completed;
         private float _elapsed;
         public double PlaySeconds { get; private set; }
@@ -32,9 +32,9 @@ namespace Game.FarmGameplay
         private long _revision;
         private FarmGuideSave _savedGuide;
         public bool IsActive { get; private set; }
-        public FarmM1ProgressRecord Snapshot => _current?.Copy();
-        internal FarmM1ProgressRecord Entry => _entry;
-        internal FarmM1ProgressRecord Current => _current;
+        public FarmProgressRecord Snapshot => _current?.Copy();
+        internal FarmProgressRecord Entry => _entry;
+        internal FarmProgressRecord Current => _current;
         void IEmberModule.OnInit() { IsActive = true; }
         void IEmberModule.OnDestroy() { Detach(); IsActive = false; }
         void IEmberModule.ResetModuleData() { Detach(); IsActive = false; }
@@ -60,7 +60,7 @@ namespace Game.FarmGameplay
             _savedGuide = pending?.guide;
             _entry = Describe(); _current = _entry.Copy(); _elapsed = 0;
         }
-        internal void BindWorkspace(FarmM1Workspace workspace)
+        internal void BindWorkspace(FarmWorkspace workspace)
         {
             var pending = FarmSaveManager.Pending;
             if (pending != null)
@@ -76,10 +76,10 @@ namespace Game.FarmGameplay
             if (_workspace == null || _workspace.IsDisposed || _revision == _workspace.Revision) return;
             _revision = _workspace.Revision; Save();
         }
-        private FarmM1ProgressRecord Describe()
+        private FarmProgressRecord Describe()
         {
             var p = _session.Progress;
-            return new FarmM1ProgressRecord { coins = p.Coins,
+            return new FarmProgressRecord { coins = p.Coins,
                 wheatYield = p.GetYield(new FarmId("wheat")), carrotYield = p.GetYield(new FarmId("carrot")),
                 wheatHarvests = p.GetHarvestCount(new FarmId("wheat")), carrotHarvests = p.GetHarvestCount(new FarmId("carrot")),
                 completed = _completed, completionPresented = _completed };

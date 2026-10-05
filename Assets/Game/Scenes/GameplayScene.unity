@@ -1895,7 +1895,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5d30a5f645af41a1915d32431122528a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Game.FarmM1.FarmInteractable
+  m_EditorClassIdentifier: Assembly-CSharp::Game.FarmWorkbench.FarmInteractable
   _kind: 0
   _stableId: 
   _displayName: 
@@ -4237,7 +4237,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5d30a5f645af41a1915d32431122528a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Game.FarmM1.FarmInteractable
+  m_EditorClassIdentifier: Assembly-CSharp::Game.FarmWorkbench.FarmInteractable
   _kind: 2
   _stableId: drone_a
   _displayName: "\u65E0\u4EBA\u673A A"
@@ -5410,7 +5410,7 @@ GameObject:
   - component: {fileID: 751997371}
   - component: {fileID: 751997373}
   m_Layer: 0
-  m_Name: FarmM1
+  m_Name: Farm
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5427,7 +5427,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 20039eebda134d92b6990b7cde4a5481, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Game.FarmM1.FarmM1SceneBinding
+  m_EditorClassIdentifier: Assembly-CSharp::Game.FarmWorkbench.FarmSceneBinding
   _gameplayCamera: {fileID: 341041339}
   _cameraRegistration: {fileID: 341041341}
   _mainLight: {fileID: 410087040}
@@ -5474,7 +5474,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6bdd34fec1e8d5c4ba3c8e199aadfc6c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Game.FarmM1.FarmM1SceneLook
+  m_EditorClassIdentifier: Assembly-CSharp::Game.FarmWorkbench.FarmSceneLook
   _background: {r: 0.82, g: 0.87, b: 0.9, a: 1}
 --- !u!1 &754491683
 GameObject:
@@ -5685,7 +5685,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5d30a5f645af41a1915d32431122528a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Game.FarmM1.FarmInteractable
+  m_EditorClassIdentifier: Assembly-CSharp::Game.FarmWorkbench.FarmInteractable
   _kind: 4
   _stableId: field_3
   _displayName: "\u7B2C\u4E09\u5757\u7530 \xB7 15 \u91D1\u5E01\u6269\u5EFA"
@@ -5767,7 +5767,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5d30a5f645af41a1915d32431122528a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Game.FarmM1.FarmInteractable
+  m_EditorClassIdentifier: Assembly-CSharp::Game.FarmWorkbench.FarmInteractable
   _kind: 3
   _stableId: field_2
   _displayName: "\u80E1\u841D\u535C\u7530"
@@ -9039,7 +9039,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5d30a5f645af41a1915d32431122528a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Game.FarmM1.FarmInteractable
+  m_EditorClassIdentifier: Assembly-CSharp::Game.FarmWorkbench.FarmInteractable
   _kind: 3
   _stableId: field_1
   _displayName: "\u5C0F\u9EA6\u7530"
@@ -10505,7 +10505,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5d30a5f645af41a1915d32431122528a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Game.FarmM1.FarmInteractable
+  m_EditorClassIdentifier: Assembly-CSharp::Game.FarmWorkbench.FarmInteractable
   _kind: 1
   _stableId: control_center
   _displayName: "\u4E3B\u63A7\u4E2D\u5FC3"
@@ -10585,10 +10585,10 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5d30a5f645af41a1915d32431122528a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Game.FarmM1.FarmInteractable
+  m_EditorClassIdentifier: Assembly-CSharp::Game.FarmWorkbench.FarmInteractable
   _kind: 5
   _stableId: well
-  _displayName: "\u6C34\u4E95 \xB7 M1 \u4E0D\u6D88\u8017\u6C34"
+  _displayName: "\u6C34\u4E95 \xB7 \u4E0D\u6D88\u8017\u6C34"
   _initialCropId: 
   _markerAnchor: {fileID: 1810377001}
   _selectionFeedback: {fileID: 406773728}

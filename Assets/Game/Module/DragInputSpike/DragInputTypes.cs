@@ -10,7 +10,7 @@ namespace Game.Spike.DragInput
         MethodCard = 1,
     }
 
-    /// <summary>拖拽技术刺探的验证目标类型，不承载正式 FarmM1 数据。</summary>
+    /// <summary>拖拽技术刺探的验证目标类型，不承载正式 Farm 数据。</summary>
     [Serializable]
     public enum DropTargetKind
     {
