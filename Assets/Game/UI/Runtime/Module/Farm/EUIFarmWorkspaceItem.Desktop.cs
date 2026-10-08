@@ -137,7 +137,6 @@ namespace Game.UI
             string pause = _module.IsExecutionPaused ? "继续" : "暂停";
             _desktop.Pause.GetComponentInChildren<TMPro.TMP_Text>().text = pause;
             _desktop.QuickPause.GetComponentInChildren<TMPro.TMP_Text>().text = pause;
-            _desktop.QuickState.text = _module.IsExecutionPaused ? "已暂停" : _module.IsExecuting ? "运行中" : "已停止";
             _desktop.WorldClock.text = "世界 " + FarmInstructionFormatter.FormatDuration(_module.WorldSeconds);
             var runner = _module.ExecutionRunner;
             _desktop.JobMonitor.text = "主控 " + _module.ControlSeconds.ToString("0.0") + "s · Start " + _module.StartCount + " · Update " + _module.UpdateCount

@@ -36,8 +36,18 @@ namespace Game.UI
             }
             Txt_WheatTotal.gameObject.SetActive(false);
             Txt_CarrotTotal.gameObject.SetActive(false);
-            Txt_RunState.text = (_module.IsExecutionPaused ? "已暂停" : _workspace.IsRunning ? "运行中" : "已停止") + " · " + _module.ExecutionSpeed.ToString("0.##") + "x"
-                + "\n开始时（Start） " + _module.StartCount + "\n重复执行（Update） " + _module.UpdateCount;
+            string state = _module.IsExecutionPaused ? "Ⅱ 已暂停" : _workspace.IsRunning ? "● 运行中" : "■ 已停止";
+            var stateColor = _module.IsExecutionPaused ? FarmUiPalette.Warning : _workspace.IsRunning ? FarmUiPalette.Success : FarmUiPalette.Muted;
+            Txt_RunState.text = state + " · " + _module.ExecutionSpeed.ToString("0.##") + "×";
+            Txt_RunState.color = stateColor;
+            Txt_RunState.fontStyle = TMPro.FontStyles.Bold;
+            Btn_Run.GetComponentInChildren<TMPro.TMP_Text>().text = _workspace.IsRunning ? "已启动" : "▶ 运行";
+            if (_desktop)
+            {
+                _desktop.QuickState.text = state;
+                _desktop.QuickState.color = stateColor;
+                _desktop.QuickState.fontStyle = TMPro.FontStyles.Bold;
+            }
             RefreshExecutionButtons();
             var selected = ObjectFor(_module.SelectedId);
             bool available = selected && selected.isActiveAndEnabled;

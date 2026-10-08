@@ -2,7 +2,7 @@
  * author       : Bingo
  * prefab name  : EUIFarmWorkspaceItem
  * page name    : 
- * update time  : 2026/10/3 22:33:34
+ * update time  : 2026/10/8 10:46:54
  * ============================================================
  * 本文件为自动生成，请勿修改
 */
@@ -30,7 +30,7 @@ namespace Game.UI
         private TMP_Text Txt_CarrotTotal;
 
         /// <summary>
-        /// Workbench/m_Txt_RunState
+        /// HUD/ExecutionStatus/m_Txt_RunState
         /// </summary>
         private TMP_Text Txt_RunState;
 

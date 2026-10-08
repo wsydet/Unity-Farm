@@ -5,6 +5,44 @@ namespace Game.FarmWorkbench.Tests
 {
     public sealed partial class FarmAuthoringTests
     {
+        [TestCase(1)]
+        [TestCase(2)]
+        public void Commands_OnlyStartHasNoMoveTarget(int level)
+        {
+            _workspace.LearningLevel = () => level;
+            Assign();
+            var row = AddReport();
+            Assert.That(_workspace.Commands.GetLifecycleMoveTargets(row), Is.Empty);
+            long revision = _workspace.Revision;
+            Assert.That(_workspace.Commands.MoveToLifecycle(row, FarmLifecyclePhase.Update).Succeeded, Is.False);
+            Assert.That(_workspace.Revision, Is.EqualTo(revision));
+            Assert.That(_workspace.Start[0], Is.SameAs(row));
+        }
+
+        [Test]
+        public void Commands_ExplicitDestinationRespectsUnlockAndEditingGate()
+        {
+            int level = 2;
+            _workspace.LearningLevel = () => level;
+            Assign();
+            var row = AddReport();
+            level = 3;
+            Assert.That(_workspace.Commands.GetLifecycleMoveTargets(row), Is.EqualTo(new[] { FarmLifecyclePhase.Update }));
+            Assert.That(_workspace.Commands.MoveToLifecycle(row, FarmLifecyclePhase.Start).Succeeded, Is.False);
+            Assert.That(_workspace.Commands.MoveToLifecycle(row, FarmLifecyclePhase.Job).Succeeded, Is.False);
+            _execution.Set(true);
+            Assert.That(_workspace.Commands.MoveToLifecycle(row, FarmLifecyclePhase.Update).Succeeded, Is.False);
+            _execution.Set(false);
+            Assert.That(_workspace.Commands.MoveToLifecycle(row, FarmLifecyclePhase.Update).Succeeded, Is.True);
+            Assert.That(_workspace.Start, Is.Empty);
+            Assert.That(_workspace.Update.Count, Is.EqualTo(1));
+            var moved = _workspace.Update[0];
+            Assert.That(_workspace.Commands.GetLifecycleMoveTargets(moved), Is.EqualTo(new[] { FarmLifecyclePhase.Start }));
+            Assert.That(_workspace.Commands.MoveToLifecycle(moved, FarmLifecyclePhase.Start).Succeeded, Is.True);
+            Assert.That(_workspace.Update, Is.Empty);
+            AssertUntouchedWorld();
+        }
+
         [TestCase(FarmLifecyclePhase.Start, FarmLifecyclePhase.Update)]
         [TestCase(FarmLifecyclePhase.Update, FarmLifecyclePhase.Start)]
         public void Commands_FullDestinationRejectsMoveWithoutChangingSave(FarmLifecyclePhase source, FarmLifecyclePhase target)

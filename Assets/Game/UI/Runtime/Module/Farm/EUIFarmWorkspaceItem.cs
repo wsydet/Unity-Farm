@@ -269,7 +269,12 @@ namespace Game.UI
             Refresh();
         }
 
-        internal void RefreshSelection() { if (!_released && _workspace != null) { RefreshStatus(); RefreshDesktop(); } }
+        internal void RefreshSelection()
+        {
+            if (_released || _workspace == null) return;
+            if (_desktop && _module.SelectedId.IsValid) CloseLevelTutorial();
+            RefreshStatus(); RefreshDesktop();
+        }
         internal void Suspend() { _drag?.CancelAll(); Item.Hide(); }
         public override void OnHide() { _drag?.CancelAll(); base.OnHide(); }
         public override void OnDispose() { ReleaseView(); base.OnDispose(); }

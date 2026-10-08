@@ -1,5 +1,6 @@
 ﻿using Game.FarmWorkbench;
 using System;
+using System.Collections.Generic;
 using Game.Farm;
 
 namespace Game.Farm.Programming
@@ -37,8 +38,26 @@ namespace Game.Farm.Programming
             if (instruction == null || instruction.Phase == FarmLifecyclePhase.Job)
                 return new FarmOperationResult(FarmResultCode.InvalidInstruction);
             var phase = instruction.Phase == FarmLifecyclePhase.Start ? FarmLifecyclePhase.Update : FarmLifecyclePhase.Start;
-            int destination = phase == FarmLifecyclePhase.Start ? _workspace.Start.Count : _workspace.Update.Count;
-            return _workspace.Move(instruction, phase, destination);
+            return MoveToLifecycle(instruction, phase);
+        }
+
+        public IReadOnlyList<FarmLifecyclePhase> GetLifecycleMoveTargets(FarmInstruction instruction)
+        {
+            var targets = new List<FarmLifecyclePhase>();
+            if (instruction == null || instruction.Phase == FarmLifecyclePhase.Job) return targets;
+            foreach (FarmLifecyclePhase phase in Enum.GetValues(typeof(FarmLifecyclePhase)))
+                if (phase != FarmLifecyclePhase.Job && phase != instruction.Phase && _workspace.IsPhaseUnlocked(phase))
+                    targets.Add(phase);
+            return targets;
+        }
+
+        public FarmOperationResult MoveToLifecycle(FarmInstruction instruction, FarmLifecyclePhase destination)
+        {
+            if (instruction == null || instruction.Phase == FarmLifecyclePhase.Job || destination == instruction.Phase
+                || (destination != FarmLifecyclePhase.Start && destination != FarmLifecyclePhase.Update))
+                return new FarmOperationResult(FarmResultCode.InvalidInstruction);
+            int count = destination == FarmLifecyclePhase.Start ? _workspace.Start.Count : _workspace.Update.Count;
+            return _workspace.Move(instruction, destination, count);
         }
 
         public FarmOperationResult ClearCurrentDocument()

@@ -49,7 +49,6 @@ namespace Game.UI
             _desktop.JobMonitor.text = level < 2 ? "Start 已调用 " + _module.StartCount + " 次"
                 : level < 3 ? "Start 已调用 " + _module.StartCount + " 次 · 函数完成 " + (_module.ExecutionRunner?.JobsCompletedCount ?? 0)
                 : _desktop.JobMonitor.text;
-            if (level < 3) Txt_RunState.text = (_workspace.IsRunning ? "运行中" : "已停止") + " · " + _module.ExecutionSpeed.ToString("0.##") + "x\nStart " + _module.StartCount;
             var expansion = Item.GameObject.GetComponent<FarmExpansionView>();
             if (expansion) expansion.Stock.transform.parent.gameObject.SetActive(level >= 4);
             Txt_PlotPrice.gameObject.SetActive(level >= 4);

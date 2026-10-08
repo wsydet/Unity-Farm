@@ -26,6 +26,8 @@ namespace Game.UI
         private FarmParameterSlotView _slotView;
         private FarmGameplayModule _module;
         private long _revision;
+        private FarmLifecycleMoveView _moveView;
+        private System.Collections.Generic.IReadOnlyList<FarmLifecyclePhase> _moveTargets;
         #endregion
         // --------------------------------------------------------
         #region 内部方法
@@ -63,9 +65,12 @@ namespace Game.UI
         }
         private void Up() { _report?.Invoke(_workspace.Move(_row, _row.Phase, _row.Order - 1)); }
         private void Down() { _report?.Invoke(_workspace.Move(_row, _row.Phase, _row.Order + 1)); }
-        private void MovePhase()
+        private void MovePhase(int option)
         {
-            _report?.Invoke(_workspace.Commands.MoveToOtherLifecycle(_row));
+            if (option <= 0 || _moveTargets == null || option > _moveTargets.Count) return;
+            var destination = _moveTargets[option - 1];
+            _moveView.Destination.SetValueWithoutNotify(0);
+            _report?.Invoke(_workspace.Commands.MoveToLifecycle(_row, destination));
         }
         #endregion
         // --------------------------------------------------------
@@ -86,19 +91,15 @@ namespace Game.UI
             _workspace.OutcomeRecorded += OnOutcome;
             DragSource.Configure(drag, () => new FarmDragPayload(_row));
             Btn_EditParameters.onClick.AddListener(Edit); Btn_Delete.onClick.AddListener(Delete);
-            Btn_Up.onClick.AddListener(Up); Btn_Down.onClick.AddListener(Down); Btn_MovePhase.onClick.AddListener(MovePhase);
+            Btn_Up.onClick.AddListener(Up); Btn_Down.onClick.AddListener(Down);
+            _moveView = Item.GameObject.GetComponent<FarmLifecycleMoveView>();
+            if (!_moveView || !_moveView.Destination) throw new InvalidOperationException("指令卡缺少生命周期目标选择器。");
+            _moveView.Destination.onValueChanged.AddListener(MovePhase);
             if (row.Phase != FarmLifecyclePhase.Job)
             {
                 var textRect = Txt_Code.rectTransform;
                 textRect.anchorMin = new Vector2(0, 1); textRect.anchorMax = new Vector2(1, 1);
                 textRect.offsetMin = new Vector2(54, -52); textRect.offsetMax = new Vector2(-8, -6);
-                var buttons = new[] { Btn_Up, Btn_Down, Btn_MovePhase, Btn_Delete };
-                for (int i = 0; i < buttons.Length; i++)
-                {
-                    var rect = (RectTransform)buttons[i].transform;
-                    rect.anchorMin = new Vector2(i / 4f, 1); rect.anchorMax = new Vector2((i + 1) / 4f, 1);
-                    rect.offsetMin = new Vector2(4, -104); rect.offsetMax = new Vector2(-4, -62);
-                }
             }
             Refresh();
         }
@@ -129,10 +130,27 @@ namespace Game.UI
             Btn_Delete.interactable = editable || draftEditable;
             Btn_Up.interactable = _workspace.CanMove(_row, _row.Phase, _row.Order - 1).Succeeded;
             Btn_Down.interactable = _workspace.CanMove(_row, _row.Phase, _row.Order + 1).Succeeded;
-            var destination = _row.Phase == FarmLifecyclePhase.Start ? FarmLifecyclePhase.Update : FarmLifecyclePhase.Start;
-            int destinationCount = destination == FarmLifecyclePhase.Start ? _workspace.Start.Count : _workspace.Update.Count;
-            Btn_MovePhase.gameObject.SetActive(_row.Phase != FarmLifecyclePhase.Job);
-            Btn_MovePhase.interactable = _workspace.CanMove(_row, destination, destinationCount).Succeeded;
+            _moveTargets = _workspace.Commands.GetLifecycleMoveTargets(_row);
+            Btn_MovePhase.gameObject.SetActive(_draft == null && _moveTargets.Count > 0);
+            if (_row.Phase != FarmLifecyclePhase.Job)
+            {
+                var buttons = Btn_MovePhase.gameObject.activeSelf
+                    ? new[] { Btn_Up, Btn_Down, Btn_MovePhase, Btn_Delete }
+                    : new[] { Btn_Up, Btn_Down, Btn_Delete };
+                for (int i = 0; i < buttons.Length; i++)
+                {
+                    var rect = (RectTransform)buttons[i].transform;
+                    rect.anchorMin = new Vector2((float)i / buttons.Length, 1);
+                    rect.anchorMax = new Vector2((float)(i + 1) / buttons.Length, 1);
+                    rect.offsetMin = new Vector2(4, -104); rect.offsetMax = new Vector2(-4, -62);
+                }
+            }
+            var options = new System.Collections.Generic.List<string> { "移动到…" };
+            foreach (var target in _moveTargets) options.Add("移动到 " + target);
+            _moveView.Destination.ClearOptions();
+            _moveView.Destination.AddOptions(options);
+            _moveView.Destination.SetValueWithoutNotify(0);
+            _moveView.Destination.interactable = editable && _draft == null;
             DragSource.enabled = editable && _draft == null;
             Cg_Locked.alpha = editable ? 0 : 1;
             Cg_Locked.gameObject.SetActive(!editable);
@@ -170,7 +188,7 @@ namespace Game.UI
             if (Btn_Delete) Btn_Delete.onClick.RemoveListener(Delete);
             if (Btn_Up) Btn_Up.onClick.RemoveListener(Up);
             if (Btn_Down) Btn_Down.onClick.RemoveListener(Down);
-            if (Btn_MovePhase) Btn_MovePhase.onClick.RemoveListener(MovePhase);
+            if (_moveView && _moveView.Destination) _moveView.Destination.onValueChanged.RemoveListener(MovePhase);
             if (DragSource) DragSource.Release();
             if (_slotView) { _slotView.Drop.Release(); _slotView.Hover.Release(); }
             _workspace = null; _row = null; _report = null;
