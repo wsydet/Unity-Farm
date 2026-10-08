@@ -79,8 +79,7 @@ namespace Game.FarmGameplay
             if (learningChanged || outcome.Result.Succeeded && (outcome.Instruction.Method == Game.Farm.FarmMethod.Harvest || outcome.Instruction.Method == Game.Farm.FarmMethod.Plant || outcome.Instruction.Method == Game.Farm.FarmMethod.Water
                 || (outcome.Instruction.Method == Game.Farm.FarmMethod.SellCrops && outcome.Result.Quantity > 0)
                 || (outcome.Instruction.Method == Game.Farm.FarmMethod.BuyExpansion && outcome.Result.TargetId.IsValid))) SaveProgress();
-            SyncLevelFacts();
-            NotifyGuide(FarmEvents.OutcomeObserved);
+            if (SyncLevelFacts()) NotifyGuide(FarmEvents.OutcomeObserved);
         }
 
         private void UpdateGuide()
@@ -88,8 +87,7 @@ namespace Game.FarmGameplay
             if (Learning == null || _execution == null) return;
             if (!CanUseExecutionControls() || Learning.Finished) { SuspendGuide(); return; }
             ResumeGuide();
-            SyncLevelFacts();
-            NotifyGuide(FarmEvents.OutcomeObserved);
+            if (SyncLevelFacts()) NotifyGuide(FarmEvents.OutcomeObserved);
         }
 
         private void SaveProgress()

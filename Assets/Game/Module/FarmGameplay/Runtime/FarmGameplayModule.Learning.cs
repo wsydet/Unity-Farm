@@ -39,9 +39,16 @@ namespace Game.FarmGameplay
             SyncLevelFacts();
         }
 
-        private void SyncLevelFacts()
+        private bool SyncLevelFacts()
         {
-            for (int i = 0; i < _levelFacts.Length; i++) _levelFacts[i] = Learning != null && i < Learning.completed ? 1 : 0;
+            bool changed = false;
+            for (int i = 0; i < _levelFacts.Length; i++)
+            {
+                int value = Learning != null && i < Learning.completed ? 1 : 0;
+                changed |= _levelFacts[i] != value;
+                _levelFacts[i] = value;
+            }
+            return changed;
         }
     }
 }
