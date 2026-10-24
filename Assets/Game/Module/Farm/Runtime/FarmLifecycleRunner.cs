@@ -9,9 +9,11 @@ namespace Game.Farm
         public FarmOperationResult Result { get; }
         public long RunId { get; }
         public long JobId { get; }
+        public FarmInstruction Source { get; }
+        public bool InLoop { get; }
         public string DefinitionId => Instruction.DefinitionId;
-        internal FarmInstructionOutcome(FarmInstruction instruction, FarmOperationResult result, long runId = 0, long jobId = 0)
-        { Instruction = instruction; Result = result; RunId = runId; JobId = jobId; }
+        internal FarmInstructionOutcome(FarmInstruction instruction, FarmOperationResult result, long runId = 0, long jobId = 0, FarmInstruction source = null, bool inLoop = false)
+        { Instruction = instruction; Result = result; RunId = runId; JobId = jobId; Source = source ?? instruction; InLoop = inLoop; }
     }
 
     /// <summary>唯一时间入口：世界持续推进，主控按独立教学节拍请求有限作业。</summary>
@@ -93,7 +95,9 @@ namespace Game.Farm
                     _actionIndex = 0; _presenting = false; _wait = null;
                     _parameterField = row.TargetId.IsValid ? row.TargetId : new FarmId("field_1");
                     _parameterCrop = row.CropId.IsValid ? row.CropId : new FarmId("wheat");
-                    _loops.Clear();
+                    _loops.Clear(); _jobEvidence.Clear();
+                    _world.TryGetDrone(Program.Receivers[row.ReceiverSlot], out var startingDrone);
+                    _jobInitialLocation = startingDrone?.LocationId ?? default;
                     _jobSteps = 0;
                     continue;
                 }

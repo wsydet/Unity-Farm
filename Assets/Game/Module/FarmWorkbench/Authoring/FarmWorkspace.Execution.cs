@@ -60,7 +60,7 @@ namespace Game.FarmWorkbench
             var result = outcome.Result;
             // 非产出的状态报告按执行方案 5.3 合并；其余 Success 均独立保留。
             bool merge = !result.Succeeded || outcome.Instruction.Method == FarmMethod.ReportStatus;
-            string key = outcome.RunId + "|" + outcome.JobId + "|" + outcome.DefinitionId + "|" + outcome.Instruction.Phase + "|" + outcome.Instruction.Order + "|" + outcome.Instruction.Method + "|" + result.Detail + "|" + result.Code + "|" + result.ReceiverId.Value + "|" + result.TargetId.Value + "|" + result.CropId.Value;
+            string key = outcome.RunId + "|" + outcome.DefinitionId + "|" + outcome.Instruction.Phase + "|" + outcome.Instruction.Order + "|" + outcome.Instruction.Method + "|" + result.Detail + "|" + result.Code + "|" + result.ReceiverId.Value + "|" + result.TargetId.Value + "|" + result.CropId.Value;
             if (merge)
             {
                 for (int i = _log.Count - 1; i >= 0; i--)
@@ -84,9 +84,11 @@ namespace Game.FarmWorkbench
             LatestLog.LastTime = time;
             LatestLog.Level = result.Succeeded
                 ? (outcome.Instruction.Method == FarmMethod.ReportStatus ? FarmLogLevel.Info : FarmLogLevel.Success)
-                : result.Code == FarmResultCode.AlreadyThere ? FarmLogLevel.Info : FarmLogLevel.Warning;
+                : IsNormalSkip(result) ? FarmLogLevel.Info : FarmLogLevel.Warning;
             Changed?.Invoke();
         }
+
+        public static bool IsNormalSkip(FarmOperationResult result) => result.Code == FarmResultCode.AlreadyThere || result.Code == FarmResultCode.Empty || result.Code == FarmResultCode.Growing || result.Code == FarmResultCode.Occupied;
 
         public void ClearExecutionLog()
         {
@@ -101,7 +103,7 @@ namespace Game.FarmWorkbench
     {
         #region 外部方法
         public static string CropName(FarmId crop)
-            => crop.Value == "wheat" ? "小麦" : crop.Value == "carrot" ? "胡萝卜" : "所选作物";
+            => crop.Value == "wheat" ? "小麦" : crop.Value == "carrot" ? "胡萝卜" : crop.Value == "potato" ? "土豆" : "所选作物";
 
         public static string Reason(FarmOperationResult result)
         {
@@ -133,6 +135,7 @@ namespace Game.FarmWorkbench
                 ? config.DisplayName : CropName(result.CropId);
             string target = result.TargetId.IsValid ? FarmInstructionFormatter.ObjectName(result.TargetId) : null;
             string prefix = who + "." + FarmInstructionFormatter.MethodName(row.Method) + (string.IsNullOrEmpty(target) ? "" : " → " + target);
+            if (FarmWorkspace.IsNormalSkip(result)) return prefix + " · 本轮跳过：" + Reason(result);
             if (!result.Succeeded) return who + "." + FarmInstructionFormatter.MethodName(row.Method)
                 + "执行失败，失败原因：" + (target == null ? "" : target + "：") + Reason(result)
                 + (row.CropId.IsValid ? "；作物参数：" + crop : result.CropId.IsValid ? "；实际作物：" + crop : "") + "。";

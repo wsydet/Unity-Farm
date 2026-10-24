@@ -22,12 +22,13 @@ namespace Game.FarmGameplay
         public string LevelTitle => Learning.Title;
         internal bool ObserveAutomation(FarmInstructionOutcome outcome, FarmJobDefinition definition, FarmLifecyclePhase origin)
         {
-            int before = Learning.completed + Learning.firstHarvests + Learning.secondHarvests + Learning.plantedFields + Learning.wateredFields;
-            int level = Level;
-            bool moved = Learning.firstFunctionMoved;
+            string before = JsonUtility.ToJson(Learning);
+            Learning.ObserveWorld(_session);
             Learning.Observe(outcome, definition, origin, _workspace != null && _workspace.GetReceiverCandidates().Count > 0);
-            return level != Level || moved != Learning.firstFunctionMoved || before != Learning.completed + Learning.firstHarvests + Learning.secondHarvests + Learning.plantedFields + Learning.wateredFields;
+            return before != JsonUtility.ToJson(Learning);
         }
+        internal bool ObserveJob(FarmJobEvidence job)
+        { string before = JsonUtility.ToJson(Learning); Learning.ObserveJob(job); return before != JsonUtility.ToJson(Learning); }
         public void AcknowledgeTutorial() { Learning.seenLevel = Level; Save(); }
         private long _revision;
         private FarmGuideSave _savedGuide;
@@ -57,6 +58,8 @@ namespace Game.FarmGameplay
             _session = session; _completed = pending?.tutorialCompleted ?? false;
             PlaySeconds = pending?.playSeconds ?? 0;
             Learning = pending == null ? new FarmLearningProgress() : pending.learningVersion == 0 ? FarmLearningProgress.Legacy() : pending.learning;
+            Learning.Migrate(pending?.learningVersion ?? 2); Learning.Reconcile(session);
+            session.MethodAllowed = Learning.Allows; session.CropAllowed = id => id.Value != "potato" || Learning.AllowsPotato;
             _savedGuide = pending?.guide;
             _entry = Describe(); _current = _entry.Copy(); _elapsed = 0;
         }
@@ -90,7 +93,7 @@ namespace Game.FarmGameplay
             var next = Describe(); bool first = !_completed && Learning.Finished;
             _completed = Learning.Finished; next.completed = _completed; next.completionPresented = _completed; _current = next;
             if (_workspace != null && !_workspace.IsDisposed)
-                FarmSaveManager.Save(new FarmPlayerSave { world = _session.ExportSave(), program = _workspace.ExportProgram(), tutorialCompleted = _completed, playSeconds = PlaySeconds, automationLevel = Level, learningVersion = 1, learning = Learning, guide = _savedGuide });
+                FarmSaveManager.Save(new FarmPlayerSave { world = _session.ExportSave(), program = _workspace.ExportProgram(), tutorialCompleted = _completed, playSeconds = PlaySeconds, automationLevel = Level, learningVersion = 2, learning = Learning, guide = _savedGuide });
             return first;
         }
         internal void UnbindWorkspace()

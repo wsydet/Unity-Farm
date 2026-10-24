@@ -16,7 +16,7 @@ namespace Game.FarmGameplay
             if (!_binding || _progressModule == null) return;
             _binding.Field2.gameObject.SetActive(_progressModule.Level >= 3);
             _binding.LockedField.gameObject.SetActive(_progressModule.Level >= 4 && _session.Expanded);
-            _binding.Well.gameObject.SetActive(_progressModule.Level >= 4);
+            _binding.Well.gameObject.SetActive(Learning.Allows(Game.Farm.FarmMethod.Water));
         }
 
         private GuideCondition LevelFact(int index) => new GuideCondition {

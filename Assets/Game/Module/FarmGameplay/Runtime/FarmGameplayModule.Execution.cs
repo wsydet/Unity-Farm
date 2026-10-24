@@ -45,6 +45,7 @@ namespace Game.FarmGameplay
             _simulation.Attach(_binding, _session, _workspace, _workspaceScene);
             ConnectExecutionState(_execution);
             _execution.Runner.InstructionCompleted += OnInstructionCompleted;
+            _execution.Runner.JobCompleted += OnJobCompleted;
             _stateSubscription = EmberEventBus.Subscribe(EmberBroadcastEvent.GameStateChanged, OnFarmGameStateChanged);
             _sceneActions.PresentWorld();
             _simulation.ResetSpeed(); Time.timeScale = 1;
@@ -62,6 +63,11 @@ namespace Game.FarmGameplay
                 StopExecution("离开运行页面；保留当前农场与指令。");
                 _simulation?.ResetSpeed(); Time.timeScale = 1;
             }
+        }
+
+        private void OnJobCompleted(FarmJobEvidence job)
+        {
+            if (_progressModule.ObserveJob(job)) { SaveProgress(); ApplyLearningVisibility(); SyncLevelFacts(); RefreshExecutionView(); }
         }
 
         private void OnInstructionCompleted(FarmInstructionOutcome outcome)
@@ -142,6 +148,7 @@ namespace Game.FarmGameplay
                 if (_execution != null)
                 {
                     _execution.Runner.InstructionCompleted -= OnInstructionCompleted;
+                    _execution.Runner.JobCompleted -= OnJobCompleted;
                 }
             }
             catch (Exception error) { EmberDebug.LogError(TAG, error.ToString()); }
@@ -223,6 +230,7 @@ namespace Game.FarmGameplay
                 var result = _simulation.Reset();
                 if (result.Succeeded)
                 {
+                    _progressModule.Learning.Reconcile(_session, true);
                     _binding.LockedField.SetExpanded(_session.Expanded);
                     ApplyLearningVisibility();
                     _workspace.RefreshAvailability();

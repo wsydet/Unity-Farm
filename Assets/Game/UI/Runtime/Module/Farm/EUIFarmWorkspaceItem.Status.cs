@@ -16,7 +16,7 @@ namespace Game.UI
 
         private string ObjectName(FarmId id)
         {
-            return FarmInstructionFormatter.ObjectName(id);
+            return _workspace.Level < 6 ? FarmHarvestGuide.ObjectName(id) : FarmInstructionFormatter.ObjectName(id);
         }
 
         private void RefreshStatus()
@@ -49,6 +49,7 @@ namespace Game.UI
                 _desktop.QuickState.fontStyle = TMPro.FontStyles.Bold;
             }
             RefreshExecutionButtons();
+            Btn_Stop.GetComponentInChildren<TMPro.TMP_Text>().text = "停止并编辑";
             var selected = ObjectFor(_module.SelectedId);
             bool available = selected && selected.isActiveAndEnabled;
             Cg_Drone.gameObject.SetActive(available && selected.Kind == FarmSceneObjectKind.Drone);
@@ -67,10 +68,11 @@ namespace Game.UI
             {
                 Txt_PlotName.text = ObjectName(plot.Id);
                 Txt_PlotState.text = "状态：" + (plot.Phase == FarmPlotPhase.Ready ? "成熟" : plot.Phase == FarmPlotPhase.Growing ? "生长中" : "空地")
-                    + (plot.IsWet ? " · 湿润" : "");
+                    + (_workspace.IsMethodUnlocked(FarmMethod.Water) ? plot.IsWet ? " · 湿润" : plot.CropId.Value == "potato" && plot.Phase == FarmPlotPhase.Growing ? " · 干燥停长，等待浇水" : "" : "");
                 bool hasCrop = _workspace.Configuration.TryGetCrop(plot.CropId, out var crop);
                 Txt_PlotCrop.text = "作物：" + (hasCrop ? crop.DisplayName : "无");
-                Txt_PlotGrowth.text = "剩余生长：" + plot.GrowthRemaining.ToString("0.##") + " 秒";
+                Txt_PlotGrowth.text = "剩余生长：" + plot.GrowthRemaining.ToString("0.##") + " 秒"
+                    + (_workspace.IsMethodUnlocked(FarmMethod.Water) && plot.CropId.Value == "potato" ? " · 湿润 " + plot.WetRemaining.ToString("0.0") + "秒 · 本批停长 " + plot.DrySeconds.ToString("0.0") + "秒" : "");
                 Txt_PlotYield.text = "单次产量：" + (hasCrop ? crop.YieldAmount.ToString() : "—");
                 Txt_PlotPrice.text = "单价：" + (hasCrop ? crop.UnitPrice + "g" : "—");
             }

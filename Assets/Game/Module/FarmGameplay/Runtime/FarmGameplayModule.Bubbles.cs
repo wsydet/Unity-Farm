@@ -16,7 +16,11 @@ namespace Game.FarmGameplay
                 return false;
             bool ready = view.Kind == FarmSceneObjectKind.Plot
                 && _session.TryGetPlot(view.Id, out var plot) && plot.Phase == FarmPlotPhase.Ready;
-            return ready || view.IsPointerHovered;
+            if (_workspace.Level == 1) return view.Kind == FarmSceneObjectKind.Drone
+                && (view.IsPointerHovered || _sceneActions?.FeedbackTarget.Equals(view.Id) == true);
+            bool dryPotato = Learning.Allows(FarmMethod.Water) && view.Kind == FarmSceneObjectKind.Plot
+                && _session.TryGetPlot(view.Id, out var maintained) && maintained.CropId.Value == "potato" && maintained.Phase == FarmPlotPhase.Growing && !maintained.IsWet;
+            return ready || dryPotato || view.IsPointerHovered || _sceneActions?.FeedbackTarget.Equals(view.Id) == true;
         }
 
         private void RefreshMarkerVisibility()

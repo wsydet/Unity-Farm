@@ -1,0 +1,493 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Passed" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-24 03:25:21Z" end-time="2026-10-24 03:25:40Z" duration="19.0672592">
+  <test-suite type="TestSuite" id="1025" name="Unity Farm" fullname="Unity Farm" runstate="Runnable" testcasecount="14" result="Passed" start-time="2026-10-24 03:25:21Z" end-time="2026-10-24 03:25:40Z" duration="19.067259" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1017" name="Game.FarmWorkbench.Tests.PlayMode.dll" fullname="C:/Users/wuyu/My/Unity Farm/Library/ScriptAssemblies/Game.FarmWorkbench.Tests.PlayMode.dll" runstate="Runnable" testcasecount="14" result="Passed" start-time="2026-10-24 03:25:21Z" end-time="2026-10-24 03:25:40Z" duration="19.051662" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="101412" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1018" name="Game" fullname="Game" runstate="Runnable" testcasecount="14" result="Passed" start-time="2026-10-24 03:25:21Z" end-time="2026-10-24 03:25:40Z" duration="19.044919" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1019" name="FarmWorkbench" fullname="Game.FarmWorkbench" runstate="Runnable" testcasecount="14" result="Passed" start-time="2026-10-24 03:25:21Z" end-time="2026-10-24 03:25:40Z" duration="19.039387" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1020" name="Tests" fullname="Game.FarmWorkbench.Tests" runstate="Runnable" testcasecount="14" result="Passed" start-time="2026-10-24 03:25:21Z" end-time="2026-10-24 03:25:40Z" duration="19.034217" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestSuite" id="1021" name="PlayMode" fullname="Game.FarmWorkbench.Tests.PlayMode" runstate="Runnable" testcasecount="14" result="Passed" start-time="2026-10-24 03:25:21Z" end-time="2026-10-24 03:25:40Z" duration="19.029176" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="1001" name="FarmCourseRecoveryTests" fullname="Game.FarmWorkbench.Tests.PlayMode.FarmCourseRecoveryTests" classname="Game.FarmWorkbench.Tests.PlayMode.FarmCourseRecoveryTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-10-24 03:25:21Z" end-time="2026-10-24 03:25:40Z" duration="19.022883" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1002" name="FinishedCourseCanRestartAfterStopSettingsAndReload" fullname="Game.FarmWorkbench.Tests.PlayMode.FarmCourseRecoveryTests.FinishedCourseCanRestartAfterStopSettingsAndReload" methodname="FinishedCourseCanRestartAfterStopSettingsAndReload" classname="Game.FarmWorkbench.Tests.PlayMode.FarmCourseRecoveryTests" runstate="Runnable" seed="1843205782" result="Passed" start-time="2026-10-24 03:25:21Z" end-time="2026-10-24 03:25:40Z" duration="19.003331" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[<color=#40D966><b>[EmberCore.EventBus]</b></color> <color=#ae82f9>Subscribe: key=4004, handler=OnFirstLoadDone</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\Event\EmberEventBus.cs:86)</i></color>
+<color=#E65C9F><b>[EmberFileLog]</b></color> <color=#a7f57a>File logging started. Dir: C:/Users/wuyu/My/Unity Farm/Assets\..\Logs\ember, Max: 50MB × 10, Retention: 30d</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Basic\Runtime\Debug\EmberFileLog.cs:143)</i></color>
+<color=#40D966><b>[EmberCore.GameLauncher]</b></color> <color=#a7f57a>GameLauncher: initializing framework...</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\GameLauncher.cs:113)</i></color>
+<color=#40D966><b>[EmberCore.GameLauncher]</b></color> <color=#a7f57a>GameLauncher: state machine ready. Entering InitState...</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\GameLauncher.cs:120)</i></color>
+<color=#40D966><b>[EmberCore.StateMachine]</b></color> <color=#a7f57a>InitState: bootstrapping framework...</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\State\InitState.cs:44)</i></color>
+<color=#40D966><b>[EmberCore.ModuleCollector]</b></color> <color=#a7f57a>Scanned 9 business module(s) across 2 phase(s).</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\Manager\EmberModuleCollector.cs:234)</i></color>
+<color=#40D966><b>[EmberCore]</b></color> <color=#a7f57a>Initializing manager: EmberUpdateManager</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\Manager\EmberManagerCollector.cs:138)</i></color>
+<color=#40D966><b>[EmberCore.UpdateManager]</b></color> <color=#a7f57a>EmberUpdateManager initialized.</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\Update\EmberUpdateManager.cs:58)</i></color>
+<color=#40D966><b>[EmberCore]</b></color> <color=#a7f57a>Initializing manager: EmberTimeManager</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\Manager\EmberManagerCollector.cs:138)</i></color>
+<color=#40D966><b>[EmberCore.TimeManager]</b></color> <color=#a7f57a>EmberTimeManager initialized. TimeScale=1, Paused=False</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\Time\EmberTimeManager.cs:80)</i></color>
+<color=#40D966><b>[EmberCore]</b></color> <color=#a7f57a>Initializing manager: EmberTimerManager</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\Manager\EmberManagerCollector.cs:138)</i></color>
+<color=#40D966><b>[EmberCore.Timer]</b></color> <color=#a7f57a>EmberTimerManager initialized.</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\Time\EmberTimerManager.cs:58)</i></color>
+<color=#40D966><b>[EmberCore]</b></color> <color=#a7f57a>Initializing manager: EmberResourceManager</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\Manager\EmberManagerCollector.cs:138)</i></color>
+<color=#6BA6D9><b>[EmberResource.Manager]</b></color> <color=#FFFFFF>Resource system initialized successfully.</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Resource\Runtime\EmberResourceManager.cs:97)</i></color>
+<color=#6BA6D9><b>[EmberResource.Manager]</b></color> <color=#a7f57a>EmberResourceManager initialized with default ResourcesProvider.</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Resource\Runtime\EmberResourceManager.cs:231)</i></color>
+<color=#40D966><b>[EmberCore]</b></color> <color=#a7f57a>Initializing manager: EmberAudioManager</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\Manager\EmberManagerCollector.cs:138)</i></color>
+<color=#E6BF40><b>[EmberAudio.Manager]</b></color> <color=#a7f57a>EmberAudioManager initialized.</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Audio\Runtime\EmberAudioManager.cs:240)</i></color>
+<color=#40D966><b>[EmberCore]</b></color> <color=#a7f57a>Initializing manager: EmberInputManager</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\Manager\EmberManagerCollector.cs:138)</i></color>
+<color=#73CCCC><b>[EmberInput.Manager]</b></color> <color=#a7f57a>EmberInputManager basic init (awaiting InputActionAsset).</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Input\Runtime\EmberInputManager.cs:217)</i></color>
+<color=#40D966><b>[EmberCore]</b></color> <color=#a7f57a>Initializing manager: EUIViewEngine</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\Manager\EmberManagerCollector.cs:138)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#a7f57a>EUIViewEngine 初始化完成。</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIViewEngine.cs:181)</i></color>
+<color=#40D966><b>[EmberCore]</b></color> <color=#a7f57a>Initializing manager: EUIManager</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\Manager\EmberManagerCollector.cs:138)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#a7f57a>EUIManager 初始化完成。</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIManager.cs:105)</i></color>
+<color=#40D966><b>[EmberCore]</b></color> <color=#a7f57a>Initializing manager: EmberSceneManager</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\Manager\EmberManagerCollector.cs:138)</i></color>
+<color=#A680D9><b>[EmberScene.Manager]</b></color> <color=#a7f57a>EmberSceneManager initialized.</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Scene\Runtime\EmberSceneManager.cs:217)</i></color>
+<color=#40D966><b>[EmberCore]</b></color> <color=#a7f57a>Initializing manager: SceneCoordinator</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\Manager\EmberManagerCollector.cs:138)</i></color>
+<color=#40D966><b>[EmberCore]</b></color> <color=#a7f57a>Initializing manager: EmberCameraManager</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\Manager\EmberManagerCollector.cs:138)</i></color>
+<color=#40D966><b>[EmberCore.CameraManager]</b></color> <color=#a7f57a>EmberCameraManager initialized. UICamera=OK, MainCamera=OK, Brain=OK, Blender=not set.</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Camera\Runtime\EmberCameraManager.cs:105)</i></color>
+<color=#40D966><b>[EmberCore.ModuleCollector]</b></color> <color=#a7f57a>Initializing module: FarmAppearanceModule</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\Manager\EmberModuleCollector.cs:123)</i></color>
+<color=#40D966><b>[EmberCore.ModuleCollector]</b></color> <color=#a7f57a>Initializing module: PlayerPrefsModule</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\Manager\EmberModuleCollector.cs:123)</i></color>
+<color=#40D966><b>[EmberCore.ModuleCollector]</b></color> <color=#a7f57a>Initializing module: GameTableModule</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\Manager\EmberModuleCollector.cs:123)</i></color>
+<color=#7E5CE6><b>[Table.Module]</b></color> <color=#a7f57a>GameTableModule loaded 2 table(s).</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Table\Integration\Runtime\EmberTableModuleBase.cs:105)</i></color>
+<color=#40D966><b>[EmberCore.ModuleCollector]</b></color> <color=#a7f57a>Initializing module: GuideModule</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\Manager\EmberModuleCollector.cs:123)</i></color>
+<color=#CC6699><b>[Game.GuideModule]</b></color> <color=#a7f57a>引导进度已加载：顺序完成 id=0</color>
+<color=#888888><i>(at C:\Users\wuyu\My\Unity Farm\Assets\Game\Module\Guide\GuideModule.cs:327)</i></color>
+<color=#40D966><b>[EmberCore.StateMachine]</b></color> <color=#a7f57a>InitState: framework ready. Loading MainScene...</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\State\InitState.cs:53)</i></color>
+<color=#40D966><b>[EmberCore.GameLauncher]</b></color> <color=#a7f57a>GameLauncher: InitState complete, ticking...</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\GameLauncher.cs:129)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#a7f57a>页面加载完成: EUIBackgroundPanel init=1.2ms show=0.7ms total=1.9ms</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIPage.cs:804)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#ae82f9>页面已打开: EUIPageDef(Assets/GameResource/Resources/UI/Common/Prefabs/EUIBackgroundPanel.prefab, layer=0, type=Background)</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIPage.cs:810)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#ae82f9>页面已打开: EUIPageDef(Assets/GameResource/Resources/UI/Common/Prefabs/EUIBackgroundPanel.prefab, layer=0, type=Background)</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIViewEngine.cs:230)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#FFFFFF>背景已设置: Assets/GameResource/Resources/UI/Common/Prefabs/EUIBackgroundPanel.prefab</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIManager.cs:860)</i></color>
+<color=#40D966><b>[EmberCore.EventBus]</b></color> <color=#ae82f9>Subscribe: key=1006, handler=OnMainSceneReady</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\Event\EmberEventBus.cs:86)</i></color>
+<color=#40D966><b>[EmberCore.EventBus]</b></color> <color=#ae82f9>Dispatch: key=4004</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\Event\EmberEventBus.cs:260)</i></color>
+<color=#40D966><b>[EmberCore.StateMachine]</b></color> <color=#a7f57a>InitState: transitioning to Main...</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\State\InitState.cs:86)</i></color>
+<color=#40D966><b>[EmberCore.StateMachine]</b></color> <color=#a7f57a>MainState: entering lobby...</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\State\MainState.cs:57)</i></color>
+<color=#40D966><b>[EmberCore.EventBus]</b></color> <color=#ae82f9>Subscribe: key=1007, handler=<OnEnter>g__OnAnimEnd|10_0</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\Event\EmberEventBus.cs:86)</i></color>
+<color=#40D966><b>[EmberCore.EventBus]</b></color> <color=#ae82f9>Dispatch: key=1006</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\Event\EmberEventBus.cs:260)</i></color>
+<color=#40D966><b>[EmberCore.EventBus]</b></color> <color=#ae82f9>Dispatch: key=1007</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\Event\EmberEventBus.cs:260)</i></color>
+<color=#40D966><b>[EmberCore.StateMachine]</b></color> <color=#ae82f9>MainState: opening animation end.</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\State\MainState.cs:68)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#a7f57a>页面加载完成: EUIMainPanel init=56.9ms show=262.0ms total=318.9ms</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIPage.cs:804)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#ae82f9>页面已打开: EUIPageDef(Assets/GameResource/Resources/UI/Common/Prefabs/EUIMainPanel.prefab, layer=1000, type=MainPage)</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIPage.cs:810)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#ae82f9>页面已打开: EUIPageDef(Assets/GameResource/Resources/UI/Common/Prefabs/EUIMainPanel.prefab, layer=1000, type=MainPage)</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIViewEngine.cs:230)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#a7f57a>页面加载完成: EUILoadingPanel init=1.8ms show=996.5ms total=998.3ms</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIPage.cs:804)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#ae82f9>页面已打开: EUIPageDef(Assets/GameResource/Resources/UI/Common/Prefabs/EUILoadingPanel.prefab, layer=25000, type=TopMost)</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIPage.cs:810)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#ae82f9>页面已打开: EUIPageDef(Assets/GameResource/Resources/UI/Common/Prefabs/EUILoadingPanel.prefab, layer=25000, type=TopMost)</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIViewEngine.cs:230)</i></color>
+<color=#40D966><b>[EmberCore.CameraManager]</b></color> <color=#FFFFFF>Camera registered: Gameplay.Main → GamePlayCinemachineCamera</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Camera\Runtime\EmberCameraManager.cs:134)</i></color>
+<color=#40D966><b>[EmberCore.CameraManager]</b></color> <color=#FFFFFF>Camera activated: GamePlayCinemachineCamera</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Camera\Runtime\EmberCameraManager.cs:331)</i></color>
+<color=#40D966><b>[EmberCore.StateMachine]</b></color> <color=#999999>MainState: leaving lobby.</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\State\MainState.cs:76)</i></color>
+<color=#40D966><b>[EmberCore.StateMachine]</b></color> <color=#ae82f9>GameplayState: entering gameplay...</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\State\GameplayState.cs:56)</i></color>
+<color=#40D966><b>[EmberCore.ModuleCollector]</b></color> <color=#a7f57a>Initializing module: FarmGameplayModule</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\Manager\EmberModuleCollector.cs:123)</i></color>
+<color=#40D966><b>[EmberCore.ModuleCollector]</b></color> <color=#a7f57a>Initializing module: FarmProgressModule</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\Manager\EmberModuleCollector.cs:123)</i></color>
+<color=#40D966><b>[EmberCore.ModuleCollector]</b></color> <color=#a7f57a>Initializing module: FarmSimulationModule</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\Manager\EmberModuleCollector.cs:123)</i></color>
+<color=#40D966><b>[EmberCore.ModuleCollector]</b></color> <color=#a7f57a>Initializing module: DragInputSpikeModule</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\Manager\EmberModuleCollector.cs:123)</i></color>
+<color=#CC6699><b>[Game.DragInputSpikeModule]</b></color> <color=#a7f57a>DragInputSpikeModule initialized in Gameplay phase.</color>
+<color=#888888><i>(at C:\Users\wuyu\My\Unity Farm\Assets\Game\Module\DragInputSpike\DragInputSpikeModule.cs:95)</i></color>
+<color=#40D966><b>[EmberCore.ModuleCollector]</b></color> <color=#a7f57a>Initializing module: SceneUIModule</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\Manager\EmberModuleCollector.cs:123)</i></color>
+<color=#975CE6><b>[SceneUI.Module]</b></color> <color=#a7f57a>SceneUIModule initialized with 1 channel(s).</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\SceneUI\Runtime\Integration\EmberSceneUIModuleBase.cs:544)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#999999>页面已关闭: EUIPageDef(Assets/GameResource/Resources/UI/Common/Prefabs/EUIBackgroundPanel.prefab, layer=0, type=Background)</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIPage.cs:950)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#999999>页面已关闭: EUIPageDef(Assets/GameResource/Resources/UI/Common/Prefabs/EUIBackgroundPanel.prefab, layer=0, type=Background)</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIViewEngine.cs:293)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#a7f57a>页面加载完成: EUISceneUIPanel init=0.1ms show=0.0ms total=0.1ms</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIPage.cs:804)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#ae82f9>页面已打开: EUIPageDef(Assets/GameResource/Resources/UI/Common/Prefabs/EUISceneUIPanel.prefab, layer=0, type=FreePage)</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIPage.cs:810)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#ae82f9>页面已打开: EUIPageDef(Assets/GameResource/Resources/UI/Common/Prefabs/EUISceneUIPanel.prefab, layer=0, type=FreePage)</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIViewEngine.cs:230)</i></color>
+<color=#40D966><b>[EmberCore.EventBus]</b></color> <color=#ae82f9>Subscribe: key=1003, handler=OnFarmGameStateChanged</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\Event\EmberEventBus.cs:86)</i></color>
+<color=#CC6699><b>[Game.Farm.Gameplay]</b></color> <color=#a7f57a>农场场景已绑定：6 个对象、2 块田、1 架待命无人机；累计进度已加载。 </color>
+<color=#888888><i>(at C:\Users\wuyu\My\Unity Farm\Assets\Game\Module\FarmGameplay\Runtime\FarmGameplayModule.cs:92)</i></color>
+<color=#CC6699><b>[Game.GuideModule]</b></color> <color=#a7f57a>GuideModule 初始化：1 条顺序引导，0 条非顺序引导</color>
+<color=#888888><i>(at C:\Users\wuyu\My\Unity Farm\Assets\Game\Module\Guide\GuideModule.cs:110)</i></color>
+<color=#CC6699><b>[Game.GuideUtils]</b></color> <color=#FFFFFF>define=Farm learning levels (session), step=引用与调用, frame=283, 引导 6200 执行 (result=Success)</color>
+<color=#888888><i>(at C:\Users\wuyu\My\Unity Farm\Assets\Game\Module\Guide\GuideUtils.cs:115)</i></color>
+<color=#CC6699><b>[Game.GuideUtils]</b></color> <color=#FFFFFF>define=Farm learning levels (session), step=引用与调用, frame=283, 引导执行! 过程:
+	条件:CompareInt 触发事件:None 结果:False
+</color>
+<color=#888888><i>(at C:\Users\wuyu\My\Unity Farm\Assets\Game\Module\Guide\GuideUtils.cs:115)</i></color>
+<color=#CC6699><b>[Game.GuideUtils]</b></color> <color=#FFFFFF>define=Farm learning levels (session), step=引用与调用, frame=283, 完成失败，等待事件触发... 过程:
+	条件:CompareInt 触发事件:None 结果:False
+</color>
+<color=#888888><i>(at C:\Users\wuyu\My\Unity Farm\Assets\Game\Module\Guide\GuideUtils.cs:115)</i></color>
+<color=#CC6699><b>[Game.GuideUtils]</b></color> <color=#FFFFFF>define=Farm learning levels (session), step=引用与调用, frame=283, 完成失败，等待事件触发... 过程:
+	条件:CompareInt 触发事件:OnCustom 结果:False
+</color>
+<color=#888888><i>(at C:\Users\wuyu\My\Unity Farm\Assets\Game\Module\Guide\GuideUtils.cs:115)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#a7f57a>页面加载完成: EUIGamePlayPanel init=0.6ms show=675.7ms total=676.4ms</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIPage.cs:804)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#ae82f9>页面已打开: EUIPageDef(Assets/GameResource/Resources/UI/Common/Prefabs/EUIGamePlayPanel.prefab, layer=1000, type=MainPage)</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIPage.cs:810)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#ae82f9>页面已打开: EUIPageDef(Assets/GameResource/Resources/UI/Common/Prefabs/EUIGamePlayPanel.prefab, layer=1000, type=MainPage)</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIViewEngine.cs:230)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#999999>页面已关闭: EUIPageDef(Assets/GameResource/Resources/UI/Common/Prefabs/EUIMainPanel.prefab, layer=1000, type=MainPage)</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIPage.cs:950)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#999999>页面已关闭: EUIPageDef(Assets/GameResource/Resources/UI/Common/Prefabs/EUIMainPanel.prefab, layer=1000, type=MainPage)</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIViewEngine.cs:293)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#999999>页面已关闭: EUIPageDef(Assets/GameResource/Resources/UI/Common/Prefabs/EUILoadingPanel.prefab, layer=25000, type=TopMost)</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIPage.cs:950)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#999999>页面已关闭: EUIPageDef(Assets/GameResource/Resources/UI/Common/Prefabs/EUILoadingPanel.prefab, layer=25000, type=TopMost)</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIViewEngine.cs:293)</i></color>
+<color=#CC6699><b>[Game.GuideUtils]</b></color> <color=#FFFFFF>define=Farm learning levels (session), step=第一张函数, frame=561, 完成当前步! 过程:
+	条件:CompareInt 触发事件:OnCustom 结果:True
+</color>
+<color=#888888><i>(at C:\Users\wuyu\My\Unity Farm\Assets\Game\Module\Guide\GuideUtils.cs:115)</i></color>
+<color=#CC6699><b>[Game.GuideUtils]</b></color> <color=#FFFFFF>define=Farm learning levels (session), step=第一张函数, frame=561, 引导 6200 执行 (result=Skip)</color>
+<color=#888888><i>(at C:\Users\wuyu\My\Unity Farm\Assets\Game\Module\Guide\GuideUtils.cs:115)</i></color>
+<color=#CC6699><b>[Game.GuideUtils]</b></color> <color=#FFFFFF>define=Farm learning levels (session), step=持续生产, frame=561, 跳过当前步! 过程:
+	条件:CompareInt 触发事件:None 结果:True
+</color>
+<color=#888888><i>(at C:\Users\wuyu\My\Unity Farm\Assets\Game\Module\Guide\GuideUtils.cs:115)</i></color>
+<color=#CC6699><b>[Game.GuideUtils]</b></color> <color=#FFFFFF>define=Farm learning levels (session), step=持续生产, frame=561, 引导 6200 执行 (result=Skip)</color>
+<color=#888888><i>(at C:\Users\wuyu\My\Unity Farm\Assets\Game\Module\Guide\GuideUtils.cs:115)</i></color>
+<color=#CC6699><b>[Game.GuideUtils]</b></color> <color=#FFFFFF>define=Farm learning levels (session), step=按需巡田与扩建, frame=561, 跳过当前步! 过程:
+	条件:CompareInt 触发事件:None 结果:True
+</color>
+<color=#888888><i>(at C:\Users\wuyu\My\Unity Farm\Assets\Game\Module\Guide\GuideUtils.cs:115)</i></color>
+<color=#CC6699><b>[Game.GuideUtils]</b></color> <color=#FFFFFF>define=Farm learning levels (session), step=按需巡田与扩建, frame=561, 引导 6200 执行 (result=Skip)</color>
+<color=#888888><i>(at C:\Users\wuyu\My\Unity Farm\Assets\Game\Module\Guide\GuideUtils.cs:115)</i></color>
+<color=#CC6699><b>[Game.GuideUtils]</b></color> <color=#FFFFFF>define=Farm learning levels (session), step=土豆与持续维护, frame=561, 跳过当前步! 过程:
+	条件:CompareInt 触发事件:None 结果:True
+</color>
+<color=#888888><i>(at C:\Users\wuyu\My\Unity Farm\Assets\Game\Module\Guide\GuideUtils.cs:115)</i></color>
+<color=#CC6699><b>[Game.GuideUtils]</b></color> <color=#FFFFFF>define=Farm learning levels (session), step=土豆与持续维护, frame=561, 引导 6200 执行 (result=Skip)</color>
+<color=#888888><i>(at C:\Users\wuyu\My\Unity Farm\Assets\Game\Module\Guide\GuideUtils.cs:115)</i></color>
+<color=#CC6699><b>[Game.GuideUtils]</b></color> <color=#FFFFFF>define=Farm learning levels (session), step=参数与统一维护, frame=561, 跳过当前步! 过程:
+	条件:CompareInt 触发事件:None 结果:True
+</color>
+<color=#888888><i>(at C:\Users\wuyu\My\Unity Farm\Assets\Game\Module\Guide\GuideUtils.cs:115)</i></color>
+<color=#CC6699><b>[Game.GuideUtils]</b></color> <color=#FFFFFF>define=Farm learning levels (session), step=参数与统一维护, frame=561, 引导 6200 执行 (result=Skip)</color>
+<color=#888888><i>(at C:\Users\wuyu\My\Unity Farm\Assets\Game\Module\Guide\GuideUtils.cs:115)</i></color>
+<color=#CC6699><b>[Game.GuideUtils]</b></color> <color=#FFFFFF>define=Farm learning levels (session), step=参数与统一维护, frame=561, 跳过当前步! 过程:
+	条件:CompareInt 触发事件:None 结果:True
+</color>
+<color=#888888><i>(at C:\Users\wuyu\My\Unity Farm\Assets\Game\Module\Guide\GuideUtils.cs:115)</i></color>
+<color=#40D966><b>[EmberCore.StateMachine]</b></color> <color=#FFFFFF>GameplayState: paused (overlay on top).</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\State\GameplayState.cs:75)</i></color>
+<color=#40D966><b>[EmberCore.StateMachine]</b></color> <color=#FFFFFF>SettingsState: opened (context=Gameplay).</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\State\SettingsState.cs:46)</i></color>
+<color=#40D966><b>[EmberCore.EventBus]</b></color> <color=#ae82f9>Dispatch: key=1003</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\Event\EmberEventBus.cs:260)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#a7f57a>页面加载完成: EUISettingPanel init=0.7ms show=23.5ms total=24.2ms</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIPage.cs:804)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#ae82f9>页面已打开: EUIPageDef(Assets/GameResource/Resources/UI/Common/Prefabs/EUISettingPanel.prefab, layer=2000, type=FullScreenPopup)</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIPage.cs:810)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#ae82f9>页面已打开: EUIPageDef(Assets/GameResource/Resources/UI/Common/Prefabs/EUISettingPanel.prefab, layer=2000, type=FullScreenPopup)</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIViewEngine.cs:230)</i></color>
+<color=#40D966><b>[EmberCore.StateMachine]</b></color> <color=#FFFFFF>SettingsState: closed.</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\State\SettingsState.cs:53)</i></color>
+<color=#40D966><b>[EmberCore.StateMachine]</b></color> <color=#FFFFFF>GameplayState: resumed.</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\State\GameplayState.cs:81)</i></color>
+<color=#40D966><b>[EmberCore.EventBus]</b></color> <color=#ae82f9>Dispatch: key=1003</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\Event\EmberEventBus.cs:260)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#999999>页面已关闭: EUIPageDef(Assets/GameResource/Resources/UI/Common/Prefabs/EUISettingPanel.prefab, layer=2000, type=FullScreenPopup)</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIPage.cs:950)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#999999>页面已关闭: EUIPageDef(Assets/GameResource/Resources/UI/Common/Prefabs/EUISettingPanel.prefab, layer=2000, type=FullScreenPopup)</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIViewEngine.cs:293)</i></color>
+<color=#CC6699><b>[Game.EUISettingPage]</b></color> <color=#FFFFFF>EUISettingPage 清理</color>
+<color=#888888><i>(at C:\Users\wuyu\My\Unity Farm\Assets\Game\UI\Runtime\SettingScene\EUISettingPage.cs:67)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#FFFFFF>复用延迟销毁页面: Assets/GameResource/Resources/UI/Common/Prefabs/EUILoadingPanel.prefab</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIViewEngine.cs:647)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#a7f57a>页面加载完成: EUILoadingPanel init=0.0ms show=1115.9ms total=1115.9ms</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIPage.cs:804)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#ae82f9>页面已打开: EUIPageDef(Assets/GameResource/Resources/UI/Common/Prefabs/EUILoadingPanel.prefab, layer=25000, type=TopMost)</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIPage.cs:810)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#ae82f9>页面已打开: EUIPageDef(Assets/GameResource/Resources/UI/Common/Prefabs/EUILoadingPanel.prefab, layer=25000, type=TopMost)</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIViewEngine.cs:230)</i></color>
+<color=#40D966><b>[EmberCore.EventBus]</b></color> <color=#ae82f9>Subscribe: key=1006, handler=OnMainSceneReady</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\Event\EmberEventBus.cs:86)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#FFFFFF>复用延迟销毁页面: Assets/GameResource/Resources/UI/Common/Prefabs/EUIBackgroundPanel.prefab</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIViewEngine.cs:647)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#a7f57a>页面加载完成: EUIBackgroundPanel init=0.0ms show=0.0ms total=0.0ms</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIPage.cs:804)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#ae82f9>页面已打开: EUIPageDef(Assets/GameResource/Resources/UI/Common/Prefabs/EUIBackgroundPanel.prefab, layer=0, type=Background)</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIPage.cs:810)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#ae82f9>页面已打开: EUIPageDef(Assets/GameResource/Resources/UI/Common/Prefabs/EUIBackgroundPanel.prefab, layer=0, type=Background)</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIViewEngine.cs:230)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#FFFFFF>背景已设置: Assets/GameResource/Resources/UI/Common/Prefabs/EUIBackgroundPanel.prefab</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIManager.cs:860)</i></color>
+<color=#40D966><b>[EmberCore.ModuleCollector]</b></color> <color=#999999>Destroying module: SceneUIModule</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\Manager\EmberModuleCollector.cs:150)</i></color>
+<color=#A9E65C><b>[SceneUI]</b></color> <color=#999999>EmberSceneUIEngine disposed.</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\SceneUI\Runtime\Core\EmberSceneUIEngine.cs:1351)</i></color>
+<color=#975CE6><b>[SceneUI.Module]</b></color> <color=#999999>SceneUIModule destroyed.</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\SceneUI\Runtime\Integration\EmberSceneUIModuleBase.cs:550)</i></color>
+<color=#40D966><b>[EmberCore.ModuleCollector]</b></color> <color=#999999>Destroying module: DragInputSpikeModule</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\Manager\EmberModuleCollector.cs:150)</i></color>
+<color=#CC6699><b>[Game.DragInputSpikeModule]</b></color> <color=#999999>DragInputSpikeModule destroyed.</color>
+<color=#888888><i>(at C:\Users\wuyu\My\Unity Farm\Assets\Game\Module\DragInputSpike\DragInputSpikeModule.cs:102)</i></color>
+<color=#40D966><b>[EmberCore.ModuleCollector]</b></color> <color=#999999>Destroying module: FarmSimulationModule</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\Manager\EmberModuleCollector.cs:150)</i></color>
+<color=#40D966><b>[EmberCore.ModuleCollector]</b></color> <color=#999999>Destroying module: FarmProgressModule</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\Manager\EmberModuleCollector.cs:150)</i></color>
+<color=#40D966><b>[EmberCore.ModuleCollector]</b></color> <color=#999999>Destroying module: FarmGameplayModule</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\Manager\EmberModuleCollector.cs:150)</i></color>
+<color=#CC6699><b>[Game.Farm.Gameplay]</b></color> <color=#999999>P3 场景引用、选择订阅和 SceneUI 句柄已释放。 </color>
+<color=#888888><i>(at C:\Users\wuyu\My\Unity Farm\Assets\Game\Module\FarmGameplay\Runtime\FarmGameplayModule.cs:305)</i></color>
+<color=#40D966><b>[EmberCore.StateMachine]</b></color> <color=#999999>GameplayState: leaving gameplay.</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\State\GameplayState.cs:65)</i></color>
+<color=#40D966><b>[EmberCore.StateMachine]</b></color> <color=#a7f57a>MainState: entering lobby...</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\State\MainState.cs:57)</i></color>
+<color=#40D966><b>[EmberCore.EventBus]</b></color> <color=#ae82f9>Subscribe: key=1007, handler=<OnEnter>g__OnAnimEnd|10_0</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\Event\EmberEventBus.cs:86)</i></color>
+<color=#40D966><b>[EmberCore.EventBus]</b></color> <color=#ae82f9>Dispatch: key=1006</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\Event\EmberEventBus.cs:260)</i></color>
+<color=#40D966><b>[EmberCore.EventBus]</b></color> <color=#ae82f9>Dispatch: key=1007</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\Event\EmberEventBus.cs:260)</i></color>
+<color=#40D966><b>[EmberCore.StateMachine]</b></color> <color=#ae82f9>MainState: opening animation end.</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\State\MainState.cs:68)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#999999>页面已关闭: EUIPageDef(Assets/GameResource/Resources/UI/Common/Prefabs/EUISceneUIPanel.prefab, layer=0, type=FreePage)</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIPage.cs:950)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#999999>页面已关闭: EUIPageDef(Assets/GameResource/Resources/UI/Common/Prefabs/EUISceneUIPanel.prefab, layer=0, type=FreePage)</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIViewEngine.cs:293)</i></color>
+<color=#40D966><b>[EmberCore.CameraManager]</b></color> <color=#FFFFFF>Camera unregistered: Gameplay.Main</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Camera\Runtime\EmberCameraManager.cs:150)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#FFFFFF>复用延迟销毁页面: Assets/GameResource/Resources/UI/Common/Prefabs/EUIMainPanel.prefab</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIViewEngine.cs:647)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#999999>页面已关闭: EUIPageDef(Assets/GameResource/Resources/UI/Common/Prefabs/EUIGamePlayPanel.prefab, layer=1000, type=MainPage)</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIPage.cs:950)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#999999>页面已关闭: EUIPageDef(Assets/GameResource/Resources/UI/Common/Prefabs/EUIGamePlayPanel.prefab, layer=1000, type=MainPage)</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIViewEngine.cs:293)</i></color>
+<color=#CC6699><b>[Game.EUIGamePlayPage]</b></color> <color=#FFFFFF>EUIGamePlayPage 清理</color>
+<color=#888888><i>(at C:\Users\wuyu\My\Unity Farm\Assets\Game\UI\Runtime\GamePlayScene\EUIGamePlayPage.cs:60)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#a7f57a>页面加载完成: EUIMainPanel init=0.1ms show=245.2ms total=245.3ms</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIPage.cs:804)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#ae82f9>页面已打开: EUIPageDef(Assets/GameResource/Resources/UI/Common/Prefabs/EUIMainPanel.prefab, layer=1000, type=MainPage)</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIPage.cs:810)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#ae82f9>页面已打开: EUIPageDef(Assets/GameResource/Resources/UI/Common/Prefabs/EUIMainPanel.prefab, layer=1000, type=MainPage)</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIViewEngine.cs:230)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#999999>页面已关闭: EUIPageDef(Assets/GameResource/Resources/UI/Common/Prefabs/EUILoadingPanel.prefab, layer=25000, type=TopMost)</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIPage.cs:950)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#999999>页面已关闭: EUIPageDef(Assets/GameResource/Resources/UI/Common/Prefabs/EUILoadingPanel.prefab, layer=25000, type=TopMost)</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIViewEngine.cs:293)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#FFFFFF>复用延迟销毁页面: Assets/GameResource/Resources/UI/Common/Prefabs/EUILoadingPanel.prefab</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIViewEngine.cs:647)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#a7f57a>页面加载完成: EUILoadingPanel init=0.1ms show=1112.3ms total=1112.4ms</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIPage.cs:804)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#ae82f9>页面已打开: EUIPageDef(Assets/GameResource/Resources/UI/Common/Prefabs/EUILoadingPanel.prefab, layer=25000, type=TopMost)</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIPage.cs:810)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#ae82f9>页面已打开: EUIPageDef(Assets/GameResource/Resources/UI/Common/Prefabs/EUILoadingPanel.prefab, layer=25000, type=TopMost)</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIViewEngine.cs:230)</i></color>
+<color=#40D966><b>[EmberCore.CameraManager]</b></color> <color=#FFFFFF>Camera registered: Gameplay.Main → GamePlayCinemachineCamera</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Camera\Runtime\EmberCameraManager.cs:134)</i></color>
+<color=#40D966><b>[EmberCore.CameraManager]</b></color> <color=#FFFFFF>Camera activated: GamePlayCinemachineCamera</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Camera\Runtime\EmberCameraManager.cs:331)</i></color>
+<color=#40D966><b>[EmberCore.StateMachine]</b></color> <color=#999999>MainState: leaving lobby.</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\State\MainState.cs:76)</i></color>
+<color=#40D966><b>[EmberCore.StateMachine]</b></color> <color=#ae82f9>GameplayState: entering gameplay...</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\State\GameplayState.cs:56)</i></color>
+<color=#40D966><b>[EmberCore.ModuleCollector]</b></color> <color=#ae82f9>Hot-restarting module: FarmGameplayModule</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\Manager\EmberModuleCollector.cs:118)</i></color>
+<color=#40D966><b>[EmberCore.ModuleCollector]</b></color> <color=#a7f57a>Initializing module: FarmGameplayModule</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\Manager\EmberModuleCollector.cs:123)</i></color>
+<color=#40D966><b>[EmberCore.ModuleCollector]</b></color> <color=#ae82f9>Hot-restarting module: FarmProgressModule</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\Manager\EmberModuleCollector.cs:118)</i></color>
+<color=#40D966><b>[EmberCore.ModuleCollector]</b></color> <color=#a7f57a>Initializing module: FarmProgressModule</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\Manager\EmberModuleCollector.cs:123)</i></color>
+<color=#40D966><b>[EmberCore.ModuleCollector]</b></color> <color=#ae82f9>Hot-restarting module: FarmSimulationModule</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\Manager\EmberModuleCollector.cs:118)</i></color>
+<color=#40D966><b>[EmberCore.ModuleCollector]</b></color> <color=#a7f57a>Initializing module: FarmSimulationModule</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\Manager\EmberModuleCollector.cs:123)</i></color>
+<color=#40D966><b>[EmberCore.ModuleCollector]</b></color> <color=#ae82f9>Hot-restarting module: DragInputSpikeModule</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\Manager\EmberModuleCollector.cs:118)</i></color>
+<color=#40D966><b>[EmberCore.ModuleCollector]</b></color> <color=#a7f57a>Initializing module: DragInputSpikeModule</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\Manager\EmberModuleCollector.cs:123)</i></color>
+<color=#CC6699><b>[Game.DragInputSpikeModule]</b></color> <color=#a7f57a>DragInputSpikeModule initialized in Gameplay phase.</color>
+<color=#888888><i>(at C:\Users\wuyu\My\Unity Farm\Assets\Game\Module\DragInputSpike\DragInputSpikeModule.cs:95)</i></color>
+<color=#40D966><b>[EmberCore.ModuleCollector]</b></color> <color=#ae82f9>Hot-restarting module: SceneUIModule</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\Manager\EmberModuleCollector.cs:118)</i></color>
+<color=#40D966><b>[EmberCore.ModuleCollector]</b></color> <color=#a7f57a>Initializing module: SceneUIModule</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\Manager\EmberModuleCollector.cs:123)</i></color>
+<color=#975CE6><b>[SceneUI.Module]</b></color> <color=#a7f57a>SceneUIModule initialized with 1 channel(s).</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\SceneUI\Runtime\Integration\EmberSceneUIModuleBase.cs:544)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#FFFFFF>复用延迟销毁页面: Assets/GameResource/Resources/UI/Common/Prefabs/EUISceneUIPanel.prefab</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIViewEngine.cs:647)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#FFFFFF>复用延迟销毁页面: Assets/GameResource/Resources/UI/Common/Prefabs/EUIGamePlayPanel.prefab</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIViewEngine.cs:647)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#999999>页面已关闭: EUIPageDef(Assets/GameResource/Resources/UI/Common/Prefabs/EUIBackgroundPanel.prefab, layer=0, type=Background)</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIPage.cs:950)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#999999>页面已关闭: EUIPageDef(Assets/GameResource/Resources/UI/Common/Prefabs/EUIBackgroundPanel.prefab, layer=0, type=Background)</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIViewEngine.cs:293)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#a7f57a>页面加载完成: EUISceneUIPanel init=0.0ms show=0.0ms total=0.0ms</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIPage.cs:804)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#ae82f9>页面已打开: EUIPageDef(Assets/GameResource/Resources/UI/Common/Prefabs/EUISceneUIPanel.prefab, layer=0, type=FreePage)</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIPage.cs:810)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#ae82f9>页面已打开: EUIPageDef(Assets/GameResource/Resources/UI/Common/Prefabs/EUISceneUIPanel.prefab, layer=0, type=FreePage)</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIViewEngine.cs:230)</i></color>
+<color=#40D966><b>[EmberCore.EventBus]</b></color> <color=#ae82f9>Subscribe: key=1003, handler=OnFarmGameStateChanged</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\Event\EmberEventBus.cs:86)</i></color>
+<color=#CC6699><b>[Game.Farm.Gameplay]</b></color> <color=#a7f57a>农场场景已绑定：6 个对象、2 块田、1 架待命无人机；累计进度已加载。 </color>
+<color=#888888><i>(at C:\Users\wuyu\My\Unity Farm\Assets\Game\Module\FarmGameplay\Runtime\FarmGameplayModule.cs:92)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#999999>页面已关闭: EUIPageDef(Assets/GameResource/Resources/UI/Common/Prefabs/EUIMainPanel.prefab, layer=1000, type=MainPage)</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIPage.cs:950)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#999999>页面已关闭: EUIPageDef(Assets/GameResource/Resources/UI/Common/Prefabs/EUIMainPanel.prefab, layer=1000, type=MainPage)</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIViewEngine.cs:293)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#a7f57a>页面加载完成: EUIGamePlayPanel init=0.0ms show=296.7ms total=296.7ms</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIPage.cs:804)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#ae82f9>页面已打开: EUIPageDef(Assets/GameResource/Resources/UI/Common/Prefabs/EUIGamePlayPanel.prefab, layer=1000, type=MainPage)</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIPage.cs:810)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#ae82f9>页面已打开: EUIPageDef(Assets/GameResource/Resources/UI/Common/Prefabs/EUIGamePlayPanel.prefab, layer=1000, type=MainPage)</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIViewEngine.cs:230)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#999999>页面已关闭: EUIPageDef(Assets/GameResource/Resources/UI/Common/Prefabs/EUILoadingPanel.prefab, layer=25000, type=TopMost)</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIPage.cs:950)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#999999>页面已关闭: EUIPageDef(Assets/GameResource/Resources/UI/Common/Prefabs/EUILoadingPanel.prefab, layer=25000, type=TopMost)</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIViewEngine.cs:293)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#FFFFFF>复用延迟销毁页面: Assets/GameResource/Resources/UI/Common/Prefabs/EUILoadingPanel.prefab</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIViewEngine.cs:647)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#a7f57a>页面加载完成: EUILoadingPanel init=0.0ms show=1114.7ms total=1114.7ms</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIPage.cs:804)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#ae82f9>页面已打开: EUIPageDef(Assets/GameResource/Resources/UI/Common/Prefabs/EUILoadingPanel.prefab, layer=25000, type=TopMost)</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIPage.cs:810)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#ae82f9>页面已打开: EUIPageDef(Assets/GameResource/Resources/UI/Common/Prefabs/EUILoadingPanel.prefab, layer=25000, type=TopMost)</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIViewEngine.cs:230)</i></color>
+<color=#40D966><b>[EmberCore.EventBus]</b></color> <color=#ae82f9>Subscribe: key=1006, handler=OnMainSceneReady</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\Event\EmberEventBus.cs:86)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#FFFFFF>复用延迟销毁页面: Assets/GameResource/Resources/UI/Common/Prefabs/EUIBackgroundPanel.prefab</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIViewEngine.cs:647)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#a7f57a>页面加载完成: EUIBackgroundPanel init=0.0ms show=0.0ms total=0.1ms</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIPage.cs:804)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#ae82f9>页面已打开: EUIPageDef(Assets/GameResource/Resources/UI/Common/Prefabs/EUIBackgroundPanel.prefab, layer=0, type=Background)</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIPage.cs:810)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#ae82f9>页面已打开: EUIPageDef(Assets/GameResource/Resources/UI/Common/Prefabs/EUIBackgroundPanel.prefab, layer=0, type=Background)</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIViewEngine.cs:230)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#FFFFFF>背景已设置: Assets/GameResource/Resources/UI/Common/Prefabs/EUIBackgroundPanel.prefab</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIManager.cs:860)</i></color>
+<color=#40D966><b>[EmberCore.ModuleCollector]</b></color> <color=#999999>Destroying module: SceneUIModule</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\Manager\EmberModuleCollector.cs:150)</i></color>
+<color=#A9E65C><b>[SceneUI]</b></color> <color=#999999>EmberSceneUIEngine disposed.</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\SceneUI\Runtime\Core\EmberSceneUIEngine.cs:1351)</i></color>
+<color=#975CE6><b>[SceneUI.Module]</b></color> <color=#999999>SceneUIModule destroyed.</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\SceneUI\Runtime\Integration\EmberSceneUIModuleBase.cs:550)</i></color>
+<color=#40D966><b>[EmberCore.ModuleCollector]</b></color> <color=#999999>Destroying module: DragInputSpikeModule</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\Manager\EmberModuleCollector.cs:150)</i></color>
+<color=#CC6699><b>[Game.DragInputSpikeModule]</b></color> <color=#999999>DragInputSpikeModule destroyed.</color>
+<color=#888888><i>(at C:\Users\wuyu\My\Unity Farm\Assets\Game\Module\DragInputSpike\DragInputSpikeModule.cs:102)</i></color>
+<color=#40D966><b>[EmberCore.ModuleCollector]</b></color> <color=#999999>Destroying module: FarmSimulationModule</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\Manager\EmberModuleCollector.cs:150)</i></color>
+<color=#40D966><b>[EmberCore.ModuleCollector]</b></color> <color=#999999>Destroying module: FarmProgressModule</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\Manager\EmberModuleCollector.cs:150)</i></color>
+<color=#40D966><b>[EmberCore.ModuleCollector]</b></color> <color=#999999>Destroying module: FarmGameplayModule</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\Manager\EmberModuleCollector.cs:150)</i></color>
+<color=#CC6699><b>[Game.Farm.Gameplay]</b></color> <color=#999999>P3 场景引用、选择订阅和 SceneUI 句柄已释放。 </color>
+<color=#888888><i>(at C:\Users\wuyu\My\Unity Farm\Assets\Game\Module\FarmGameplay\Runtime\FarmGameplayModule.cs:305)</i></color>
+<color=#40D966><b>[EmberCore.StateMachine]</b></color> <color=#999999>GameplayState: leaving gameplay.</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\State\GameplayState.cs:65)</i></color>
+<color=#40D966><b>[EmberCore.StateMachine]</b></color> <color=#a7f57a>MainState: entering lobby...</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\State\MainState.cs:57)</i></color>
+<color=#40D966><b>[EmberCore.EventBus]</b></color> <color=#ae82f9>Subscribe: key=1007, handler=<OnEnter>g__OnAnimEnd|10_0</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\Event\EmberEventBus.cs:86)</i></color>
+<color=#40D966><b>[EmberCore.EventBus]</b></color> <color=#ae82f9>Dispatch: key=1006</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\Event\EmberEventBus.cs:260)</i></color>
+<color=#40D966><b>[EmberCore.EventBus]</b></color> <color=#ae82f9>Dispatch: key=1007</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\Event\EmberEventBus.cs:260)</i></color>
+<color=#40D966><b>[EmberCore.StateMachine]</b></color> <color=#ae82f9>MainState: opening animation end.</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Core\Runtime\State\MainState.cs:68)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#999999>页面已关闭: EUIPageDef(Assets/GameResource/Resources/UI/Common/Prefabs/EUISceneUIPanel.prefab, layer=0, type=FreePage)</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIPage.cs:950)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#999999>页面已关闭: EUIPageDef(Assets/GameResource/Resources/UI/Common/Prefabs/EUISceneUIPanel.prefab, layer=0, type=FreePage)</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIViewEngine.cs:293)</i></color>
+<color=#40D966><b>[EmberCore.CameraManager]</b></color> <color=#FFFFFF>Camera unregistered: Gameplay.Main</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\Camera\Runtime\EmberCameraManager.cs:150)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#FFFFFF>复用延迟销毁页面: Assets/GameResource/Resources/UI/Common/Prefabs/EUIMainPanel.prefab</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIViewEngine.cs:647)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#999999>页面已关闭: EUIPageDef(Assets/GameResource/Resources/UI/Common/Prefabs/EUIGamePlayPanel.prefab, layer=1000, type=MainPage)</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIPage.cs:950)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#999999>页面已关闭: EUIPageDef(Assets/GameResource/Resources/UI/Common/Prefabs/EUIGamePlayPanel.prefab, layer=1000, type=MainPage)</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIViewEngine.cs:293)</i></color>
+<color=#CC6699><b>[Game.EUIGamePlayPage]</b></color> <color=#FFFFFF>EUIGamePlayPage 清理</color>
+<color=#888888><i>(at C:\Users\wuyu\My\Unity Farm\Assets\Game\UI\Runtime\GamePlayScene\EUIGamePlayPage.cs:60)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#a7f57a>页面加载完成: EUIMainPanel init=0.0ms show=227.0ms total=227.1ms</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIPage.cs:804)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#ae82f9>页面已打开: EUIPageDef(Assets/GameResource/Resources/UI/Common/Prefabs/EUIMainPanel.prefab, layer=1000, type=MainPage)</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIPage.cs:810)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#ae82f9>页面已打开: EUIPageDef(Assets/GameResource/Resources/UI/Common/Prefabs/EUIMainPanel.prefab, layer=1000, type=MainPage)</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIViewEngine.cs:230)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#999999>页面已关闭: EUIPageDef(Assets/GameResource/Resources/UI/Common/Prefabs/EUILoadingPanel.prefab, layer=25000, type=TopMost)</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIPage.cs:950)</i></color>
+<color=#E68C4C><b>[EmberUI.Manager]</b></color> <color=#999999>页面已关闭: EUIPageDef(Assets/GameResource/Resources/UI/Common/Prefabs/EUILoadingPanel.prefab, layer=25000, type=TopMost)</color>
+<color=#888888><i>(at .\Library\PackageCache\com.ember@7386190aade0\UI\Runtime\EUIViewEngine.cs:293)</i></color>
+<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+Saving results to: C:/Users/wuyu/AppData/LocalLow/DefaultCompany/Unity Farm\TestResults.xml
+]]></output>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

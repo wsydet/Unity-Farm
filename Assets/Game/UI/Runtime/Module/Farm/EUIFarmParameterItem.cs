@@ -70,7 +70,8 @@ namespace Game.UI
                 && (!_draft.NeedsTarget || _workspace.IsFieldReferenceAvailable(Target))
                 && (!_draft.NeedsCrop || Crop.IsValid);
             Btn_Confirm.interactable = _workspace.CanEdit && valid;
-            Txt_Error.text = valid ? string.Empty : "请选择可用田地或已解锁作物；取消保留原值。";
+            Txt_Error.text = valid ? string.Empty : _workspace.Level == 2
+                ? "请选择一号田，再确认；取消保留原值。" : "请选择可用田地或已解锁作物；取消保留原值。";
         }
 
         private void TargetChanged(int value) { RefreshConfirmation(); }
@@ -128,7 +129,8 @@ namespace Game.UI
             for (int i = 0; i < _receivers.Count; i++)
             {
                 int slot = _receivers[i];
-                receivers.Add("无人机[" + slot + "] · " + _objectName(_workspace.Receivers[slot]));
+                receivers.Add(_workspace.Level == 2 ? _objectName(_workspace.Receivers[slot])
+                    : "无人机[" + slot + "] · " + _objectName(_workspace.Receivers[slot]));
                 if (slot == _draft.ReceiverSlot) receiverIndex = i;
             }
             SetOptions(Dropdown_Receiver, receivers, receiverIndex);

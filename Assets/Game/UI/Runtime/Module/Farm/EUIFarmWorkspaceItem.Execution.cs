@@ -12,7 +12,7 @@ namespace Game.UI
         #endregion
         // --------------------------------------------------------
         #region 内部方法
-        private void Run() { Report(_module.RunExecution()); }
+        private void Run() { _harvestFeedback = _harvestFailure = null; _introError = null; Report(_module.RunExecution()); }
         private void Stop() { Report(_module.StopExecution("已停止；保留世界、累计产量与指令。")); }
         private void Reset() { Report(_module.ResetExecution()); }
         private void HalfSpeed() { Report(_module.SetExecutionSpeed(0.25f)); }

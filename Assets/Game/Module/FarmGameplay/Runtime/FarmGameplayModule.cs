@@ -176,12 +176,14 @@ namespace Game.FarmGameplay
                     string feedback = _sceneActions != null && _sceneActions.FeedbackTarget.Equals(view.Id)
                         ? _sceneActions.FeedbackText : null;
                     if (!string.IsNullOrEmpty(feedback)) return feedback;
-                    string wet = plot.IsWet ? " · 湿润" : "";
-                    if (plot.Phase == FarmPlotPhase.Empty) return FarmInstructionFormatter.ObjectName(view.Id) + " · 空地" + wet;
+                    bool waterVisible = Learning.Allows(FarmMethod.Water);
+                    string wet = waterVisible && plot.IsWet ? " · 湿润 " + plot.WetRemaining.ToString("0") + "s" : "";
+                    string plotName = _workspace.Level < 6 ? FarmHarvestGuide.ObjectName(view.Id) : FarmInstructionFormatter.ObjectName(view.Id);
+                    if (plot.Phase == FarmPlotPhase.Empty) return plotName + " · 空地" + wet;
                     if (!_session.Configuration.TryGetCrop(plot.CropId, out var crop))
                         throw new InvalidOperationException("标记对应作物配置缺失：" + plot.CropId);
-                    return FarmInstructionFormatter.ObjectName(view.Id) + " " + crop.DisplayName + "\n" + (plot.Phase == FarmPlotPhase.Ready
-                        ? "成熟" : plot.GrowthRemaining.ToString("0.0") + "s") + wet;
+                    return plotName + " " + crop.DisplayName + "\n" + (plot.Phase == FarmPlotPhase.Ready
+                        ? "成熟" : waterVisible && crop.RequiresWater && !plot.IsWet ? "缺水暂停，需补水" : "正在生长 " + plot.GrowthRemaining.ToString("0.0") + "s") + wet;
                 case FarmSceneObjectKind.Drone:
                     if (!_session.TryGetDrone(view.Id, out var drone))
                         throw new InvalidOperationException("标记对应无人机未注册：" + view.Id);
@@ -234,6 +236,7 @@ namespace Game.FarmGameplay
             // 模态 Settings 与转场期间拒绝世界选择，即使错误配置了 UI 射线遮挡。
             if (!GameLauncher.IsValid || !(GameLauncher.Instance.Fsm.Current is GameplayState)) return;
             if (view.Kind == FarmSceneObjectKind.ControlCenter) ControlCenterOpened?.Invoke();
+            if (_workspace != null && _workspace.Level == 1 && view.Kind != FarmSceneObjectKind.Drone && view.Kind != FarmSceneObjectKind.Ground) return;
             var next = view.Kind == FarmSceneObjectKind.Ground || view == _selected ? null : view;
             if (_selected) _selected.SetSelected(false);
             _selected = next;

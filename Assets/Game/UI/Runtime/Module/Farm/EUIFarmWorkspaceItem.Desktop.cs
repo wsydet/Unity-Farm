@@ -34,6 +34,12 @@ namespace Game.UI
         private void BindDesktop()
         {
             _desktop = Item.GameObject.GetComponent<FarmWorkbenchView>();
+            var intro = Item.GameObject.GetComponent<FarmFirstRunView>();
+            if (intro && intro.MainMenu && intro.Settings)
+            {
+                Listen(intro.MainMenu, () => Ember.Core.GameLauncher.Instance.Fsm.TransitionTo<Ember.Core.MainState>());
+                Listen(intro.Settings, () => Ember.Core.GameLauncher.Instance.Fsm.TransitionTo<Ember.Core.SettingsState>(Ember.Core.SettingsContext.Gameplay));
+            }
             if (!_desktop) throw new InvalidOperationException("MVP1.3 正式工作台尚未制作，请执行 Ember/UnityFarm/MVP1.3/Apply UI And Guide。");
             var expansion = Item.GameObject.GetComponent<FarmExpansionView>();
             Listen(_desktop.DroneListToggle, () => _desktop.DroneList.gameObject.SetActive(!_desktop.DroneList.gameObject.activeSelf));
@@ -60,6 +66,7 @@ namespace Game.UI
             Listen(_desktop.TutorialOpen, () => { OpenLevelTutorial(); RefreshDesktop(); });
             Listen(_desktop.TutorialClose, CloseLevelTutorial);
             BindFunctionNavigation();
+            BindHarvest();
             Listen(_desktop.Migrate, () => { _migrationRevision = _workspace.Revision; _desktop.MigrationPreview.text = _workspace.PreviewLegacyMigration(); _desktop.ConfirmMigration.gameObject.SetActive(true); _desktop.CancelMigration.gameObject.SetActive(true); });
             Listen(_desktop.ConfirmMigration, () => { Report(_workspace.ConfirmLegacyMigration(_migrationRevision)); _desktop.ConfirmMigration.gameObject.SetActive(false); _desktop.CancelMigration.gameObject.SetActive(false); });
             Listen(_desktop.CancelMigration, () => { _desktop.ConfirmMigration.gameObject.SetActive(false); _desktop.CancelMigration.gameObject.SetActive(false); _desktop.MigrationPreview.text = "已取消；原编排保留。"; });
@@ -76,9 +83,9 @@ namespace Game.UI
 
         private void Pause() { Report(_module.PauseOrResumeExecution()); }
         private void FoldDesktop()
-        { _drag.CancelAll(); _desktop.ControlRoot.gameObject.SetActive(false); _desktop.QuickBar.SetActive(true); }
+        { _introFolded = true; _drag.CancelAll(); _desktop.ControlRoot.gameObject.SetActive(false); _desktop.QuickBar.SetActive(true); RefreshDesktop(); }
         private void RestoreDesktop()
-        { _desktop.ControlRoot.gameObject.SetActive(true); _desktop.QuickBar.SetActive(false); RefreshDesktop(); }
+        { _introFolded = false; _desktop.ControlRoot.gameObject.SetActive(true); _desktop.QuickBar.SetActive(false); RefreshDesktop(); }
         private void ShowProgram(bool value)
         {
             _programPage = value;
@@ -107,6 +114,15 @@ namespace Game.UI
         private void RefreshDesktop()
         {
             if (!_desktop || _workspace == null) return;
+            if (_presentedLearningLevel == 2 && _workspace.Level == 3) _harvestComplete = true;
+            if (_harvest && !HarvestGuided && !CourseGuided)
+            {
+                _harvest.Present(false);
+                Btn_Stop.image.color = _harvestStopColor;
+                Btn_Stop.GetComponentInChildren<TMPro.TMP_Text>().color = _harvestStopText;
+            }
+            var firstRunView = Item.GameObject.GetComponent<FarmFirstRunView>();
+            if (firstRunView) firstRunView.Present(FirstRun || HarvestGuided || CourseGuided);
             if (_definitionsRevision != _workspace.Revision)
             {
                 _definitionsRevision = _workspace.Revision; _definitionIds.Clear();
@@ -158,6 +174,8 @@ namespace Game.UI
             _desktop.ReferenceInfo.text = "点击定位，在右侧查看对象与方法。";
             RefreshLevelPresentation(job);
             RefreshInspector();
+            RefreshFirstRun();
+            RefreshCourse();
         }
 
         private void RefreshInspector()
@@ -195,6 +213,11 @@ namespace Game.UI
         private void ReleaseDesktop()
         {
             if (!_desktop) return;
+            _module.InstructionFeedback -= HarvestOutcome;
+            _module.InstructionFeedback -= CourseOutcome;
+            if (_course) _course.Category.onValueChanged.RemoveListener(CourseCategory);
+            ReleaseClones(_courseMethods);
+            if (_harvest) _harvest.Functions.onValueChanged.RemoveListener(ChooseHarvestFunction);
             _module.ControlCenterOpened -= RestoreDesktop;
             ReleaseFunctionNavigation();
             foreach (var pair in _desktopListeners) if (pair.Key) pair.Key.onClick.RemoveListener(pair.Value);

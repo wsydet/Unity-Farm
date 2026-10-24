@@ -56,7 +56,12 @@ namespace Game.UI
             {
                 _fieldDrag.enabled = inspectorDrone;
                 if (inspectorDrone) { _fieldDrag.Configure(drag, () => new FarmDragPayload(_module.Binding.Drone.Id)); Btn_Clear.gameObject.SetActive(false); }
-                DropTarget.Configure(drag, _ => new FarmDropPolicy(_slot), Cg_Accept, Cg_Reject);
+                if (inspectorDrone) DropTarget.Release();
+                else
+                {
+                    DropTarget.Configure(drag, _ => new FarmDropPolicy(_slot), Cg_Accept, Cg_Reject);
+                    _hover.Configure(entered => _module.HighlightReference(this, _workspace.Receivers[_slot], entered));
+                }
             }
             Btn_Inspect.onClick.AddListener(Inspect);
             Btn_Clear.onClick.AddListener(Clear);
@@ -85,7 +90,8 @@ namespace Game.UI
             var id = _inspectorDrone ? _module.Binding.Drone.Id : _workspace.Receivers[_slot];
             bool available = _workspace.IsDroneAvailable(id);
             if (_inspectorDrone) _fieldDrag.enabled = available && _workspace.CanEdit && _workspace.Pending == null;
-            Txt_Value.text = _slot != 0 ? "暂未开放" : !id.IsValid ? "拖入场景无人机" : FarmInstructionFormatter.ObjectName(id) + (available ? "" : "（不可用）");
+            Txt_Value.text = _slot != 0 ? "暂未开放" : !id.IsValid ? "拖入场景无人机" : (_workspace.Level < 6 ? "无人机" : FarmInstructionFormatter.ObjectName(id)) + (available ? "" : "（不可用）");
+            if (!_inspectorDrone) Btn_Clear.gameObject.SetActive(id.IsValid);
             Btn_Inspect.interactable = available;
             Btn_Clear.interactable = _slot == 0 && id.IsValid && _workspace.CanEdit && _workspace.Pending == null;
         }

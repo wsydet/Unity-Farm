@@ -1,0 +1,115 @@
+{
+  "date": "2026-10-23",
+  "inputBoundary": "Formal Button events and Workspace API; not physical mouse input or human observation.",
+  "followButton": {
+    "success": true,
+    "message": "Code executed successfully.",
+    "data": {
+      "result": {
+        "level": 2,
+        "editLabel": "返回 Start",
+        "editRunHidden": true,
+        "noAccidentalRun": true,
+        "startRunVisible": true,
+        "referenceRunHidden": true,
+        "returnedRun": true
+      },
+      "compiler": "codedom"
+    }
+  },
+  "followRecover1": {
+    "success": true,
+    "message": "Code executed successfully.",
+    "data": {
+      "result": {
+        "closedAndCancelled": true,
+        "reopened": true,
+        "selectedField": true,
+        "selectedDrone": true,
+        "helpOpen": true,
+        "helpClosed": true,
+        "level": 2
+      },
+      "compiler": "codedom"
+    }
+  },
+  "followRecover2": {
+    "success": true,
+    "message": "Code executed successfully.",
+    "data": {
+      "result": {
+        "protectedReference": true,
+        "protectedFunction": true,
+        "deleted": true,
+        "createAgain": true,
+        "cleared": true,
+        "connect": true,
+        "restoredId": true,
+        "restoredRows": 1
+      },
+      "compiler": "codedom"
+    }
+  },
+  "followCompile": {
+    "success": true,
+    "message": "Code executed successfully.",
+    "data": {
+      "result": {
+        "compiling": false,
+        "updating": false,
+        "mvid": "7c028f9e-3311-49ee-a9f9-ede4175f486a"
+      },
+      "compiler": "codedom"
+    }
+  },
+  "followHints": {
+    "success": true,
+    "message": "Code executed successfully.",
+    "data": {
+      "result": {
+        "label": "返回 Start",
+        "editHint": "编辑完成后，点击「返回 Start」查看调用。",
+        "toolsHint": "选择要查看的工具，或点击「继续当前目标」。",
+        "editRunHidden": true,
+        "level": 2,
+        "running": false
+      },
+      "compiler": "codedom"
+    }
+  },
+  "followStop": {
+    "success": true,
+    "message": "Code executed successfully.",
+    "data": {
+      "result": {
+        "navigationOnly": true,
+        "started": true,
+        "stopVisible": true,
+        "stopped": true,
+        "resumeReady": true,
+        "restarted": true,
+        "levelBeforeCompletion": 2
+      },
+      "compiler": "codedom"
+    }
+  },
+  "followCompletion": {
+    "success": true,
+    "message": "Code executed successfully.",
+    "data": {
+      "result": {
+        "level": 3,
+        "stock": 3,
+        "coins": 0,
+        "running": true,
+        "summary": "小麦 +3 · 库存 3 · 可售 6 金币\n收获没有增加金币"
+      },
+      "compiler": "codedom"
+    }
+  },
+  "followConsole": {
+    "success": true,
+    "message": "Retrieved 0 log entries.",
+    "data": []
+  }
+}

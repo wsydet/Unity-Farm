@@ -110,14 +110,19 @@ namespace Game.UI
             var format = _workspace.Format(_row, out var code);
             Txt_Order.text = (_row.Order + 1).ToString();
             Txt_Code.text = format.Succeeded ? code : FarmViewItems.Error(format);
+            if (format.Succeeded && _workspace.Level < 6)
+                Txt_Code.text = code.Replace("无人机[0]", "无人机").Replace("田地[0]", "一号田").Replace("田地[1]", "二号田").Replace("田地[2]", "三号田");
+            if (format.Succeeded && _workspace.Level == 1 && _row.Method == FarmMethod.ReportStatus)
+                Txt_Code.text = "无人机.报告状态();";
             bool hasParameters = (_row.NeedsTarget || _row.NeedsCrop) && (_row.Method != FarmMethod.TryStartJob || _workspace.Level >= 6);
             if (_row.Phase == FarmLifecyclePhase.Job) Txt_Code.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, hasParameters ? 246 : 550);
             Txt_Code.enableAutoSizing = true; Txt_Code.fontSizeMin = 16; Txt_Code.fontSizeMax = 21;
             if (hasParameters && _row.Method != FarmMethod.TryStartJob)
             {
-                Txt_Code.text = "无人机[" + _row.ReceiverSlot + "]." + FarmInstructionFormatter.MethodName(_row.Method) + "(";
+                Txt_Code.text = (_workspace.Level < 6 ? "无人机" : "无人机[" + _row.ReceiverSlot + "]")
+                    + "." + FarmInstructionFormatter.MethodName(_row.Method) + "(";
                 string argument = _row.NeedsTarget
-                    ? (_row.TargetId.IsValid ? FarmInstructionFormatter.ObjectName(_row.TargetId)
+                    ? (_row.TargetId.IsValid ? (_workspace.Level < 6 ? FarmHarvestGuide.ObjectName(_row.TargetId) : FarmInstructionFormatter.ObjectName(_row.TargetId))
                         + (_workspace.IsFieldReferenceAvailable(_row.TargetId) ? "" : "（不可用）") : "[拖入或选择田地]")
                     : FarmResultText.CropName(_row.CropId);
                 _slotView.Present(argument, true);

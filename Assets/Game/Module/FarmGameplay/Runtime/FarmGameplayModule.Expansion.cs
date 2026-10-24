@@ -9,7 +9,7 @@ namespace Game.FarmGameplay
         public bool ExpansionUnlocked => _session?.Expanded ?? false;
         public FarmOperationResult SellCrops()
         {
-            if (!CanUseExecutionControls() || Learning.Level < 4) return new FarmOperationResult(FarmResultCode.Busy);
+            if (!CanUseExecutionControls() || !Learning.Allows(FarmMethod.SellCrops)) return new FarmOperationResult(FarmResultCode.Busy);
             var result = _session.SellCrops();
             if (result.Succeeded)
             { SaveProgress(); _workspace.RecordControl("主控中心.出售作物()：售出 " + result.Quantity + "，获得 " + result.Coins + " 金币。"); }
@@ -24,7 +24,7 @@ namespace Game.FarmGameplay
                 _binding.LockedField.SetExpanded(true); _workspace.RefreshAvailability();
                 ApplyLearningVisibility();
                 _sceneActions.PresentWorld(); SaveProgress();
-                _workspace.RecordControl("第三块田与土豆已解锁；土豆仅在湿润时生长。");
+                _workspace.RecordControl("第三块田已解锁；先使用已有作物继续生产。");
             }
             RefreshExecutionView(); return result;
         }

@@ -14,6 +14,7 @@ namespace Game.UI
         #region 内部参数
         private FarmWorkspace _workspace;
         private FarmMethod _method;
+        internal FarmMethod Method => _method;
         internal bool IsUnlocked => _workspace != null && _workspace.IsMethodUnlocked(_method);
         internal bool IsCondition => new FarmInstruction(FarmLifecyclePhase.Job, 0, _method).IsCondition;
         private string _definitionId;

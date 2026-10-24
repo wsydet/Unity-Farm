@@ -68,7 +68,7 @@ namespace Game.Farm
                 if (!_world.TryGetPlot(row.TargetId, out var plot)) { CurrentInstruction = row; AbortJob("判断目标不存在。"); return; }
                 bool value = row.Method == FarmMethod.IfReady ? plot.Phase == FarmPlotPhase.Ready
                     : row.Method == FarmMethod.IfEmpty ? plot.Phase == FarmPlotPhase.Empty : !plot.IsWet;
-                Emit(row, new FarmOperationResult(FarmResultCode.Success, "条件 = " + (value ? "true" : "false"), targetId: row.TargetId));
+                Emit(row, new FarmOperationResult(FarmResultCode.Success, "条件 = " + (value ? "true" : "false"), targetId: row.TargetId, plotPhase: plot.Phase, conditionValue: value));
                 _actionIndex = value ? _actionIndex + 1 : AfterBlock(false, true);
             }
             else if (row.Method == FarmMethod.Else) _actionIndex = AfterBlock(false, false);

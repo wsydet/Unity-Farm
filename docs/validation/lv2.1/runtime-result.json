@@ -1,0 +1,53 @@
+{
+  "completion": {
+    "success": true,
+    "message": "Code executed successfully.",
+    "data": {
+      "result": {
+        "level": 3,
+        "running": true,
+        "stock": 3,
+        "coins": 0,
+        "help": 0,
+        "result": "小麦 +3 · 库存 3 · 可售 6 金币\n收获没有增加金币",
+        "callLibrary": false,
+        "functionTools": false,
+        "clock": false,
+        "update": false
+      },
+      "compiler": "codedom"
+    }
+  },
+  "legacy": {
+    "success": true,
+    "message": "Code executed successfully.",
+    "data": {
+      "result": {
+        "level": 6,
+        "start": 2,
+        "functions": 1,
+        "body": 2,
+        "id": "0b7debf557634df9a2b707f9dfa4eebe",
+        "guide": false,
+        "goal": false,
+        "programTab": true,
+        "coins": 0,
+        "stock": 3
+      },
+      "compiler": "codedom"
+    }
+  },
+  "compile": {
+    "success": true,
+    "message": "Code executed successfully.",
+    "data": {
+      "result": {
+        "compiling": false,
+        "updating": false,
+        "ui": "2644e1b1-397d-4c50-82d3-74be03153d4d",
+        "guide": "4782d194-bc9d-4440-a4d1-17d86c71a679"
+      },
+      "compiler": "codedom"
+    }
+  }
+}

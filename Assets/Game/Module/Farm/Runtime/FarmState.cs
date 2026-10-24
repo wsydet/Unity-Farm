@@ -15,19 +15,21 @@ namespace Game.Farm
         public FarmPlotPhase Phase { get; }
         public decimal GrowthRemaining { get; }
         public decimal WetRemaining { get; }
+        public string BatchId { get; }
+        public decimal DrySeconds { get; }
         public bool IsWet => WetRemaining > 0;
         #endregion
 
         // --------------------------------------------------------
         #region 内部方法
         internal FarmPlotState(FarmId id, FarmId cropId, FarmPlotPhase phase,
-            decimal growthRemaining, decimal wetRemaining)
+            decimal growthRemaining, decimal wetRemaining, string batchId = null, decimal drySeconds = 0)
         {
             Id = id; CropId = cropId; Phase = phase;
-            GrowthRemaining = growthRemaining; WetRemaining = wetRemaining;
+            GrowthRemaining = growthRemaining; WetRemaining = wetRemaining; BatchId = batchId; DrySeconds = drySeconds;
         }
 
-        internal FarmPlotState Copy() => new FarmPlotState(Id, CropId, Phase, GrowthRemaining, WetRemaining);
+        internal FarmPlotState Copy() => new FarmPlotState(Id, CropId, Phase, GrowthRemaining, WetRemaining, BatchId, DrySeconds);
 
         internal FarmPlotState Advance(decimal seconds, FarmRulesConfig rules, bool requiresWater = false)
         {
@@ -45,7 +47,8 @@ namespace Game.Farm
             }
             return new FarmPlotState(Id, CropId,
                 Phase == FarmPlotPhase.Growing && remaining == 0 ? FarmPlotPhase.Ready : Phase,
-                remaining, Math.Max(0, WetRemaining - seconds));
+                remaining, Math.Max(0, WetRemaining - seconds), BatchId,
+                checked(DrySeconds + (requiresWater && Phase == FarmPlotPhase.Growing && remaining > 0 ? seconds - wetSeconds : 0)));
         }
         #endregion
     }
@@ -99,6 +102,7 @@ namespace Game.Farm
     {
         #region 内部参数
         internal object Owner { get; }
+        internal FarmEconomySave Economy { get; }
         public decimal ElapsedSeconds { get; }
         public IReadOnlyList<FarmPlotState> Plots { get; }
         public IReadOnlyList<FarmDroneState> Drones { get; }
@@ -107,9 +111,9 @@ namespace Game.Farm
         // --------------------------------------------------------
         #region 内部方法
         internal FarmWorldSnapshot(object owner, decimal elapsed, IList<FarmPlotState> plots,
-            IList<FarmDroneState> drones, FarmProgressState progress)
+            IList<FarmDroneState> drones, FarmProgressState progress, FarmEconomySave economy)
         {
-            Owner = owner; ElapsedSeconds = elapsed;
+            Owner = owner; ElapsedSeconds = elapsed; Economy = economy.Copy();
             var plotCopies = new List<FarmPlotState>();
             foreach (FarmPlotState plot in plots) plotCopies.Add(plot.Copy());
             var droneCopies = new List<FarmDroneState>();

@@ -106,6 +106,7 @@ namespace Game.Farm
             if (instruction == null || instruction.MethodId == null || instruction.Order < 0
                 || !Enum.IsDefined(typeof(FarmLifecyclePhase), instruction.Phase))
                 return new FarmOperationResult(FarmResultCode.InvalidInstruction);
+            if (!(_world.MethodAllowed?.Invoke(instruction.Method) ?? true)) return new FarmOperationResult(FarmResultCode.InvalidInstruction, "当前能力尚未开放。");
             if (instruction.IsControllerMethod)
                 return new FarmOperationResult(instruction.ReceiverSlot == 0 && instruction.TargetId.Value == null
                     && instruction.CropId.Value == null && instruction.CalledDefinitionId == null

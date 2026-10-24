@@ -123,19 +123,21 @@ namespace Game.Farm
                 return Result(FarmResultCode.InvalidConfiguration, droneId, plotId, cropId);
             if (!IsCropUnlocked(crop.Id)) return Result(FarmResultCode.CropLocked, droneId, plotId, cropId);
             if (plot.Phase != FarmPlotPhase.Empty) return Result(FarmResultCode.Occupied, droneId, plotId, cropId);
+            string batch = Guid.NewGuid().ToString("N");
             _plots.Replace(plotId, new FarmPlotState(plotId, cropId, FarmPlotPhase.Growing,
-                crop.GrowthSeconds, plot.WetRemaining));
-            return Result(FarmResultCode.Success, droneId, plotId, cropId);
+                crop.GrowthSeconds, plot.WetRemaining, batch));
+            return new FarmOperationResult(FarmResultCode.Success, receiverId: droneId, targetId: plotId, cropId: cropId, batch: batch);
         }
 
         public FarmOperationResult Water(FarmId droneId, FarmId plotId)
         {
+            if (!(MethodAllowed?.Invoke(FarmMethod.Water) ?? true)) return new FarmOperationResult(FarmResultCode.InvalidInstruction, "浇水尚未开放。");
             FarmResultCode code = Resolve(droneId, plotId, out _, out FarmPlotState plot);
             if (code != FarmResultCode.Success) return Result(code, droneId, plotId);
             _plots.Replace(plotId, new FarmPlotState(plot.Id, plot.CropId, plot.Phase,
-                plot.GrowthRemaining, Configuration.Rules.WetDurationSeconds));
+                plot.GrowthRemaining, Configuration.Rules.WetDurationSeconds, plot.BatchId, plot.DrySeconds));
             return new FarmOperationResult(FarmResultCode.Success, receiverId: droneId,
-                targetId: plotId, cropId: plot.CropId, refreshed: plot.IsWet);
+                targetId: plotId, cropId: plot.CropId, refreshed: plot.IsWet, batch: plot.BatchId, plotPhase: plot.Phase);
         }
 
         public FarmOperationResult Harvest(FarmId droneId, FarmId plotId, FarmId cropId)
@@ -162,7 +164,7 @@ namespace Game.Farm
                 _plots.Replace(plotId, empty);
                 Progress = progress;
                 return new FarmOperationResult(FarmResultCode.Success, receiverId: droneId,
-                    targetId: plotId, cropId: cropId, quantity: crop.YieldAmount);
+                    targetId: plotId, cropId: cropId, quantity: crop.YieldAmount, batch: plot.BatchId);
             }
             catch (OverflowException) { return Result(FarmResultCode.NumericOverflow, droneId, plotId, cropId); }
         }
@@ -197,7 +199,7 @@ namespace Game.Farm
             foreach (FarmId id in _plots.GetIds()) { _plots.TryGet(id, out FarmPlotState plot); plots.Add(plot); }
             var drones = new List<FarmDroneState>();
             foreach (FarmId id in _drones.GetIds()) { _drones.TryGet(id, out FarmDroneState drone); drones.Add(drone); }
-            return new FarmWorldSnapshot(_snapshotOwner, ElapsedSeconds, plots, drones, Progress);
+            return new FarmWorldSnapshot(_snapshotOwner, ElapsedSeconds, plots, drones, Progress, _economy);
         }
 
         public FarmOperationResult RestoreSnapshot(FarmWorldSnapshot snapshot)
@@ -209,7 +211,7 @@ namespace Game.Farm
             var drones = new FarmObjectRegistry<FarmDroneState>();
             foreach (FarmDroneState drone in snapshot.Drones) drones.Register(drone.Id, drone.Copy());
             FarmProgressState progress = snapshot.Progress.Copy();
-            _plots = plots; _drones = drones; Progress = progress; ElapsedSeconds = snapshot.ElapsedSeconds;
+            _plots = plots; _drones = drones; Progress = progress; ElapsedSeconds = snapshot.ElapsedSeconds; _economy = snapshot.Economy.Copy();
             return new FarmOperationResult(FarmResultCode.Success);
         }
         #endregion

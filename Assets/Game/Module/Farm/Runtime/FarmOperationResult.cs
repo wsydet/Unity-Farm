@@ -25,6 +25,10 @@ namespace Game.Farm
         public long Quantity { get; }
         public long Coins { get; }
         public bool Refreshed { get; }
+        public string BatchId { get; }
+        public FarmPlotPhase? PlotPhase { get; }
+        public bool? ConditionValue { get; }
+        public IReadOnlyList<FarmSaleLine> Sales { get; }
         public IReadOnlyList<FarmId> MaturedPlots => _maturedPlots ?? Array.Empty<FarmId>();
         #endregion
 
@@ -32,9 +36,10 @@ namespace Game.Farm
         #region 外部方法
         public FarmOperationResult(FarmResultCode code, string detail = null,
             FarmId receiverId = default, FarmId targetId = default, FarmId cropId = default,
-            long quantity = 0, long coins = 0, bool refreshed = false, IList<FarmId> maturedPlots = null)
+            long quantity = 0, long coins = 0, bool refreshed = false, IList<FarmId> maturedPlots = null, string batch = null, FarmPlotPhase? plotPhase = null, bool? conditionValue = null, IList<FarmSaleLine> sales = null)
         {
-            Code = code;
+            Code = code; BatchId = batch; PlotPhase = plotPhase; ConditionValue = conditionValue;
+            Sales = sales == null ? Array.Empty<FarmSaleLine>() : new List<FarmSaleLine>(sales).AsReadOnly();
             Detail = detail;
             ReceiverId = receiverId;
             TargetId = targetId;

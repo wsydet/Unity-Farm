@@ -37,18 +37,8 @@ namespace Game.FarmWorkbench
         public FarmProgramCommands Commands { get; }
         public Func<int> LearningLevel { get; set; }
         public int Level => LearningLevel?.Invoke() ?? 6;
-        public bool IsMethodUnlocked(FarmMethod method)
-        {
-            switch (method)
-            {
-                case FarmMethod.ReportStatus: return true;
-                case FarmMethod.MoveTo: case FarmMethod.Harvest: case FarmMethod.TryStartJob: return Level >= 2;
-                case FarmMethod.Plant: return Level >= 3;
-                case FarmMethod.Water: case FarmMethod.SellCrops: case FarmMethod.BuyExpansion: return Level >= 4;
-                case FarmMethod.ForEachField: case FarmMethod.EndForEach: return Level >= 6;
-                default: return Level >= 5;
-            }
-        }
+        public Func<FarmMethod, bool> Capability { get; set; }
+        public bool IsMethodUnlocked(FarmMethod method) => Capability?.Invoke(method) ?? FarmLearningProgress.AllowsAt(Level, method);
         public bool IsPhaseUnlocked(FarmLifecyclePhase phase) => phase == FarmLifecyclePhase.Start || Level >= (phase == FarmLifecyclePhase.Job ? 2 : 3);
         public bool IsFieldUnlocked(FarmId id) => id.Value == "field_1" || (id.Value == "field_2" && Level >= 3) || (id.Value == "field_3" && Level >= 4 && _world.Expanded) || (id.Value == "parameter.field" && Level >= 6);
         private FarmOperationResult Locked() => new FarmOperationResult(FarmResultCode.InvalidInstruction, "请先完成当前等级目标。");
@@ -247,6 +237,9 @@ namespace Game.FarmWorkbench
             if (!row.NeedsTarget && !row.NeedsCrop) return new FarmOperationResult(FarmResultCode.InvalidInstruction, "该方法没有参数。");
             if (!ReceiverValid(row.ReceiverSlot)) return new FarmOperationResult(FarmResultCode.ReceiverMissing);
             Pending = new FarmParameterDraft(row.Phase, row.Method, index, row.ReceiverSlot, _receivers[row.ReceiverSlot], Revision, row, row.DefinitionId);
+            if (row.Method == FarmMethod.TryStartJob)
+                foreach (var action in FindDefinition(row.CalledDefinitionId).Body)
+                    if (action.CropId.Value == "parameter.crop") Pending.CallUsesCrop = true;
             Changed?.Invoke();
             return check;
         }
@@ -260,6 +253,7 @@ namespace Game.FarmWorkbench
                 return new FarmOperationResult(FarmResultCode.ReceiverMissing);
             if (draft.Phase == FarmLifecyclePhase.Job && draft.DefinitionId != SelectedDefinitionId)
                 return new FarmOperationResult(FarmResultCode.InvalidInstruction, "编辑目标已变化。");
+            if (draft.Method == FarmMethod.TryStartJob && !draft.NeedsCrop) crop = draft.Original.CropId;
             var row = new FarmInstruction(draft.Phase, slot, draft.Method, target, crop, draft.Index, draft.DefinitionId, draft.Original?.CalledDefinitionId);
             check = Validate(row); if (!check.Succeeded) return check;
             var list = ListFor(draft.Phase);

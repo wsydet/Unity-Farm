@@ -23,7 +23,7 @@ namespace Game.FarmGameplay
                 world.RegisterPlot(new FarmId("field_1"), old.RecoveryPhase(new FarmId("wheat")), new FarmId("wheat"));
                 world.RegisterPlot(new FarmId("field_2"), old.RecoveryPhase(new FarmId("carrot")), new FarmId("carrot"));
                 world.RegisterDrone(new FarmId("drone_a"));
-                var record = world.ExportSave(); record.coins = old.coins;
+                var record = world.ExportSave(); record.version = 2; record.coins = old.coins;
                 foreach (var crop in record.crops)
                 {
                     crop.yield = crop.id == "wheat" ? old.wheatYield : crop.id == "carrot" ? old.carrotYield : 0;

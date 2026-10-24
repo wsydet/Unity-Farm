@@ -94,6 +94,7 @@ namespace Game.FarmWorkbench
                 case FarmMethod.Water: return (result.Refreshed ? "刷新湿润" : "浇水成功") + "\n生长 +"
                     + ((_world.Configuration.Rules.WetGrowthMultiplier - 1) * 100).ToString("0.#") + "%";
                 case FarmMethod.MoveTo: return "无人机已到达";
+                case FarmMethod.ReportStatus: return "状态已收到";
                 default: return "状态报告\n" + (result.TargetId.IsValid ? FarmInstructionFormatter.ObjectName(result.TargetId) : "尚未到达农田");
             }
         }

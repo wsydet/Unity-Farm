@@ -1,0 +1,11 @@
+{"source":"MCP runtime business API smoke; NOT mouse acceptance","stage":"A","level":1,"reference":null,"rows":0,"workbench":false,"inspector":false,"help":false,"goal":"连接这架无人机 · 点击农场中的无人机"}
+{"stage":"B","workbench":true,"program":false,"method":false,"height":180.0,"inspectorHeight":200.0}
+{"stage":"C","success":true,"program":true,"start":true,"methods":true,"run":false,"level":1}
+{"stage":"D","Succeeded":true,"level":1,"helpSeen":0,"run":true,"rows":1}
+{"stage":"E","level":2,"running":true,"seen":0,"start":1,"program":true,"stop":true}
+{"stage":"repeat-stop","level":2,"coinsBefore":0,"coinsAfter":0,"running":false,"rows":1}
+{"stage":"restore","folded":true,"restored":true,"deleted":true,"reconnected":true}
+Removed/re-added report: True, level before run: 1
+{"stage":"final-E","level":2,"running":true,"seen":0,"stop":true,"log":false,"clock":false}
+{"stage":"reload","level":2,"rows":1,"receiver":"drone_a","running":false}
+{"stage":"legacy-fixture","level":6,"rows":1,"receiver":"drone_a","running":false,"functions":true,"intro":false}

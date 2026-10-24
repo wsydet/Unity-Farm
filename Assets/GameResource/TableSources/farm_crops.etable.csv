@@ -1,4 +1,4 @@
 id,display_name,growth_seconds,yield_amount,unit_price,unlocked,requires_water
 wheat,小麦,30,3,2,true,false
 carrot,胡萝卜,20,2,3,true,false
-potato,土豆,45,4,3,false,true
+potato,土豆,45,4,5,false,true

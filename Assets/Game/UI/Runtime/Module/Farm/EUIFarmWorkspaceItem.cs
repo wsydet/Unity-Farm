@@ -46,7 +46,11 @@ namespace Game.UI
         #region 内部方法
         private void ClearStart() { Report(_workspace.Clear(FarmLifecyclePhase.Start)); }
         private void ClearUpdate() { Report(_workspace.Commands.ClearCurrentDocument()); }
-        private void CloseContext() { _module.ClearWorkspaceSelection(); }
+        private void CloseContext()
+        {
+            if (FirstRun || HarvestGuided || CourseGuided) _introFolded = true;
+            _drag.CancelAll(); _module.ClearWorkspaceSelection();
+        }
         private void ToggleLog()
         {
             _logExpanded = !_logExpanded;
@@ -61,11 +65,16 @@ namespace Game.UI
         private void Report(FarmOperationResult result)
         {
             if (_released) return;
+            _introError = result.Succeeded ? null : FarmViewItems.Error(result);
             Txt_EditHint.text = result.Succeeded ? DefaultHint() : FarmViewItems.Error(result);
+            if (HarvestGuided || CourseGuided) RefreshDesktop();
         }
 
         private string DefaultHint()
         {
+            if (FirstRun) return FirstRunHint();
+            if (HarvestGuided) return HarvestState.Hint;
+            if (_connectionReceived && _workspace.Level == 2) return "状态已收到 · " + _module.Learning.Goal;
             string goal = _module.GuideHint;
             return string.IsNullOrEmpty(goal) ? InteractionHint() : goal;
         }
@@ -84,6 +93,7 @@ namespace Game.UI
         private void Refresh()
         {
             if (_released || _workspace == null || _workspace.IsDisposed) return;
+            if (PrepareCourseDocument() || PrepareHarvestDocument()) return;
             bool editable = _workspace.CanEdit && _workspace.Pending == null;
             Btn_ClearStart.interactable = editable && _workspace.Start.Count > 0;
             Btn_ClearUpdate.interactable = editable && (_workspace.SelectedDefinitionId == null ? _workspace.Update.Count : _workspace.DefinitionBody.Count) > 0;
@@ -261,6 +271,7 @@ namespace Game.UI
             UpdateDrop.Configure(_drag, data => LifecycleDrop(data, _workspace.SelectedDefinitionId == null ? FarmLifecyclePhase.Update : FarmLifecyclePhase.Job), Cg_UpdateAccept, Cg_UpdateReject);
             Btn_ClearStart.onClick.AddListener(ClearStart); Btn_ClearUpdate.onClick.AddListener(ClearUpdate);
             Btn_CloseContext.onClick.AddListener(CloseContext); Btn_ToggleLog.onClick.AddListener(ToggleLog);
+            BindCourse();
             BindExecutionControls();
             _logPanel = (RectTransform)Scroll_Log.transform.parent;
             _collapsedLogHeight = _logPanel.rect.height;

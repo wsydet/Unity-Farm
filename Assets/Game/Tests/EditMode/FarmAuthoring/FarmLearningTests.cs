@@ -32,20 +32,22 @@ namespace Game.FarmWorkbench.Tests
                 new[] { new FarmJobDefinition("work", "我的函数", 1, body) }).Succeeded);
             return runner;
         }
-        [Test] public void NewGameRequiresRealReportAndShowsEachTutorialOnlyOnce()
+        [Test] public void NewGameRequiresRealReportWithoutReadingHelp()
         {
             var p = new FarmLearningProgress(); Assert.That(p.NeedsTutorial);
             var runner = new FarmLifecycleRunner(World());
             bool reference = true;
             runner.InstructionCompleted += report => p.Observe(report, null, FarmLifecyclePhase.Start, reference);
             var rows = new[] { new FarmInstruction(FarmLifecyclePhase.Start, 0, FarmMethod.ReportStatus) };
+            Assert.That(p.Level, Is.EqualTo(1), "Creating the report card cannot complete Lv.1");
+            reference = false;
             runner.Run(new[] { Id("drone_a") }, rows); runner.Stop();
-            Assert.That(p.Level, Is.EqualTo(1));
-            p.seenLevel = 1;
-            reference = false; runner.Run(new[] { Id("drone_a") }, rows); runner.Stop();
             Assert.That(p.Level, Is.EqualTo(1));
             reference = true; runner.Run(new[] { Id("drone_a") }, rows);
             Assert.That(p.Level, Is.EqualTo(2)); Assert.That(p.NeedsTutorial);
+            Assert.That(runner.IsRunning, Is.True, "Level advancement must not stop execution");
+            runner.Stop(); runner.Run(new[] { Id("drone_a") }, rows);
+            Assert.That(p.completed, Is.EqualTo(1), "Repeated reports cannot advance the next level");
             p.seenLevel = 2; Assert.That(p.NeedsTutorial, Is.False);
         }
         [Test] public void FirstFunctionRequiresStartMovementAndSuccessfulHarvest()
@@ -113,20 +115,20 @@ namespace Game.FarmWorkbench.Tests
         [Test] public void ContinuousProductionNeedsBothFieldsAndUpdateNotStart()
         {
             var rows = new[] { Row(FarmMethod.MoveTo, 0, "field_1"), Row(FarmMethod.Harvest, 1), Row(FarmMethod.Plant, 2, crop: "wheat"),
-                Row(FarmMethod.MoveTo, 3, "field_2"), Row(FarmMethod.Harvest, 4), Row(FarmMethod.Plant, 5, crop: "carrot") };
+                Row(FarmMethod.MoveTo, 3, "field_2"), Row(FarmMethod.Harvest, 4), Row(FarmMethod.Plant, 5, crop: "carrot"), Row(FarmMethod.SellCrops, 6) };
             var p = new FarmLearningProgress { completed = 2, seenLevel = 3 };
             Run(World(), p, FarmLifecyclePhase.Start, rows); Assert.That(p.firstHarvests, Is.Zero);
             var world = World(); var runner = Run(world, p, FarmLifecyclePhase.Update, rows);
             for (int i = 0; i < 8 && p.Level == 3; i++) { world.Advance(1); runner.Advance(1); }
             Assert.That(p.Level, Is.EqualTo(4)); Assert.That(p.NeedsTutorial);
         }
-        [Test] public void ThirdFieldRequiresActualWateredPotatoHarvest()
+        [Test] public void UnconditionalWaterCannotCompleteSustainedPotatoMaintenance()
         {
-            var p = new FarmLearningProgress { completed = 3, seenLevel = 4 };
+            var p = new FarmLearningProgress { completed = 4, seenLevel = 5 };
             var world = World(true);
             var runner = Run(world, p, FarmLifecyclePhase.Update, Row(FarmMethod.MoveTo, 0, "field_3"), Row(FarmMethod.Harvest, 1),
                 Row(FarmMethod.Plant, 2, crop: "potato"), Row(FarmMethod.Water, 3, "field_3"));
-            for (int i = 0; i < 8 && p.Level == 4; i++) { world.Advance(1); runner.Advance(1); }
+            for (int i = 0; i < 8; i++) { world.Advance(1); runner.Advance(1); }
             Assert.That(p.Level, Is.EqualTo(5));
         }
         [Test] public void UnusedConditionsCannotCompleteConditionGoal()
@@ -137,7 +139,7 @@ namespace Game.FarmWorkbench.Tests
             Run(World(), p, FarmLifecyclePhase.Start, Row(FarmMethod.IfReady, 0, "field_1"), Row(FarmMethod.Harvest, 1), Row(FarmMethod.EndIf, 2),
                 Row(FarmMethod.IfEmpty, 3, "field_1"), Row(FarmMethod.Plant, 4, crop: "wheat"), Row(FarmMethod.EndIf, 5),
                 Row(FarmMethod.IfDry, 6, "field_1"), Row(FarmMethod.Water, 7, "field_1"), Row(FarmMethod.EndIf, 8));
-            Assert.That(p.Level, Is.EqualTo(6));
+            Assert.That(p.Level, Is.EqualTo(5), "Wheat actions and one water cannot prove a maintained potato batch");
         }
         [Test] public void CollectionGoalRequiresParameterAcrossAllThreeFieldsInOneJob()
         {
@@ -145,7 +147,7 @@ namespace Game.FarmWorkbench.Tests
             Run(World(true), p, FarmLifecyclePhase.Start, Row(FarmMethod.ForEachField, 0), Row(FarmMethod.MoveTo, 1, "field_1"), Row(FarmMethod.Water, 2, "field_1"), Row(FarmMethod.EndForEach, 3));
             Assert.That(p.Finished, Is.False);
             Run(World(true), p, FarmLifecyclePhase.Start, Row(FarmMethod.ForEachField, 0), Row(FarmMethod.MoveTo, 1, "parameter.field"), Row(FarmMethod.Water, 2, "parameter.field"), Row(FarmMethod.EndForEach, 3));
-            Assert.That(p.Finished); Assert.That(p.Level, Is.EqualTo(6));
+            Assert.That(p.Finished, Is.False, "A watering exercise alone cannot replace production and sales"); Assert.That(p.Level, Is.EqualTo(6));
         }
         private sealed class Scene : IFarmSceneObjects
         {

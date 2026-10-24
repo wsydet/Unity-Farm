@@ -10,7 +10,7 @@ namespace Game.FarmGameplay
 {
     [Serializable] public sealed class FarmPlayerSave
     {
-        public int version = 2;
+        public int version = 3;
         public long savedUtcTicks;
         public bool tutorialCompleted;
         public double playSeconds;
@@ -44,6 +44,27 @@ namespace Game.FarmGameplay
             if (Read(path + ".bak", out save, out _)) { error = "已从上一版备份恢复。"; return true; }
             error = primaryError; return false;
         }
+        public bool TryReadValidated(int slot, out FarmPlayerSave save, out string error)
+        {
+            string primary = PathFor(slot); string failure = null;
+            foreach (string candidate in new[] { primary, primary + ".bak" })
+            {
+                if (!Read(candidate, out var current, out var readError)) { failure = failure ?? readError; continue; }
+                if (!FarmSaveMigration.Validate(current, out var invalid)) { failure = failure ?? invalid; continue; }
+                try
+                {
+                    if (current.version < 3 || current.world.version < 3 || current.learningVersion < 2)
+                    {
+                        string backup = primary + ".pre-v3.json";
+                        if (!File.Exists(backup)) File.Copy(candidate, backup);
+                    }
+                    save = current; error = candidate == primary ? null : "主档无效，已从完整验证的备份恢复。"; return true;
+                }
+                catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
+                { save = null; error = "迁移前备份失败：" + ex.Message; return false; }
+            }
+            save = null; error = failure; return false;
+        }
         private static bool Read(string path, out FarmPlayerSave save, out string error)
         {
             save = null; error = null;
@@ -55,13 +76,13 @@ namespace Game.FarmGameplay
                 if (envelope == null || string.IsNullOrEmpty(envelope.payload) || Hash(envelope.payload) != envelope.checksum)
                     throw new InvalidDataException("存档校验失败。");
                 save = JsonUtility.FromJson<FarmPlayerSave>(envelope.payload);
-                if (save == null || save.version != 2 || save.world == null || save.program == null
+                if (save == null || (save.version != 2 && save.version != 3) || save.world == null || save.program == null
                     || save.world.plots == null || save.world.crops == null
                     || save.program.start == null || save.program.update == null || save.program.definitions == null
                     || double.IsNaN(save.playSeconds) || double.IsInfinity(save.playSeconds) || save.playSeconds < 0 || save.playSeconds > 315576000000d
                     || save.automationLevel < 0 || save.automationLevel > 6
-                    || save.learningVersion < 0 || save.learningVersion > 1
-                    || (save.learningVersion == 1 && (save.learning == null || !save.learning.IsValid))
+                    || save.learningVersion < 0 || save.learningVersion > 2
+                    || (save.learningVersion >= 1 && (save.learning == null || !save.learning.IsValid))
                     || save.savedUtcTicks <= 0 || save.savedUtcTicks > DateTime.MaxValue.Ticks)
                     throw new InvalidDataException("不支持的存档格式。");
                 return true;
@@ -107,8 +128,7 @@ namespace Game.FarmGameplay
         { if (slot < 0 || slot >= FarmSaveStore.SlotCount) throw new ArgumentOutOfRangeException(nameof(slot)); ActiveSlot = slot; Pending = null; LastError = null; }
         public static bool Load(int slot)
         {
-            if (!Store.TryRead(slot, out var save, out var error)) { LastError = error ?? "存档不存在。"; return false; }
-            if (!FarmSaveMigration.Validate(save, out var invalid)) { LastError = "无法载入：" + invalid; return false; }
+            if (!Store.TryReadValidated(slot, out var save, out var error)) { LastError = error ?? "存档不存在。"; return false; }
             ActiveSlot = slot; Pending = save; LastError = error; return true;
         }
         public static bool Save(FarmPlayerSave save)

@@ -69,7 +69,7 @@ namespace Game.Farm
         #region 内部方法
         private void Emit(FarmInstruction row, FarmOperationResult result)
         {
-            var outcome = new FarmInstructionOutcome(row, result, RunId, CurrentJobId);
+            var outcome = Evidence(row, result);
             _outcomes.Add(outcome); InstructionCompleted?.Invoke(outcome);
         }
 
@@ -90,7 +90,9 @@ namespace Game.Farm
                 if (_presenting) { _actionIndex++; _presenting = false; CurrentInstruction = null; }
                 if (_actionIndex >= _job.Body.Count)
                 {
-                    CountCompletedJob(); JobsCompletedCount++; _job = null; CurrentInstruction = null; CurrentJobId = 0; return;
+                    CountCompletedJob(); JobsCompletedCount++;
+                    JobCompleted?.Invoke(new FarmJobEvidence(_job, _jobOrigin, _jobInitialLocation, _jobEvidence));
+                    _job = null; CurrentInstruction = null; CurrentJobId = 0; return;
                 }
                 var source = _job.Body[_actionIndex];
                 if (source.IsControl) { ExecuteControl(source); continue; }
@@ -119,7 +121,7 @@ namespace Game.Farm
             if (result.Code == FarmResultCode.ReceiverMissing || result.Code == FarmResultCode.TargetNotFound
                 || (row.Method == FarmMethod.MoveTo && !result.Succeeded))
             { AbortJob(result.Detail ?? result.Code.ToString(), result); return; }
-            var outcome = new FarmInstructionOutcome(row, result, RunId, CurrentJobId);
+            var outcome = Evidence(row, result);
             _presenting = true;
             _wait = _actions?.Present(outcome);
             _outcomes.Add(outcome); InstructionCompleted?.Invoke(outcome);

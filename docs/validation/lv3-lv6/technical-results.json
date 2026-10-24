@@ -1,0 +1,612 @@
+{
+  "courseFinalTests": {
+    "result": {
+      "success": true,
+      "message": "Test job status retrieved.",
+      "error": null,
+      "data": {
+        "job_id": "70286362080449d296a931994f8b856a",
+        "status": "succeeded",
+        "mode": "EditMode",
+        "started_unix_ms": 1792771459404,
+        "finished_unix_ms": 1792771467859,
+        "last_update_unix_ms": 1792771467859,
+        "progress": {
+          "completed": 52,
+          "total": 52,
+          "current_test_full_name": null,
+          "current_test_started_unix_ms": 1792771467599,
+          "last_finished_test_full_name": "Game.FarmWorkbench.Tests.FarmLearningTests.UpdateCannotSupplyFirstFunctionFacts",
+          "last_finished_unix_ms": 1792771467599,
+          "stuck_suspected": false,
+          "editor_is_focused": false,
+          "run_in_background": null,
+          "focus_nudge_attempts": null,
+          "focus_nudge_limit": null,
+          "focus_nudge_status": null,
+          "blocked_reason": null,
+          "failures_so_far": [],
+          "failures_capped": false
+        },
+        "error": null,
+        "result": {
+          "mode": "EditMode",
+          "summary": {
+            "total": 52,
+            "passed": 52,
+            "failed": 0,
+            "skipped": 0,
+            "durationSeconds": 2.6178053,
+            "resultState": "Passed"
+          },
+          "results": [
+            {
+              "name": "ControllerCardsNeedNoDrone_AndClockDoesNotWrapAtOneDay",
+              "fullName": "Game.Farm.Tests.FarmExpansionTests.ControllerCardsNeedNoDrone_AndClockDoesNotWrapAtOneDay",
+              "state": "Passed",
+              "durationSeconds": 0.0692822,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "ExpansionChargesOnce_UnlocksWaterDependentPotato",
+              "fullName": "Game.Farm.Tests.FarmExpansionTests.ExpansionChargesOnce_UnlocksWaterDependentPotato",
+              "state": "Passed",
+              "durationSeconds": 0.0085956,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "FalseBranchSkipsHarvest_ElseRuns_AndCallFieldIsResolved",
+              "fullName": "Game.Farm.Tests.FarmExpansionTests.FalseBranchSkipsHarvest_ElseRuns_AndCallFieldIsResolved",
+              "state": "Passed",
+              "durationSeconds": 0.0052049,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "ForEachReadsConditionsAndUsesParametersAcrossUnlockedFields",
+              "fullName": "Game.Farm.Tests.FarmExpansionTests.ForEachReadsConditionsAndUsesParametersAcrossUnlockedFields",
+              "state": "Passed",
+              "durationSeconds": 0.0012865,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "HarvestStoresGoods_SaleIsExplicit_AndCannotPayTwice",
+              "fullName": "Game.Farm.Tests.FarmExpansionTests.HarvestStoresGoods_SaleIsExplicit_AndCannotPayTwice",
+              "state": "Passed",
+              "durationSeconds": 0.0007122,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "InvalidSaveIsRejectedAtomically",
+              "fullName": "Game.Farm.Tests.FarmExpansionTests.InvalidSaveIsRejectedAtomically",
+              "state": "Passed",
+              "durationSeconds": 0.0034301,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "ProgramCanSellExpandAndMaintainNewFieldWithoutStopping",
+              "fullName": "Game.Farm.Tests.FarmExpansionTests.ProgramCanSellExpandAndMaintainNewFieldWithoutStopping",
+              "state": "Passed",
+              "durationSeconds": 0.0021124,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "ResetRestoresBothSoldCoinsAndInventoryWithoutDuplication",
+              "fullName": "Game.Farm.Tests.FarmExpansionTests.ResetRestoresBothSoldCoinsAndInventoryWithoutDuplication",
+              "state": "Passed",
+              "durationSeconds": 0.0004932,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "SaveRoundTripPreservesWorldInventoryExpansionAndTimers",
+              "fullName": "Game.Farm.Tests.FarmExpansionTests.SaveRoundTripPreservesWorldInventoryExpansionAndTimers",
+              "state": "Passed",
+              "durationSeconds": 0.0009943,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "UnclosedAndCrossedBlocksFailBeforeExecution",
+              "fullName": "Game.Farm.Tests.FarmExpansionTests.UnclosedAndCrossedBlocksFailBeforeExecution",
+              "state": "Passed",
+              "durationSeconds": 0.0002458,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "LeavingCompactModeRestoresParentVisibilityAndOriginalRects(False)",
+              "fullName": "Game.FarmWorkbench.Tests.FarmFirstRunAssetTests.LeavingCompactModeRestoresParentVisibilityAndOriginalRects(False)",
+              "state": "Passed",
+              "durationSeconds": 0.2861706,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "LeavingCompactModeRestoresParentVisibilityAndOriginalRects(True)",
+              "fullName": "Game.FarmWorkbench.Tests.FarmFirstRunAssetTests.LeavingCompactModeRestoresParentVisibilityAndOriginalRects(True)",
+              "state": "Passed",
+              "durationSeconds": 0.0289252,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "CorruptNewestFileRecoversPreviousBackupWithoutTouchingOtherSlots",
+              "fullName": "Game.FarmWorkbench.Tests.FarmSaveStoreTests.CorruptNewestFileRecoversPreviousBackupWithoutTouchingOtherSlots",
+              "state": "Passed",
+              "durationSeconds": 0.0450577,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "FiveSlotsAreIndependent_AndOutOfRangeIsRejected",
+              "fullName": "Game.FarmWorkbench.Tests.FarmSaveStoreTests.FiveSlotsAreIndependent_AndOutOfRangeIsRejected",
+              "state": "Passed",
+              "durationSeconds": 0.0256278,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "LearningFactsAndSeenTutorialSurviveReload_AndInvalidLevelsAreRejected",
+              "fullName": "Game.FarmWorkbench.Tests.FarmSaveStoreTests.LearningFactsAndSeenTutorialSurviveReload_AndInvalidLevelsAreRejected",
+              "state": "Passed",
+              "durationSeconds": 0.013313,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "MissingAndCorruptSlotsAreNotValidSaves",
+              "fullName": "Game.FarmWorkbench.Tests.FarmSaveStoreTests.MissingAndCorruptSlotsAreNotValidSaves",
+              "state": "Passed",
+              "durationSeconds": 0.0051417,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "PlayTimeAndLevelRoundTrip_OldSaveStartsAtZeroTime",
+              "fullName": "Game.FarmWorkbench.Tests.FarmSaveStoreTests.PlayTimeAndLevelRoundTrip_OldSaveStartsAtZeroTime",
+              "state": "Passed",
+              "durationSeconds": 0.010141,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "CancelledJobCannotCommitSkippedVisits",
+              "fullName": "Game.FarmWorkbench.Tests.FarmCourseTests.CancelledJobCannotCommitSkippedVisits",
+              "state": "Passed",
+              "durationSeconds": 0.0040494,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "CropParameterOpensOnlyForPlantParameterAndCancelKeepsCall",
+              "fullName": "Game.FarmWorkbench.Tests.FarmCourseTests.CropParameterOpensOnlyForPlantParameterAndCancelKeepsCall",
+              "state": "Passed",
+              "durationSeconds": 0.0051817,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "DryTimeCountsOnlyGrowingDrySegments",
+              "fullName": "Game.FarmWorkbench.Tests.FarmCourseTests.DryTimeCountsOnlyGrowingDrySegments",
+              "state": "Passed",
+              "durationSeconds": 0.0005475,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "EquivalentElseBranchesCountActualConditionalActions",
+              "fullName": "Game.FarmWorkbench.Tests.FarmCourseTests.EquivalentElseBranchesCountActualConditionalActions",
+              "state": "Passed",
+              "durationSeconds": 0.005176,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "FalseConditionCannotHideAnActualVisit(False)",
+              "fullName": "Game.FarmWorkbench.Tests.FarmCourseTests.FalseConditionCannotHideAnActualVisit(False)",
+              "state": "Passed",
+              "durationSeconds": 0.002179,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "FalseConditionCannotHideAnActualVisit(True)",
+              "fullName": "Game.FarmWorkbench.Tests.FarmCourseTests.FalseConditionCannotHideAnActualVisit(True)",
+              "state": "Passed",
+              "durationSeconds": 0.0001985,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "LegacyCapabilitiesDoNotBecomeNewCourseEvidence",
+              "fullName": "Game.FarmWorkbench.Tests.FarmCourseTests.LegacyCapabilitiesDoNotBecomeNewCourseEvidence",
+              "state": "Passed",
+              "durationSeconds": 0.0012672,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "LegacyPotatoWalletKeepsOldPriceAndNewSaleUsesNewPrice",
+              "fullName": "Game.FarmWorkbench.Tests.FarmCourseTests.LegacyPotatoWalletKeepsOldPriceAndNewSaleUsesNewPrice",
+              "state": "Passed",
+              "durationSeconds": 0.0015169,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "Lv3RequiresNewBatchUpdateAndSale",
+              "fullName": "Game.FarmWorkbench.Tests.FarmCourseTests.Lv3RequiresNewBatchUpdateAndSale",
+              "state": "Passed",
+              "durationSeconds": 0.0018766,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "Lv4RequiresActualAvoidedVisitAndProgramPurchase",
+              "fullName": "Game.FarmWorkbench.Tests.FarmCourseTests.Lv4RequiresActualAvoidedVisitAndProgramPurchase",
+              "state": "Passed",
+              "durationSeconds": 0.0006547,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "Lv5NeedsSameBatchDryWateringSaleAndNextPlant",
+              "fullName": "Game.FarmWorkbench.Tests.FarmCourseTests.Lv5NeedsSameBatchDryWateringSaleAndNextPlant",
+              "state": "Passed",
+              "durationSeconds": 0.0019578,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "Lv6LoopOnlyIsNotEnoughButProductionAndSaleCanFinish",
+              "fullName": "Game.FarmWorkbench.Tests.FarmCourseTests.Lv6LoopOnlyIsNotEnoughButProductionAndSaleCanFinish",
+              "state": "Passed",
+              "durationSeconds": 0.0030986,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "MixedFarmKeepsProductionAndCompletionEvidence",
+              "fullName": "Game.FarmWorkbench.Tests.FarmCourseTests.MixedFarmKeepsProductionAndCompletionEvidence",
+              "state": "Passed",
+              "durationSeconds": 0.0027181,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "NegativeDrySaveRejectedWithoutChangingWorld",
+              "fullName": "Game.FarmWorkbench.Tests.FarmCourseTests.NegativeDrySaveRejectedWithoutChangingWorld",
+              "state": "Passed",
+              "durationSeconds": 0.0006408,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "ParameterGuideRequiresActualTargetsBeforeIntroducingLoop",
+              "fullName": "Game.FarmWorkbench.Tests.FarmCourseTests.ParameterGuideRequiresActualTargetsBeforeIntroducingLoop",
+              "state": "Passed",
+              "durationSeconds": 0.0124063,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "ResetClearsUnfinishedPotatoChainButKeepsCommittedFacts",
+              "fullName": "Game.FarmWorkbench.Tests.FarmCourseTests.ResetClearsUnfinishedPotatoChainButKeepsCommittedFacts",
+              "state": "Passed",
+              "durationSeconds": 0.002087,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "ResetRestoresEconomicCountersAndBatchIdentity",
+              "fullName": "Game.FarmWorkbench.Tests.FarmCourseTests.ResetRestoresEconomicCountersAndBatchIdentity",
+              "state": "Passed",
+              "durationSeconds": 0.0003349,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "SaleReceiptIsAtomicAndEmptySaleCannotPayTwice",
+              "fullName": "Game.FarmWorkbench.Tests.FarmCourseTests.SaleReceiptIsAtomicAndEmptySaleCannotPayTwice",
+              "state": "Passed",
+              "durationSeconds": 0.0005547,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "ExistingCallAndReloadKeepDefinitionIdentityAndMissingStep",
+              "fullName": "Game.FarmWorkbench.Tests.FarmHarvestGuideTests.ExistingCallAndReloadKeepDefinitionIdentityAndMissingStep",
+              "state": "Passed",
+              "durationSeconds": 0.005163,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "RealEditsAdvanceOneStepAndNeverCompleteLearning",
+              "fullName": "Game.FarmWorkbench.Tests.FarmHarvestGuideTests.RealEditsAdvanceOneStepAndNeverCompleteLearning",
+              "state": "Passed",
+              "durationSeconds": 0.0007635,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "RecordedHarvestOnlyNeedsMissingMovementAndCall",
+              "fullName": "Game.FarmWorkbench.Tests.FarmHarvestGuideTests.RecordedHarvestOnlyNeedsMissingMovementAndCall",
+              "state": "Passed",
+              "durationSeconds": 0.0002022,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "RecordedMovementAtFieldDoesNotRequireRedundantMove",
+              "fullName": "Game.FarmWorkbench.Tests.FarmHarvestGuideTests.RecordedMovementAtFieldDoesNotRequireRedundantMove",
+              "state": "Passed",
+              "durationSeconds": 0.0001552,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "ReversedOrderIsExplainedWithoutDeletingRows",
+              "fullName": "Game.FarmWorkbench.Tests.FarmHarvestGuideTests.ReversedOrderIsExplainedWithoutDeletingRows",
+              "state": "Passed",
+              "durationSeconds": 0.0006996,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "CollectionGoalRequiresParameterAcrossAllThreeFieldsInOneJob",
+              "fullName": "Game.FarmWorkbench.Tests.FarmLearningTests.CollectionGoalRequiresParameterAcrossAllThreeFieldsInOneJob",
+              "state": "Passed",
+              "durationSeconds": 0.0030325,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "ContinuousProductionNeedsBothFieldsAndUpdateNotStart",
+              "fullName": "Game.FarmWorkbench.Tests.FarmLearningTests.ContinuousProductionNeedsBothFieldsAndUpdateNotStart",
+              "state": "Passed",
+              "durationSeconds": 0.0009143,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "ControllerLogsDescribeSalesAndEveryExpansionOutcome",
+              "fullName": "Game.FarmWorkbench.Tests.FarmLearningTests.ControllerLogsDescribeSalesAndEveryExpansionOutcome",
+              "state": "Passed",
+              "durationSeconds": 0.004654,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "FirstFunctionFactsSurviveSeparateRunsAndReload(True)",
+              "fullName": "Game.FarmWorkbench.Tests.FarmLearningTests.FirstFunctionFactsSurviveSeparateRunsAndReload(True)",
+              "state": "Passed",
+              "durationSeconds": 0.0014955,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "FirstFunctionFactsSurviveSeparateRunsAndReload(False)",
+              "fullName": "Game.FarmWorkbench.Tests.FarmLearningTests.FirstFunctionFactsSurviveSeparateRunsAndReload(False)",
+              "state": "Passed",
+              "durationSeconds": 0.0002282,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "FirstFunctionRequiresStartMovementAndSuccessfulHarvest",
+              "fullName": "Game.FarmWorkbench.Tests.FarmLearningTests.FirstFunctionRequiresStartMovementAndSuccessfulHarvest",
+              "state": "Passed",
+              "durationSeconds": 0.0005304,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "LegacyProgressPreservesCapabilitiesWithoutClaimingFinalGoal",
+              "fullName": "Game.FarmWorkbench.Tests.FarmLearningTests.LegacyProgressPreservesCapabilitiesWithoutClaimingFinalGoal",
+              "state": "Passed",
+              "durationSeconds": 0.0004239,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "LockedCapabilitiesCannotBeAddedThroughCommandsOrParameters",
+              "fullName": "Game.FarmWorkbench.Tests.FarmLearningTests.LockedCapabilitiesCannotBeAddedThroughCommandsOrParameters",
+              "state": "Passed",
+              "durationSeconds": 0.0029697,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "NewGameRequiresRealReportWithoutReadingHelp",
+              "fullName": "Game.FarmWorkbench.Tests.FarmLearningTests.NewGameRequiresRealReportWithoutReadingHelp",
+              "state": "Passed",
+              "durationSeconds": 0.00178,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "UnconditionalWaterCannotCompleteSustainedPotatoMaintenance",
+              "fullName": "Game.FarmWorkbench.Tests.FarmLearningTests.UnconditionalWaterCannotCompleteSustainedPotatoMaintenance",
+              "state": "Passed",
+              "durationSeconds": 0.0009724,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "UnusedConditionsCannotCompleteConditionGoal",
+              "fullName": "Game.FarmWorkbench.Tests.FarmLearningTests.UnusedConditionsCannotCompleteConditionGoal",
+              "state": "Passed",
+              "durationSeconds": 0.0007482,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            },
+            {
+              "name": "UpdateCannotSupplyFirstFunctionFacts",
+              "fullName": "Game.FarmWorkbench.Tests.FarmLearningTests.UpdateCannotSupplyFirstFunctionFacts",
+              "state": "Passed",
+              "durationSeconds": 0.0004903,
+              "message": null,
+              "stackTrace": null,
+              "output": ""
+            }
+          ]
+        }
+      },
+      "hint": null
+    }
+  },
+  "lv4Completion": {
+    "success": true,
+    "message": "Code executed successfully.",
+    "data": {
+      "result": {
+        "guide": "buy",
+        "run": "Success",
+        "Level": 5,
+        "before": 102,
+        "after": 93,
+        "expanded": true,
+        "running": true,
+        "water": true
+      },
+      "compiler": "codedom"
+    }
+  },
+  "lv5start": {
+    "success": true,
+    "message": "Code executed successfully.",
+    "data": {
+      "result": {
+        "imported": "Success",
+        "guide": "run",
+        "Level": 5,
+        "learning": "{\"evidenceVersion\":2,\"retainedLevel\":3,\"migrated\":true,\"compatibilityFinished\":false,\"harvestedFields\":0,\"productiveFields\":3,\"avoidedFields\":0,\"conditionalHarvests\":0,\"conditionalPlants\":0,\"sold\":true,\"cycled\":false,\"bought\":false,\"reused\":false,\"potatoNeeded\":false,\"potatoWatered\":false,\"batches\":[],\"completed\":4,\"seenLevel\":2,\"firstHarvests\":0,\"secondHarvests\":0,\"plantedFields\":0,\"wateredFields\":0,\"firstFunctionMoved\":false}",
+        "IsRunning": true
+      },
+      "compiler": "codedom"
+    }
+  },
+  "lv5progress": {
+    "success": true,
+    "message": "Code executed successfully.",
+    "data": {
+      "result": {
+        "Level": 6,
+        "learning": "{\"evidenceVersion\":2,\"retainedLevel\":3,\"migrated\":true,\"compatibilityFinished\":false,\"harvestedFields\":0,\"productiveFields\":0,\"avoidedFields\":0,\"conditionalHarvests\":0,\"conditionalPlants\":0,\"sold\":false,\"cycled\":false,\"bought\":false,\"reused\":false,\"potatoNeeded\":false,\"potatoWatered\":false,\"batches\":[],\"completed\":5,\"seenLevel\":2,\"firstHarvests\":0,\"secondHarvests\":0,\"plantedFields\":0,\"wateredFields\":0,\"firstFunctionMoved\":false}",
+        "coins": 287,
+        "IsRunning": true
+      },
+      "compiler": "codedom"
+    }
+  },
+  "lv6start": {
+    "success": true,
+    "message": "Code executed successfully.",
+    "data": {
+      "result": {
+        "imported": "Success",
+        "run": "Success",
+        "learning": "{\"evidenceVersion\":2,\"retainedLevel\":3,\"migrated\":true,\"compatibilityFinished\":false,\"harvestedFields\":3,\"productiveFields\":3,\"avoidedFields\":0,\"conditionalHarvests\":0,\"conditionalPlants\":0,\"sold\":true,\"cycled\":false,\"bought\":false,\"reused\":false,\"potatoNeeded\":true,\"potatoWatered\":true,\"batches\":[],\"completed\":5,\"seenLevel\":2,\"firstHarvests\":0,\"secondHarvests\":0,\"plantedFields\":3,\"wateredFields\":0,\"firstFunctionMoved\":false}",
+        "IsRunning": true
+      },
+      "compiler": "codedom"
+    }
+  },
+  "lv6Completion": {
+    "success": true,
+    "message": "Code executed successfully.",
+    "data": {
+      "result": {
+        "VerifiedFinished": true,
+        "IsRunning": true,
+        "coins": 337,
+        "helpReadLevel": 2
+      },
+      "compiler": "codedom"
+    }
+  },
+  "lv6finalFacts": {
+    "success": true,
+    "message": "Code executed successfully.",
+    "data": {
+      "result": {
+        "VerifiedFinished": true,
+        "learning": "{\"evidenceVersion\":2,\"retainedLevel\":3,\"migrated\":true,\"compatibilityFinished\":false,\"harvestedFields\":7,\"productiveFields\":7,\"avoidedFields\":0,\"conditionalHarvests\":0,\"conditionalPlants\":0,\"parameterTargets\":7,\"sold\":true,\"cycled\":false,\"bought\":false,\"reused\":true,\"potatoNeeded\":true,\"potatoWatered\":true,\"batches\":[],\"completed\":6,\"seenLevel\":2,\"firstHarvests\":0,\"secondHarvests\":0,\"plantedFields\":7,\"wateredFields\":0,\"firstFunctionMoved\":false}",
+        "IsRunning": true
+      },
+      "compiler": "codedom"
+    }
+  },
+  "migrationFallback": {
+    "success": true,
+    "message": "Code executed successfully.",
+    "data": {
+      "result": {
+        "fallback": true,
+        "bothInvalidRejected": true,
+        "error": "经济收支记录无效。",
+        "loadedLevel": 6
+      },
+      "compiler": "codedom"
+    }
+  }
+}

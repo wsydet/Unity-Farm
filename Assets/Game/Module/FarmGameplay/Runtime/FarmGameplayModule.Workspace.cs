@@ -62,6 +62,7 @@ namespace Game.FarmGameplay
             _workspaceScene = new SceneObjects(_binding);
             _workspace = new FarmWorkspace(_session, _workspaceScene, _executionGate);
             _workspace.LearningLevel = () => _progressModule.Level;
+            _workspace.Capability = method => _progressModule.Learning.Allows(method);
             _progressModule.BindWorkspace(_workspace);
             ApplyLearningVisibility();
             CreateExecution();
@@ -166,8 +167,9 @@ namespace Game.FarmGameplay
             }
             ClearReferenceHighlight();
             if (_workspace == null || !_workspace.CanEdit || !_binding) return;
-            if (id.Value != "field_3" && !_workspace.IsFieldReferenceAvailable(id)) return;
-            foreach (var view in new[] { _binding.Field1, _binding.Field2, _binding.LockedField })
+            if (id.Value != "drone_a" && id.Value != "field_3" && !_workspace.IsFieldReferenceAvailable(id)) return;
+            if (id.Value == "drone_a" && !_workspace.IsDroneAvailable(id)) return;
+            foreach (var view in new[] { _binding.Drone, _binding.Field1, _binding.Field2, _binding.LockedField })
             {
                 if (!view || !view.isActiveAndEnabled || !view.Id.Equals(id)) continue;
                 _referenceHoverOwner = owner; _referenceHoverView = view;
