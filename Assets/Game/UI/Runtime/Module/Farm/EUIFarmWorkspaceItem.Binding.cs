@@ -2,7 +2,7 @@
  * author       : Bingo
  * prefab name  : EUIFarmWorkspaceItem
  * page name    : 
- * update time  : 2026/10/24 0:07:47
+ * update time  : 2026/10/27 1:54:57
  * ============================================================
  * 本文件为自动生成，请勿修改
 */
@@ -35,17 +35,17 @@ namespace Game.UI
         private TMP_Text Txt_RunState;
 
         /// <summary>
-        /// Workbench/m_Btn_Run
+        /// HUD/m_Btn_Run
         /// </summary>
         private Button Btn_Run;
 
         /// <summary>
-        /// Workbench/m_Btn_Stop
+        /// HUD/m_Btn_Stop
         /// </summary>
         private Button Btn_Stop;
 
         /// <summary>
-        /// Workbench/m_Btn_Reset
+        /// IterationDetails/m_Btn_Reset
         /// </summary>
         private Button Btn_Reset;
 
@@ -70,62 +70,62 @@ namespace Game.UI
         private UnityEngine.RectTransform ReferenceContent;
 
         /// <summary>
-        /// Workbench/ProgramPage/StartSection/m_Btn_ClearStart
+        /// Workbench/ProgramPage/EditorScroll/Viewport/Content/StartSection/m_Btn_ClearStart
         /// </summary>
         private Button Btn_ClearStart;
 
         /// <summary>
-        /// Workbench/ProgramPage/StartSection/m_StartDrop
+        /// Workbench/ProgramPage/EditorScroll/Viewport/Content/StartSection/m_StartDrop
         /// </summary>
         private Game.FarmWorkbench.FarmDropTarget StartDrop;
 
         /// <summary>
-        /// Workbench/ProgramPage/StartSection/m_StartDrop/m_Scroll_Start/Viewport/m_StartContent
+        /// Workbench/ProgramPage/EditorScroll/Viewport/Content/StartSection/m_StartDrop/m_Scroll_Start/Viewport/m_StartContent
         /// </summary>
         private UnityEngine.RectTransform StartContent;
 
         /// <summary>
-        /// Workbench/ProgramPage/StartSection/m_StartDrop/m_Scroll_Start
+        /// Workbench/ProgramPage/EditorScroll/Viewport/Content/StartSection/m_StartDrop/m_Scroll_Start
         /// </summary>
         private ScrollRect Scroll_Start;
 
         /// <summary>
-        /// Workbench/ProgramPage/StartSection/m_StartDrop/m_Cg_StartAccept
+        /// Workbench/ProgramPage/EditorScroll/Viewport/Content/StartSection/m_StartDrop/m_Cg_StartAccept
         /// </summary>
         private CanvasGroup Cg_StartAccept;
 
         /// <summary>
-        /// Workbench/ProgramPage/StartSection/m_StartDrop/m_Cg_StartReject
+        /// Workbench/ProgramPage/EditorScroll/Viewport/Content/StartSection/m_StartDrop/m_Cg_StartReject
         /// </summary>
         private CanvasGroup Cg_StartReject;
 
         /// <summary>
-        /// Workbench/ProgramPage/UpdateSection/m_Btn_ClearUpdate
+        /// Workbench/ProgramPage/EditorScroll/Viewport/Content/UpdateSection/m_Btn_ClearUpdate
         /// </summary>
         private Button Btn_ClearUpdate;
 
         /// <summary>
-        /// Workbench/ProgramPage/UpdateSection/m_UpdateDrop
+        /// Workbench/ProgramPage/EditorScroll/Viewport/Content/UpdateSection/m_UpdateDrop
         /// </summary>
         private Game.FarmWorkbench.FarmDropTarget UpdateDrop;
 
         /// <summary>
-        /// Workbench/ProgramPage/UpdateSection/m_UpdateDrop/m_Scroll_Update/Viewport/m_UpdateContent
+        /// Workbench/ProgramPage/EditorScroll/Viewport/Content/UpdateSection/m_UpdateDrop/m_Scroll_Update/Viewport/m_UpdateContent
         /// </summary>
         private UnityEngine.RectTransform UpdateContent;
 
         /// <summary>
-        /// Workbench/ProgramPage/UpdateSection/m_UpdateDrop/m_Scroll_Update
+        /// Workbench/ProgramPage/EditorScroll/Viewport/Content/UpdateSection/m_UpdateDrop/m_Scroll_Update
         /// </summary>
         private ScrollRect Scroll_Update;
 
         /// <summary>
-        /// Workbench/ProgramPage/UpdateSection/m_UpdateDrop/m_Cg_UpdateAccept
+        /// Workbench/ProgramPage/EditorScroll/Viewport/Content/UpdateSection/m_UpdateDrop/m_Cg_UpdateAccept
         /// </summary>
         private CanvasGroup Cg_UpdateAccept;
 
         /// <summary>
-        /// Workbench/ProgramPage/UpdateSection/m_UpdateDrop/m_Cg_UpdateReject
+        /// Workbench/ProgramPage/EditorScroll/Viewport/Content/UpdateSection/m_UpdateDrop/m_Cg_UpdateReject
         /// </summary>
         private CanvasGroup Cg_UpdateReject;
 
@@ -279,6 +279,11 @@ namespace Game.UI
         /// </summary>
         private UnityEngine.RectTransform ExpansionRoot;
 
+        /// <summary>
+        /// 
+        /// </summary>
+        private Game.FarmWorkbench.FarmIterationView IterationView;
+
 
 
     public override void OnBind()
@@ -337,6 +342,7 @@ namespace Game.UI
             GhostRoot = ControlMap["GhostRoot"] as UnityEngine.RectTransform;
             DesktopView = ControlMap["DesktopView"] as Game.FarmWorkbench.FarmWorkbenchView;
             ExpansionRoot = ControlMap["ExpansionRoot"] as UnityEngine.RectTransform;
+            IterationView = ControlMap["IterationView"] as Game.FarmWorkbench.FarmIterationView;
 
     }
 }

@@ -842,6 +842,7 @@ GameObject:
   - component: {fileID: 1150687056501226213}
   - component: {fileID: 6984878330385459907}
   - component: {fileID: 2442292798812921642}
+  - component: {fileID: 3061696034337760776}
   m_Layer: 5
   m_Name: EUIFarmInstructionItem
   m_TagString: Untagged
@@ -1113,6 +1114,26 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.FarmWorkbench.FarmLifecycleMoveView
   Destination: {fileID: 6130533346328749376}
+--- !u!114 &3061696034337760776
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1935067398144028909}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 306cc8c2b49d7114eaa3623786fc2126, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.LayoutElement
+  m_IgnoreLayout: 0
+  m_MinWidth: -1
+  m_MinHeight: 116
+  m_PreferredWidth: -1
+  m_PreferredHeight: 116
+  m_FlexibleWidth: 1
+  m_FlexibleHeight: -1
+  m_LayoutPriority: 1
 --- !u!1 &2050186558595473609
 GameObject:
   m_ObjectHideFlags: 0
@@ -3583,6 +3604,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0969f596ea1743f7a028c6bc3d04b43e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.FarmWorkbench.FarmDropTarget
+  BranchLabel: 
 --- !u!114 &7557425130447387683
 MonoBehaviour:
   m_ObjectHideFlags: 0

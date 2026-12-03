@@ -31,7 +31,11 @@
             "templateContentHash": "",
             "originTemplateId": "",
             "templateMode": "",
-            "directories": []
+            "directories": [],
+            "extensions": [],
+            "requiredModuleScope": "",
+            "projectId": "",
+            "sourceCatalogHash": ""
         },
         {
             "id": "ember-commit-review",
@@ -55,7 +59,11 @@
             "templateContentHash": "",
             "originTemplateId": "",
             "templateMode": "",
-            "directories": []
+            "directories": [],
+            "extensions": [],
+            "requiredModuleScope": "",
+            "projectId": "",
+            "sourceCatalogHash": ""
         },
         {
             "id": "ember-region-organizer",
@@ -79,7 +87,11 @@
             "templateContentHash": "",
             "originTemplateId": "",
             "templateMode": "",
-            "directories": []
+            "directories": [],
+            "extensions": [],
+            "requiredModuleScope": "",
+            "projectId": "",
+            "sourceCatalogHash": ""
         },
         {
             "id": "ember-solution-design",
@@ -103,7 +115,11 @@
             "templateContentHash": "",
             "originTemplateId": "",
             "templateMode": "",
-            "directories": []
+            "directories": [],
+            "extensions": [],
+            "requiredModuleScope": "",
+            "projectId": "",
+            "sourceCatalogHash": ""
         },
         {
             "id": "ember-package-scan",
@@ -127,7 +143,11 @@
             "templateContentHash": "",
             "originTemplateId": "",
             "templateMode": "",
-            "directories": []
+            "directories": [],
+            "extensions": [],
+            "requiredModuleScope": "",
+            "projectId": "",
+            "sourceCatalogHash": ""
         },
         {
             "id": "ember-odin-inspector",
@@ -155,7 +175,11 @@
             "templateContentHash": "",
             "originTemplateId": "",
             "templateMode": "",
-            "directories": []
+            "directories": [],
+            "extensions": [],
+            "requiredModuleScope": "",
+            "projectId": "",
+            "sourceCatalogHash": ""
         },
         {
             "id": "ember-doc-maintenance",
@@ -183,7 +207,11 @@
             "templateContentHash": "",
             "originTemplateId": "",
             "templateMode": "",
-            "directories": []
+            "directories": [],
+            "extensions": [],
+            "requiredModuleScope": "",
+            "projectId": "",
+            "sourceCatalogHash": ""
         },
         {
             "id": "ember-odin-capture-style",
@@ -207,7 +235,11 @@
             "templateContentHash": "",
             "originTemplateId": "",
             "templateMode": "",
-            "directories": []
+            "directories": [],
+            "extensions": [],
+            "requiredModuleScope": "",
+            "projectId": "",
+            "sourceCatalogHash": ""
         },
         {
             "id": "ember-add-font",
@@ -235,7 +267,11 @@
             "templateContentHash": "",
             "originTemplateId": "",
             "templateMode": "",
-            "directories": []
+            "directories": [],
+            "extensions": [],
+            "requiredModuleScope": "",
+            "projectId": "",
+            "sourceCatalogHash": ""
         },
         {
             "id": "ember-generate-doc",
@@ -263,7 +299,11 @@
             "templateContentHash": "",
             "originTemplateId": "",
             "templateMode": "",
-            "directories": []
+            "directories": [],
+            "extensions": [],
+            "requiredModuleScope": "",
+            "projectId": "",
+            "sourceCatalogHash": ""
         },
         {
             "id": "ember-template-conflict-recovery",
@@ -299,7 +339,91 @@
             "templateContentHash": "",
             "originTemplateId": "",
             "templateMode": "",
-            "directories": []
+            "directories": [],
+            "extensions": [],
+            "requiredModuleScope": "",
+            "projectId": "",
+            "sourceCatalogHash": ""
+        },
+        {
+            "id": "ember-template-version",
+            "repository": "package:com.ember",
+            "revision": "0.28.2",
+            "commit": "3e20e2e9890d7d1e8728f111aa82a65f3cf814cc",
+            "installedAtUtc": "2026-11-23T02:40:44.2979724Z",
+            "files": [
+                {
+                    "path": "SKILL.md",
+                    "sha256": "cf3ff51bf2c13c67e6b773a74cf461feb879bb203089c99da68342dd0647e82a"
+                },
+                {
+                    "path": "agents/openai.yaml",
+                    "sha256": "ec78a254994b6f53cf8d72c7a06728886f2386abc0c3d92900e8326e4550b93d"
+                },
+                {
+                    "path": "references/template-maintenance.md",
+                    "sha256": "b4b8831635925f3ebab56d8570bae170eaa20079f34054588914f7982342ba01"
+                }
+            ],
+            "ownerKind": "",
+            "templateId": "",
+            "templateVersion": "",
+            "templateContentHash": "",
+            "originTemplateId": "",
+            "templateMode": "",
+            "directories": [],
+            "extensions": [],
+            "requiredModuleScope": "",
+            "projectId": "",
+            "sourceCatalogHash": ""
+        },
+        {
+            "id": "ember-ui-normalize",
+            "repository": "package:com.ember",
+            "revision": "0.28.2",
+            "commit": "3e20e2e9890d7d1e8728f111aa82a65f3cf814cc",
+            "installedAtUtc": "2026-11-23T02:40:44.8012431Z",
+            "files": [
+                {
+                    "path": "SKILL.md",
+                    "sha256": "49495582555725ad9156fad8207a22b1650ca300492fb2863bbcc24b306567ac"
+                }
+            ],
+            "ownerKind": "",
+            "templateId": "",
+            "templateVersion": "",
+            "templateContentHash": "",
+            "originTemplateId": "",
+            "templateMode": "",
+            "directories": [],
+            "extensions": [],
+            "requiredModuleScope": "",
+            "projectId": "",
+            "sourceCatalogHash": ""
+        },
+        {
+            "id": "ember-ui-feature-bind",
+            "repository": "package:com.ember",
+            "revision": "0.28.2",
+            "commit": "3e20e2e9890d7d1e8728f111aa82a65f3cf814cc",
+            "installedAtUtc": "2026-11-23T02:40:44.9858398Z",
+            "files": [
+                {
+                    "path": "SKILL.md",
+                    "sha256": "011baf40da2ffd318ad45ef5aac27593a71e1a84ee65b33c945ffe4199f64702"
+                }
+            ],
+            "ownerKind": "",
+            "templateId": "",
+            "templateVersion": "",
+            "templateContentHash": "",
+            "originTemplateId": "",
+            "templateMode": "",
+            "directories": [],
+            "extensions": [],
+            "requiredModuleScope": "",
+            "projectId": "",
+            "sourceCatalogHash": ""
         }
     ],
     "templateBaseline": {

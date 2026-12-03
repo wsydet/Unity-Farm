@@ -15,6 +15,7 @@ namespace Game.FarmWorkbench.Editor
         [MenuItem("Ember/UnityFarm/Lv3-6/Build Course UI")]
         public static void Build()
         {
+            FarmUiIteration2Builder.ProtectExisting();
             if(EditorApplication.isPlayingOrWillChangePlaymode)throw new InvalidOperationException("请退出 Play。");
             string backup=".utmp/lv3-6-ui/"+DateTime.Now.ToString("yyyyMMdd-HHmmss-fff"); Directory.CreateDirectory(backup);
             foreach(var p in new[]{Path,Path+".meta","Assets/Game/UI/Runtime/Module/Farm/EUIFarmWorkspaceItem.Binding.cs"}) File.Copy(p,System.IO.Path.Combine(backup,System.IO.Path.GetFileName(p)));
@@ -47,6 +48,7 @@ namespace Game.FarmWorkbench.Editor
         [MenuItem("Ember/UnityFarm/Lv3-6/Add Detail Controls")]
         public static void AddDetailControls()
         {
+            FarmUiIteration2Builder.ProtectExisting();
             if(EditorApplication.isPlayingOrWillChangePlaymode)throw new InvalidOperationException("请退出 Play。");
             var root=PrefabUtility.LoadPrefabContents(Path);
             try

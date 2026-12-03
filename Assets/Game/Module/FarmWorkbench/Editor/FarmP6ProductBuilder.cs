@@ -22,7 +22,7 @@ namespace Game.FarmWorkbench.Editor
         private const string Request = "docs/validation/P6/product-generation.request";
         private const string ReportPath = "docs/validation/P6/product-generation.json";
         private const string Workspace = "Assets/GameResource/Resources/UI/Module/Farm/Prefabs/EUIFarmWorkspaceItem.prefab";
-        private const string Main = "Assets/GameResource/Resources/UI/Common/Prefabs/EUIMainPanel.prefab";
+        private const string Main = "Assets/GameResource/Resources/UI/Common/Prefabs/EUIMainPage.prefab";
         private const string Config = "Assets/GameResource/Resources/Config/Farm/FarmGuideConfig.asset";
         private const string Define = "Assets/GameResource/Resources/Config/Farm/FarmGuide.asset";
         private static string Project => Directory.GetParent(Application.dataPath).FullName;

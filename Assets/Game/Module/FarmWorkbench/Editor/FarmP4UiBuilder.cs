@@ -21,7 +21,7 @@ namespace Game.FarmWorkbench.Editor
         #region 内部参数
         private const string PREFABS = "Assets/GameResource/Resources/UI/Module/Farm/Prefabs/";
         private const string CODE = "Assets/Game/UI/Runtime/Module/Farm/";
-        private const string PAGE = "Assets/GameResource/Resources/UI/Common/Prefabs/EUIGamePlayPanel.prefab";
+        private const string PAGE = "Assets/GameResource/Resources/UI/Common/Prefabs/EUIGamePlayPage.prefab";
         private const string PAGE_CODE = "Assets/Game/UI/Runtime/GamePlayScene/EUIGamePlayPage.cs";
         private const string REPORT = "docs/validation/P4/ui-generation.json";
         private const string REQUEST = "docs/validation/P4/ui-generation.request";

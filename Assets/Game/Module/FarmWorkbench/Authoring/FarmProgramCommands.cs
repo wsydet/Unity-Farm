@@ -65,10 +65,11 @@ namespace Game.Farm.Programming
 
         public FarmOperationResult AppendMethod(FarmMethod method)
         {
+            if (!_workspace.HasActiveAddTarget) return new FarmOperationResult(FarmResultCode.InvalidInstruction, "先创建或选择函数。");
             var phase = _workspace.SelectedDefinitionId == null ? _workspace.QuickAddPhase : FarmLifecyclePhase.Job;
             int count = phase == FarmLifecyclePhase.Job ? _workspace.DefinitionBody.Count
                 : phase == FarmLifecyclePhase.Start ? _workspace.Start.Count : _workspace.Update.Count;
-            return _workspace.Add(method, phase, count);
+            return _workspace.AddStructured(method, phase, count);
         }
         #endregion
     }

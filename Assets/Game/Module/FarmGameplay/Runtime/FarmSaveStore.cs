@@ -117,6 +117,19 @@ namespace Game.FarmGameplay
 #endif
             Path.Combine(Application.persistentDataPath, "FarmSaves"));
         public static int ActiveSlot { get; private set; } = -1;
+        public static string UiPreferenceScope { get; private set; } = "preview";
+        private static string UiScopeKey(int slot) => "Farm.UI3.Scope." +
+#if UNITY_EDITOR
+            (TestDirectory ?? "player") + "." +
+#endif
+            slot;
+        private static void SelectUiScope(int slot, bool fresh)
+        {
+            string key = UiScopeKey(slot);
+            string generation = fresh ? Guid.NewGuid().ToString("N") : PlayerPrefs.GetString(key, "legacy");
+            if (fresh) { PlayerPrefs.SetString(key, generation); PlayerPrefs.Save(); }
+            UiPreferenceScope = key + "." + generation;
+        }
         public static FarmPlayerSave Pending { get; private set; }
         public static string LastError { get; private set; }
         public static int LatestSlot
@@ -125,11 +138,11 @@ namespace Game.FarmGameplay
                 if (Store.TryRead(i, out var save, out _) && save.savedUtcTicks > time) { time = save.savedUtcTicks; latest = i; } return latest; }
         }
         public static void NewGame(int slot)
-        { if (slot < 0 || slot >= FarmSaveStore.SlotCount) throw new ArgumentOutOfRangeException(nameof(slot)); ActiveSlot = slot; Pending = null; LastError = null; }
+        { if (slot < 0 || slot >= FarmSaveStore.SlotCount) throw new ArgumentOutOfRangeException(nameof(slot)); ActiveSlot = slot; SelectUiScope(slot, true); Pending = null; LastError = null; }
         public static bool Load(int slot)
         {
             if (!Store.TryReadValidated(slot, out var save, out var error)) { LastError = error ?? "存档不存在。"; return false; }
-            ActiveSlot = slot; Pending = save; LastError = error; return true;
+            ActiveSlot = slot; SelectUiScope(slot, false); Pending = save; LastError = error; return true;
         }
         public static bool Save(FarmPlayerSave save)
         {

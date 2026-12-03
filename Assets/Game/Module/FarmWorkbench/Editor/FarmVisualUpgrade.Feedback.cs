@@ -28,9 +28,9 @@ namespace Game.FarmWorkbench.Editor
             var paths = Directory.GetFiles(PREFABS, "*.prefab").Select(p => p.Replace('\\', '/')).ToList();
             paths.Remove(PREFABS + "EUIFarmWorkspaceItem.prefab");
             paths.Add(PREFABS + "EUIFarmWorkspaceItem.prefab");
-            paths.Add("Assets/GameResource/Resources/UI/Common/Prefabs/EUIGamePlayPanel.prefab");
-            paths.Add("Assets/GameResource/Resources/UI/Common/Prefabs/EUISettingPanel.prefab");
-            paths.Add("Assets/GameResource/Resources/UI/Common/Prefabs/EUIMainPanel.prefab");
+            paths.Add("Assets/GameResource/Resources/UI/Common/Prefabs/EUIGamePlayPage.prefab");
+            paths.Add("Assets/GameResource/Resources/UI/Common/Prefabs/EUISettingPage.prefab");
+            paths.Add("Assets/GameResource/Resources/UI/Common/Prefabs/EUIMainPage.prefab");
             foreach (var path in paths) EditExpansionPrefab(path, root =>
             {
                 foreach (var button in root.GetComponentsInChildren<Button>(true))

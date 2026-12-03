@@ -69,7 +69,8 @@ namespace Game.FarmWorkbench
         public FarmInstruction Original { get; }
         public string DefinitionId { get; }
         public bool NeedsTarget => Method == FarmMethod.MoveTo || Method == FarmMethod.Water || Method == FarmMethod.TryStartJob || Method == FarmMethod.IfReady || Method == FarmMethod.IfEmpty || Method == FarmMethod.IfDry;
-        public bool NeedsCrop => Method == FarmMethod.Plant || Method == FarmMethod.TryStartJob && CallUsesCrop;
+        public bool NeedsCrop => Method == FarmMethod.SellCrop || Method == FarmMethod.Plant || Method == FarmMethod.TryStartJob && CallUsesCrop;
+        internal bool CloseStructure { get; set; }
         internal bool CallUsesCrop { get; set; }
         public bool SelectorOpen { get; internal set; }
         internal long Revision { get; }

@@ -13,6 +13,7 @@ namespace Game.FarmWorkbench
     public sealed partial class FarmLearningProgress
     {
         public int evidenceVersion = 2, retainedLevel;
+        public int revealedMethods;
         public bool migrated, compatibilityFinished;
         public int harvestedFields, productiveFields, avoidedFields, conditionalHarvests, conditionalPlants, parameterTargets;
         public bool sold, cycled, bought, reused, potatoNeeded, potatoWatered;
@@ -28,7 +29,7 @@ namespace Game.FarmWorkbench
         }
         public bool Allows(FarmMethod method)
         {
-            bool old = retainedLevel >= 4 && (method == FarmMethod.Water || method == FarmMethod.SellCrops || method == FarmMethod.BuyExpansion)
+            bool old = retainedLevel >= 4 && (method == FarmMethod.Water || method == FarmMethod.SellCrops || method == FarmMethod.SellCrop || method == FarmMethod.BuyExpansion)
                 || retainedLevel >= 5 && (method == FarmMethod.IfReady || method == FarmMethod.IfEmpty || method == FarmMethod.IfDry || method == FarmMethod.Else || method == FarmMethod.EndIf);
             return old || AllowsAt(Level, method);
         }
@@ -38,7 +39,7 @@ namespace Game.FarmWorkbench
             {
                 case FarmMethod.ReportStatus: return true;
                 case FarmMethod.MoveTo: case FarmMethod.Harvest: case FarmMethod.TryStartJob: return level >= 2;
-                case FarmMethod.Plant: case FarmMethod.SellCrops: return level >= 3;
+                case FarmMethod.Plant: case FarmMethod.SellCrop: case FarmMethod.SellCrops: return level >= 3;
                 case FarmMethod.IfReady: case FarmMethod.IfEmpty: case FarmMethod.Else: case FarmMethod.EndIf: case FarmMethod.BuyExpansion: return level >= 4;
                 case FarmMethod.Water: case FarmMethod.IfDry: return level >= 5;
                 case FarmMethod.ForEachField: case FarmMethod.EndForEach: return level >= 6;
@@ -94,7 +95,7 @@ namespace Game.FarmWorkbench
                 if (firstFunctionMoved && firstHarvests > 0) { completed++; ResetFacts(); return true; }
             }
             if (Level < 3) return false;
-            if (row.Method == FarmMethod.SellCrops && result.Coins > 0 && result.Quantity > 0)
+            if (row.IsSale && result.Coins > 0 && result.Quantity > 0)
             {
                 sold = true;
                 if (Level == 5) foreach (var line in result.Sales)

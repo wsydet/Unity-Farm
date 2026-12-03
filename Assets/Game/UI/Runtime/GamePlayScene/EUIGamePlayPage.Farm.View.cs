@@ -27,6 +27,9 @@ namespace Game.UI
                 _farmView = (EUIFarmWorkspaceItem)_farmItem.Logic;
                 _farmView.Configure(workspace, _farmModule,
                     () => ((IFarmWorkspaceHost)this).IsWorkspaceInteractive);
+                // The farm HUD owns these actions; legacy page buttons would overlap it.
+                Btn_Back.gameObject.SetActive(false);
+                Btn_Settings.gameObject.SetActive(false);
                 _farmModule.SetWorkspaceDragController(this, _farmView.DragController);
                 if (_farmViewVisible) _farmItem.Show();
             }

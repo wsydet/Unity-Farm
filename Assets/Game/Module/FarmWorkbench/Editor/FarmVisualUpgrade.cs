@@ -49,9 +49,9 @@ namespace Game.FarmWorkbench.Editor
                 var paths = Directory.GetFiles(PREFABS, "*.prefab").Select(p => p.Replace('\\', '/')).ToList();
                 paths.Remove(PREFABS + "EUIFarmWorkspaceItem.prefab");
                 paths.Add(PREFABS + "EUIFarmWorkspaceItem.prefab");
-                paths.Add("Assets/GameResource/Resources/UI/Common/Prefabs/EUIGamePlayPanel.prefab");
-                paths.Add("Assets/GameResource/Resources/UI/Common/Prefabs/EUIMainPanel.prefab");
-                paths.Add("Assets/GameResource/Resources/UI/Common/Prefabs/EUISettingPanel.prefab");
+                paths.Add("Assets/GameResource/Resources/UI/Common/Prefabs/EUIGamePlayPage.prefab");
+                paths.Add("Assets/GameResource/Resources/UI/Common/Prefabs/EUIMainPage.prefab");
+                paths.Add("Assets/GameResource/Resources/UI/Common/Prefabs/EUISettingPage.prefab");
                 foreach (var path in paths) Backup(path);
                 foreach (var path in Directory.GetFiles("Assets/Game/UI/Runtime/Module/Farm", "*.cs")) Backup(path);
                 foreach (var path in paths) StylePrefab(path);

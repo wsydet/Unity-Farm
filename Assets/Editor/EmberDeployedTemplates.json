@@ -10,10 +10,10 @@
         },
         {
             "templateId": "source3d-2p5d",
-            "version": "0.4.0",
-            "frameworkVersion": "0.17.0",
-            "deployedAt": "2026-10-02T18:55:36.2018116Z",
-            "contentHash": "0ad733aaf3f71e7f77625ba7f814ddb9"
+            "version": "0.7.1",
+            "frameworkVersion": "0.28.1",
+            "deployedAt": "2026-11-23T02:53:08.3738222Z",
+            "contentHash": "4c0aae98247c2b0cf203c1c82a85a10b"
         }
     ]
 }

@@ -31,7 +31,7 @@ namespace Game.UI
             _module.InstructionFeedback += CourseOutcome;
             foreach (FarmMethod method in System.Enum.GetValues(typeof(FarmMethod)))
             {
-                if (method == FarmMethod.TryStartJob) continue;
+                if (method == FarmMethod.TryStartJob || method == FarmMethod.SellCrops) continue;
                 var item = FarmViewItems.Clone<EUIFarmMethodItem>(MethodTemplate, _desktop.InspectorMethods);
                 _courseMethods.Add(item); ((EUIFarmMethodItem)item.Logic).Configure(_workspace, _drag, method, Report); item.Show(); item.GameObject.SetActive(false);
             }
@@ -40,7 +40,7 @@ namespace Game.UI
         private void CourseOutcome(FarmInstructionOutcome o)
         {
             if (!CourseGuided) return;
-            if (o.Instruction.Method == FarmMethod.SellCrops && o.Result.Coins > 0)
+            if (o.Instruction.IsSale && o.Result.Coins > 0)
             {
                 _courseReceipt = string.Join(" · ", o.Result.Sales.Select(s => FarmResultText.CropName(s.CropId) + " " + s.Quantity + "→0 ×" + s.UnitPrice + " = " + s.Amount))
                     + "\n金币 +" + o.Result.Coins + " · 余额 " + _workspace.Progress.Coins;
@@ -84,7 +84,7 @@ namespace Game.UI
             {
                 case 1: return method == FarmMethod.MoveTo || method == FarmMethod.Harvest || method == FarmMethod.Plant || method == FarmMethod.Water;
                 case 2: return method == FarmMethod.IfReady || method == FarmMethod.IfEmpty || method == FarmMethod.IfDry || method == FarmMethod.EndIf || method == FarmMethod.Else;
-                case 3: return method == FarmMethod.SellCrops || method == FarmMethod.BuyExpansion;
+                case 3: return method == FarmMethod.SellCrop || method == FarmMethod.SellCrops || method == FarmMethod.BuyExpansion;
                 case 4: return method == FarmMethod.ForEachField || method == FarmMethod.EndForEach;
                 default: return false;
             }

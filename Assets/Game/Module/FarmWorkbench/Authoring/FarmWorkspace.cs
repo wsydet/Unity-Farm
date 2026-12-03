@@ -35,6 +35,7 @@ namespace Game.FarmWorkbench
         public FarmProgressState Progress => _world?.Progress;
         public FarmConfiguration Configuration => _world?.Configuration;
         public FarmProgramCommands Commands { get; }
+        public bool HasActiveAddTarget { get; set; } = true;
         public Func<int> LearningLevel { get; set; }
         public int Level => LearningLevel?.Invoke() ?? 6;
         public Func<FarmMethod, bool> Capability { get; set; }
@@ -178,7 +179,7 @@ namespace Game.FarmWorkbench
         {
             var crops = new List<CropConfig>();
             if (!IsMethodUnlocked(method)) return crops.AsReadOnly();
-            if (!_disposed && ReceiverValid(receiverSlot) && (method == FarmMethod.Plant || method == FarmMethod.TryStartJob))
+            if (!_disposed && (method == FarmMethod.SellCrop || ReceiverValid(receiverSlot)) && (method == FarmMethod.SellCrop || method == FarmMethod.Plant || method == FarmMethod.TryStartJob))
                 foreach (var crop in _world.Configuration.Crops) if (_world.IsCropUnlocked(crop.Id)) crops.Add(crop);
             if (!_disposed && ReceiverValid(receiverSlot) && method == FarmMethod.Plant && Level >= 6)
                 crops.Add(new CropConfig(new FarmId("parameter.crop"), "参数：作物", 1, 1, 0, true));
@@ -235,7 +236,7 @@ namespace Game.FarmWorkbench
             if (row != null && row.Method == FarmMethod.TryStartJob && Level < 6) return Locked();
             if (!Locate(row, out _, out int index)) return new FarmOperationResult(FarmResultCode.InvalidInstruction, "指令行已变化，请重试。");
             if (!row.NeedsTarget && !row.NeedsCrop) return new FarmOperationResult(FarmResultCode.InvalidInstruction, "该方法没有参数。");
-            if (!ReceiverValid(row.ReceiverSlot)) return new FarmOperationResult(FarmResultCode.ReceiverMissing);
+            if (!row.IsControllerMethod && !ReceiverValid(row.ReceiverSlot)) return new FarmOperationResult(FarmResultCode.ReceiverMissing);
             Pending = new FarmParameterDraft(row.Phase, row.Method, index, row.ReceiverSlot, _receivers[row.ReceiverSlot], Revision, row, row.DefinitionId);
             if (row.Method == FarmMethod.TryStartJob)
                 foreach (var action in FindDefinition(row.CalledDefinitionId).Body)
@@ -249,7 +250,7 @@ namespace Game.FarmWorkbench
             var check = CheckEdit(true); if (!check.Succeeded) return check;
             if (draft == null || !ReferenceEquals(Pending, draft) || draft.Revision != Revision)
                 return new FarmOperationResult(FarmResultCode.InvalidInstruction, "参数窗口已过期。");
-            if (slot != draft.ReceiverSlot || !ReceiverValid(slot) || !_receivers[slot].Equals(draft.ReceiverId))
+            if (slot != draft.ReceiverSlot || (draft.Method != FarmMethod.SellCrop && (!ReceiverValid(slot) || !_receivers[slot].Equals(draft.ReceiverId))))
                 return new FarmOperationResult(FarmResultCode.ReceiverMissing);
             if (draft.Phase == FarmLifecyclePhase.Job && draft.DefinitionId != SelectedDefinitionId)
                 return new FarmOperationResult(FarmResultCode.InvalidInstruction, "编辑目标已变化。");
@@ -257,7 +258,18 @@ namespace Game.FarmWorkbench
             var row = new FarmInstruction(draft.Phase, slot, draft.Method, target, crop, draft.Index, draft.DefinitionId, draft.Original?.CalledDefinitionId);
             check = Validate(row); if (!check.Succeeded) return check;
             var list = ListFor(draft.Phase);
-            if (draft.Original == null) list.Insert(draft.Index, row);
+            if (draft.Original == null)
+            {
+                if (draft.CloseStructure)
+                {
+                    var candidate = new List<FarmInstruction>(list);
+                    candidate.Insert(draft.Index,row);
+                    candidate.Insert(draft.Index+1,new FarmInstruction(draft.Phase,slot,FarmMethod.EndIf,order:draft.Index+1,definitionId:draft.DefinitionId));
+                    check = FarmProgramStructure.Validate(candidate); if (!check.Succeeded) return check;
+                    list.Clear(); list.AddRange(candidate);
+                }
+                else list.Insert(draft.Index, row);
+            }
             else
             {
                 if (!Locate(draft.Original, out _, out int index) || index != draft.Index)
@@ -284,7 +296,7 @@ namespace Game.FarmWorkbench
                 return new FarmOperationResult(FarmResultCode.Busy, "请先完成当前参数草稿。");
             if (!Locate(row, out var list, out int index)) return new FarmOperationResult(FarmResultCode.InvalidInstruction);
             Pending = null;
-            list.RemoveAt(index);
+            list.RemoveRange(index, BlockLength(row));
             CommitChange(FarmInstructionFormatter.PhaseName(row.Phase) + ": 删除第 " + (index + 1) + " 行。");
             return check;
         }
@@ -298,10 +310,18 @@ namespace Game.FarmWorkbench
             if ((phase == FarmLifecyclePhase.Job && row.Method == FarmMethod.TryStartJob)
                 || (phase != FarmLifecyclePhase.Job && row.Method != FarmMethod.ReportStatus && row.Method != FarmMethod.TryStartJob && !row.IsControllerMethod))
                 return new FarmOperationResult(FarmResultCode.InvalidInstruction, "动作只能放执行卡，调用只能放生命周期。");
-            if (target == null || destinationIndex < 0 || destinationIndex > target.Count - (source == target ? 1 : 0))
+            if (target == null || destinationIndex < 0 || destinationIndex > target.Count - (source == target ? BlockLength(row) : 0))
                 return new FarmOperationResult(FarmResultCode.InvalidArgument);
-            if (source != target && target.Count >= 256)
+            if (source != target && target.Count + BlockLength(row) > 256)
                 return new FarmOperationResult(FarmResultCode.InvalidArgument, "每个文档最多 256 行。");
+            int length = BlockLength(row);
+            var candidate = new List<FarmInstruction>(target);
+            Locate(row,out _,out int sourceIndex);
+            var moving = source.GetRange(sourceIndex,length);
+            if(source==target)candidate.RemoveRange(sourceIndex,length);
+            candidate.InsertRange(destinationIndex,moving);
+            if(new FarmBlockProjection(target).Invalid.Count==0 && !FarmProgramStructure.Validate(candidate).Succeeded)
+                return new FarmOperationResult(FarmResultCode.InvalidInstruction,"移动后结构超过嵌套限制或边界不匹配。");
             return Validate(row);
         }
 
@@ -312,8 +332,15 @@ namespace Game.FarmWorkbench
             Locate(row, out var source, out int index);
             var target = ListFor(phase);
             if (source == target && index == destinationIndex) return check;
-            source.RemoveAt(index);
-            target.Insert(destinationIndex, new FarmInstruction(phase, row.ReceiverSlot, row.Method, row.TargetId, row.CropId, destinationIndex, phase == FarmLifecyclePhase.Job ? SelectedDefinitionId : null, row.CalledDefinitionId));
+            int length = BlockLength(row);
+            var moving = source.GetRange(index,length);
+            var candidate = new List<FarmInstruction>(target);
+            if (source == target) candidate.RemoveRange(index,length);
+            candidate.InsertRange(destinationIndex,moving);
+            if (new FarmBlockProjection(target).Invalid.Count == 0 && !FarmProgramStructure.Validate(candidate).Succeeded)
+                return new FarmOperationResult(FarmResultCode.InvalidInstruction, "移动后结构超过嵌套限制或边界不匹配。");
+            source.RemoveRange(index,length);
+            for(int n=0;n<moving.Count;n++) { var r=moving[n]; target.Insert(destinationIndex+n,new FarmInstruction(phase,r.ReceiverSlot,r.Method,r.TargetId,r.CropId,destinationIndex+n,phase==FarmLifecyclePhase.Job?SelectedDefinitionId:null,r.CalledDefinitionId)); }
             CommitChange(FarmInstructionFormatter.PhaseName(row.Phase) + " 第 " + (index + 1) + " 行 → " + FarmInstructionFormatter.PhaseName(phase) + " 第 " + (destinationIndex + 1) + " 行。");
             return check;
         }
@@ -354,7 +381,7 @@ namespace Game.FarmWorkbench
         public void RefreshAvailability()
         {
             if (_disposed) return;
-            if (Pending != null && !ReceiverValid(Pending.ReceiverSlot)) Pending = null;
+            if (Pending != null && Pending.Method != FarmMethod.SellCrop && !ReceiverValid(Pending.ReceiverSlot)) Pending = null;
             Changed?.Invoke();
         }
 

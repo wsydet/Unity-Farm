@@ -23,6 +23,7 @@ namespace Game.UI
         private float _addedUntil;
         private UnityEngine.UI.Image _surface;
         private FarmParameterDraft _draft;
+        private long _deleteRevision = -1;
         private FarmParameterSlotView _slotView;
         private FarmGameplayModule _module;
         private long _revision;
@@ -31,7 +32,7 @@ namespace Game.UI
         #endregion
         // --------------------------------------------------------
         #region 内部方法
-        private void Edit() { _report?.Invoke(_draft != null ? _workspace.OpenFieldSelector(_draft) : _workspace.BeginEdit(_row)); }
+        private void Edit() { _deleteRevision=-1; _report?.Invoke(_draft != null ? _workspace.OpenFieldSelector(_draft) : _workspace.BeginEdit(_row)); }
         private void OnOutcome(FarmInstructionOutcome outcome)
         {
             if (outcome.Result.Succeeded || outcome.Instruction.Phase != _row.Phase
@@ -61,10 +62,12 @@ namespace Game.UI
         private void Delete()
         {
             if (_draft != null) _workspace.CancelParameters(_draft);
+            else if (_workspace.BlockLength(_row)>2 && _deleteRevision!=_workspace.Revision)
+            { _deleteRevision=_workspace.Revision;_report?.Invoke(new FarmOperationResult(FarmResultCode.InvalidArgument,"将删除整个框及其 "+(_workspace.BlockLength(_row)-2)+" 条内容（含内部结构）。点击确认删除，或取消删除保留原程序。"));Refresh(); }
             else _report?.Invoke(_workspace.Remove(_row));
         }
-        private void Up() { _report?.Invoke(_workspace.Move(_row, _row.Phase, _row.Order - 1)); }
-        private void Down() { _report?.Invoke(_workspace.Move(_row, _row.Phase, _row.Order + 1)); }
+        private void Up() { if(_deleteRevision==_workspace.Revision){_deleteRevision=-1;Refresh();_report?.Invoke(new FarmOperationResult(FarmResultCode.Success,"已取消删除。"));return;} _report?.Invoke(_workspace.Move(_row, _row.Phase, _row.Order - 1)); }
+        private void Down() { _deleteRevision=-1;_report?.Invoke(_workspace.Move(_row, _row.Phase, _row.Order + 1)); }
         private void MovePhase(int option)
         {
             if (option <= 0 || _moveTargets == null || option > _moveTargets.Count) return;
@@ -115,11 +118,12 @@ namespace Game.UI
             if (format.Succeeded && _workspace.Level == 1 && _row.Method == FarmMethod.ReportStatus)
                 Txt_Code.text = "无人机.报告状态();";
             bool hasParameters = (_row.NeedsTarget || _row.NeedsCrop) && (_row.Method != FarmMethod.TryStartJob || _workspace.Level >= 6);
-            if (_row.Phase == FarmLifecyclePhase.Job) Txt_Code.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, hasParameters ? 246 : 550);
+            var codeRect=Txt_Code.rectTransform;codeRect.anchorMin=new Vector2(0,1);codeRect.anchorMax=new Vector2(hasParameters ? .55f : 1,1);codeRect.offsetMin=new Vector2(54,-52);codeRect.offsetMax=new Vector2(-8,-6);
+            var parameterRect=(RectTransform)Btn_EditParameters.transform;parameterRect.anchorMin=new Vector2(.55f,1);parameterRect.anchorMax=new Vector2(1,1);parameterRect.offsetMin=new Vector2(0,-52);parameterRect.offsetMax=new Vector2(-40,-6);
             Txt_Code.enableAutoSizing = true; Txt_Code.fontSizeMin = 16; Txt_Code.fontSizeMax = 21;
             if (hasParameters && _row.Method != FarmMethod.TryStartJob)
             {
-                Txt_Code.text = (_workspace.Level < 6 ? "无人机" : "无人机[" + _row.ReceiverSlot + "]")
+                Txt_Code.text = (_row.IsControllerMethod ? "主控中心" : _row.IsControl ? "逻辑" : _workspace.Level < 6 ? "无人机" : "无人机[" + _row.ReceiverSlot + "]")
                     + "." + FarmInstructionFormatter.MethodName(_row.Method) + "(";
                 string argument = _row.NeedsTarget
                     ? (_row.TargetId.IsValid ? (_workspace.Level < 6 ? FarmHarvestGuide.ObjectName(_row.TargetId) : FarmInstructionFormatter.ObjectName(_row.TargetId))
@@ -131,13 +135,16 @@ namespace Game.UI
             bool editable = _workspace.CanEdit && _workspace.Pending == null;
             bool draftEditable = _draft != null && ReferenceEquals(_workspace.Pending, _draft) && _workspace.CanEdit;
             Btn_EditParameters.interactable = hasParameters && (editable || draftEditable)
-                && _workspace.GetReceiverCandidates().Count > 0;
+                && (_row.IsControllerMethod || _workspace.GetReceiverCandidates().Count > 0);
             Btn_Delete.interactable = editable || draftEditable;
-            Btn_Up.interactable = _workspace.CanMove(_row, _row.Phase, _row.Order - 1).Succeeded;
+            bool deleting=_deleteRevision==_workspace.Revision;
+            Btn_Up.GetComponentInChildren<TMPro.TMP_Text>().text=deleting?"取消删除":"上移";
+            Btn_Delete.GetComponentInChildren<TMPro.TMP_Text>().text=deleting?"确认删除":"删除";
+            Btn_Up.interactable = deleting || _workspace.CanMove(_row, _row.Phase, _row.Order - 1).Succeeded;
             Btn_Down.interactable = _workspace.CanMove(_row, _row.Phase, _row.Order + 1).Succeeded;
             _moveTargets = _workspace.Commands.GetLifecycleMoveTargets(_row);
             Btn_MovePhase.gameObject.SetActive(_draft == null && _moveTargets.Count > 0);
-            if (_row.Phase != FarmLifecyclePhase.Job)
+
             {
                 var buttons = Btn_MovePhase.gameObject.activeSelf
                     ? new[] { Btn_Up, Btn_Down, Btn_MovePhase, Btn_Delete }

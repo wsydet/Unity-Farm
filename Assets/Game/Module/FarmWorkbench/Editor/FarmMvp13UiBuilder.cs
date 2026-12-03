@@ -365,7 +365,7 @@ namespace Game.FarmWorkbench.Editor
                 var guide = AssetDatabase.LoadAssetAtPath<FarmGuideConfig>(GUIDE);
                 if (!guide || guide.entries.Count != 1 || !guide.entries[0].define || guide.entries[0].define.guideSteps.Count != 7)
                     throw new InvalidOperationException("正式七步Guide基线不匹配。");
-                var paths = new[] { PREFABS + "EUIFarmReferenceItem.prefab", PREFABS + "EUIFarmMethodItem.prefab", PREFABS + "EUIFarmLogItem.prefab", PREFABS + "EUIFarmInstructionItem.prefab", PREFABS + "EUIFarmWorkspaceItem.prefab", "Assets/GameResource/Resources/UI/Common/Prefabs/EUIGamePlayPanel.prefab" };
+                var paths = new[] { PREFABS + "EUIFarmReferenceItem.prefab", PREFABS + "EUIFarmMethodItem.prefab", PREFABS + "EUIFarmLogItem.prefab", PREFABS + "EUIFarmInstructionItem.prefab", PREFABS + "EUIFarmWorkspaceItem.prefab", "Assets/GameResource/Resources/UI/Common/Prefabs/EUIGamePlayPage.prefab" };
                 report.backup = Path.Combine(Project, "docs/backups/MVP1.3/ui-" + DateTime.Now.ToString("yyyyMMdd-HHmmss-fff"));
                 foreach (var path in paths) Backup(path, report);
                 Backup(GUIDE, report); Backup(AssetDatabase.GetAssetPath(guide.entries[0].define), report);

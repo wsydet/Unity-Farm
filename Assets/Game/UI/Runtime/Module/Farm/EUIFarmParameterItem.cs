@@ -21,9 +21,10 @@ namespace Game.UI
         private IReadOnlyList<int> _receivers = Array.Empty<int>();
         private IReadOnlyList<FarmId> _targets = Array.Empty<FarmId>();
         private IReadOnlyList<CropConfig> _crops = Array.Empty<CropConfig>();
-        private int Receiver => Dropdown_Receiver.value < _receivers.Count ? _receivers[Dropdown_Receiver.value] : -1;
+        private int Receiver => _draft?.Method == FarmMethod.SellCrop ? 0 : Dropdown_Receiver.value < _receivers.Count ? _receivers[Dropdown_Receiver.value] : -1;
         private FarmId Target => Dropdown_Target.value < _targets.Count ? _targets[Dropdown_Target.value] : default;
-        private FarmId Crop => Dropdown_Crop.value < _crops.Count ? _crops[Dropdown_Crop.value].Id : default;
+        private FarmId Crop => CropIndex >= 0 && CropIndex < _crops.Count ? _crops[CropIndex].Id : default;
+        private int CropIndex => Dropdown_Crop.value - (_draft?.Method == FarmMethod.SellCrop ? 1 : 0);
         #endregion
         // --------------------------------------------------------
         #region 内部方法
@@ -53,11 +54,12 @@ namespace Game.UI
                 if (_targets[i].Equals(selectedTarget)) targetIndex = i;
             }
             var crops = new List<string>();
+            if (_draft.Method == FarmMethod.SellCrop) crops.Add("选择作物…");
             int cropIndex = 0;
             for (int i = 0; i < _crops.Count; i++)
             {
                 crops.Add(_crops[i].DisplayName);
-                if (_crops[i].Id.Equals(selectedCrop)) cropIndex = i;
+                if (_crops[i].Id.Equals(selectedCrop)) cropIndex = i + (_draft.Method == FarmMethod.SellCrop ? 1 : 0);
             }
             SetOptions(Dropdown_Target, targets, targetIndex);
             SetOptions(Dropdown_Crop, crops, cropIndex);
@@ -133,6 +135,7 @@ namespace Game.UI
                     : "无人机[" + slot + "] · " + _objectName(_workspace.Receivers[slot]));
                 if (slot == _draft.ReceiverSlot) receiverIndex = i;
             }
+            if (_draft.Method == FarmMethod.SellCrop) receivers = new List<string> { "主控中心" };
             SetOptions(Dropdown_Receiver, receivers, receiverIndex);
             // 接收者来自已有引用，作为调用上下文显示；不是方法参数。
             Dropdown_Receiver.interactable = false;

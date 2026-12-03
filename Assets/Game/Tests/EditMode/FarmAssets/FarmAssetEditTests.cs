@@ -65,8 +65,8 @@ namespace Game.FarmWorkbench.Tests
             var paths = AssetDatabase.FindAssets("t:Prefab", new[] { "Assets/GameResource/Resources/UI/Module/Farm/Prefabs" })
                 .Select(AssetDatabase.GUIDToAssetPath).Concat(new[]
                 {
-                    "Assets/GameResource/Resources/UI/Common/Prefabs/EUIMainPanel.prefab",
-                    "Assets/GameResource/Resources/UI/Common/Prefabs/EUIGamePlayPanel.prefab"
+                    "Assets/GameResource/Resources/UI/Common/Prefabs/EUIMainPage.prefab",
+                    "Assets/GameResource/Resources/UI/Common/Prefabs/EUIGamePlayPage.prefab"
                 }).ToArray();
             Assert.That(paths.Length, Is.GreaterThanOrEqualTo(10));
             foreach (string path in paths)
@@ -165,7 +165,7 @@ namespace Game.FarmWorkbench.Tests
         {
             foreach (string path in new[] {
                 "Assets/GameResource/Resources/UI/Module/Farm/Prefabs/EUIFarmWorkspaceItem.prefab",
-                "Assets/GameResource/Resources/UI/Common/Prefabs/EUIGamePlayPanel.prefab" })
+                "Assets/GameResource/Resources/UI/Common/Prefabs/EUIGamePlayPage.prefab" })
             {
                 var root = AssetDatabase.LoadAssetAtPath<GameObject>(path);
                 var desktop = root.GetComponentsInChildren<MonoBehaviour>(true)
@@ -190,7 +190,7 @@ namespace Game.FarmWorkbench.Tests
         {
             foreach (string path in new[] {
                 "Assets/GameResource/Resources/UI/Module/Farm/Prefabs/EUIFarmWorkspaceItem.prefab",
-                "Assets/GameResource/Resources/UI/Common/Prefabs/EUIGamePlayPanel.prefab" })
+                "Assets/GameResource/Resources/UI/Common/Prefabs/EUIGamePlayPage.prefab" })
             {
                 var root = AssetDatabase.LoadAssetAtPath<GameObject>(path);
                 var all = root.GetComponentsInChildren<MonoBehaviour>(true);

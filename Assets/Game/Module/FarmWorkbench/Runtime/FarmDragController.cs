@@ -78,9 +78,11 @@ namespace Game.FarmWorkbench
         private FarmDropTarget _hovered;
         private bool _disposed;
         private int _releaseFrame = -1;
+        private readonly List<RaycastResult> _hits = new List<RaycastResult>();
         public bool IsDragging => !_disposed && _session.IsDragging;
         public event Action<FarmOperationResult> DropCompleted;
         public event Action CancelRequested;
+        public event Action DragStarted;
         #endregion
         // --------------------------------------------------------
         #region 内部方法
@@ -101,6 +103,10 @@ namespace Game.FarmWorkbench
                 bool valid = policy != null && policy.Preview(_workspace, _session.Payload).Succeeded;
                 target.SetFeedback(valid ? true : target == _hovered ? false : (bool?)null);
             }
+            // Nested branches share an authored insertion line. Draw the hovered target last,
+            // after all other targets have cleared their feedback.
+            if (_hovered && _hovered.isActiveAndEnabled)
+            { var policy=_hovered.GetPolicy(_pointerData);_hovered.PreviewInsertion(_pointerData,policy,policy!=null&&policy.Preview(_workspace,_session.Payload).Succeeded,0); }
         }
         #endregion
         // --------------------------------------------------------
@@ -119,6 +125,7 @@ namespace Game.FarmWorkbench
             if (_disposed || !source || data == null || data.button != PointerEventData.InputButton.Left || !_canInteract()) return false;
             if (!_session.Begin(source, data.pointerId, payload)) return false;
             _source = source; _pointerData = data;
+            DragStarted?.Invoke();
             data.eligibleForClick = false;
             try { _visual.Show(payload); Move(source, data); }
             catch { _session.Cancel(); throw; }
@@ -130,7 +137,9 @@ namespace Game.FarmWorkbench
             if (_disposed || data == null || !_session.Owns(source, data.pointerId)) return;
             if (!_canInteract() || !_workspace.CanEdit) { CancelAll(); return; }
             _pointerData = data;
-            var hit = data.pointerCurrentRaycast.gameObject;
+            _hits.Clear();
+            if (EventSystem.current) EventSystem.current.RaycastAll(data, _hits);
+            var hit = _hits.Count > 0 ? _hits[0].gameObject : null;
             _hovered = hit ? hit.GetComponentInParent<FarmDropTarget>() : null;
             _visual.Move(data.position);
             UpdateTargets();
@@ -168,7 +177,12 @@ namespace Game.FarmWorkbench
             var policy = target.GetPolicy(data);
             if (policy == null) { _session.Cancel(); return; }
             var result = _session.Drop(policy, data.pointerId);
-            if (result.Succeeded) data.Use();
+            if (result.Succeeded)
+            {
+                if (policy.Kind == FarmDropKind.Lifecycle && policy.Phase != FarmLifecyclePhase.Job)
+                    _workspace.SelectQuickAddPhase(policy.Phase);
+                data.Use();
+            }
             DropCompleted?.Invoke(result);
         }
 
@@ -196,6 +210,11 @@ namespace Game.FarmWorkbench
             {
                 // 跨页隐藏了源物体后，EventSystem不再给源发OnDrag；仍使用同一指针事件数据更新Ghost。
                 if (_pointerData != null) Move(_source, _pointerData);
+                if (_hovered && _hovered.isActiveAndEnabled)
+                {
+                    var policy = _hovered.GetPolicy(_pointerData);
+                    _hovered.PreviewInsertion(_pointerData, policy, policy != null && policy.Preview(_workspace, _session.Payload).Succeeded, Time.unscaledDeltaTime);
+                }
                 if (Mouse.current != null && Mouse.current.leftButton.wasReleasedThisFrame) _releaseFrame = Time.frameCount;
                 UpdateTargets();
             }
@@ -209,7 +228,7 @@ namespace Game.FarmWorkbench
             _session.Changed -= OnSessionChanged;
             _disposed = true;
             foreach (var target in new List<FarmDropTarget>(_targets)) if (target) target.Release();
-            _targets.Clear(); DropCompleted = null; CancelRequested = null;
+            _targets.Clear(); DropCompleted = null; CancelRequested = null; DragStarted = null;
         }
         #endregion
     }

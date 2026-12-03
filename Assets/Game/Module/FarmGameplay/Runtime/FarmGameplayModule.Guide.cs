@@ -77,7 +77,7 @@ namespace Game.FarmGameplay
         {
             // 使用真实核心总值；重复通知仅覆写相同值，绝不把 Outcome 奖励再加一遍。
             if (learningChanged || outcome.Result.Succeeded && (outcome.Instruction.Method == Game.Farm.FarmMethod.Harvest || outcome.Instruction.Method == Game.Farm.FarmMethod.Plant || outcome.Instruction.Method == Game.Farm.FarmMethod.Water
-                || (outcome.Instruction.Method == Game.Farm.FarmMethod.SellCrops && outcome.Result.Quantity > 0)
+                || (outcome.Instruction.IsSale && outcome.Result.Quantity > 0)
                 || (outcome.Instruction.Method == Game.Farm.FarmMethod.BuyExpansion && outcome.Result.TargetId.IsValid))) SaveProgress();
             if (SyncLevelFacts()) NotifyGuide(FarmEvents.OutcomeObserved);
         }

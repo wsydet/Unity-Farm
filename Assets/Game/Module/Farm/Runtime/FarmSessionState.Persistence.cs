@@ -58,6 +58,33 @@ namespace Game.Farm
             catch (OverflowException) { return new FarmOperationResult(FarmResultCode.NumericOverflow); }
         }
 
+        public FarmOperationResult SellCrop(FarmId cropId)
+        {
+            if (!(MethodAllowed?.Invoke(FarmMethod.SellCrop) ?? true)) return new FarmOperationResult(FarmResultCode.InvalidInstruction, "出售尚未开放。");
+            if (!cropId.IsValid) return new FarmOperationResult(FarmResultCode.InvalidArgument, "请选择作物。");
+            if (!IsCropUnlocked(cropId)) return new FarmOperationResult(FarmResultCode.CropLocked);
+            if (!Configuration.TryGetCrop(cropId, out var crop)) return new FarmOperationResult(FarmResultCode.InvalidConfiguration);
+            try
+            {
+                long quantity = Progress.GetStock(cropId);
+                long reward = checked(quantity * crop.UnitPrice);
+                var ledger = _economy.Copy();
+                var entry = Ledger(ledger, cropId);
+                entry.sold = checked(entry.sold + quantity);
+                ledger.income = checked(ledger.income + reward);
+                var stock = new Dictionary<FarmId, long>(Progress.Inventory);
+                stock[cropId] = 0;
+                var next = new FarmProgressState(checked(Progress.Coins + reward),
+                    new Dictionary<FarmId, long>(Progress.TotalYield), new Dictionary<FarmId, long>(Progress.HarvestCounts), stock);
+                var lines = new List<FarmSaleLine>();
+                if (quantity > 0) lines.Add(new FarmSaleLine(cropId, quantity, crop.UnitPrice));
+                Progress = next; _economy = ledger;
+                return new FarmOperationResult(FarmResultCode.Success, quantity == 0 ? "该作物库存为空，跳过" : "指定作物已出售",
+                    cropId: cropId, quantity: quantity, coins: reward, sales: lines);
+            }
+            catch (OverflowException) { return new FarmOperationResult(FarmResultCode.NumericOverflow); }
+        }
+
         public FarmOperationResult BuyExpansion()
         {
             if (!(MethodAllowed?.Invoke(FarmMethod.BuyExpansion) ?? true)) return new FarmOperationResult(FarmResultCode.InvalidInstruction, "扩建尚未开放。");

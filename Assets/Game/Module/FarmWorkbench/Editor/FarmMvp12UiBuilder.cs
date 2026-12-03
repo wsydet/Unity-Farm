@@ -265,7 +265,7 @@ namespace Game.FarmWorkbench.Editor
                     throw new InvalidOperationException("七步正式 Guide 结构不匹配。");
                 string[] names = { "EUIFarmReferenceItem", "EUIFarmInstructionItem", "EUIFarmWorkspaceItem" };
                 var paths = names.Select(n => PREFABS + n + ".prefab").ToList();
-                paths.Add("Assets/GameResource/Resources/UI/Common/Prefabs/EUIGamePlayPanel.prefab");
+                paths.Add("Assets/GameResource/Resources/UI/Common/Prefabs/EUIGamePlayPage.prefab");
                 report.backup = Path.Combine(Project, "docs/backups/MVP1.2/ui-" + DateTime.Now.ToString("yyyyMMdd-HHmmss-fff"));
                 foreach (string path in paths) Backup(path, report);
                 Backup(GUIDE, report); Backup(AssetDatabase.GetAssetPath(guide.entries[0].define), report);

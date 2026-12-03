@@ -23,7 +23,7 @@ namespace Game.FarmWorkbench.Editor
             _bodySlot = catalog.Slots.First().Id;
             _lightSkin = catalog.Skins.Single(s => s.EnumName == "FarmLight").Id;
             _darkSkin = catalog.Skins.Single(s => s.EnumName == "FarmDark").Id;
-            foreach (var path in new[] { PREFABS + "EUIFarmWorkspaceItem.prefab", "Assets/GameResource/Resources/UI/Common/Prefabs/EUIGamePlayPanel.prefab" })
+            foreach (var path in new[] { PREFABS + "EUIFarmWorkspaceItem.prefab", "Assets/GameResource/Resources/UI/Common/Prefabs/EUIGamePlayPage.prefab" })
                 EditExpansionPrefab(path, root => {
                     foreach (var view in root.GetComponentsInChildren<FarmWorkbenchView>(true))
                     {

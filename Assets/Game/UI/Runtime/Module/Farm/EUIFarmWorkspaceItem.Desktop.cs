@@ -114,6 +114,7 @@ namespace Game.UI
         private void RefreshDesktop()
         {
             if (!_desktop || _workspace == null) return;
+            if (_iteration) { RefreshIteration(); return; }
             if (_presentedLearningLevel == 2 && _workspace.Level == 3) _harvestComplete = true;
             if (_harvest && !HarvestGuided && !CourseGuided)
             {

@@ -30,7 +30,7 @@ namespace Game.FarmWorkbench.Editor
                 PREFABS + "EUIFarmMethodItem.prefab", PREFABS + "EUIFarmInstructionItem.prefab",
                 PREFABS + "EUIFarmReferenceItem.prefab", PREFABS + "EUIFarmParameterItem.prefab",
                 PREFABS + "EUIFarmWorkspaceItem.prefab",
-                "Assets/GameResource/Resources/UI/Common/Prefabs/EUIGamePlayPanel.prefab"
+                "Assets/GameResource/Resources/UI/Common/Prefabs/EUIGamePlayPage.prefab"
             };
             foreach (var path in paths)
             {

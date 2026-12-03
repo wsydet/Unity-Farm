@@ -93,7 +93,7 @@ namespace Game.UI
         private void Refresh()
         {
             if (_released || _workspace == null || _workspace.IsDisposed) return;
-            if (PrepareCourseDocument() || PrepareHarvestDocument()) return;
+            if (!_iteration && (PrepareCourseDocument() || PrepareHarvestDocument())) return;
             bool editable = _workspace.CanEdit && _workspace.Pending == null;
             Btn_ClearStart.interactable = editable && _workspace.Start.Count > 0;
             Btn_ClearUpdate.interactable = editable && (_workspace.SelectedDefinitionId == null ? _workspace.Update.Count : _workspace.DefinitionBody.Count) > 0;
@@ -119,9 +119,19 @@ namespace Game.UI
 
         private void RebuildRows(List<EUIItem> items, RectTransform content, IReadOnlyList<FarmInstruction> rows, FarmLifecyclePhase phase)
         {
+            var previousScroll = _third ? _third.EditorScroll : phase == FarmLifecyclePhase.Start ? Scroll_Start : Scroll_Update;
+            float previousPosition = previousScroll.verticalNormalizedPosition;
             ReleaseClones(items);
+            if (phase != FarmLifecyclePhase.Start) { ReleaseClones(_conditionFrames); _visualRanges.Clear(); }
             var draft = _workspace.Pending;
             bool showDraft = draft != null && draft.Original == null && draft.Method == FarmMethod.MoveTo && draft.Phase == phase;
+            if (_third && _third.ConditionTemplate && phase == FarmLifecyclePhase.Job && !showDraft)
+            {
+                BuildStructuredRows(items,content,rows,new FarmBlockProjection(rows),0,rows.Count);
+                LayoutRebuilder.ForceRebuildLayoutImmediate(content);
+                  previousScroll.StopMovement();previousScroll.verticalNormalizedPosition=previousPosition;
+                return;
+            }
             for (int i = 0; i <= rows.Count; i++)
             {
                 if (showDraft && i == draft.Index)
@@ -129,9 +139,10 @@ namespace Game.UI
                 if (i < rows.Count) AddRow(items, content, rows[i]);
             }
             LayoutRebuilder.ForceRebuildLayoutImmediate(content);
+            if (_iteration) { previousScroll.StopMovement(); previousScroll.verticalNormalizedPosition = previousPosition; }
             if (showDraft)
             {
-                var scroll = phase == FarmLifecyclePhase.Start ? Scroll_Start : Scroll_Update;
+                var scroll = _third ? _third.EditorScroll : phase == FarmLifecyclePhase.Start ? Scroll_Start : Scroll_Update;
                 scroll.StopMovement();
                 scroll.verticalNormalizedPosition = items.Count <= 1 ? 1 : 1f - (float)draft.Index / (items.Count - 1);
             }
@@ -150,6 +161,7 @@ namespace Game.UI
             var items = phase == FarmLifecyclePhase.Start ? _startRows : _updateRows;
             var content = phase == FarmLifecyclePhase.Start ? StartContent : UpdateContent;
             int boundary = items.Count;
+            if (_third && phase == FarmLifecyclePhase.Job) return new FarmDropPolicy(phase,ResolveStructuredBoundary(content,data,0,_workspace.DefinitionBody.Count),_workspace.SelectedDefinitionId);
             if (data != null && RectTransformUtility.ScreenPointToLocalPointInRectangle(content, data.position, _eventCamera, out var pointer))
             {
                 for (int i = 0; i < items.Count; i++)
@@ -203,6 +215,8 @@ namespace Game.UI
             if (_released) return;
             _released = true;
             if (_workspace != null) _workspace.Changed -= Refresh;
+            if (_workspace != null) _workspace.OutcomeRecorded -= CaptureControllerOutcome;
+            ReleaseClones(_conditionFrames);
             ReleaseDesktop();
             ReleaseExecutionControls();
             if (_drag != null) { _drag.DropCompleted -= Report; _drag.Dispose(); }
@@ -234,7 +248,7 @@ namespace Game.UI
             _parameter = (EUIFarmParameterItem)_parameterItem.Logic;
             _parameter.Configure(workspace, ObjectName);
             _ghostItem = FarmViewItems.Bind<EUIFarmDragGhostItem>(GhostRoot);
-            _drag = new FarmDragController(workspace, ((EUIFarmDragGhostItem)_ghostItem.Logic).CreateVisual(_eventCamera), canInteract);
+            _drag = new FarmDragController(workspace, ((EUIFarmDragGhostItem)_ghostItem.Logic).CreateVisual(_eventCamera), () => canInteract() && (!_iteration || !_iteration.Window.Resizing));
             _drag.DropCompleted += Report;
             BindDesktop();
             for (int i = 0; i < 1; i++)
@@ -251,7 +265,7 @@ namespace Game.UI
                 ((EUIFarmReferenceItem)item.Logic).Configure(workspace, module, _drag, i, Report, _workspace.FieldReferences[i], selectHeld: SelectHeld);
                 item.Show();
             }
-            foreach (var method in new[] { FarmMethod.ReportStatus, FarmMethod.MoveTo, FarmMethod.Harvest, FarmMethod.Plant, FarmMethod.Water, FarmMethod.IfReady, FarmMethod.IfEmpty, FarmMethod.IfDry, FarmMethod.Else, FarmMethod.EndIf, FarmMethod.ForEachField, FarmMethod.EndForEach, FarmMethod.SellCrops, FarmMethod.BuyExpansion })
+            foreach (var method in new[] { FarmMethod.ReportStatus, FarmMethod.MoveTo, FarmMethod.Harvest, FarmMethod.Plant, FarmMethod.Water, FarmMethod.IfReady, FarmMethod.IfEmpty, FarmMethod.IfDry, FarmMethod.Else, FarmMethod.EndIf, FarmMethod.ForEachField, FarmMethod.EndForEach, FarmMethod.SellCrop, FarmMethod.BuyExpansion })
             {
                 bool controller = new FarmInstruction(FarmLifecyclePhase.Job, 0, method).IsControllerMethod;
                 bool control = new FarmInstruction(FarmLifecyclePhase.Job, 0, method).IsControl;
@@ -272,6 +286,7 @@ namespace Game.UI
             Btn_ClearStart.onClick.AddListener(ClearStart); Btn_ClearUpdate.onClick.AddListener(ClearUpdate);
             Btn_CloseContext.onClick.AddListener(CloseContext); Btn_ToggleLog.onClick.AddListener(ToggleLog);
             BindCourse();
+            BindIteration();
             BindExecutionControls();
             _logPanel = (RectTransform)Scroll_Log.transform.parent;
             _collapsedLogHeight = _logPanel.rect.height;

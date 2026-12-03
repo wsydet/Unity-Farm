@@ -44,6 +44,7 @@ namespace Game.UI
         private void ChooseHarvestFunction(int index)
         {
             if (index < 0 || index >= _harvestIds.Count || _workspace.Pending != null) return;
+            if (_iteration) { NavigateIteration("functions", _harvestIds[index]); return; }
             _chosenDefinitionId = _harvestIds[index]; _harvestPane = null; Refresh();
         }
 
@@ -68,6 +69,7 @@ namespace Game.UI
                 if (result.Succeeded) _chosenDefinitionId = id;
             }
             _harvestNaming = !result.Succeeded; _harvestMethods = false;
+            if (_iteration && result.Succeeded) _activePane = "functions";
             Report(result); Refresh();
         }
 

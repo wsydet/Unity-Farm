@@ -17,6 +17,7 @@ namespace Game.FarmWorkbench.Editor
         [MenuItem("Ember/UnityFarm/Lv2.1/Build Guided Harvest")]
         public static void Build()
         {
+            FarmUiIteration2Builder.ProtectExisting();
             if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("请退出 Play。");
             string backup = ".utmp/lv2.1-ui/" + DateTime.Now.ToString("yyyyMMdd-HHmmss-fff");
             Directory.CreateDirectory(backup);

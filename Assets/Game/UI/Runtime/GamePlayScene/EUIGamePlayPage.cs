@@ -100,6 +100,7 @@ namespace Game.UI
         private void OnDisposeUser()
         {
             DetachFarmWorkspace();
+            Btn_Settings.onClick.RemoveAllListeners();
         }
     }
 }

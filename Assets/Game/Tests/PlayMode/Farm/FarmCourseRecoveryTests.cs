@@ -15,11 +15,12 @@ using UnityEngine.UI;
 namespace Game.FarmWorkbench.Tests.PlayMode
 {
     /// <summary>真实工作台与存读档回归；所有写入使用独立目录，不修改玩家槽或 PlayerPrefs。</summary>
-    public sealed class FarmCourseRecoveryTests
+    public sealed partial class FarmCourseRecoveryTests
     {
         private Type _saves;
         private object _module, _previousPending;
         private string _previousDirectory;
+        private string _previousUiScope;
         private int _previousSlot;
         private bool _isolated;
         private const BindingFlags Static = BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic;
@@ -64,6 +65,7 @@ namespace Game.FarmWorkbench.Tests.PlayMode
             _previousDirectory = (string)_saves.GetField("TestDirectory", Static).GetValue(null);
             _previousSlot = (int)_saves.GetProperty("ActiveSlot", Static).GetValue(null);
             _previousPending = _saves.GetProperty("Pending", Static).GetValue(null);
+            _previousUiScope = (string)_saves.GetProperty("UiPreferenceScope", Static).GetValue(null);
             if (GameLauncher.IsValid) Assert.That(GameLauncher.Instance.Fsm.Current, Is.InstanceOf<MainState>());
             string directory = Path.GetFullPath(Path.Combine(Application.dataPath, "../.utmp/p1-course-tests", Guid.NewGuid().ToString("N")));
             _saves.GetField("TestDirectory", Static).SetValue(null, directory);
@@ -93,6 +95,7 @@ namespace Game.FarmWorkbench.Tests.PlayMode
             _saves.GetField("TestDirectory", Static).SetValue(null, _previousDirectory);
             _saves.GetField("<ActiveSlot>k__BackingField", Static).SetValue(null, _previousSlot);
             _saves.GetField("<Pending>k__BackingField", Static).SetValue(null, _previousPending);
+            _saves.GetField("<UiPreferenceScope>k__BackingField", Static).SetValue(null, _previousUiScope);
         }
 
         [UnityTest] public IEnumerator FinishedCourseCanRestartAfterStopSettingsAndReload()
@@ -120,9 +123,9 @@ namespace Game.FarmWorkbench.Tests.PlayMode
             Assert.That(Workspace.IsRunning);
             Click(Widget<Button>("Btn_Stop"));
             Click(DesktopButton("FoldControl"));
-            Click(DesktopButton("QuickRun"));
+            Click(Widget<Button>("Btn_Run"));
             Assert.That(Workspace.IsRunning);
-            Click(DesktopButton("QuickStop"));
+            Click(Widget<Button>("Btn_Stop"));
             Click(DesktopButton("QuickOpen"));
 
             GameLauncher.Instance.Fsm.TransitionTo<MainState>();

@@ -29,9 +29,9 @@ namespace Game.UI
             _workspace = workspace; _method = method; _report = report;
             Txt_Name.text = FarmViewItems.MethodName(method);
             if (method == FarmMethod.ForEachField) Txt_Name.text = "遍历田地 List";
-            Txt_Signature.text = FarmInstructionFormatter.MethodName(method)
+            Txt_Signature.text = (new FarmInstruction(FarmLifecyclePhase.Job, 0, method).IsControllerMethod ? "主控中心·" : "") + FarmInstructionFormatter.MethodName(method)
                 + (new FarmInstruction(FarmLifecyclePhase.Job, 0, method).IsControl && !new FarmInstruction(FarmLifecyclePhase.Job, 0, method).IsCondition ? ""
-                    : method == FarmMethod.ReportStatus || method == FarmMethod.Harvest || new FarmInstruction(FarmLifecyclePhase.Job, 0, method).IsControllerMethod ? "()"
+                    : method == FarmMethod.SellCrop ? "(选择作物)" : method == FarmMethod.ReportStatus || method == FarmMethod.Harvest || new FarmInstruction(FarmLifecyclePhase.Job, 0, method).IsControllerMethod ? "()"
                     : method == FarmMethod.Plant ? "(作物)" : "(目标田地)");
             if (method == FarmMethod.ForEachField) Txt_Signature.text = "foreach (当前田地 in 田地)";
             DragSource.Configure(drag, () => new FarmDragPayload(_method), QuickAdd);
@@ -73,7 +73,7 @@ namespace Game.UI
                 return;
             }
             if (!IsUnlocked) { Item.GameObject.SetActive(false); return; }
-            var result = new FarmOperationResult(_workspace.CanEdit && _workspace.Pending == null
+            var result = new FarmOperationResult(_workspace.CanEdit && _workspace.Pending == null && _workspace.HasActiveAddTarget
                 && (new FarmInstruction(FarmLifecyclePhase.Job, 0, _method).IsControllerMethod || _workspace.GetReceiverCandidates().Count > 0) ? FarmResultCode.Success : FarmResultCode.ReceiverMissing,
                 "先把无人机拖入主控持有列表；运行时停止后编辑。");
             DragSource.enabled = result.Succeeded;
@@ -82,7 +82,7 @@ namespace Game.UI
             Cg_Locked.blocksRaycasts = false; Cg_Locked.interactable = false;
             string target = _workspace.SelectedDefinitionId == null ? FarmInstructionFormatter.PhaseName(_workspace.QuickAddPhase)
                 : _workspace.FindDefinition(_workspace.SelectedDefinitionId)?.Name;
-            Txt_Hint.text = result.Succeeded ? "双击→" + target + "；可拖动" : _workspace.IsRunning ? "运行中 · 停止后编辑" : "先持有无人机，再添加作业";
+            Txt_Hint.text = !_workspace.HasActiveAddTarget ? "先创建或选择函数" : result.Succeeded ? "双击→" + target + "；可拖动" : _workspace.IsRunning ? "运行中 · 停止后编辑" : "先持有无人机，再添加作业";
         }
 
         public override void OnDispose()

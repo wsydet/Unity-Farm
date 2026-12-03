@@ -71,7 +71,7 @@ namespace Game.UI
 
         private void RefreshExecutionRows()
         {
-            var current = _module.CurrentInstruction;
+            var current = _third && _workspace.SelectedDefinitionId == null ? _module.ExecutionRunner?.ControllerInstruction : _module.CurrentInstruction ?? (_lastController != null && _lastController.RunId == _module.ExecutionRunner?.RunId ? _lastController.Source : null);
             bool scroll = !ReferenceEquals(_scrolledInstruction, current);
             HighlightRows(_startRows, Scroll_Start, current, scroll);
             HighlightRows(_updateRows, Scroll_Update, current, scroll);
@@ -83,7 +83,7 @@ namespace Game.UI
             foreach (var item in rows)
             {
                 bool active = ((EUIFarmInstructionItem)item.Logic).PresentExecution(current);
-                if (!active || !reveal || !scroll.viewport) continue;
+                if (!active || !reveal || !scroll.viewport || _iteration) continue;
                 LayoutRebuilder.ForceRebuildLayoutImmediate(scroll.content);
                 var bounds = RectTransformUtility.CalculateRelativeRectTransformBounds(scroll.viewport, item.RectTransform);
                 var viewport = scroll.viewport.rect;

@@ -39,16 +39,19 @@
       "hash": "470c394c8ad61e71ec95bf6e34d2e0dcf1a7e7e9"
     },
     "com.ember": {
-      "version": "https://github.com/wsydet/ember-unity-framework.git?path=/Packages/com.ember#v0.21.4",
+      "version": "https://github.com/wsydet/ember-unity-framework.git?path=/Packages/com.ember#v0.28.2",
       "depth": 0,
       "source": "git",
       "dependencies": {
         "com.neuecc.unirx": "7.1.0",
         "com.unity.cinemachine": "3.1.7",
         "com.unity.inputsystem": "1.19.0",
-        "com.unity.ugui": "2.5.0"
+        "com.unity.ugui": "2.5.0",
+        "com.unity.modules.tilemap": "1.0.0",
+        "com.unity.collections": "6.5.0",
+        "com.unity.modules.physics2d": "1.0.0"
       },
-      "hash": "d86c999e8182f7da1fafda8728066ee8f395ea2a"
+      "hash": "5c2a4dc1f64b9f5543d06800b23e770e56dabdfd"
     },
     "com.flyingworm.consolepro": {
       "version": "https://github.com/wsydet/ember-thirdparty-upm.git?path=/com.flyingworm.consolepro#consolepro-v3.9.81",
@@ -130,7 +133,7 @@
     },
     "com.unity.collections": {
       "version": "6.5.0",
-      "depth": 2,
+      "depth": 1,
       "source": "builtin",
       "dependencies": {
         "com.unity.burst": "1.8.25",
@@ -188,7 +191,7 @@
     },
     "com.unity.nuget.mono-cecil": {
       "version": "1.11.6",
-      "depth": 3,
+      "depth": 2,
       "source": "registry",
       "dependencies": {},
       "url": "https://packages.unity.com"
@@ -275,7 +278,7 @@
     },
     "com.unity.test-framework.performance": {
       "version": "3.5.0",
-      "depth": 3,
+      "depth": 2,
       "source": "registry",
       "dependencies": {
         "com.unity.test-framework": "1.1.33",
