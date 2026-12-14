@@ -91,6 +91,7 @@ namespace Game.Farm
                 if (_actionIndex >= _job.Body.Count)
                 {
                     CountCompletedJob(); JobsCompletedCount++;
+                    ControllerInstruction=_jobCall;ControllerStatus="完成："+_job.Name;
                     JobCompleted?.Invoke(new FarmJobEvidence(_job, _jobOrigin, _jobInitialLocation, _jobEvidence));
                     _job = null; CurrentInstruction = null; CurrentJobId = 0; return;
                 }
@@ -155,7 +156,7 @@ namespace Game.Farm
 
         private void CancelActions(bool countCancellation = true)
         {
-            if (countCancellation && _job != null) JobsCancelledCount++;
+            if (countCancellation && _job != null) { JobsCancelledCount++;ControllerInstruction=_jobCall;ControllerStatus="已停止"; }
             var wait = _wait; _wait = null; _job = null; CurrentInstruction = null;
             CurrentJobId = 0; _presenting = false; _loops.Clear();
             try { wait?.Cancel(); }

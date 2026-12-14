@@ -23,6 +23,7 @@ namespace Game.FarmWorkbench
             if (!check.Succeeded || phase != FarmLifecyclePhase.Job) return check;
             var row = new FarmInstruction(phase, 0, method);
             if (!row.IsControl) return check;
+            if (Opens(row) && ListFor(phase).Count > 254) return new FarmOperationResult(FarmResultCode.InvalidArgument, "结构边界也计入 256 行上限。");
             var preview = new List<FarmInstruction>(ListFor(phase));
             InsertRows(preview, index, row, true);
             return FarmProgramStructure.Validate(preview);

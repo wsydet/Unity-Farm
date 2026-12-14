@@ -1,0 +1,39 @@
+{
+  "compile": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"success\":true,\"message\":\"Code executed successfully.\",\"data\":{\"result\":{\"compiling\":false,\"updating\":false,\"playing\":false,\"mvid\":\"5b73b8c7-4eda-47f8-88cb-bd61edc37fda\",\"options\":\"None\"},\"compiler\":\"codedom\"}}"
+      }
+    ],
+    "structuredContent": {
+      "success": true,
+      "message": "Code executed successfully.",
+      "data": {
+        "result": {
+          "compiling": false,
+          "updating": false,
+          "playing": false,
+          "mvid": "5b73b8c7-4eda-47f8-88cb-bd61edc37fda",
+          "options": "None"
+        },
+        "compiler": "codedom"
+      }
+    },
+    "isError": false
+  },
+  "console": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"success\":true,\"message\":\"Retrieved 0 log entries.\",\"data\":[]}"
+      }
+    ],
+    "structuredContent": {
+      "success": true,
+      "message": "Retrieved 0 log entries.",
+      "data": []
+    },
+    "isError": false
+  }
+}

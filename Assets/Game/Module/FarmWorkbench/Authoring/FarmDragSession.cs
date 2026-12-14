@@ -85,6 +85,9 @@ namespace Game.FarmWorkbench
             if (payload.Kind == FarmDragKind.DefinitionCall) return workspace.CanAddCall(payload.DefinitionId, Phase, InsertionBoundary);
             if (payload.Kind == FarmDragKind.Method)
                 return workspace.CanAddBlock(payload.Method, Phase, InsertionBoundary);
+            if (payload.Kind == FarmDragKind.Instruction && payload.Instruction.Phase == Phase && payload.Instruction.DefinitionId == _definitionId
+                && InsertionBoundary > payload.Instruction.Order && InsertionBoundary < payload.Instruction.Order + workspace.BlockLength(payload.Instruction))
+                return new FarmOperationResult(FarmResultCode.InvalidArgument, "不能拖入自身或子分支。");
             if (payload.Kind == FarmDragKind.Instruction)
                 return workspace.MoveBlock(payload.Instruction, Phase, MoveIndex(payload), true);
             return new FarmOperationResult(FarmResultCode.InvalidInstruction, "生命周期槽只接受方法或已有指令行。");
@@ -112,7 +115,7 @@ namespace Game.FarmWorkbench
         private FarmWorkspace _workspace;
         private object _source;
         private int _pointer;
-        private long _revision;
+        private long _revision, _documentRevision;
         private FarmParameterDraft _draft;
         public FarmDragPayload Payload { get; private set; }
         public bool IsDragging => Payload != null;
@@ -123,12 +126,12 @@ namespace Game.FarmWorkbench
         private void OnWorkspaceChanged()
         {
             if (!IsDragging) return;
-            if (!_workspace.CanEdit || _workspace.Revision != _revision || !ReferenceEquals(_workspace.Pending, _draft)
+            if (!_workspace.CanEdit || _workspace.Revision != _revision || _workspace.DocumentRevision != _documentRevision || !ReferenceEquals(_workspace.Pending, _draft)
                 || (_draft != null && _draft.SelectorOpen)
                 || (Payload.Kind == FarmDragKind.Drone && !_workspace.IsDroneAvailable(Payload.DroneId))
                 || (Payload.Kind == FarmDragKind.FieldReference && !_workspace.IsFieldReferenceAvailable(Payload.FieldId))
                 || ((Payload.Kind == FarmDragKind.Method || Payload.Kind == FarmDragKind.Instruction)
-                    && _workspace.GetReceiverCandidates().Count == 0)) Cancel();
+                    && !new FarmInstruction(FarmLifecyclePhase.Start, 0, Payload.Method).IsControllerMethod && _workspace.GetReceiverCandidates().Count == 0)) Cancel();
         }
         #endregion
         // --------------------------------------------------------
@@ -148,13 +151,13 @@ namespace Game.FarmWorkbench
             if (payload.Kind == FarmDragKind.Drone && !_workspace.IsDroneAvailable(payload.DroneId)) return false;
             if (payload.Kind == FarmDragKind.FieldReference && !_workspace.IsFieldReferenceAvailable(payload.FieldId)) return false;
             if ((payload.Kind == FarmDragKind.Method || payload.Kind == FarmDragKind.Instruction)
-                && _workspace.GetReceiverCandidates().Count == 0) return false;
+                && !new FarmInstruction(FarmLifecyclePhase.Start, 0, payload.Method).IsControllerMethod && _workspace.GetReceiverCandidates().Count == 0) return false;
             if (payload.Kind == FarmDragKind.DefinitionCall && (_workspace.GetReceiverCandidates().Count == 0
                 || _workspace.FindDefinition(payload.DefinitionId) == null)) return false;
             if (payload.Kind == FarmDragKind.Instruction
                 && !_workspace.CanMove(payload.Instruction, payload.Instruction.Phase, payload.Instruction.Order).Succeeded) return false;
             _source = source; _pointer = pointer; Payload = payload;
-            _revision = _workspace.Revision; _draft = _workspace.Pending;
+            _revision = _workspace.Revision; _documentRevision = _workspace.DocumentRevision; _draft = _workspace.Pending;
             Changed?.Invoke();
             return true;
         }

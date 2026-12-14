@@ -28,13 +28,13 @@ namespace Game.FarmWorkbench
             if (!w.Receivers[0].IsValid || !w.IsDroneAvailable(w.Receivers[0])) return g.Step("connect", "先重新连接无人机，再继续现有程序。", "查看引用");
             if (w.Pending != null) return g.Step("parameter", "选择本行动作的目标或作物，然后确认；取消会保留原程序。", "完成当前参数");
             var body = g.Definition?.Body;
-            bool sale = w.Start.Concat(w.Update).Any(r => r.Method == FarmMethod.SellCrops)
-                || w.Definitions.Any(d => d.Body.Any(r => r.Method == FarmMethod.SellCrops));
-            var startSale = w.Start.FirstOrDefault(r=>r.Method==FarmMethod.SellCrops);
-            bool repeatSale = w.Update.Any(r=>r.Method==FarmMethod.SellCrops) || w.Definitions.Any(d=>Called(w,d)&&d.Body.Any(r=>r.Method==FarmMethod.SellCrops));
+            bool sale = w.Start.Concat(w.Update).Any(r => r.IsSale)
+                || w.Definitions.Any(d => d.Body.Any(r => r.IsSale));
+            var startSale = w.Start.FirstOrDefault(r=>r.IsSale);
+            bool repeatSale = w.Update.Any(r=>r.IsSale) || w.Definitions.Any(d=>Called(w,d)&&d.Body.Any(r=>r.IsSale));
             if (p.Level == 3 && !p.sold && w.Progress.Inventory.Values.Any(v => v > 0))
             {
-                if (!sale) g.Step("sale", "把「出售作物」加入 Start；运行后，库存才会变成金币。", "查看出售方法", FarmMethod.SellCrops, FarmLifecyclePhase.Start);
+                if (!sale) g.Step("sale", "在 Mono / Start 加入主控「出售作物」，选择小麦并确认；顶部运行后才会到账。", "查看出售方法", FarmMethod.SellCrop, FarmLifecyclePhase.Start);
                 else g.Step("run", "出售调用已准备好 · 点击「运行」，查看实际收据。", "运行", phase: FarmLifecyclePhase.Start);
             }
             else if (startSale != null && !repeatSale && g.Definition != null && Called(w,g.Definition))
@@ -51,8 +51,8 @@ namespace Game.FarmWorkbench
                 else if (move2 < 0) g.Step("move2", "在一号田播种之后加入「移动到」，目标选择二号田。", "查看移动", FarmMethod.MoveTo);
                 else if (!body.Skip(move2 + 1).Any(r => r.Method == FarmMethod.Harvest)) g.Step("harvest2", "移动到二号田后加入「收获」。", "查看收获", FarmMethod.Harvest);
                 else if (!body.Skip(move2 + 1).Any(r => r.Method == FarmMethod.Plant)) g.Step("plant2", "二号田收获后加入「播种」，选择胡萝卜并确认。", "查看播种", FarmMethod.Plant);
-                else if (!Called(w, g.Definition)) g.Step("update", "双田动作已编排 · 点击「添加到 Update」，让它持续尝试。", "添加到 Update");
-                else if (!sale) g.Step("sale", "把「出售作物」加入 Update，出售每轮收到的库存。", "查看出售方法", FarmMethod.SellCrops, FarmLifecyclePhase.Update);
+                else if (!Called(w, g.Definition)) g.Step("update", "双田动作已编排 · 打开 Update，把上方的函数调用拖入列表，让它持续尝试。", "查看 Update");
+                else if (!HasSale(w,"wheat") || !HasSale(w,"carrot")) g.Step("sale", "在 Mono / Update 分别设置小麦与胡萝卜出售卡，保留其他品类库存。", "查看出售方法", FarmMethod.SellCrop, FarmLifecyclePhase.Update);
                 else g.Step("run", "运行并观察：两田收获补种，至少一田的新播种批次再次成熟收获。", "运行", phase: FarmLifecyclePhase.Update);
             }
             else if (p.Level == 4)
@@ -75,7 +75,7 @@ namespace Game.FarmWorkbench
                 else if (g.GuardStep(FarmMethod.IfDry,potatoField,FarmMethod.Water)) { }
                 else if (g.GuardStep(FarmMethod.IfReady,potatoField,FarmMethod.Harvest)) { }
                 else if (!Called(w,g.Definition)) g.Step("update", "把维护函数添加到 Update，让干燥时自动补水。", "添加到 Update");
-                else if (!sale) g.Step("sale", "把「出售作物」加入 Update，记录实际土豆收入。", "查看出售方法", FarmMethod.SellCrops, FarmLifecyclePhase.Update);
+                else if (!HasSale(w,"potato")) g.Step("sale", "在 Mono / Update 加入主控出售卡，选择土豆，记录实际土豆收入。", "查看出售方法", FarmMethod.SellCrop, FarmLifecyclePhase.Update);
                 else g.Step("run", "观察土豆持续补水、收获、出售和下一轮播种；前两田也需继续生产。", "运行", phase: FarmLifecyclePhase.Update);
             }
             else
@@ -96,7 +96,7 @@ namespace Game.FarmWorkbench
                 { g.EditRow=call;g.Step("changeCall", "已看到一个参数目标 · 停止后把调用田地改为另一块田，再运行观察同一规则。", "更换调用田地",phase:call.Phase); }
                 else if (Find(body,FarmMethod.ForEachField)<0) g.Step("loop", "同一规则已用于不同田地 · 加入「遍历田地」，将它移到公共维护动作之前。", "查看遍历", FarmMethod.ForEachField);
                 else if (Find(body,FarmMethod.ForEachField)>parameter.Order) g.Step("order", "拖动「遍历田地」的行手柄，把它移到使用田地参数的公共动作之前。", "继续编辑");
-                else if (!FarmProgramStructure.Validate(body).Succeeded) g.Step("endLoop", "公共动作之后加入「结束遍历」，让同一规则依次处理已有三田。", "查看结束遍历", FarmMethod.EndForEach);
+                else if (!FarmProgramStructure.Validate(body).Succeeded) g.Step("endLoop", "将公共动作移入遍历框。旧未闭合草稿可点击「修复旧结构：在文档末尾闭合」。", "定位旧结构");
                 else g.Step("run", "运行观察当前田地和参数目标；保留三田收获、补种、出售及土豆补水。", "运行", phase:FarmLifecyclePhase.Update);
             }
             if (w.IsRunning)
@@ -106,6 +106,7 @@ namespace Game.FarmWorkbench
             }
             return g;
         }
+        private static bool HasSale(FarmWorkspace w,string crop) => w.Update.Concat(w.Definitions.Where(d=>Called(w,d)).SelectMany(d=>d.Body)).Any(r=>r.Method==FarmMethod.SellCrops || r.Method==FarmMethod.SellCrop && r.CropId.Value==crop);
         private static bool Called(FarmWorkspace w,FarmJobDefinition d) => w.Update.Any(r=>r.CalledDefinitionId==d.Id);
         private bool GuardStep(FarmMethod condition,string field,FarmMethod action,string crop=null)
         {
@@ -123,16 +124,16 @@ namespace Game.FarmWorkbench
                 int existing=Find(rows,FarmMethod.MoveTo,field);
                 if(existing>=0&&condition==FarmMethod.IfReady)Step("order","把第 "+(test+1)+" 行判断拖到"+name+"的移动之前，让判断先决定是否出发。","继续编辑");
                 else if(existing>=end)Step("order","把第 "+(existing+1)+" 行移动拖到第 "+(end+1)+" 行结束判断之前。","继续编辑");
-                else Step("guardMove","在刚加入的判断内添加「移动到」，目标选择"+name+"；放在结束判断之前。","查看移动",FarmMethod.MoveTo);
+                else Step("guardMove","在刚加入的判断内添加「移动到」，目标选择"+name+"；放入满足分支的投放槽。","查看移动",FarmMethod.MoveTo);
                 return true;
             }
             if(act<0)
             {
                 var outside=rows.Skip(end).FirstOrDefault(r=>r.Method==action&&(crop==null||r.CropId.Value==crop)&&(!water||r.TargetId.Value==field));
                 if(outside!=null){Step("order","把第 "+(outside.Order+1)+" 行动作拖到第 "+(end+1)+" 行结束判断之前。","继续编辑");return true;}
-                Step("guardAction","在这个判断内加入「"+FarmInstructionFormatter.MethodName(action)+"」"+(crop=="potato"?"，选择土豆":"")+"；放在结束判断之前。","查看动作",action);return true;
+                Step("guardAction","在这个判断内加入「"+FarmInstructionFormatter.MethodName(action)+"」"+(crop=="potato"?"，选择土豆":"")+"；放入满足分支的投放槽。","查看动作",action);return true;
             }
-            if(end==rows.Count) { Step("end","当前受控动作之后加入「结束判断」。","查看结束判断",FarmMethod.EndIf);return true; }
+            if(end==rows.Count) { Step("end","这是旧版未闭合草稿：点击「修复旧结构：在文档末尾闭合」，再运行。","定位旧结构");return true; }
             return false;
         }
         private static int Find(System.Collections.Generic.IReadOnlyList<FarmInstruction> rows,FarmMethod method,string target=null)

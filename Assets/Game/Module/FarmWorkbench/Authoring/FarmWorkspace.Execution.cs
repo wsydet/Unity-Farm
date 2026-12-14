@@ -142,7 +142,7 @@ namespace Game.FarmWorkbench
             if (row.IsCondition) return prefix + " · " + result.Detail;
             switch (row.Method)
             {
-                case FarmMethod.SellCrops: return prefix + (result.Quantity == 0 ? " · 仓储为空，无需出售" : " · 售出 " + result.Quantity + "，获得 " + result.Coins + " 金币");
+                case FarmMethod.SellCrop: case FarmMethod.SellCrops: return prefix + (result.Quantity == 0 ? " · 仓储为空，无需出售" : " · 售出 " + result.Quantity + "，获得 " + result.Coins + " 金币");
                 case FarmMethod.BuyExpansion: return prefix + " · " + result.Detail;
                 case FarmMethod.ReportStatus: return who + " 状态报告 · " + (result.TargetId.IsValid ? "已到达 " + target : "尚未到达农田");
                 case FarmMethod.Harvest: return prefix + " · " + crop + " +" + result.Quantity + "，已入仓储";

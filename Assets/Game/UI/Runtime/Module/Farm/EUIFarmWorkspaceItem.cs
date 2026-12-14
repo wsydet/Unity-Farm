@@ -266,7 +266,7 @@ namespace Game.UI
                 ((EUIFarmReferenceItem)item.Logic).Configure(workspace, module, _drag, i, Report, _workspace.FieldReferences[i], selectHeld: SelectHeld);
                 item.Show();
             }
-            foreach (var method in new[] { FarmMethod.ReportStatus, FarmMethod.MoveTo, FarmMethod.Harvest, FarmMethod.Plant, FarmMethod.Water, FarmMethod.IfReady, FarmMethod.IfEmpty, FarmMethod.IfDry, FarmMethod.ForEachField, FarmMethod.SellCrops, FarmMethod.BuyExpansion })
+            foreach (var method in new[] { FarmMethod.ReportStatus, FarmMethod.MoveTo, FarmMethod.Harvest, FarmMethod.Plant, FarmMethod.Water, FarmMethod.IfReady, FarmMethod.IfEmpty, FarmMethod.IfDry, FarmMethod.ForEachField, FarmMethod.SellCrop, FarmMethod.SellCrops, FarmMethod.BuyExpansion })
             {
                 bool main = method == FarmMethod.ForEachField || new FarmInstruction(FarmLifecyclePhase.Job, 0, method).IsControllerMethod;
                 var card = FarmViewItems.Clone<EUIFarmMethodItem>(MethodTemplate, main ? MethodContent : _desktop.InspectorMethods);
@@ -276,6 +276,8 @@ namespace Game.UI
             }
             StartDrop.Configure(_drag, data => LifecycleDrop(data, FarmLifecyclePhase.Start), Cg_StartAccept, Cg_StartReject);
             UpdateDrop.Configure(_drag, data => LifecycleDrop(data, _workspace.SelectedDefinitionId == null ? FarmLifecyclePhase.Update : FarmLifecyclePhase.Job), Cg_UpdateAccept, Cg_UpdateReject);
+            StartDrop.ConfigureScroll(Scroll_Start);
+            UpdateDrop.ConfigureScroll(Scroll_Update);
             Btn_ClearStart.onClick.AddListener(ClearStart); Btn_ClearUpdate.onClick.AddListener(ClearUpdate);
             Btn_CloseContext.onClick.AddListener(CloseContext); Btn_ToggleLog.onClick.AddListener(ToggleLog);
             BindExecutionControls();

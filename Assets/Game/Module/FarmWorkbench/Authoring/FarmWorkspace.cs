@@ -35,6 +35,7 @@ namespace Game.FarmWorkbench
         public FarmProgressState Progress => _world?.Progress;
         public FarmConfiguration Configuration => _world?.Configuration;
         public FarmProgramCommands Commands { get; }
+        public bool HasActiveAddTarget { get; set; } = true;
         public Func<int> LearningLevel { get; set; }
         public int Level => LearningLevel?.Invoke() ?? 6;
         public Func<FarmMethod, bool> Capability { get; set; }
@@ -178,7 +179,7 @@ namespace Game.FarmWorkbench
         {
             var crops = new List<CropConfig>();
             if (!IsMethodUnlocked(method)) return crops.AsReadOnly();
-            if (!_disposed && ReceiverValid(receiverSlot) && (method == FarmMethod.Plant || method == FarmMethod.TryStartJob))
+            if (!_disposed && (method == FarmMethod.SellCrop || ReceiverValid(receiverSlot)) && (method == FarmMethod.SellCrop || method == FarmMethod.Plant || method == FarmMethod.TryStartJob))
                 foreach (var crop in _world.Configuration.Crops) if (_world.IsCropUnlocked(crop.Id)) crops.Add(crop);
             if (!_disposed && ReceiverValid(receiverSlot) && method == FarmMethod.Plant && Level >= 6)
                 crops.Add(new CropConfig(new FarmId("parameter.crop"), "参数：作物", 1, 1, 0, true));
@@ -241,7 +242,7 @@ namespace Game.FarmWorkbench
             if (row != null && row.Method == FarmMethod.TryStartJob && Level < 6) return Locked();
             if (!Locate(row, out _, out int index)) return new FarmOperationResult(FarmResultCode.InvalidInstruction, "指令行已变化，请重试。");
             if (!row.NeedsTarget && !row.NeedsCrop) return new FarmOperationResult(FarmResultCode.InvalidInstruction, "该方法没有参数。");
-            if (!ReceiverValid(row.ReceiverSlot)) return new FarmOperationResult(FarmResultCode.ReceiverMissing);
+            if (!row.IsControllerMethod && !ReceiverValid(row.ReceiverSlot)) return new FarmOperationResult(FarmResultCode.ReceiverMissing);
             Pending = new FarmParameterDraft(row.Phase, row.Method, index, row.ReceiverSlot, _receivers[row.ReceiverSlot], Revision, row, row.DefinitionId);
             if (row.Method == FarmMethod.TryStartJob)
                 foreach (var action in FindDefinition(row.CalledDefinitionId).Body)
@@ -255,7 +256,7 @@ namespace Game.FarmWorkbench
             var check = CheckEdit(true); if (!check.Succeeded) return check;
             if (draft == null || !ReferenceEquals(Pending, draft) || draft.Revision != Revision)
                 return new FarmOperationResult(FarmResultCode.InvalidInstruction, "参数窗口已过期。");
-            if (slot != draft.ReceiverSlot || !ReceiverValid(slot) || !_receivers[slot].Equals(draft.ReceiverId))
+            if (slot != draft.ReceiverSlot || (draft.Method != FarmMethod.SellCrop && (!ReceiverValid(slot) || !_receivers[slot].Equals(draft.ReceiverId))))
                 return new FarmOperationResult(FarmResultCode.ReceiverMissing);
             if (draft.Phase == FarmLifecyclePhase.Job && draft.DefinitionId != SelectedDefinitionId)
                 return new FarmOperationResult(FarmResultCode.InvalidInstruction, "编辑目标已变化。");
@@ -360,7 +361,7 @@ namespace Game.FarmWorkbench
         public void RefreshAvailability()
         {
             if (_disposed) return;
-            if (Pending != null && !ReceiverValid(Pending.ReceiverSlot)) Pending = null;
+            if (Pending != null && Pending.Method != FarmMethod.SellCrop && !ReceiverValid(Pending.ReceiverSlot)) Pending = null;
             Changed?.Invoke();
         }
 

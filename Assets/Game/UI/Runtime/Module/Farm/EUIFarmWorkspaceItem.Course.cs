@@ -20,7 +20,7 @@ namespace Game.UI
         private void CourseOutcome(FarmInstructionOutcome o)
         {
             if (_workspace.Level < 2) return;
-            if (o.Instruction.Method == FarmMethod.SellCrops && o.Result.Coins > 0)
+            if (o.Instruction.IsSale && o.Result.Coins > 0)
             {
                 _courseReceipt = string.Join(" · ", o.Result.Sales.Select(s => FarmResultText.CropName(s.CropId) + " " + s.Quantity + "→0 ×" + s.UnitPrice + " = " + s.Amount))
                     + "\n金币 +" + o.Result.Coins + " · 余额 " + _workspace.Progress.Coins;

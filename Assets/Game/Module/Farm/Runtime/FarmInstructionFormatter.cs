@@ -28,7 +28,8 @@ namespace Game.Farm
                 case FarmMethod.Harvest: return "收获";
                 case FarmMethod.Plant: return "播种";
                 case FarmMethod.Water: return "浇水";
-                case FarmMethod.SellCrops: return "出售作物";
+                case FarmMethod.SellCrops: return "出售全部作物（旧版）";
+                case FarmMethod.SellCrop: return "出售作物";
                 case FarmMethod.BuyExpansion: return "尝试扩建田地";
                 case FarmMethod.TryStartJob: return "尝试启动";
                 case FarmMethod.IfReady: return "如果 成熟 == true";

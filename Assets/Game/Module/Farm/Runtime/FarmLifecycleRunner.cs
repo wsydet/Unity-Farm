@@ -28,6 +28,9 @@ namespace Game.Farm
         public bool IsRunning { get; private set; }
         public bool IsPaused { get; private set; }
         public long RunId { get; private set; }
+        public FarmInstruction ControllerInstruction { get; private set; }
+        public string ControllerStatus { get; private set; }
+        private FarmInstruction _jobCall;
         public long StartCount { get; private set; }
         public long UpdateCount { get; private set; }
         public decimal ActiveSeconds { get; private set; }
@@ -88,10 +91,10 @@ namespace Game.Farm
             {
                 if (row.Method == FarmMethod.TryStartJob)
                 {
-                    if (_job != null) { BusySkippedCount++; continue; }
+                    if (_job != null) { BusySkippedCount++; ControllerInstruction=row;ControllerStatus="忙碌跳过";continue; }
                     var definition = Program.FindDefinition(row.CalledDefinitionId);
                     // 一个回调内先取得占用，再开始作业；空体也不会让后续调用抢占。
-                    _job = definition; _jobOrigin = row.Phase; CurrentJobId = ++_nextJobId; JobsStartedCount++;
+                    _job = definition; _jobCall=row; ControllerInstruction=row; ControllerStatus="进行中："+definition.Name; _jobOrigin = row.Phase; CurrentJobId = ++_nextJobId; JobsStartedCount++;
                     _actionIndex = 0; _presenting = false; _wait = null;
                     _parameterField = row.TargetId.IsValid ? row.TargetId : new FarmId("field_1");
                     _parameterCrop = row.CropId.IsValid ? row.CropId : new FarmId("wheat");
@@ -102,6 +105,7 @@ namespace Game.Farm
                     continue;
                 }
                 var outcome = new FarmInstructionOutcome(row, _executor.Execute(row, Program.Receivers), RunId);
+                ControllerInstruction=row;ControllerStatus=FarmInstructionFormatter.MethodName(row.Method)+" · "+(outcome.Result.Succeeded?"完成":outcome.Result.Code.ToString());
                 _outcomes.Add(outcome); InstructionCompleted?.Invoke(outcome);
             }
             PumpJob();
@@ -125,6 +129,7 @@ namespace Game.Farm
             definitions = definitions ?? Array.Empty<FarmJobDefinition>();
             var check = ValidateProgram(receivers, instructions, definitions);
             if (!check.Succeeded) return check;
+            ControllerInstruction=null;ControllerStatus=null;_jobCall=null;
             Program = new FarmProgramSnapshot(receivers, instructions, definitions);
             IsRunning = true; IsPaused = false; RunId++; StartCount = 1; UpdateCount = 0; ActiveSeconds = 0;
             JobsStartedCount = 0; JobsCompletedCount = 0; BusySkippedCount = 0; JobsAbortedCount = 0; JobsCancelledCount = 0; ClearJobCounts();

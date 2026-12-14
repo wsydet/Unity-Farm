@@ -1,6 +1,7 @@
 ﻿using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
 namespace Game.FarmWorkbench
 {
@@ -14,6 +15,7 @@ namespace Game.FarmWorkbench
         private CanvasGroup _accept;
         private CanvasGroup _reject;
         private Action<bool?> _shapeFeedback;
+        private ScrollRect _scroll;
         #endregion
         // --------------------------------------------------------
         #region 生命周期
@@ -37,6 +39,32 @@ namespace Game.FarmWorkbench
             _controller?.Unregister(this); SetFeedback(null);
             _controller = null; _policy = null; _accept = null; _reject = null;
             _shapeFeedback = null;
+            _scroll = null;
+        }
+
+        public void ConfigureScroll(ScrollRect scroll) => _scroll = scroll;
+
+        public static float EdgeSpeed(float y, float height, float zone)
+        {
+            zone = Mathf.Min(zone, height / 3);
+            if (y < 0 || y > height || zone <= 0) return 0;
+            return y < zone ? -500 * (1 - y / zone) : y > height - zone ? 500 * (1 - (height - y) / zone) : 0;
+        }
+
+        internal void ScrollAtEdge(PointerEventData data, float seconds)
+        {
+            if (!_scroll || !_scroll.viewport || !_scroll.content || data == null) return;
+            var viewport = _scroll.viewport;
+            var canvas = viewport.GetComponentInParent<Canvas>().rootCanvas;
+            if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(viewport, data.position, canvas.worldCamera, out var p)
+                || !viewport.rect.Contains(p)) return;
+            float range = _scroll.content.rect.height - viewport.rect.height;
+            if (range <= 0) return;
+            float scale = Mathf.Max(.01f, canvas.scaleFactor);
+            float speed = EdgeSpeed((viewport.rect.yMax - p.y) * scale, viewport.rect.height * scale, 40) / scale;
+            if (speed == 0) return;
+            _scroll.StopMovement();
+            _scroll.verticalNormalizedPosition = Mathf.Clamp01(_scroll.verticalNormalizedPosition - speed * seconds / range);
         }
 
         internal FarmDropPolicy GetPolicy(PointerEventData data) => _policy?.Invoke(data);

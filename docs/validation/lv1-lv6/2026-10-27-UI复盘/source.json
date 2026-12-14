@@ -1,0 +1,23 @@
+{
+  "source": "C:/Users/wuyu/Desktop/飞书20261027-004326.mp4",
+  "sha256": "A3A4B4E0C6B4D32B90806F7260EC46B8B2D0FB5D850B420AABDF01BBB6A67B16",
+  "bytes": 312275156,
+  "duration_seconds": 235.29,
+  "width": 2106,
+  "height": 1178,
+  "fps": 30,
+  "review": "3-second visual sampling plus original-resolution keyframes; audio not transcribed",
+  "keyframe_seconds": [
+    12,
+    18,
+    30,
+    51,
+    72,
+    96,
+    123,
+    138,
+    171,
+    210,
+    234
+  ]
+}

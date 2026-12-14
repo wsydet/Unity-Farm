@@ -29,6 +29,7 @@ namespace Game.FarmWorkbench
             gameObject.SetActive(visible);
             _closing.SetActive(visible);
             _label.text = argument;
+            var closing=(RectTransform)_closing.transform;closing.anchorMin=closing.anchorMax=new Vector2(1,1);closing.pivot=new Vector2(1,1);closing.anchoredPosition=new Vector2(-4,-6);closing.sizeDelta=new Vector2(32,46);
         }
         #endregion
     }

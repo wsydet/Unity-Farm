@@ -4,7 +4,7 @@ using System.Collections.Generic;
 namespace Game.Farm
 {
     public enum FarmLifecyclePhase { Start, Update, Job }
-    public enum FarmMethod { ReportStatus, MoveTo, Harvest, Plant, Water, TryStartJob, IfReady, IfEmpty, IfDry, Else, EndIf, ForEachField, EndForEach, SellCrops, BuyExpansion }
+    public enum FarmMethod { ReportStatus, MoveTo, Harvest, Plant, Water, TryStartJob, IfReady, IfEmpty, IfDry, Else, EndIf, ForEachField, EndForEach, SellCrops, BuyExpansion, SellCrop }
 
     /// <summary>编辑器替换整条指令，不能修改运行中的指令实例。文本不是执行输入。</summary>
     public sealed class FarmInstruction
@@ -19,8 +19,9 @@ namespace Game.Farm
         public string DefinitionId { get; }
         public string CalledDefinitionId { get; }
         public bool NeedsTarget => Method == FarmMethod.MoveTo || Method == FarmMethod.Water || IsCondition || Method == FarmMethod.TryStartJob;
-        public bool NeedsCrop => Method == FarmMethod.Plant || Method == FarmMethod.TryStartJob;
-        public bool IsControllerMethod => Method == FarmMethod.SellCrops || Method == FarmMethod.BuyExpansion;
+        public bool NeedsCrop => Method == FarmMethod.Plant || Method == FarmMethod.TryStartJob || Method == FarmMethod.SellCrop;
+        public bool IsSale => Method == FarmMethod.SellCrops || Method == FarmMethod.SellCrop;
+        public bool IsControllerMethod => IsSale || Method == FarmMethod.BuyExpansion;
         public bool IsCondition => Method == FarmMethod.IfReady || Method == FarmMethod.IfEmpty || Method == FarmMethod.IfDry;
         public bool IsControl => IsCondition || Method == FarmMethod.Else || Method == FarmMethod.EndIf || Method == FarmMethod.ForEachField || Method == FarmMethod.EndForEach;
         public string MethodId
@@ -107,6 +108,12 @@ namespace Game.Farm
                 || !Enum.IsDefined(typeof(FarmLifecyclePhase), instruction.Phase))
                 return new FarmOperationResult(FarmResultCode.InvalidInstruction);
             if (!(_world.MethodAllowed?.Invoke(instruction.Method) ?? true)) return new FarmOperationResult(FarmResultCode.InvalidInstruction, "当前能力尚未开放。");
+            if (instruction.Method == FarmMethod.SellCrop)
+            {
+                if (instruction.ReceiverSlot != 0 || instruction.TargetId.Value != null || instruction.CalledDefinitionId != null
+                    || !instruction.CropId.IsValid) return new FarmOperationResult(FarmResultCode.InvalidInstruction);
+                return new FarmOperationResult(_world.IsCropUnlocked(instruction.CropId) ? FarmResultCode.Success : FarmResultCode.CropLocked);
+            }
             if (instruction.IsControllerMethod)
                 return new FarmOperationResult(instruction.ReceiverSlot == 0 && instruction.TargetId.Value == null
                     && instruction.CropId.Value == null && instruction.CalledDefinitionId == null
@@ -173,6 +180,7 @@ namespace Game.Farm
             switch (instruction.Method)
             {
                 case FarmMethod.SellCrops: return _world.SellCrops();
+                case FarmMethod.SellCrop: return _world.SellCrop(instruction.CropId);
                 case FarmMethod.BuyExpansion:
                     // Update 可持续尝试扩建；已购买和暂时买不起都是安全跳过。
                     if (_world.Expanded || _world.Progress.Coins < FarmSessionState.ExpansionPrice)

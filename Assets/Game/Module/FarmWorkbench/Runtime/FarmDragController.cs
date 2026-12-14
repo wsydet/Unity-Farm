@@ -186,7 +186,12 @@ namespace Game.FarmWorkbench
             var policy = target.GetPolicy(data);
             if (policy == null) { _session.Cancel(); return; }
             var result = _session.Drop(policy, data.pointerId);
-            if (result.Succeeded) data.Use();
+            if (result.Succeeded)
+            {
+                if (policy.Kind == FarmDropKind.Lifecycle && policy.Phase != FarmLifecyclePhase.Job)
+                    _workspace.SelectQuickAddPhase(policy.Phase);
+                data.Use();
+            }
             DropCompleted?.Invoke(result);
         }
 
@@ -214,6 +219,8 @@ namespace Game.FarmWorkbench
             {
                 // 跨页隐藏了源物体后，EventSystem不再给源发OnDrag；仍使用同一指针事件数据更新Ghost。
                 if (_pointerData != null) Move(_source, _pointerData);
+                if (_hovered && _hovered.isActiveAndEnabled)
+                    _hovered.ScrollAtEdge(_pointerData, Time.unscaledDeltaTime);
                 if (Mouse.current != null && Mouse.current.leftButton.wasReleasedThisFrame) _releaseFrame = Time.frameCount;
                 UpdateTargets();
             }
