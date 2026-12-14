@@ -21,7 +21,7 @@ namespace Game.FarmWorkbench.Editor
         #region 内部参数
         private const string PREFABS = "Assets/GameResource/Resources/UI/Module/Farm/Prefabs/";
         private const string CODE = "Assets/Game/UI/Runtime/Module/Farm/";
-        private const string PAGE = "Assets/GameResource/Resources/UI/Common/Prefabs/EUIGamePlayPanel.prefab";
+        private const string PAGE = "Assets/GameResource/Resources/UI/Common/Prefabs/EUIGamePlayPage.prefab";
         private const string PAGE_CODE = "Assets/Game/UI/Runtime/GamePlayScene/EUIGamePlayPage.cs";
         private const string REPORT = "docs/validation/P4/ui-generation.json";
         private const string REQUEST = "docs/validation/P4/ui-generation.request";
@@ -100,7 +100,6 @@ namespace Game.FarmWorkbench.Editor
                     throw new InvalidOperationException("请在 Edit Mode、资源导入完成后执行 P4 制作菜单；请求不会自动重试。");
                 if (PrefabStageUtility.GetCurrentPrefabStage() != null)
                     throw new InvalidOperationException("请先保存并退出 Prefab Mode，再执行 P4 制作菜单，避免覆盖未保存编辑。");
-                EmberEuiSkillAdapter.CheckGenerator();
                 var marker = AssetDatabase.LoadAssetAtPath<GameObject>(PREFABS + "EUIFarmMarkerItem.prefab");
                 var font = marker ? marker.GetComponentInChildren<TMP_Text>(true)?.font : null;
                 if (!font) throw new InvalidOperationException("正式 P3 Marker 的 TMP 字体不可用；未改写或替换字体。");

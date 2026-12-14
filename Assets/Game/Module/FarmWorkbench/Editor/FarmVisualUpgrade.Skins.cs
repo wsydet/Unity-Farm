@@ -118,7 +118,7 @@ namespace Game.FarmWorkbench.Editor
         {
             if (!path.Contains("/Common/")) return;
             var safe = root.transform.Find("Animator/EUISafeArea");
-            if (path.Contains("EUIGamePlayPanel"))
+            if (path.Contains("EUIGamePlayPage"))
             {
                 root.transform.Find("Animator/BgImage").gameObject.SetActive(false);
                 safe.Find("TopCenter/TitleText").gameObject.SetActive(false);
@@ -138,7 +138,7 @@ namespace Game.FarmWorkbench.Editor
             }
             StyleTree(root);
             var center = safe.Find("Center");
-            if (path.Contains("EUIMainPanel"))
+            if (path.Contains("EUIMainPage"))
             {
                 safe.Find("TopCenter/TitleText").gameObject.SetActive(false);
                 var desktop = Decoration(root.transform.Find("Animator"),"NativeDesktop",null,FarmUiPalette.Inset);

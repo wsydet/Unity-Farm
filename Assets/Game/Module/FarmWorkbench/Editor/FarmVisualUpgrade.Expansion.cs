@@ -37,7 +37,7 @@ namespace Game.FarmWorkbench.Editor
             EditExpansionPrefab(path, BuildSaveMenu);
             var saved = AssetDatabase.LoadAssetAtPath<GameObject>(path);
             if (!EUIBindingCodeGenUtility.TryRegenerateCode(saved.GetComponent<EUIBinding>(), out var error)) throw new InvalidOperationException(error);
-            EditExpansionPrefab("Assets/GameResource/Resources/UI/Common/Prefabs/EUIMainPanel.prefab", root =>
+            EditExpansionPrefab("Assets/GameResource/Resources/UI/Common/Prefabs/EUIMainPage.prefab", root =>
             {
                 var safe = root.transform.Find("Animator/EUISafeArea");
                 var welcome = safe.Find("Center/NativeWelcome");

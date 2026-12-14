@@ -149,7 +149,7 @@ namespace Game.FarmWorkbench.Editor
                 string[] names = { "EUIFarmReferenceItem", "EUIFarmMethodItem", "EUIFarmInstructionItem",
                     "EUIFarmParameterItem", "EUIFarmDragGhostItem", "EUIFarmLogItem", "EUIFarmWorkspaceItem" };
                 var paths = names.Select(n => Prefabs + n + ".prefab").ToList();
-                paths.Add("Assets/GameResource/Resources/UI/Common/Prefabs/EUIGamePlayPanel.prefab");
+                paths.Add("Assets/GameResource/Resources/UI/Common/Prefabs/EUIGamePlayPage.prefab");
                 report.backup = Path.Combine(Project, "docs/backups/MVP1.1/ui-" + DateTime.Now.ToString("yyyyMMdd-HHmmss-fff"));
                 foreach (string path in paths) Backup(path, report.backup);
                 Backup(GuidePath, report.backup); Backup(definePath, report.backup);

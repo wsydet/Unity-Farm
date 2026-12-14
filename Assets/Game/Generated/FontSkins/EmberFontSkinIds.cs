@@ -8,6 +8,8 @@ namespace Game.Fonts
         @DaKai = 3,
         @FarmLight = 4,
         @FarmDark = 5,
+        @DefaultLightSans = 6,
+        @AlibabaPuHuiTi3 = 7,
     }
     public enum FontSlotId
     {

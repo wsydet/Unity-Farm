@@ -123,7 +123,7 @@ namespace Game.FarmWorkbench.Editor
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("请退出 Play。");
             string backup = ".utmp/lv1.1-ui/" + DateTime.Now.ToString("yyyyMMdd-HHmmss-fff");
-            string page = "Assets/GameResource/Resources/UI/Common/Prefabs/EUIGamePlayPanel.prefab";
+            string page = "Assets/GameResource/Resources/UI/Common/Prefabs/EUIGamePlayPage.prefab";
             foreach (string path in new[] { Workspace, page }.Concat(Directory.GetFiles("Assets/Game/UI/Runtime/Module/Farm", "*.Binding.cs")))
             {
                 string target = Path.Combine(backup, path); Directory.CreateDirectory(Path.GetDirectoryName(target));

@@ -19,6 +19,7 @@ namespace Game.FarmWorkbench.Editor
     {
         #region 内部参数
         private const string UI_ROOT = "Assets/GameResource/Resources/UI/Module/Farm/";
+        private const string COMMON_ATLAS = "Assets/GameResource/Resources/UI/Common/Atlas/Native/";
         private const string PREFABS = UI_ROOT + "Prefabs/";
         private const string REPORT = "docs/validation/MVP1-visual-refresh";
         private static Sprite _rounded;
@@ -49,9 +50,9 @@ namespace Game.FarmWorkbench.Editor
                 var paths = Directory.GetFiles(PREFABS, "*.prefab").Select(p => p.Replace('\\', '/')).ToList();
                 paths.Remove(PREFABS + "EUIFarmWorkspaceItem.prefab");
                 paths.Add(PREFABS + "EUIFarmWorkspaceItem.prefab");
-                paths.Add("Assets/GameResource/Resources/UI/Common/Prefabs/EUIGamePlayPanel.prefab");
-                paths.Add("Assets/GameResource/Resources/UI/Common/Prefabs/EUIMainPanel.prefab");
-                paths.Add("Assets/GameResource/Resources/UI/Common/Prefabs/EUISettingPanel.prefab");
+                paths.Add("Assets/GameResource/Resources/UI/Common/Prefabs/EUIGamePlayPage.prefab");
+                paths.Add("Assets/GameResource/Resources/UI/Common/Prefabs/EUIMainPage.prefab");
+                paths.Add("Assets/GameResource/Resources/UI/Common/Prefabs/EUISettingPage.prefab");
                 foreach (var path in paths) Backup(path);
                 foreach (var path in Directory.GetFiles("Assets/Game/UI/Runtime/Module/Farm", "*.cs")) Backup(path);
                 foreach (var path in paths) StylePrefab(path);
@@ -82,6 +83,7 @@ namespace Game.FarmWorkbench.Editor
         private static void PrepareGraphics()
         {
             Directory.CreateDirectory(UI_ROOT + "Atlas");
+            Directory.CreateDirectory(COMMON_ATLAS);
             Directory.CreateDirectory(UI_ROOT + "Fonts");
             AssetDatabase.Refresh();
             _rounded = Shape("NativeRounded", 128, 20, 0);
@@ -112,7 +114,7 @@ namespace Game.FarmWorkbench.Editor
         // 几何形状以确定性距离场生成，九宫格拉伸保持原生窗口的圆角与 1px 边线。
         private static Sprite Shape(string name, int size, float radius, int kind)
         {
-            string path = UI_ROOT + "Atlas/" + name + ".png";
+            string path = (name == "NativeTrafficLight" ? UI_ROOT + "Atlas/" : COMMON_ATLAS) + name + ".png";
             Backup(path);
             var texture = new Texture2D(size, size, TextureFormat.RGBA32, false);
             try

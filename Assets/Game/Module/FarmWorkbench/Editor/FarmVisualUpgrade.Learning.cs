@@ -17,13 +17,13 @@ namespace Game.FarmWorkbench.Editor
             if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("请退出 Play。");
             _backup = ".utmp/farm-learning-backups/" + DateTime.Now.ToString("yyyyMMdd-HHmmss");
             _changes.Clear();
-            _rounded = AssetDatabase.LoadAssetAtPath<Sprite>(UI_ROOT + "Atlas/NativeRounded.png");
+            _rounded = AssetDatabase.LoadAssetAtPath<Sprite>(COMMON_ATLAS + "NativeRounded.png");
             _font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>("Assets/GameResource/Fonts/NotoSansCJK/NotoSansCJK-Regular SDF.asset");
             var catalog = EmberFontSkinWindow.CreateProjectCatalog();
             _bodySlot = catalog.Slots.First().Id;
             _lightSkin = catalog.Skins.Single(s => s.EnumName == "FarmLight").Id;
             _darkSkin = catalog.Skins.Single(s => s.EnumName == "FarmDark").Id;
-            foreach (var path in new[] { PREFABS + "EUIFarmWorkspaceItem.prefab", "Assets/GameResource/Resources/UI/Common/Prefabs/EUIGamePlayPanel.prefab" })
+            foreach (var path in new[] { PREFABS + "EUIFarmWorkspaceItem.prefab", "Assets/GameResource/Resources/UI/Common/Prefabs/EUIGamePlayPage.prefab" })
                 EditExpansionPrefab(path, root => {
                     foreach (var view in root.GetComponentsInChildren<FarmWorkbenchView>(true))
                     {

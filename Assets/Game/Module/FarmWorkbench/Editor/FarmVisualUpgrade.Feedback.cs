@@ -19,7 +19,7 @@ namespace Game.FarmWorkbench.Editor
             if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("请退出 Play。");
             _backup = ".utmp/farm-feedback-backups/" + DateTime.Now.ToString("yyyyMMdd-HHmmss");
             _changes.Clear();
-            _rounded = AssetDatabase.LoadAssetAtPath<Sprite>(UI_ROOT + "Atlas/NativeRounded.png");
+            _rounded = AssetDatabase.LoadAssetAtPath<Sprite>(COMMON_ATLAS + "NativeRounded.png");
             _font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>("Assets/GameResource/Fonts/NotoSansCJK/NotoSansCJK-Regular SDF.asset");
             var catalog = EmberFontSkinWindow.CreateProjectCatalog();
             _bodySlot = catalog.Slots.First().Id;
@@ -28,9 +28,9 @@ namespace Game.FarmWorkbench.Editor
             var paths = Directory.GetFiles(PREFABS, "*.prefab").Select(p => p.Replace('\\', '/')).ToList();
             paths.Remove(PREFABS + "EUIFarmWorkspaceItem.prefab");
             paths.Add(PREFABS + "EUIFarmWorkspaceItem.prefab");
-            paths.Add("Assets/GameResource/Resources/UI/Common/Prefabs/EUIGamePlayPanel.prefab");
-            paths.Add("Assets/GameResource/Resources/UI/Common/Prefabs/EUISettingPanel.prefab");
-            paths.Add("Assets/GameResource/Resources/UI/Common/Prefabs/EUIMainPanel.prefab");
+            paths.Add("Assets/GameResource/Resources/UI/Common/Prefabs/EUIGamePlayPage.prefab");
+            paths.Add("Assets/GameResource/Resources/UI/Common/Prefabs/EUISettingPage.prefab");
+            paths.Add("Assets/GameResource/Resources/UI/Common/Prefabs/EUIMainPage.prefab");
             foreach (var path in paths) EditExpansionPrefab(path, root =>
             {
                 foreach (var button in root.GetComponentsInChildren<Button>(true))

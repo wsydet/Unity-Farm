@@ -20,7 +20,7 @@ namespace Game.FarmWorkbench.Editor
                 throw new InvalidOperationException("请退出 Play。");
             _backup = ".utmp/farm-interaction-backups/" + DateTime.Now.ToString("yyyyMMdd-HHmmss-fff");
             _changes.Clear();
-            _rounded = AssetDatabase.LoadAssetAtPath<Sprite>(UI_ROOT + "Atlas/NativeRounded.png");
+            _rounded = AssetDatabase.LoadAssetAtPath<Sprite>(COMMON_ATLAS + "NativeRounded.png");
             _font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>("Assets/GameResource/Fonts/NotoSansCJK/NotoSansCJK-Regular SDF.asset");
             var catalog = EmberFontSkinWindow.CreateProjectCatalog();
             _bodySlot = catalog.Slots.First().Id;
@@ -30,7 +30,7 @@ namespace Game.FarmWorkbench.Editor
                 PREFABS + "EUIFarmMethodItem.prefab", PREFABS + "EUIFarmInstructionItem.prefab",
                 PREFABS + "EUIFarmReferenceItem.prefab", PREFABS + "EUIFarmParameterItem.prefab",
                 PREFABS + "EUIFarmWorkspaceItem.prefab",
-                "Assets/GameResource/Resources/UI/Common/Prefabs/EUIGamePlayPanel.prefab"
+                "Assets/GameResource/Resources/UI/Common/Prefabs/EUIGamePlayPage.prefab"
             };
             foreach (var path in paths)
             {

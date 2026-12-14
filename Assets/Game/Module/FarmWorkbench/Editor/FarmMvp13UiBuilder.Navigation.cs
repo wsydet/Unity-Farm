@@ -135,7 +135,7 @@ namespace Game.FarmWorkbench.Editor
                 if (EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isCompiling || EditorApplication.isUpdating
                     || PrefabStageUtility.GetCurrentPrefabStage() != null) throw new InvalidOperationException("请在空闲 Edit Mode 完成制作。");
                 // 只完成已保存工作台及其嵌套实例的验证和 Guide；不重新布局、不重复生成。
-                foreach (var path in new[] { PREFABS + "EUIFarmWorkspaceItem.prefab", "Assets/GameResource/Resources/UI/Common/Prefabs/EUIGamePlayPanel.prefab" })
+                foreach (var path in new[] { PREFABS + "EUIFarmWorkspaceItem.prefab", "Assets/GameResource/Resources/UI/Common/Prefabs/EUIGamePlayPage.prefab" })
                 {
                     var view = AssetDatabase.LoadAssetAtPath<GameObject>(path).GetComponentsInChildren<FarmWorkbenchView>(true).Single();
                     ValidateNavigation(view);
@@ -167,7 +167,7 @@ namespace Game.FarmWorkbench.Editor
             {
                 if (EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isCompiling || EditorApplication.isUpdating || PrefabStageUtility.GetCurrentPrefabStage() != null)
                     throw new InvalidOperationException("请退出 Play/Prefab 模式后制作；不会自动重试。");
-                string[] paths = { PREFABS + "EUIFarmWorkspaceItem.prefab", "Assets/GameResource/Resources/UI/Common/Prefabs/EUIGamePlayPanel.prefab" };
+                string[] paths = { PREFABS + "EUIFarmWorkspaceItem.prefab", "Assets/GameResource/Resources/UI/Common/Prefabs/EUIGamePlayPage.prefab" };
                 foreach (var path in paths)
                 {
                     var desktops = AssetDatabase.LoadAssetAtPath<GameObject>(path).GetComponentsInChildren<FarmWorkbenchView>(true);

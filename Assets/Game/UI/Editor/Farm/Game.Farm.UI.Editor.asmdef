@@ -1,0 +1,5 @@
+{
+    "name": "Game.Farm.UI.Editor",
+    "references": ["Ember.UIExtension.Editor", "Ember.UIExtension.Runtime", "Unity.TextMeshPro", "Unity.ugui"],
+    "includePlatforms": ["Editor"]
+}

@@ -33,10 +33,10 @@ TagManager:
   - 
   - 
   - 
-  - 
-  - 
-  - 
-  - 
+  - EUIBackdrop0
+  - EUIBackdrop1
+  - EUIBackdrop2
+  - EUIBackdrop3
   m_SortingLayers:
   - name: Default
     uniqueID: 0
