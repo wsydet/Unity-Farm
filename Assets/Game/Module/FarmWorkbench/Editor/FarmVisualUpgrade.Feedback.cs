@@ -16,6 +16,7 @@ namespace Game.FarmWorkbench.Editor
         [MenuItem("Ember/UnityFarm/Feedback/Apply UI Refinements")]
         internal static void ApplyFeedback()
         {
+            FarmP4UiBuilder.RequireLegacyLayout();
             if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("请退出 Play。");
             _backup = ".utmp/farm-feedback-backups/" + DateTime.Now.ToString("yyyyMMdd-HHmmss");
             _changes.Clear();

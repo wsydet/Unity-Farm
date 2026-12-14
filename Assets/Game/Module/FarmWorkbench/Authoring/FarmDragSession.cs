@@ -69,6 +69,8 @@ namespace Game.FarmWorkbench
             if (workspace == null || !workspace.CanEdit)
                 return new FarmOperationResult(FarmResultCode.Busy, "当前无法编辑。");
             if (payload == null) return new FarmOperationResult(FarmResultCode.InvalidArgument);
+            if (Kind == FarmDropKind.FieldParameter && _row?.IsCondition == true && payload.Kind == FarmDragKind.Method)
+                return workspace.ReplaceCondition(_row, payload.Method, _revision, true);
             if (Kind == FarmDropKind.FieldParameter)
                 return payload.Kind == FarmDragKind.FieldReference
                     ? workspace.PreviewFieldParameter(_row, _draft, _revision, payload.FieldId)
@@ -82,21 +84,23 @@ namespace Game.FarmWorkbench
                 return new FarmOperationResult(FarmResultCode.InvalidInstruction, "投放文档已改变。");
             if (payload.Kind == FarmDragKind.DefinitionCall) return workspace.CanAddCall(payload.DefinitionId, Phase, InsertionBoundary);
             if (payload.Kind == FarmDragKind.Method)
-                return workspace.CanAdd(payload.Method, Phase, InsertionBoundary);
+                return workspace.CanAddBlock(payload.Method, Phase, InsertionBoundary);
             if (payload.Kind == FarmDragKind.Instruction)
-                return workspace.CanMove(payload.Instruction, Phase, MoveIndex(payload));
+                return workspace.MoveBlock(payload.Instruction, Phase, MoveIndex(payload), true);
             return new FarmOperationResult(FarmResultCode.InvalidInstruction, "生命周期槽只接受方法或已有指令行。");
         }
 
         public FarmOperationResult Commit(FarmWorkspace workspace, FarmDragPayload payload)
         {
             var check = Preview(workspace, payload); if (!check.Succeeded) return check;
+            if (Kind == FarmDropKind.FieldParameter && _row?.IsCondition == true && payload.Kind == FarmDragKind.Method)
+                return workspace.ReplaceCondition(_row, payload.Method, _revision, false);
             if (Kind == FarmDropKind.FieldParameter)
                 return workspace.AssignFieldParameter(_row, _draft, _revision, payload.FieldId);
             if (Kind == FarmDropKind.Receiver) return workspace.SetReceiver(ReceiverSlot, payload.DroneId);
             if (payload.Kind == FarmDragKind.DefinitionCall) return workspace.AddCall(payload.DefinitionId, Phase, InsertionBoundary);
-            if (payload.Kind == FarmDragKind.Instruction) return workspace.Move(payload.Instruction, Phase, MoveIndex(payload));
-            return workspace.Add(payload.Method, Phase, InsertionBoundary);
+            if (payload.Kind == FarmDragKind.Instruction) return workspace.MoveBlock(payload.Instruction, Phase, MoveIndex(payload), false);
+            return workspace.AddBlock(payload.Method, Phase, InsertionBoundary);
         }
         #endregion
     }

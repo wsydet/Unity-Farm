@@ -348,6 +348,7 @@ namespace Game.FarmWorkbench.Editor
         [MenuItem("Ember/UnityFarm/MVP1.3/Apply UI And Guide")]
         private static void Build()
         {
+            FarmP4UiBuilder.RequireLegacyLayout();
             Directory.CreateDirectory(Path.Combine(Project, FOLDER));
             var report = new Report { time = DateTime.Now.ToString("O"), status = "started" };
             try

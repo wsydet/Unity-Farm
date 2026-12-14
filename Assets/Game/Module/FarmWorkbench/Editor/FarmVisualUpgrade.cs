@@ -36,6 +36,7 @@ namespace Game.FarmWorkbench.Editor
         [MenuItem("Ember/UnityFarm/MVP1/Apply Native Desktop And Pastel Scene")]
         internal static void Apply()
         {
+            FarmP4UiBuilder.RequireLegacyLayout();
             if (EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isCompiling ||
                 PrefabStageUtility.GetCurrentPrefabStage() != null)
                 throw new InvalidOperationException("请在非 Play / Prefab 模式执行。");

@@ -86,23 +86,46 @@ namespace Game.UI
             _desktop.StartSection.gameObject.SetActive(lifecycle);
             _desktop.UpdateSection.gameObject.SetActive(lifecycle || (functions && job));
             _desktop.TargetUpdate.gameObject.SetActive(lifecycle);
-            _desktop.ActionSectionTitle.text = functions ? "函数动作 · 顺序执行" : "Update · 重复尝试调用";
+            var hat = UpdateContent.Find("Hat").GetComponent<FarmBlockGraphic>();
+            StartContent.Find("Hat/Title").GetComponent<TMPro.TMP_Text>().color = FarmBlockGraphic.Ink;
+            _desktop.ActionSectionTitle.color = FarmBlockGraphic.Ink;
+            hat.SetHat(functions);
+            hat.SetWidth(246);
+            StartContent.Find("Hat").GetComponent<FarmBlockGraphic>().SetWidth(222);
+            foreach (var title in new[] { StartContent.Find("Hat/Title").GetComponent<TMPro.TMP_Text>(), _desktop.ActionSectionTitle })
+            {
+                title.fontStyle = TMPro.FontStyles.Bold;
+                title.fontSize = 21;
+                title.enableAutoSizing = true;
+                title.fontSizeMax = 21;
+                title.fontSizeMin = 16;
+                title.overflowMode = TMPro.TextOverflowModes.Ellipsis;
+                title.textWrappingMode = TMPro.TextWrappingModes.NoWrap;
+                title.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, title == _desktop.ActionSectionTitle ? 235 : 215);
+            }
+            _desktop.StartSection.Find("Subtitle").gameObject.SetActive(false);
+            _desktop.ActionSectionHint.gameObject.SetActive(functions);
+            _desktop.ActionSectionTitle.text = functions ? "定义 · " + (_workspace.FindDefinition(_workspace.SelectedDefinitionId)?.Name ?? "自定义函数") : "Update · 重复尝试调用";
             _desktop.ActionSectionHint.text = functions ? "由生命周期调用；动作完成后才进入下一行" : "每主控逻辑秒尝试；忙碌时跳过";
-            _desktop.DocumentTitle.text = functions ? (job ? "编辑函数：" + _workspace.FindDefinition(_workspace.SelectedDefinitionId).Name + "()" : "先给函数命名并新建空卡")
+            _desktop.DocumentTitle.text = functions && _workspace.IsRunning ? "运行中，点击「停止并编辑」后可创建或修改函数"
+                : functions ? (job ? "编辑函数：" + _workspace.FindDefinition(_workspace.SelectedDefinitionId).Name + "()" : "先给函数命名并新建空卡")
                 : "生命周期 · MonoBehaviour：拖入左侧调用卡，或点击＋添加调用";
             // 保留同一正文及绑定，仅切换三页签的展示区域。
             var update = _desktop.UpdateSection;
             update.anchorMin = Vector2.zero;
             update.anchorMax = new Vector2(1, functions ? 1 : .52f);
             update.offsetMin = new Vector2(functions ? 12 : 228, 8);
-            update.offsetMax = new Vector2(-12, functions ? -238 : -4);
+            update.offsetMax = new Vector2(-12, functions ? -256 : -4);
+            ((RectTransform)UpdateDrop.transform).offsetMax = new Vector2(-4, -50);
+            ((RectTransform)StartDrop.transform).offsetMax = new Vector2(-4, _workspace.Level == 1 && _workspace.Start.Count == 0 ? -8 : -50);
             bool canAdd = _workspace.CanEdit && _workspace.Pending == null && _workspace.GetReceiverCandidates().Count > 0;
             bool chosen = _workspace.FindDefinition(_chosenDefinitionId) != null;
             _desktop.AddFunctionStart.interactable = canAdd && chosen; _desktop.AddFunctionUpdate.interactable = canAdd && chosen;
             _desktop.TargetStart.interactable = canAdd; _desktop.TargetUpdate.interactable = canAdd;
             _desktop.ConfirmCall.interactable = canAdd;
             _desktop.NewFunction.interactable = _workspace.CanEdit && _workspace.Pending == null;
-            _desktop.CallLibraryHint.text = _workspace.Definitions.Count == 0 ? "还没有自定义函数\n点击下方新建" : "拖动调用卡到右侧\n编辑不会复制定义";
+            _desktop.CallLibraryHint.text = _workspace.IsRunning ? "运行中\n请先停止并编辑"
+                : _workspace.Definitions.Count == 0 ? "还没有自定义函数\n点击下方新建" : "拖动调用卡到右侧\n编辑不会复制定义";
             _desktop.DocumentTitle.rectTransform.anchoredPosition = new Vector2(12, functions ? -202 : -4);
             _desktop.CallDefinition.GetComponentInChildren<TMPro.TMP_Text>(true).text = chosen
                 ? "拖动调用：" + _workspace.FindDefinition(_chosenDefinitionId).Name + "()" : "先创建函数";
@@ -110,7 +133,7 @@ namespace Game.UI
             {
                 bool selected = tab == _desktop.ReferencesTab ? !_programPage : tab == _desktop.LifecycleTab ? lifecycle : functions;
                 tab.GetComponent<Image>().color = selected ? FarmUiPalette.Selection : FarmUiPalette.Inset;
-                tab.GetComponentInChildren<TMPro.TMP_Text>(true).color = selected ? FarmUiPalette.Accent : FarmUiPalette.Muted;
+                tab.GetComponentInChildren<TMPro.TMP_Text>(true).color = selected ? FarmUiPalette.Ink : FarmUiPalette.Muted;
             }
             if (_callRevision != _workspace.Revision)
             {

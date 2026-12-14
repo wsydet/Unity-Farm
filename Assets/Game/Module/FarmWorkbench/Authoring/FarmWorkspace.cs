@@ -214,17 +214,23 @@ namespace Game.FarmWorkbench
         }
 
         public FarmOperationResult Add(FarmMethod method, FarmLifecyclePhase phase, int index, int receiverSlot = 0)
+            => Insert(method, phase, index, receiverSlot, false);
+
+        public FarmOperationResult AddBlock(FarmMethod method, FarmLifecyclePhase phase, int index)
+            => Insert(method, phase, index, 0, true);
+
+        private FarmOperationResult Insert(FarmMethod method, FarmLifecyclePhase phase, int index, int receiverSlot, bool block)
         {
-            var check = CanAdd(method, phase, index, receiverSlot); if (!check.Succeeded) return check;
+            var check = block ? CanAddBlock(method, phase, index) : CanAdd(method, phase, index, receiverSlot); if (!check.Succeeded) return check;
             if (new FarmInstruction(phase, receiverSlot, method).NeedsTarget || new FarmInstruction(phase, receiverSlot, method).NeedsCrop)
             {
-                Pending = new FarmParameterDraft(phase, method, index, receiverSlot, _receivers[receiverSlot], Revision, definitionId: phase == FarmLifecyclePhase.Job ? SelectedDefinitionId : null);
+                Pending = new FarmParameterDraft(phase, method, index, receiverSlot, _receivers[receiverSlot], Revision, definitionId: phase == FarmLifecyclePhase.Job ? SelectedDefinitionId : null) { AutoClose = block };
                 Changed?.Invoke();
                 return check;
             }
             var row = new FarmInstruction(phase, receiverSlot, method, order: index, definitionId: phase == FarmLifecyclePhase.Job ? SelectedDefinitionId : null);
             check = Validate(row); if (!check.Succeeded) return check;
-            ListFor(phase).Insert(index, row);
+            InsertRows(ListFor(phase), index, row, block);
             CommitChange(FarmInstructionFormatter.PhaseName(phase) + ": 添加 " + FarmInstructionFormatter.MethodName(method) + "();");
             return check;
         }
@@ -257,7 +263,7 @@ namespace Game.FarmWorkbench
             var row = new FarmInstruction(draft.Phase, slot, draft.Method, target, crop, draft.Index, draft.DefinitionId, draft.Original?.CalledDefinitionId);
             check = Validate(row); if (!check.Succeeded) return check;
             var list = ListFor(draft.Phase);
-            if (draft.Original == null) list.Insert(draft.Index, row);
+            if (draft.Original == null) InsertRows(list, draft.Index, row, draft.AutoClose);
             else
             {
                 if (!Locate(draft.Original, out _, out int index) || index != draft.Index)

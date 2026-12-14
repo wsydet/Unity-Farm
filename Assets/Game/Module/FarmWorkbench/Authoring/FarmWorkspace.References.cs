@@ -46,7 +46,7 @@ namespace Game.FarmWorkbench
             else
             {
                 if (Pending != null) return new FarmOperationResult(FarmResultCode.Busy, "请先完成当前参数草稿。");
-                if (row == null || row.Method != FarmMethod.MoveTo || !Locate(row, out _, out _))
+                if (row == null || !row.NeedsTarget || row.Method == FarmMethod.TryStartJob || !Locate(row, out _, out _))
                     return new FarmOperationResult(FarmResultCode.InvalidInstruction, "指令行已变化，请重试。");
                 slot = row.ReceiverSlot;
             }
@@ -63,7 +63,7 @@ namespace Game.FarmWorkbench
             if (temporary)
             {
                 draft = new FarmParameterDraft(row.Phase, row.Method, row.Order, row.ReceiverSlot,
-                    _receivers[row.ReceiverSlot], Revision, row);
+                    _receivers[row.ReceiverSlot], Revision, row, row.DefinitionId);
                 Pending = draft;
             }
             var result = Confirm(draft, draft.ReceiverSlot, field);

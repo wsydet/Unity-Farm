@@ -17,6 +17,7 @@ namespace Game.FarmWorkbench.Editor
         [MenuItem("Ember/UnityFarm/Lv1.1/Use Original Window Layout")]
         public static void UseOriginalWindowLayout()
         {
+            FarmP4UiBuilder.RequireLegacyLayout();
             if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("请退出 Play。");
             string backup = ".utmp/lv1.1-original-layout/" + DateTime.Now.ToString("yyyyMMdd-HHmmss-fff");
             Directory.CreateDirectory(backup);
@@ -69,6 +70,7 @@ namespace Game.FarmWorkbench.Editor
         [MenuItem("Ember/UnityFarm/Lv1.1/Refine Compact Layout")]
         public static void Refine()
         {
+            FarmP4UiBuilder.RequireLegacyLayout();
             if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("请退出 Play。");
             string backup = ".utmp/lv1.1-ui-refine/" + DateTime.Now.ToString("yyyyMMdd-HHmmss-fff");
             Directory.CreateDirectory(backup); File.Copy(Workspace, backup + "/Workspace.prefab");
@@ -121,6 +123,7 @@ namespace Game.FarmWorkbench.Editor
         [MenuItem("Ember/UnityFarm/Lv1.1/Build First Screen")]
         public static void Build()
         {
+            FarmP4UiBuilder.RequireLegacyLayout();
             if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("请退出 Play。");
             string backup = ".utmp/lv1.1-ui/" + DateTime.Now.ToString("yyyyMMdd-HHmmss-fff");
             string page = "Assets/GameResource/Resources/UI/Common/Prefabs/EUIGamePlayPage.prefab";

@@ -2,7 +2,7 @@
  * author       : Bingo
  * prefab name  : EUIFarmDragGhostItem
  * page name    : 
- * update time  : 2026/10/3 4:17:41
+ * update time  : 2026/12/13 15:42:39
  * ============================================================
  * 本文件为自动生成，请勿修改
 */
@@ -24,6 +24,11 @@ namespace Game.UI
         /// </summary>
         private TMP_Text Txt_Label;
 
+        /// <summary>
+        /// BlockFace
+        /// </summary>
+        private Game.UI.FarmBlockGraphic BlockFace;
+
 
 
     public override void OnBind()
@@ -31,6 +36,7 @@ namespace Game.UI
         base.OnBind();
             Cg_Ghost = ControlMap["Cg_Ghost"] as CanvasGroup;
             Txt_Label = ControlMap["Txt_Label"] as TMP_Text;
+            BlockFace = ControlMap["BlockFace"] as Game.UI.FarmBlockGraphic;
 
     }
 }

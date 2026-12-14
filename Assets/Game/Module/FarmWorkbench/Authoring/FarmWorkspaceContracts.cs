@@ -67,6 +67,7 @@ namespace Game.FarmWorkbench
         public int ReceiverSlot { get; }
         public FarmId ReceiverId { get; }
         public FarmInstruction Original { get; }
+        internal bool AutoClose { get; set; }
         public string DefinitionId { get; }
         public bool NeedsTarget => Method == FarmMethod.MoveTo || Method == FarmMethod.Water || Method == FarmMethod.TryStartJob || Method == FarmMethod.IfReady || Method == FarmMethod.IfEmpty || Method == FarmMethod.IfDry;
         public bool NeedsCrop => Method == FarmMethod.Plant || Method == FarmMethod.TryStartJob && CallUsesCrop;

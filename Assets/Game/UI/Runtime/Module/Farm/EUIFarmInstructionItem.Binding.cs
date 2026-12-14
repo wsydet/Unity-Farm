@@ -2,7 +2,7 @@
  * author       : Bingo
  * prefab name  : EUIFarmInstructionItem
  * page name    : 
- * update time  : 2026/10/8 10:46:53
+ * update time  : 2026/12/13 15:42:40
  * ============================================================
  * 本文件为自动生成，请勿修改
 */
@@ -59,6 +59,16 @@ namespace Game.UI
         /// </summary>
         private CanvasGroup Cg_Locked;
 
+        /// <summary>
+        /// m_Btn_Else
+        /// </summary>
+        private Button Btn_Else;
+
+        /// <summary>
+        /// m_Btn_Options
+        /// </summary>
+        private Button Btn_Options;
+
 
 
     public override void OnBind()
@@ -73,6 +83,8 @@ namespace Game.UI
             Btn_MovePhase = ControlMap["Btn_MovePhase"] as Button;
             Btn_Delete = ControlMap["Btn_Delete"] as Button;
             Cg_Locked = ControlMap["Cg_Locked"] as CanvasGroup;
+            Btn_Else = ControlMap["Btn_Else"] as Button;
+            Btn_Options = ControlMap["Btn_Options"] as Button;
 
     }
 }

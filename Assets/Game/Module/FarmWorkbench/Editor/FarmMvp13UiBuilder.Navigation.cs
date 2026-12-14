@@ -122,6 +122,7 @@ namespace Game.FarmWorkbench.Editor
         [MenuItem("Ember/UnityFarm/MVP1.3/Complete Function Navigation")]
         private static void CompleteNavigation()
         {
+            FarmP4UiBuilder.RequireLegacyLayout();
             string completion = Path.Combine(Project, FOLDER, "navigation-completion.json");
             if (File.Exists(completion) && JsonUtility.FromJson<Report>(File.ReadAllText(completion))?.status
                 == "inherited-prefabs-validated-and-guide-saved")
@@ -161,6 +162,7 @@ namespace Game.FarmWorkbench.Editor
         [MenuItem("Ember/UnityFarm/MVP1.3/Upgrade Function Navigation")]
         private static void BuildNavigation()
         {
+            FarmP4UiBuilder.RequireLegacyLayout();
             Directory.CreateDirectory(Path.Combine(Project, FOLDER));
             var report = new Report { task = NAV_TASK, time = DateTime.Now.ToString("O"), status = "started" };
             try

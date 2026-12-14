@@ -95,6 +95,179 @@ namespace Game.FarmWorkbench.Tests.PlayMode
             _saves.GetField("<Pending>k__BackingField", Static).SetValue(null, _previousPending);
         }
 
+        [UnityTest] public IEnumerator ReferenceCatalogsFilterIndependently()
+        {
+            var learning = Get<FarmLearningProgress>(_module, "Learning");
+            var inspect = _module.GetType().GetMethod("Inspect", Instance);
+            Assert.That((bool)inspect.Invoke(_module, new object[] { new FarmId("drone_a") }));
+            yield return null;
+            var left = DesktopButton("ReferencesTab").transform.parent as RectTransform;
+            var right = DesktopButton("InspectorInfo").transform.parent.parent as RectTransform;
+            var size = left.rect.size;
+            var small = right.rect.size;
+            Assert.That(small.x, Is.LessThan(size.x));
+            Assert.That(Workspace.SetReceiver(0, new FarmId("drone_a")).Succeeded);
+            learning.completed = 5;
+            _module.GetType().GetMethod("ApplyLearningVisibility", Instance).Invoke(_module, null);
+            Click(DesktopButton("ReferencesTab"));
+            yield return null;
+            Assert.That(left.rect.size, Is.EqualTo(size));
+            Assert.That(right.rect.size, Is.EqualTo(small));
+            var a = Widget<TMPro.TMP_InputField>("MainSearch");
+            var b = Widget<TMPro.TMP_InputField>("ObjectSearch");
+            Click(Widget<Button>("ObjectAction"));
+            b.text = "收获";
+            a.text = "扩建";
+            Assert.That(Widget<RectTransform>("ReferenceContent").gameObject.activeInHierarchy);
+            var fields = Widget<RectTransform>("ReferenceContent").Find("FieldList");
+            Assert.That(fields.gameObject.activeInHierarchy);
+            Assert.That(fields.Cast<Transform>().Count(t => t.gameObject.activeInHierarchy), Is.EqualTo(2));
+            Assert.That(Widget<RectTransform>("MethodContent").GetComponentsInChildren<Transform>().Count(t=>t.name.StartsWith("MethodTemplate")), Is.EqualTo(1));
+            Assert.That(b.text, Is.EqualTo("收获"));
+            a.text = "";
+            b.text = "";
+            Click(Widget<Button>("ObjectOverview"));
+            yield return null;
+            Directory.CreateDirectory("Library/FarmUiChecks");
+            ScreenCapture.CaptureScreenshot("Library/FarmUiChecks/catalog.png");
+            yield return null;
+            Assert.That((bool)inspect.Invoke(_module, new object[] { new FarmId("field_1") }));
+            Click(Widget<Button>("ObjectCondition"));
+            b.text = "不存在的动作";
+            Assert.That(Widget<TMPro.TMP_Text>("ObjectEmpty").gameObject.activeInHierarchy);
+            b.text = "成熟";
+            Assert.That(Widget<TMPro.TMP_Text>("ObjectEmpty").gameObject.activeInHierarchy, Is.False);
+            yield return null;
+            ScreenCapture.CaptureScreenshot("Library/FarmUiChecks/conditions.png");
+            yield return null;
+            Click(DesktopButton("LifecycleTab"));
+            Assert.That(a.gameObject.activeInHierarchy, Is.False);
+            Assert.That(b.text, Is.EqualTo("成熟"));
+        }
+
+        [UnityTest] public IEnumerator FirstFunctionAfterRunningReport()
+        {
+            _module.GetType().GetMethod("Inspect", Instance).Invoke(_module, new object[] { new FarmId("drone_a") });
+            Assert.That(Workspace.SetReceiver(0, new FarmId("drone_a")).Succeeded);
+            Assert.That(Workspace.Add(FarmMethod.ReportStatus, FarmLifecyclePhase.Start, 0).Succeeded);
+            Click(Widget<Button>("Btn_Run"));
+            yield return Until(() => Workspace.Level == 2);
+            Click(DesktopButton("ProgramTab"));
+            yield return null;
+            var hint = Widget<TMPro.TMP_Text>("Txt_EditHint");
+            StringAssert.Contains("停止并编辑", hint.text);
+            var panel = (RectTransform)hint.transform.parent.Find("GuideHintBackground");
+            var left = (RectTransform)DesktopButton("ReferencesTab").transform.parent;
+            var right = (RectTransform)DesktopButton("InspectorInfo").transform.parent.parent;
+            Assert.That(panel.TransformPoint(panel.rect.min).x, Is.GreaterThan(left.TransformPoint(left.rect.max).x));
+            Assert.That(panel.TransformPoint(panel.rect.max).x, Is.LessThan(right.TransformPoint(right.rect.min).x));
+            Directory.CreateDirectory("Library/FarmUiChecks");
+            ScreenCapture.CaptureScreenshot("Library/FarmUiChecks/first-function.png");
+            yield return null;
+            var create = DesktopButton("CreateDefinition");
+            Assert.That(Workspace.IsRunning);
+            ClickAtCenter(create);
+            yield return null;
+            Assert.That(Workspace.CanEdit);
+            var desktop = Widget<Component>("DesktopView");
+            var input = (TMPro.TMP_InputField)desktop.GetType().GetField("DefinitionName").GetValue(desktop);
+            Assert.That(input.IsInteractable());
+            input.text = "巡田";
+            ClickAtCenter(create);
+            Assert.That(Workspace.Definitions.Single().Name, Is.EqualTo("巡田"));
+            Assert.That(Workspace.Start.Single().Method, Is.EqualTo(FarmMethod.ReportStatus));
+        }
+
+        private static void ClickAtCenter(Button button)
+        {
+            var system = UnityEngine.EventSystems.EventSystem.current;
+            var rect = (RectTransform)button.transform;
+            var pointer = new UnityEngine.EventSystems.PointerEventData(system);
+            pointer.position = RectTransformUtility.WorldToScreenPoint(button.GetComponentInParent<GraphicRaycaster>().eventCamera,
+                rect.TransformPoint(rect.rect.center));
+            var hits = new System.Collections.Generic.List<UnityEngine.EventSystems.RaycastResult>();
+            system.RaycastAll(pointer, hits);
+            Assert.That(hits, Is.Not.Empty);
+            Assert.That(hits[0].gameObject.GetComponentInParent<Button>(), Is.SameAs(button), hits[0].gameObject.name);
+            button.OnPointerClick(pointer);
+        }
+
+        [UnityTest] public IEnumerator StableDesktopKeepsEarlierTools()
+        {
+            var learning = Get<FarmLearningProgress>(_module, "Learning");
+            Assert.That(Widget<TMPro.TMP_InputField>("ObjectSearch").text, Is.Empty);
+            var speed = Widget<Button>("Btn_SpeedNormal");
+            var hud = speed.transform.parent;
+            Assert.That(hud.gameObject.activeInHierarchy);
+            Assert.That(speed.gameObject.activeSelf, Is.False);
+            Assert.That(Workspace.SetReceiver(0, new FarmId("drone_a")).Succeeded);
+            var start = Widget<Component>("StartDrop");
+            Assert.That(start.gameObject.activeInHierarchy);
+            Assert.That(DesktopButton("ProgramTab").gameObject.activeSelf, Is.False);
+            Assert.That(Workspace.AddBlock(FarmMethod.ReportStatus, FarmLifecyclePhase.Start, 0).Succeeded);
+            yield return null;
+            Directory.CreateDirectory("Library/FarmUiChecks");
+            var controller = View.GetType().GetField("_drag", Instance).GetValue(View);
+            var visual = controller.GetType().GetField("_visual", Instance).GetValue(controller);
+            visual.GetType().GetMethod("Show").Invoke(visual, new object[] { new FarmDragPayload(FarmMethod.ReportStatus) });
+            visual.GetType().GetMethod("Move").Invoke(visual, new object[] { new Vector2(Screen.width*.58f, Screen.height*.68f) });
+            var ghost = Widget<RectTransform>("GhostRoot");
+            Assert.That(ghost.Find("BlockFace").gameObject.activeInHierarchy);
+            Assert.That(ghost.GetComponent<Image>().color.a, Is.Zero);
+            Assert.That(ghost.GetComponent<CanvasGroup>().blocksRaycasts, Is.False);
+            yield return null;
+            ScreenCapture.CaptureScreenshot("Library/FarmUiChecks/drag.png");
+            yield return null;
+            visual.GetType().GetMethod("Hide").Invoke(visual, null);
+            var row = Widget<RectTransform>("StartContent").GetComponentsInChildren<Button>().Single(b => b.name == "m_Btn_Options");
+            Click(row);
+            Assert.That(row.transform.parent.Find("m_Btn_Delete").gameObject.activeSelf);
+            Click(row);
+            Assert.That(!row.transform.parent.Find("m_Btn_Delete").gameObject.activeSelf);
+            ScreenCapture.CaptureScreenshot("Library/FarmUiChecks/level1.png");
+            yield return null;
+            learning.completed = 1;
+            Assert.That(Workspace.CreateDefinition("巡田", out var id).Succeeded);
+            Click(DesktopButton("ProgramTab"));
+            Assert.That(Workspace.SelectedDefinitionId, Is.EqualTo(id));
+            Assert.That(speed.gameObject.activeSelf, Is.False);
+            Click(DesktopButton("LifecycleTab"));
+            Assert.That(start.gameObject.activeInHierarchy);
+            Assert.That(Widget<Component>("UpdateDrop").gameObject.activeInHierarchy, Is.False);
+            learning.completed = 2;
+            Click(DesktopButton("ProgramTab"));
+            Click(DesktopButton("LifecycleTab"));
+            Assert.That(Widget<Component>("UpdateDrop").gameObject.activeInHierarchy);
+            Assert.That(speed.gameObject.activeInHierarchy);
+            Click(speed);
+            for (int level = 4; level <= 6; level++)
+            {
+                learning.completed = level-1;
+                Click(DesktopButton("ProgramTab"));
+                Assert.That(Workspace.SelectedDefinitionId, Is.EqualTo(id));
+                if (level == 4)
+                {
+                    Assert.That(Workspace.AddBlock(FarmMethod.IfReady, FarmLifecyclePhase.Job, 0).Succeeded);
+                    Assert.That(Workspace.Confirm(Workspace.Pending, 0, new FarmId("field_1")).Succeeded);
+                    var body = Widget<RectTransform>("UpdateContent");
+                    var slot = body.GetComponentsInChildren<Button>().Single(b => b.name == "m_Btn_EditParameters");
+                    Assert.That(slot.GetComponent<Image>().color.a, Is.Zero);
+                    Assert.That(slot.targetGraphic.transform.name, Is.EqualTo("ParameterFace"));
+                    var button = body.GetComponentsInChildren<Button>().Single(b => b.name == "m_Btn_Else");
+                    Click(button);
+                    Assert.That(Workspace.DefinitionBody[1].Method, Is.EqualTo(FarmMethod.Else));
+                    Assert.That(Workspace.AddBlock(FarmMethod.Harvest, FarmLifecyclePhase.Job, 1).Succeeded);
+                }
+                yield return null;
+                if (level == 6) ScreenCapture.CaptureScreenshot("Library/FarmUiChecks/level6.png");
+                yield return null;
+                Click(DesktopButton("LifecycleTab"));
+                Assert.That(Widget<Component>("StartDrop"), Is.SameAs(start));
+                Assert.That(Workspace.Start.Single().Method, Is.EqualTo(FarmMethod.ReportStatus));
+                Assert.That(hud.gameObject.activeInHierarchy && speed.gameObject.activeInHierarchy);
+            }
+        }
+
         [UnityTest] public IEnumerator FinishedCourseCanRestartAfterStopSettingsAndReload()
         {
             // 已完成存档是测试前置条件；本测试验证其操作入口，不冒充六级玩法验收。

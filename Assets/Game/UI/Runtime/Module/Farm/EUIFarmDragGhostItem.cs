@@ -13,7 +13,7 @@ namespace Game.UI
     {
         #region 外部方法
         internal IFarmGhostVisual CreateVisual(Camera eventCamera)
-            => new FarmGhostVisual(Item, Txt_Label, Cg_Ghost, (RectTransform)Item.RectTransform.parent, eventCamera);
+            => new FarmGhostVisual(Item, Txt_Label, Cg_Ghost, (RectTransform)Item.RectTransform.parent, eventCamera, BlockFace);
 
         public override void OnDispose()
         {

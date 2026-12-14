@@ -2,7 +2,7 @@
  * author       : Bingo
  * prefab name  : EUIFarmWorkspaceItem
  * page name    : 
- * update time  : 2026/10/24 0:07:47
+ * update time  : 2026/12/13 15:42:40
  * ============================================================
  * 本文件为自动生成，请勿修改
 */
@@ -279,6 +279,76 @@ namespace Game.UI
         /// </summary>
         private UnityEngine.RectTransform ExpansionRoot;
 
+        /// <summary>
+        /// Workbench/ReferencesPage/MainSearch
+        /// </summary>
+        private TMPro.TMP_InputField MainSearch;
+
+        /// <summary>
+        /// Workbench/ReferencesPage/MainOverview
+        /// </summary>
+        private Button MainOverview;
+
+        /// <summary>
+        /// Workbench/ReferencesPage/MainAction
+        /// </summary>
+        private Button MainAction;
+
+        /// <summary>
+        /// Workbench/ReferencesPage/MainCondition
+        /// </summary>
+        private Button MainCondition;
+
+        /// <summary>
+        /// Workbench/ReferencesPage/MainData
+        /// </summary>
+        private Button MainData;
+
+        /// <summary>
+        /// Workbench/ReferencesPage/MainControl
+        /// </summary>
+        private Button MainControl;
+
+        /// <summary>
+        /// Workbench/ReferencesPage/MainEmpty
+        /// </summary>
+        private TMP_Text MainEmpty;
+
+        /// <summary>
+        /// Inspector/Body/ObjectSearch
+        /// </summary>
+        private TMPro.TMP_InputField ObjectSearch;
+
+        /// <summary>
+        /// Inspector/Body/ObjectOverview
+        /// </summary>
+        private Button ObjectOverview;
+
+        /// <summary>
+        /// Inspector/Body/ObjectAction
+        /// </summary>
+        private Button ObjectAction;
+
+        /// <summary>
+        /// Inspector/Body/ObjectCondition
+        /// </summary>
+        private Button ObjectCondition;
+
+        /// <summary>
+        /// Inspector/Body/ObjectData
+        /// </summary>
+        private Button ObjectData;
+
+        /// <summary>
+        /// Inspector/Body/ObjectControl
+        /// </summary>
+        private Button ObjectControl;
+
+        /// <summary>
+        /// Inspector/Body/ObjectEmpty
+        /// </summary>
+        private TMP_Text ObjectEmpty;
+
 
 
     public override void OnBind()
@@ -337,6 +407,20 @@ namespace Game.UI
             GhostRoot = ControlMap["GhostRoot"] as UnityEngine.RectTransform;
             DesktopView = ControlMap["DesktopView"] as Game.FarmWorkbench.FarmWorkbenchView;
             ExpansionRoot = ControlMap["ExpansionRoot"] as UnityEngine.RectTransform;
+            MainSearch = ControlMap["MainSearch"] as TMPro.TMP_InputField;
+            MainOverview = ControlMap["MainOverview"] as Button;
+            MainAction = ControlMap["MainAction"] as Button;
+            MainCondition = ControlMap["MainCondition"] as Button;
+            MainData = ControlMap["MainData"] as Button;
+            MainControl = ControlMap["MainControl"] as Button;
+            MainEmpty = ControlMap["MainEmpty"] as TMP_Text;
+            ObjectSearch = ControlMap["ObjectSearch"] as TMPro.TMP_InputField;
+            ObjectOverview = ControlMap["ObjectOverview"] as Button;
+            ObjectAction = ControlMap["ObjectAction"] as Button;
+            ObjectCondition = ControlMap["ObjectCondition"] as Button;
+            ObjectData = ControlMap["ObjectData"] as Button;
+            ObjectControl = ControlMap["ObjectControl"] as Button;
+            ObjectEmpty = ControlMap["ObjectEmpty"] as TMP_Text;
 
     }
 }

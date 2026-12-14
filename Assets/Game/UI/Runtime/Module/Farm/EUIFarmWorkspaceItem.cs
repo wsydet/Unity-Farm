@@ -27,7 +27,6 @@ namespace Game.UI
         private EUIItem _ghostItem;
         private EUIFarmParameterItem _parameter;
         private readonly List<EUIItem> _references = new List<EUIItem>();
-        private readonly List<EUIItem> _methods = new List<EUIItem>();
         private readonly List<EUIItem> _startRows = new List<EUIItem>();
         private readonly List<EUIItem> _updateRows = new List<EUIItem>();
         private readonly List<EUIItem> _logs = new List<EUIItem>();
@@ -48,7 +47,6 @@ namespace Game.UI
         private void ClearUpdate() { Report(_workspace.Commands.ClearCurrentDocument()); }
         private void CloseContext()
         {
-            if (FirstRun || HarvestGuided || CourseGuided) _introFolded = true;
             _drag.CancelAll(); _module.ClearWorkspaceSelection();
         }
         private void ToggleLog()
@@ -67,14 +65,14 @@ namespace Game.UI
             if (_released) return;
             _introError = result.Succeeded ? null : FarmViewItems.Error(result);
             Txt_EditHint.text = result.Succeeded ? DefaultHint() : FarmViewItems.Error(result);
-            if (HarvestGuided || CourseGuided) RefreshDesktop();
+            RefreshGuidance();
         }
 
         private string DefaultHint()
         {
             if (FirstRun) return FirstRunHint();
-            if (HarvestGuided) return HarvestState.Hint;
-            if (_connectionReceived && _workspace.Level == 2) return "状态已收到 · " + _module.Learning.Goal;
+            if (_workspace.Level == 2 && _module.Learning != null) return HarvestHint();
+            if (_workspace.Level >= 3 && _module.Learning != null) return CourseHint();
             string goal = _module.GuideHint;
             return string.IsNullOrEmpty(goal) ? InteractionHint() : goal;
         }
@@ -93,13 +91,11 @@ namespace Game.UI
         private void Refresh()
         {
             if (_released || _workspace == null || _workspace.IsDisposed) return;
-            if (PrepareCourseDocument() || PrepareHarvestDocument()) return;
             bool editable = _workspace.CanEdit && _workspace.Pending == null;
             Btn_ClearStart.interactable = editable && _workspace.Start.Count > 0;
             Btn_ClearUpdate.interactable = editable && (_workspace.SelectedDefinitionId == null ? _workspace.Update.Count : _workspace.DefinitionBody.Count) > 0;
             Txt_EditHint.text = DefaultHint();
             foreach (var item in _references) ((EUIFarmReferenceItem)item.Logic).Refresh();
-            foreach (var item in _methods) ((EUIFarmMethodItem)item.Logic).Refresh();
             if (_renderedRevision != _workspace.Revision || _documentRevision != _workspace.DocumentRevision || !ReferenceEquals(_renderedDraft, _workspace.Pending))
             {
                 RebuildRows(_startRows, StartContent, _workspace.Start, FarmLifecyclePhase.Start);
@@ -122,11 +118,17 @@ namespace Game.UI
             ReleaseClones(items);
             var draft = _workspace.Pending;
             bool showDraft = draft != null && draft.Original == null && draft.Method == FarmMethod.MoveTo && draft.Phase == phase;
+            int depth = 0;
             for (int i = 0; i <= rows.Count; i++)
             {
                 if (showDraft && i == draft.Index)
-                    AddRow(items, content, new FarmInstruction(phase, draft.ReceiverSlot, draft.Method, order: i, definitionId: draft.DefinitionId), draft);
-                if (i < rows.Count) AddRow(items, content, rows[i]);
+                    AddRow(items, content, new FarmInstruction(phase, draft.ReceiverSlot, draft.Method, order: i, definitionId: draft.DefinitionId), draft, depth);
+                if (i == rows.Count) break;
+                var row = rows[i];
+                if (row.Method == FarmMethod.EndIf || row.Method == FarmMethod.EndForEach || row.Method == FarmMethod.Else)
+                    depth = Mathf.Max(0, depth - 1);
+                AddRow(items, content, row, null, depth);
+                if (row.IsCondition || row.Method == FarmMethod.ForEachField || row.Method == FarmMethod.Else) depth++;
             }
             LayoutRebuilder.ForceRebuildLayoutImmediate(content);
             if (showDraft)
@@ -137,11 +139,11 @@ namespace Game.UI
             }
         }
 
-        private void AddRow(List<EUIItem> items, RectTransform content, FarmInstruction row, FarmParameterDraft draft = null)
+        private void AddRow(List<EUIItem> items, RectTransform content, FarmInstruction row, FarmParameterDraft draft = null, int depth = 0)
         {
             var item = FarmViewItems.Clone<EUIFarmInstructionItem>(InstructionTemplate, content);
             items.Add(item);
-            ((EUIFarmInstructionItem)item.Logic).Configure(_workspace, _drag, row, Report, _module, draft);
+            ((EUIFarmInstructionItem)item.Logic).Configure(_workspace, _drag, row, Report, _module, draft, depth);
             item.Show();
         }
 
@@ -159,6 +161,19 @@ namespace Game.UI
                     if (pointer.y > center.y) { boundary = i; break; }
                 }
             }
+            var marker = (RectTransform)(phase == FarmLifecyclePhase.Start ? Cg_StartAccept : Cg_UpdateAccept).transform;
+            var parent = (RectTransform)marker.parent;
+            var edge = boundary < items.Count ? items[boundary].RectTransform : content;
+            var local = boundary < items.Count || items.Count == 0 ? edge.rect.yMax : edge.rect.yMin;
+            if (items.Count == 0) local -= content.GetComponent<VerticalLayoutGroup>().padding.top + content.Find("Hat").GetComponent<RectTransform>().rect.height;
+            float snap = parent.InverseTransformPoint(edge.TransformPoint(new Vector3(0, local))).y;
+            if (boundary > 0 && items[boundary-1].GameObject.transform.Find("BlockFace").GetComponent<FarmBlockGraphic>().EmptyBranch)
+                snap += FarmBlockGraphic.EmptyHeight * .5f;
+            marker.anchorMin = new Vector2(0, 1);
+            marker.anchorMax = marker.anchorMin;
+            marker.sizeDelta = new Vector2(136, 4);
+            marker.anchoredPosition = new Vector2(80, Mathf.Clamp(snap-parent.rect.yMax, Mathf.Min(-4, 4-parent.rect.height), -4));
+            marker.GetComponent<Image>().color = new Color32(255, 238, 155, 235);
             // DropPolicy 统一处理同槽源行移除后的下标修正。
             return new FarmDropPolicy(phase, boundary, phase == FarmLifecyclePhase.Job ? _workspace.SelectedDefinitionId : null);
         }
@@ -212,7 +227,7 @@ namespace Game.UI
             if (Btn_ClearUpdate) Btn_ClearUpdate.onClick.RemoveListener(ClearUpdate);
             if (Btn_CloseContext) Btn_CloseContext.onClick.RemoveListener(CloseContext);
             if (Btn_ToggleLog) Btn_ToggleLog.onClick.RemoveListener(ToggleLog);
-            ReleaseClones(_references); ReleaseClones(_methods);
+            ReleaseClones(_references);
             ReleaseClones(_startRows); ReleaseClones(_updateRows); ReleaseClones(_logs);
             _parameterItem?.Dispose(); _ghostItem?.Dispose();
             if (_logPanel) _logPanel.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, _collapsedLogHeight);
@@ -251,27 +266,18 @@ namespace Game.UI
                 ((EUIFarmReferenceItem)item.Logic).Configure(workspace, module, _drag, i, Report, _workspace.FieldReferences[i], selectHeld: SelectHeld);
                 item.Show();
             }
-            foreach (var method in new[] { FarmMethod.ReportStatus, FarmMethod.MoveTo, FarmMethod.Harvest, FarmMethod.Plant, FarmMethod.Water, FarmMethod.IfReady, FarmMethod.IfEmpty, FarmMethod.IfDry, FarmMethod.Else, FarmMethod.EndIf, FarmMethod.ForEachField, FarmMethod.EndForEach, FarmMethod.SellCrops, FarmMethod.BuyExpansion })
+            foreach (var method in new[] { FarmMethod.ReportStatus, FarmMethod.MoveTo, FarmMethod.Harvest, FarmMethod.Plant, FarmMethod.Water, FarmMethod.IfReady, FarmMethod.IfEmpty, FarmMethod.IfDry, FarmMethod.ForEachField, FarmMethod.SellCrops, FarmMethod.BuyExpansion })
             {
-                bool controller = new FarmInstruction(FarmLifecyclePhase.Job, 0, method).IsControllerMethod;
-                bool control = new FarmInstruction(FarmLifecyclePhase.Job, 0, method).IsControl;
-                if (controller || (control && !new FarmInstruction(FarmLifecyclePhase.Job, 0, method).IsCondition))
-                {
-                var item = FarmViewItems.Clone<EUIFarmMethodItem>(MethodTemplate, MethodContent);
-                _methods.Add(item);
-                ((EUIFarmMethodItem)item.Logic).Configure(workspace, _drag, method, Report);
-                item.Show();
-                }
-                if (controller || (control && method != FarmMethod.IfReady && method != FarmMethod.IfEmpty && method != FarmMethod.IfDry)) continue;
-                var inspectorItem = FarmViewItems.Clone<EUIFarmMethodItem>(MethodTemplate, _desktop.InspectorMethods);
-                _inspectorMethods.Add(inspectorItem);
-                ((EUIFarmMethodItem)inspectorItem.Logic).Configure(workspace, _drag, method, Report); inspectorItem.Show();
+                bool main = method == FarmMethod.ForEachField || new FarmInstruction(FarmLifecyclePhase.Job, 0, method).IsControllerMethod;
+                var card = FarmViewItems.Clone<EUIFarmMethodItem>(MethodTemplate, main ? MethodContent : _desktop.InspectorMethods);
+                (main ? _mainMethods : _inspectorMethods).Add(card);
+                ((EUIFarmMethodItem)card.Logic).Configure(workspace, _drag, method, Report);
+                card.Show();
             }
             StartDrop.Configure(_drag, data => LifecycleDrop(data, FarmLifecyclePhase.Start), Cg_StartAccept, Cg_StartReject);
             UpdateDrop.Configure(_drag, data => LifecycleDrop(data, _workspace.SelectedDefinitionId == null ? FarmLifecyclePhase.Update : FarmLifecyclePhase.Job), Cg_UpdateAccept, Cg_UpdateReject);
             Btn_ClearStart.onClick.AddListener(ClearStart); Btn_ClearUpdate.onClick.AddListener(ClearUpdate);
             Btn_CloseContext.onClick.AddListener(CloseContext); Btn_ToggleLog.onClick.AddListener(ToggleLog);
-            BindCourse();
             BindExecutionControls();
             _logPanel = (RectTransform)Scroll_Log.transform.parent;
             _collapsedLogHeight = _logPanel.rect.height;

@@ -87,6 +87,7 @@ namespace Game.FarmWorkbench.Editor
             Build(false);
         }
 
+        [MenuItem("Ember/UnityFarm/Repair Block Faces And Regenerate Bindings")]
         [MenuItem("Ember/UnityFarm/MVP1/P4/Regenerate Item Bindings (Keep Art)")]
         private static void RebindFromMenu() { Build(true); }
 
@@ -119,12 +120,14 @@ namespace Game.FarmWorkbench.Editor
                         throw new InvalidOperationException(name + ": " + preflight.Error);
                 }
 
+                if (rebindOnly) CheckCurrentWorkspace(page);
                 report.backup = Backup(rebindOnly);
                 WriteReport(report);
                 var protectedPageCode = File.ReadAllBytes(Path.Combine(Project, PAGE_CODE));
                 AssetDatabase.DisallowAutoRefresh();
                 try
                 {
+                    if (rebindOnly) PrepareBlockFaces(true);
                     foreach (var name in Names)
                     {
                         if (!rebindOnly)
@@ -138,6 +141,7 @@ namespace Game.FarmWorkbench.Editor
                                 var writer = new UiWriter(root, font);
                                 Compose(name, writer);
                                 writer.Commit();
+                                EnsureBlockFaces(name, root);
                                 if (!PrefabUtility.SaveAsPrefabAsset(root, result.PrefabPath))
                                     throw new InvalidOperationException("保存失败：" + result.PrefabPath);
                             }

@@ -72,6 +72,7 @@ namespace Game.FarmWorkbench.Editor
         [MenuItem("Ember/UnityFarm/MVP1/P4/Fix Method Card Text Height")]
         private static void FixMethodCardTextHeight()
         {
+            FarmP4UiBuilder.RequireLegacyLayout();
             EditorApplication.update -= WaitForMethodTextRepair;
             if (EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isCompiling
                 || EditorApplication.isUpdating || PrefabStageUtility.GetCurrentPrefabStage() != null)

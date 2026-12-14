@@ -29,7 +29,7 @@ namespace Game.UI
             bool dark = FarmAppearanceModule.Instance.IsDark;
             foreach (var entry in Entries)
             {
-                if (!entry.Target) continue;
+                if (!entry.Target || entry.Target.color == FarmBlockGraphic.Ink || entry.Target.color == Color.clear) continue;
                 // 动态选中、执行中、错误等状态保持语义，不被 Prefab 的初始色覆盖。
                 entry.Target.color = FarmUiPalette.TryConvert(entry.Target.color, dark, out var state)
                     ? state : dark ? entry.Dark : entry.Light;

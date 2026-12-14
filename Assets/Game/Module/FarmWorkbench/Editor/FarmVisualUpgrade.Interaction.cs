@@ -16,6 +16,7 @@ namespace Game.FarmWorkbench.Editor
         [MenuItem("Ember/UnityFarm/Feedback/Apply Interaction Fixes")]
         internal static void ApplyInteractionFixes()
         {
+            FarmP4UiBuilder.RequireLegacyLayout();
             if (EditorApplication.isPlayingOrWillChangePlaymode)
                 throw new InvalidOperationException("请退出 Play。");
             _backup = ".utmp/farm-interaction-backups/" + DateTime.Now.ToString("yyyyMMdd-HHmmss-fff");

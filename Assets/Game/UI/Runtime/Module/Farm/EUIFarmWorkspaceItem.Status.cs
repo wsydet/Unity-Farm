@@ -34,11 +34,17 @@ namespace Game.UI
                 expansion.Expand.interactable = !_module.IsExecuting && !_module.ExpansionUnlocked && progress.coins >= 15;
                 expansion.Expand.GetComponentInChildren<TMPro.TMP_Text>().text = _module.ExpansionUnlocked ? "第三块田 · 已解锁" : "扩建第三块田 · 15g";
             }
+            if (_workspace.Level >= 2)
+            {
+                Txt_Coins.text += " · " + progress.coins + " 金币";
+                if (_workspace.Level == 2)
+                    Txt_Coins.text += " · 小麦 " + _workspace.Progress.GetStock(new FarmId("wheat"));
+            }
             Txt_WheatTotal.gameObject.SetActive(false);
             Txt_CarrotTotal.gameObject.SetActive(false);
             string state = _module.IsExecutionPaused ? "Ⅱ 已暂停" : _workspace.IsRunning ? "● 运行中" : "■ 已停止";
             var stateColor = _module.IsExecutionPaused ? FarmUiPalette.Warning : _workspace.IsRunning ? FarmUiPalette.Success : FarmUiPalette.Muted;
-            Txt_RunState.text = state + " · " + _module.ExecutionSpeed.ToString("0.##") + "×";
+            Txt_RunState.text = _workspace.Level < 3 ? state : state + " · " + _module.ExecutionSpeed.ToString("0.##") + "×";
             Txt_RunState.color = stateColor;
             Txt_RunState.fontStyle = TMPro.FontStyles.Bold;
             Btn_Run.GetComponentInChildren<TMPro.TMP_Text>().text = _workspace.IsRunning ? "已启动" : "▶ 运行";

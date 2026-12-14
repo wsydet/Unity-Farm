@@ -1,4 +1,5 @@
 ﻿using Game.FarmGameplay;
+using Game.UI;
 using System;
 using System.Collections.Generic;
 using Ember.UI;
@@ -23,18 +24,19 @@ namespace Game.FarmWorkbench
         #region 内部参数
         private readonly EUIItem _item;
         private readonly TMP_Text _label;
+        private readonly FarmBlockGraphic _face;
         private readonly CanvasGroup _group;
         private readonly RectTransform _parent;
         private readonly Camera _eventCamera;
         #endregion
         // --------------------------------------------------------
         #region 外部方法
-        internal FarmGhostVisual(EUIItem item, TMP_Text label, CanvasGroup group, RectTransform parent, Camera eventCamera)
+        internal FarmGhostVisual(EUIItem item, TMP_Text label, CanvasGroup group, RectTransform parent, Camera eventCamera, FarmBlockGraphic face)
         {
             _item = item ?? throw new ArgumentNullException(nameof(item));
             if (!label || !group || !parent || item.RectTransform.parent != parent)
                 throw new ArgumentException("Ghost 必须使用正式 Item 的真实文本、CanvasGroup 和直接父 RectTransform。");
-            _label = label; _group = group; _parent = parent; _eventCamera = eventCamera;
+            _face = face; _label = label; _group = group; _parent = parent; _eventCamera = eventCamera;
         }
 
         public void Show(FarmDragPayload payload)
@@ -43,9 +45,24 @@ namespace Game.FarmWorkbench
             _item.Show();
             _group.blocksRaycasts = false; _group.interactable = false;
             _label.raycastTarget = false;
+            bool block = payload.Kind != FarmDragKind.Drone && payload.Kind != FarmDragKind.FieldReference;
+            _face.gameObject.SetActive(block);
+            _item.GameObject.GetComponent<UnityEngine.UI.Image>().color = block ? Color.clear : FarmUiPalette.Surface;
+            _label.color = block ? FarmBlockGraphic.Ink : FarmUiPalette.Ink;
             _label.text = payload.Kind == FarmDragKind.Drone ? FarmInstructionFormatter.ObjectName(payload.DroneId)
                 : payload.Kind == FarmDragKind.FieldReference ? FarmInstructionFormatter.ObjectName(payload.FieldId) + " · 引用"
-                : FarmInstructionFormatter.MethodName(payload.Method);
+                : FarmBlockGraphic.Caption(payload.Method);
+            if (block) _face.Present(payload.Method, 0, true);
+            float width = block ? FarmBlockGraphic.LabelWidth(_label.text) : 280;
+            _item.RectTransform.sizeDelta = new Vector2(width, 52);
+            _label.rectTransform.anchorMin = Vector2.zero;
+            _label.rectTransform.anchorMax = Vector2.one;
+            _label.rectTransform.offsetMin = new Vector2(10, 0);
+            _label.rectTransform.offsetMax = new Vector2(-10, -4);
+            _label.alignment = TextAlignmentOptions.Center;
+            _label.fontStyle = FontStyles.Bold;
+            _label.fontSize = 22;
+            _group.alpha = 1;
             _item.RectTransform.SetAsLastSibling();
         }
 
@@ -99,7 +116,8 @@ namespace Game.FarmWorkbench
                 if (!target || !target.isActiveAndEnabled) continue;
                 var policy = target.GetPolicy(_pointerData);
                 bool valid = policy != null && policy.Preview(_workspace, _session.Payload).Succeeded;
-                target.SetFeedback(valid ? true : target == _hovered ? false : (bool?)null);
+                bool insertion = policy != null && policy.Kind == FarmDropKind.Lifecycle;
+                target.SetFeedback(valid && (!insertion || target == _hovered) ? true : target == _hovered ? false : (bool?)null);
             }
         }
         #endregion

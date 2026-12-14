@@ -68,7 +68,7 @@ namespace Game.Farm.Programming
             var phase = _workspace.SelectedDefinitionId == null ? _workspace.QuickAddPhase : FarmLifecyclePhase.Job;
             int count = phase == FarmLifecyclePhase.Job ? _workspace.DefinitionBody.Count
                 : phase == FarmLifecyclePhase.Start ? _workspace.Start.Count : _workspace.Update.Count;
-            return _workspace.Add(method, phase, count);
+            return _workspace.AddBlock(method, phase, count);
         }
         #endregion
     }
